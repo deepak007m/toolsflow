@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Helmet } from "react-helmet";
-import { PDFDocument } from "pdf-lib";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Upload, Download } from "lucide-react";
 import { toast } from "sonner";
 import { Progress } from "@/components/ui/progress";
+import { supabase } from "@/integrations/supabase/client";
 
 const PDFtoJPG = () => {
   const [pdfFile, setPdfFile] = useState<File | null>(null);
@@ -29,55 +29,44 @@ const PDFtoJPG = () => {
 
   const convertPDFToImages = async (file: File) => {
     setLoading(true);
-    setProgress(0);
+    setProgress(10);
 
     try {
-      const arrayBuffer = await file.arrayBuffer();
-      const pdfDoc = await PDFDocument.load(arrayBuffer);
-      const pageCount = pdfDoc.getPageCount();
+      toast.info("Uploading PDF for conversion...");
 
-      toast.info(`Converting ${pageCount} page(s)...`);
+      // Create FormData and upload to Edge Function
+      const formData = new FormData();
+      formData.append('file', file);
 
-      // Note: pdf-lib doesn't render PDFs to images directly
-      // This is a limitation of browser-based PDF processing
-      // For full functionality, you would need a backend service
-      
-      const tempImages: string[] = [];
-      
-      for (let i = 0; i < pageCount; i++) {
-        setProgress(Math.round(((i + 1) / pageCount) * 100));
-        
-        // Placeholder: In production, use a proper PDF rendering library
-        // or backend service like pdf2image with poppler
-        const canvas = document.createElement("canvas");
-        canvas.width = 800;
-        canvas.height = 1000;
-        const ctx = canvas.getContext("2d");
-        
-        if (ctx) {
-          // Draw placeholder
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-          ctx.fillStyle = "#333333";
-          ctx.font = "24px Arial";
-          ctx.textAlign = "center";
-          ctx.fillText(`PDF Page ${i + 1}`, canvas.width / 2, canvas.height / 2);
-          ctx.font = "16px Arial";
-          ctx.fillText("(Preview not available in browser)", canvas.width / 2, canvas.height / 2 + 40);
-          ctx.fillText("Use backend service for actual conversion", canvas.width / 2, canvas.height / 2 + 70);
-          
-          tempImages.push(canvas.toDataURL("image/jpeg", 0.9));
-        }
+      setProgress(30);
+
+      const { data, error } = await supabase.functions.invoke('convert-pdf-to-jpg', {
+        body: formData,
+      });
+
+      if (error) {
+        throw error;
       }
 
-      setImages(tempImages);
-      toast.success(`${pageCount} page(s) processed! (Demo mode - use backend for production)`);
+      if (!data || !data.success) {
+        throw new Error(data?.error || 'Conversion failed');
+      }
+
+      setProgress(80);
+
+      // Extract images from response
+      const convertedImages = data.images.map((img: { dataUrl: string }) => img.dataUrl);
+      setImages(convertedImages);
+
+      setProgress(100);
+      toast.success(`Successfully converted ${data.pageCount} page(s) to JPG!`);
     } catch (error) {
       console.error("PDF conversion error:", error);
-      toast.error("Failed to process PDF");
+      const errorMessage = error instanceof Error ? error.message : "Failed to convert PDF. Please try again.";
+      toast.error(errorMessage);
     } finally {
       setLoading(false);
-      setProgress(0);
+      setTimeout(() => setProgress(0), 500);
     }
   };
 
@@ -190,14 +179,6 @@ const PDFtoJPG = () => {
               </CardContent>
             </Card>
 
-            <div className="p-4 bg-muted/50 rounded-lg text-sm text-muted-foreground">
-              <p className="font-medium mb-1">Note:</p>
-              <p>
-                This is a demo version showing page placeholders. For production use with actual PDF
-                rendering, implement a backend service using pdf2image (Python) with poppler, or
-                pdf-poppler/pdf2pic (Node.js).
-              </p>
-            </div>
           </>
         )}
       </div>
