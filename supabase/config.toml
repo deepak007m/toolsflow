@@ -1,0 +1,4 @@
+project_id = "yiqsiyloukbgnuqxmlvv"
+
+[functions.convert-pdf-to-jpg]
+verify_jwt = false
