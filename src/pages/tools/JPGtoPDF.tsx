@@ -92,7 +92,7 @@ const JPGtoPDF = () => {
   return (
     <>
       <Helmet>
-        <title>JPG to PDF Converter - Convert Images to PDF | LovableTools</title>
+        <title>JPG to PDF Converter - Convert Images to PDF | All-in-One Tools Website</title>
         <meta name="description" content="Free JPG to PDF converter. Convert multiple images to a single PDF file. Supports JPG, PNG, and other image formats." />
       </Helmet>
 

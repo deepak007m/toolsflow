@@ -88,7 +88,7 @@ const ImageResizer = () => {
   return (
     <>
       <Helmet>
-        <title>Image Resizer - Resize Images Online Free | LovableTools</title>
+        <title>Image Resizer - Resize Images Online Free | All-in-One Tools Website</title>
         <meta name="description" content="Free online image resizer. Resize images to specific dimensions. Maintain aspect ratio or set custom width and height." />
       </Helmet>
 

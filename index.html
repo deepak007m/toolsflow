@@ -3,19 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LovableTools - Free Online Tools for Everyone</title>
+    <title>All-in-One Tools Website - Free Online Tools for Everyone</title>
     <meta name="description" content="Free online tools for PDF conversion, image editing, text utilities, and more. No registration required. 100% free and easy to use." />
     <meta name="keywords" content="free online tools, PDF to JPG, image compressor, background remover, QR code generator, password generator" />
-    <meta name="author" content="LovableTools" />
+    <meta name="author" content="All-in-One Tools Website" />
 
-    <meta property="og:title" content="LovableTools - Free Online Tools" />
+    <meta property="og:title" content="All-in-One Tools Website - Free Online Tools" />
     <meta property="og:description" content="Free online tools for PDF conversion, image editing, text utilities, and more. No registration required." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@LovableTools" />
+    <meta name="twitter:site" content="@AllInOneTools" />
     <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    
+    <!-- PDF.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+      if (typeof pdfjsLib !== 'undefined') {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      }
+    </script>
   </head>
 
   <body>

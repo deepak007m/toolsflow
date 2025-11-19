@@ -91,7 +91,7 @@ const URLShortener = () => {
   return (
     <>
       <Helmet>
-        <title>URL Shortener - Create Short Links Free | LovableTools</title>
+        <title>URL Shortener - Create Short Links Free | All-in-One Tools Website</title>
         <meta name="description" content="Free URL shortener. Create short, shareable links. Track and manage your shortened URLs." />
       </Helmet>
 

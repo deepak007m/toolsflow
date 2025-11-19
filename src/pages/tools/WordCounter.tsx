@@ -15,7 +15,7 @@ const WordCounter = () => {
   return (
     <>
       <Helmet>
-        <title>Word Counter - Free Online Text Analysis Tool | LovableTools</title>
+        <title>Word Counter - Free Online Text Analysis Tool | All-in-One Tools Website</title>
         <meta name="description" content="Free online word counter tool. Count words, characters, sentences, and paragraphs instantly. Perfect for writers, students, and content creators." />
       </Helmet>
 

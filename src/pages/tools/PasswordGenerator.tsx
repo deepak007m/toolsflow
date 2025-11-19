@@ -53,7 +53,7 @@ const PasswordGenerator = () => {
   return (
     <>
       <Helmet>
-        <title>Password Generator - Create Strong Secure Passwords | LovableTools</title>
+        <title>Password Generator - Create Strong Secure Passwords | All-in-One Tools Website</title>
         <meta name="description" content="Generate secure, random passwords with customizable options. Include uppercase, lowercase, numbers, and symbols. Free password generator tool." />
       </Helmet>
 

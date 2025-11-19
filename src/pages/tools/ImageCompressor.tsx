@@ -89,7 +89,7 @@ const ImageCompressor = () => {
   return (
     <>
       <Helmet>
-        <title>Image Compressor - Reduce Image File Size | LovableTools</title>
+        <title>Image Compressor - Reduce Image File Size | All-in-One Tools Website</title>
         <meta name="description" content="Free online image compressor. Reduce image file size without losing quality. Supports JPG, PNG, WEBP formats." />
       </Helmet>
 
