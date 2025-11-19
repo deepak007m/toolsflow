@@ -8,6 +8,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Slider } from "@/components/ui/slider";
 import { Play, Pause, Square } from "lucide-react";
 import { toast } from "sonner";
+import { z } from "zod";
+
+const textInputSchema = z.string()
+  .min(1, 'Text cannot be empty')
+  .max(5000, 'Text must be less than 5000 characters')
+  .trim();
 
 const TextToSpeech = () => {
   const [text, setText] = useState("");
@@ -32,8 +38,9 @@ const TextToSpeech = () => {
   }, []);
 
   const speak = () => {
-    if (!text.trim()) {
-      toast.error("Please enter some text to speak");
+    const validation = textInputSchema.safeParse(text);
+    if (!validation.success) {
+      toast.error(validation.error.errors[0].message);
       return;
     }
 

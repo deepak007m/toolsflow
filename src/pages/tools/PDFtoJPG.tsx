@@ -6,6 +6,13 @@ import { Upload, Download } from "lucide-react";
 import { toast } from "sonner";
 import { Progress } from "@/components/ui/progress";
 import { supabase } from "@/integrations/supabase/client";
+import { z } from "zod";
+
+const pdfUploadSchema = z.object({
+  file: z.instanceof(File)
+    .refine(f => f.size <= 10_000_000, 'File must be less than 10MB')
+    .refine(f => f.type === 'application/pdf', 'File must be a PDF')
+});
 
 const PDFtoJPG = () => {
   const [pdfFile, setPdfFile] = useState<File | null>(null);
@@ -17,8 +24,10 @@ const PDFtoJPG = () => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (file.type !== "application/pdf") {
-      toast.error("Please upload a PDF file");
+    const validation = pdfUploadSchema.safeParse({ file });
+    if (!validation.success) {
+      toast.error(validation.error.errors[0].message);
+      e.target.value = '';
       return;
     }
 
