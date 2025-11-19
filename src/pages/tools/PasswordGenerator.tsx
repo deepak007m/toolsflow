@@ -31,9 +31,13 @@ const PasswordGenerator = () => {
       return;
     }
 
+    // Use crypto.getRandomValues for cryptographically secure random numbers
+    const randomValues = new Uint32Array(length[0]);
+    crypto.getRandomValues(randomValues);
+    
     let newPassword = "";
     for (let i = 0; i < length[0]; i++) {
-      newPassword += chars.charAt(Math.floor(Math.random() * chars.length));
+      newPassword += chars.charAt(randomValues[i] % chars.length);
     }
     setPassword(newPassword);
     toast.success("Password generated!");
