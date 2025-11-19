@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Copy, Link2, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
+import { z } from "zod";
 
 interface ShortURL {
   id: string;
@@ -14,6 +15,17 @@ interface ShortURL {
   created: string;
 }
 
+const urlSchema = z.string()
+  .url('Invalid URL format')
+  .refine(url => {
+    try {
+      const parsed = new URL(url);
+      return ['http:', 'https:'].includes(parsed.protocol);
+    } catch {
+      return false;
+    }
+  }, 'Only HTTP and HTTPS URLs are allowed');
+
 const URLShortener = () => {
   const [url, setUrl] = useState("");
   const [shortUrls, setShortUrls] = useState<ShortURL[]>([]);
@@ -21,7 +33,15 @@ const URLShortener = () => {
   useEffect(() => {
     const saved = localStorage.getItem("shortUrls");
     if (saved) {
-      setShortUrls(JSON.parse(saved));
+      try {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          setShortUrls(parsed);
+        }
+      } catch (e) {
+        console.error('Failed to parse shortUrls from localStorage');
+        localStorage.removeItem("shortUrls");
+      }
     }
   }, []);
 
@@ -34,23 +54,10 @@ const URLShortener = () => {
     return code;
   };
 
-  const isValidUrl = (string: string) => {
-    try {
-      new URL(string);
-      return true;
-    } catch (_) {
-      return false;
-    }
-  };
-
   const shortenURL = () => {
-    if (!url.trim()) {
-      toast.error("Please enter a URL");
-      return;
-    }
-
-    if (!isValidUrl(url)) {
-      toast.error("Please enter a valid URL (include http:// or https://)");
+    const validation = urlSchema.safeParse(url);
+    if (!validation.success) {
+      toast.error(validation.error.errors[0].message);
       return;
     }
 

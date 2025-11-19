@@ -21,6 +21,15 @@ serve(async (req) => {
       );
     }
 
+    // File size validation - max 10MB
+    const MAX_FILE_SIZE = 10 * 1024 * 1024;
+    if (file.size > MAX_FILE_SIZE) {
+      return new Response(
+        JSON.stringify({ error: 'File too large. Maximum size is 10MB' }),
+        { status: 413, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
     if (file.type !== 'application/pdf') {
       return new Response(
         JSON.stringify({ error: 'File must be a PDF' }),
@@ -28,7 +37,7 @@ serve(async (req) => {
       );
     }
 
-    console.log(`Processing PDF: ${file.name}, size: ${file.size} bytes`);
+    console.log('Processing PDF conversion request');
 
     // Read the PDF file
     const arrayBuffer = await file.arrayBuffer();
@@ -74,7 +83,7 @@ serve(async (req) => {
       throw new Error('PDF conversion failed');
     }
 
-    console.log(`Successfully converted ${convertData.urls.length} page(s)`);
+    console.log(`Conversion successful: ${convertData.urls.length} pages`);
 
     // Download all images and convert to base64
     const images = await Promise.all(
@@ -107,11 +116,10 @@ serve(async (req) => {
     );
 
   } catch (error) {
-    console.error('Error converting PDF:', error);
-    const errorMessage = error instanceof Error ? error.message : 'Failed to convert PDF';
+    console.error('PDF conversion failed:', error instanceof Error ? error.message : 'Unknown error');
     return new Response(
       JSON.stringify({
-        error: errorMessage,
+        error: 'Failed to convert PDF',
         details: 'Make sure the PDF is valid and not corrupted',
       }),
       {
