@@ -98,7 +98,7 @@ const BackgroundRemover = () => {
   return (
     <>
       <Helmet>
-        <title>Background Remover - Remove Image Backgrounds Free | LovableTools</title>
+        <title>Background Remover - Remove Image Backgrounds Free | All-in-One Tools Website</title>
         <meta name="description" content="Free background remover tool. Remove backgrounds from images automatically using AI. Download transparent PNG files." />
       </Helmet>
 

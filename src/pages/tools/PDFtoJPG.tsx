@@ -5,7 +5,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Upload, Download } from "lucide-react";
 import { toast } from "sonner";
 import { Progress } from "@/components/ui/progress";
-import { supabase } from "@/integrations/supabase/client";
 import { z } from "zod";
 
 const pdfUploadSchema = z.object({
@@ -13,6 +12,13 @@ const pdfUploadSchema = z.object({
     .refine(f => f.size <= 10_000_000, 'File must be less than 10MB')
     .refine(f => f.type === 'application/pdf', 'File must be a PDF')
 });
+
+// Declare PDF.js types
+declare global {
+  interface Window {
+    pdfjsLib: any;
+  }
+}
 
 const PDFtoJPG = () => {
   const [pdfFile, setPdfFile] = useState<File | null>(null);
@@ -41,38 +47,49 @@ const PDFtoJPG = () => {
     setProgress(10);
 
     try {
-      toast.info("Uploading PDF for conversion...");
+      // Read the PDF file as array buffer
+      const arrayBuffer = await file.arrayBuffer();
+      setProgress(20);
 
-      // Create FormData and upload to Edge Function
-      const formData = new FormData();
-      formData.append('file', file);
-
+      // Load the PDF document using PDF.js
+      const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      const numPages = pdf.numPages;
       setProgress(30);
 
-      const { data, error } = await supabase.functions.invoke('convert-pdf-to-jpg', {
-        body: formData,
-      });
+      const convertedImages: string[] = [];
+      
+      // Convert each page to JPG
+      for (let pageNum = 1; pageNum <= numPages; pageNum++) {
+        const page = await pdf.getPage(pageNum);
+        
+        // Set up canvas for rendering
+        const viewport = page.getViewport({ scale: 2.0 }); // 2x scale for better quality
+        const canvas = document.createElement('canvas');
+        const context = canvas.getContext('2d');
+        
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
 
-      if (error) {
-        throw error;
+        // Render PDF page to canvas
+        await page.render({
+          canvasContext: context!,
+          viewport: viewport
+        }).promise;
+
+        // Convert canvas to JPG data URL
+        const imageDataUrl = canvas.toDataURL('image/jpeg', 0.95);
+        convertedImages.push(imageDataUrl);
+
+        // Update progress
+        setProgress(30 + (pageNum / numPages) * 60);
       }
 
-      if (!data || !data.success) {
-        throw new Error(data?.error || 'Conversion failed');
-      }
-
-      setProgress(80);
-
-      // Extract images from response
-      const convertedImages = data.images.map((img: { dataUrl: string }) => img.dataUrl);
       setImages(convertedImages);
-
       setProgress(100);
-      toast.success(`Successfully converted ${data.pageCount} page(s) to JPG!`);
+      toast.success(`Successfully converted ${numPages} page(s) to JPG!`);
     } catch (error) {
       console.error("PDF conversion error:", error);
-      const errorMessage = error instanceof Error ? error.message : "Failed to convert PDF. Please try again.";
-      toast.error(errorMessage);
+      toast.error("Failed to convert PDF. Please make sure the file is valid.");
     } finally {
       setLoading(false);
       setTimeout(() => setProgress(0), 500);
@@ -97,20 +114,20 @@ const PDFtoJPG = () => {
   return (
     <>
       <Helmet>
-        <title>PDF to JPG Converter - Convert PDF Pages to Images | LovableTools</title>
+        <title>PDF to JPG Converter - Convert PDF Pages to Images | All-in-One Tools Website</title>
         <meta name="description" content="Free PDF to JPG converter. Convert PDF pages to high-quality JPG images. Download individual pages or all at once." />
       </Helmet>
 
       <div className="max-w-4xl mx-auto space-y-6 animate-in">
         <div>
           <h1 className="text-3xl font-bold mb-2">PDF to JPG Converter</h1>
-          <p className="text-muted-foreground">Convert PDF pages to high-quality JPG images</p>
+          <p className="text-muted-foreground">Convert PDF pages to high-quality JPG images instantly in your browser</p>
         </div>
 
         <Card>
           <CardHeader>
             <CardTitle>Upload PDF</CardTitle>
-            <CardDescription>Select a PDF file to convert</CardDescription>
+            <CardDescription>Select a PDF file to convert (max 10MB)</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="flex items-center justify-center w-full">

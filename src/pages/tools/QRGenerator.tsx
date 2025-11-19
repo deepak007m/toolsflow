@@ -51,7 +51,7 @@ const QRGenerator = () => {
   return (
     <>
       <Helmet>
-        <title>QR Code Generator - Create Free QR Codes | LovableTools</title>
+        <title>QR Code Generator - Create Free QR Codes | All-in-One Tools Website</title>
         <meta name="description" content="Free QR code generator. Create QR codes for URLs, text, contact info, and more. Download in high quality PNG format." />
       </Helmet>
 

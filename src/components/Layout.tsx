@@ -48,7 +48,7 @@ export const Layout = ({ children }: LayoutProps) => {
           
           <NavLink to="/" className="flex items-center space-x-2 font-bold text-xl">
             <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-              LovableTools
+              All-in-One Tools Website
             </span>
           </NavLink>
 

@@ -70,7 +70,7 @@ const ColorPicker = () => {
   return (
     <>
       <Helmet>
-        <title>Color Picker - Pick and Convert Colors | LovableTools</title>
+        <title>Color Picker - Pick and Convert Colors | All-in-One Tools Website</title>
         <meta name="description" content="Free online color picker tool. Pick colors and convert between HEX, RGB, and HSL formats instantly." />
       </Helmet>
 
