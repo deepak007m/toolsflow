@@ -62,7 +62,7 @@ serve(async (req) => {
       throw new Error('Failed to upload PDF to conversion service');
     }
 
-    console.log('PDF uploaded, converting to images...');
+    console.log('Converting PDF to images');
 
     // Convert PDF to JPG using pdf.co
     const convertResponse = await fetch('https://api.pdf.co/v1/pdf/convert/to/jpg', {
