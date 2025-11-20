@@ -8,6 +8,8 @@ import { Slider } from "@/components/ui/slider";
 import { Upload, Download } from "lucide-react";
 import { toast } from "sonner";
 import { Progress } from "@/components/ui/progress";
+import { AdPlaceholder } from "@/components/AdPlaceholder";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const ImageCompressor = () => {
   const [originalFile, setOriginalFile] = useState<File | null>(null);
@@ -185,6 +187,70 @@ const ImageCompressor = () => {
             </CardContent>
           </Card>
         )}
+
+        {/* Ad Placement */}
+        <AdPlaceholder slot="content" />
+
+        {/* SEO Content Section */}
+        <Card className="card-hover">
+          <CardHeader>
+            <CardTitle>About Image Compressor</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4 text-muted-foreground">
+            <p>
+              Reduce your image file sizes without sacrificing quality using our free online image compressor. 
+              Perfect for optimizing images for web use, reducing storage space, or speeding up page load times.
+            </p>
+            <p>
+              Our compressor uses advanced algorithms to intelligently reduce file size while maintaining visual 
+              quality. All compression happens directly in your browser, ensuring your images remain private.
+            </p>
+          </CardContent>
+        </Card>
+
+        {/* FAQ Section */}
+        <Card className="card-hover">
+          <CardHeader>
+            <CardTitle>Frequently Asked Questions</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <Accordion type="single" collapsible className="w-full">
+              <AccordionItem value="item-1">
+                <AccordionTrigger>How much can I compress my images?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground">
+                  Compression results vary depending on the original image format and quality settings. Typically, 
+                  you can expect 30-70% file size reduction while maintaining excellent visual quality. Adjust the 
+                  quality slider to find the perfect balance between file size and image quality.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="item-2">
+                <AccordionTrigger>Will compressing reduce image quality?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground">
+                  Some quality loss is inevitable with compression, but our tool uses advanced algorithms to minimize 
+                  visible differences. At 80% quality, most users won't notice any degradation. You can adjust the 
+                  quality slider to control the compression level.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="item-3">
+                <AccordionTrigger>What image formats are supported?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground">
+                  Our image compressor supports JPG, PNG, and WEBP formats. All common image formats from cameras, 
+                  phones, and graphics software are compatible with our tool.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="item-4">
+                <AccordionTrigger>Is there a file size limit?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground">
+                  You can compress images up to 10MB in size. For larger files, consider using our Image Resizer 
+                  tool first to reduce dimensions, or split the image into smaller sections.
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </CardContent>
+        </Card>
+
+        {/* Ad Placement */}
+        <AdPlaceholder slot="footer" />
       </div>
     </>
   );

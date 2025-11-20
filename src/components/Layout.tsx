@@ -203,6 +203,72 @@ export const Layout = ({ children }: LayoutProps) => {
           </div>
         </main>
       </div>
+
+      {/* Footer */}
+      <footer className="w-full border-t bg-sidebar/50 backdrop-blur-sm mt-auto">
+        <div className="container mx-auto px-4 py-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div className="space-y-3">
+              <h3 className="font-semibold text-lg">All-in-One Tools</h3>
+              <p className="text-sm text-muted-foreground">
+                Your comprehensive collection of free online tools for everyday tasks.
+              </p>
+            </div>
+            
+            <div className="space-y-3">
+              <h4 className="font-semibold text-sm">Legal</h4>
+              <div className="flex flex-col space-y-2 text-sm text-muted-foreground">
+                <NavLink to="/privacy-policy" className="hover:text-primary transition-colors">
+                  Privacy Policy
+                </NavLink>
+                <NavLink to="/terms-of-service" className="hover:text-primary transition-colors">
+                  Terms & Conditions
+                </NavLink>
+                <NavLink to="/disclaimer" className="hover:text-primary transition-colors">
+                  Disclaimer
+                </NavLink>
+                <NavLink to="/dmca" className="hover:text-primary transition-colors">
+                  DMCA
+                </NavLink>
+              </div>
+            </div>
+            
+            <div className="space-y-3">
+              <h4 className="font-semibold text-sm">Company</h4>
+              <div className="flex flex-col space-y-2 text-sm text-muted-foreground">
+                <NavLink to="/about-us" className="hover:text-primary transition-colors">
+                  About Us
+                </NavLink>
+                <NavLink to="/contact-us" className="hover:text-primary transition-colors">
+                  Contact Us
+                </NavLink>
+              </div>
+            </div>
+            
+            <div className="space-y-3">
+              <h4 className="font-semibold text-sm">Quick Links</h4>
+              <div className="flex flex-col space-y-2 text-sm text-muted-foreground">
+                <NavLink to="/" className="hover:text-primary transition-colors">
+                  Home
+                </NavLink>
+                <NavLink to="/pdf-to-jpg" className="hover:text-primary transition-colors">
+                  PDF to JPG
+                </NavLink>
+                <NavLink to="/image-compressor" className="hover:text-primary transition-colors">
+                  Image Compressor
+                </NavLink>
+                <NavLink to="/word-counter" className="hover:text-primary transition-colors">
+                  Word Counter
+                </NavLink>
+              </div>
+            </div>
+          </div>
+          
+          <div className="border-t border-border/50 mt-8 pt-6 text-center text-sm text-muted-foreground">
+            <p>&copy; {new Date().getFullYear()} All-in-One Tools Website. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 };

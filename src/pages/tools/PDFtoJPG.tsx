@@ -6,6 +6,8 @@ import { Upload, Download } from "lucide-react";
 import { toast } from "sonner";
 import { Progress } from "@/components/ui/progress";
 import { z } from "zod";
+import { AdPlaceholder } from "@/components/AdPlaceholder";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const pdfUploadSchema = z.object({
   file: z.instanceof(File)
@@ -207,6 +209,86 @@ const PDFtoJPG = () => {
 
           </>
         )}
+
+        {/* Ad Placement */}
+        <AdPlaceholder slot="content" />
+
+        {/* SEO Content Section */}
+        <Card className="card-hover">
+          <CardHeader>
+            <CardTitle>About PDF to JPG Converter</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4 text-muted-foreground">
+            <p>
+              Our free PDF to JPG converter allows you to convert PDF documents into high-quality JPG images instantly. 
+              The entire conversion process happens directly in your browser using PDF.js technology, ensuring your files 
+              remain private and secure. No files are uploaded to any server.
+            </p>
+            <p>
+              Perfect for extracting images from PDFs, creating image galleries from PDF documents, or preparing PDF 
+              content for web publishing. Each page of your PDF is converted to a separate JPG image that you can 
+              download individually or all at once.
+            </p>
+          </CardContent>
+        </Card>
+
+        {/* FAQ Section */}
+        <Card className="card-hover">
+          <CardHeader>
+            <CardTitle>Frequently Asked Questions</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <Accordion type="single" collapsible className="w-full">
+              <AccordionItem value="item-1">
+                <AccordionTrigger>Is this PDF to JPG converter really free?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground">
+                  Yes, absolutely! Our PDF to JPG converter is 100% free with no hidden charges, watermarks, or limitations. 
+                  Convert as many PDFs as you need without any restrictions.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="item-2">
+                <AccordionTrigger>Is my PDF secure when I use this converter?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground">
+                  Yes, your files are completely secure. All PDF to JPG conversion happens directly in your browser using 
+                  PDF.js. Your files are never uploaded to our servers, ensuring complete privacy and security.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="item-3">
+                <AccordionTrigger>What is the maximum file size for PDF conversion?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground">
+                  The maximum file size is 10MB per PDF. This limit ensures optimal performance and quick conversion times 
+                  directly in your browser. For larger files, consider splitting them into smaller PDFs first.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="item-4">
+                <AccordionTrigger>Can I convert multi-page PDFs to JPG?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground">
+                  Yes! Our converter handles multi-page PDFs perfectly. Each page will be converted to a separate JPG image, 
+                  and you can download them individually or all at once using the "Download All" button.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="item-5">
+                <AccordionTrigger>What quality are the converted JPG images?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground">
+                  The converted images are high-quality JPGs with 95% quality setting and 2x scale rendering for crisp, 
+                  clear results. The images maintain excellent clarity and are suitable for most purposes including printing 
+                  and web use.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="item-6">
+                <AccordionTrigger>Do I need to install any software?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground">
+                  No installation required! This is a browser-based tool that works entirely online. Just upload your PDF 
+                  and the conversion happens instantly. It works on all modern browsers including Chrome, Firefox, Safari, 
+                  and Edge.
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </CardContent>
+        </Card>
+
+        {/* Ad Placement */}
+        <AdPlaceholder slot="footer" />
       </div>
     </>
   );
