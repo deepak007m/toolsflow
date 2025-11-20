@@ -7,6 +7,8 @@ import { Label } from "@/components/ui/label";
 import { Upload, Download } from "lucide-react";
 import { toast } from "sonner";
 import { Checkbox } from "@/components/ui/checkbox";
+import { AdPlaceholder } from "@/components/AdPlaceholder";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const ImageResizer = () => {
   const [originalImage, setOriginalImage] = useState<HTMLImageElement | null>(null);
@@ -190,6 +192,68 @@ const ImageResizer = () => {
             </Card>
           </>
         )}
+
+        {/* Ad Placement */}
+        <AdPlaceholder slot="content" />
+
+        {/* SEO Content Section */}
+        <Card className="card-hover">
+          <CardHeader>
+            <CardTitle>About Image Resizer</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4 text-muted-foreground">
+            <p>
+              Resize images to specific dimensions with our free online image resizer. Perfect for creating 
+              thumbnails, preparing images for social media, or fitting images to specific size requirements.
+            </p>
+            <p>
+              Our tool allows you to maintain aspect ratio or set custom dimensions. All resizing happens 
+              directly in your browser for fast results and complete privacy.
+            </p>
+          </CardContent>
+        </Card>
+
+        {/* FAQ Section */}
+        <Card className="card-hover">
+          <CardHeader>
+            <CardTitle>Frequently Asked Questions</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <Accordion type="single" collapsible className="w-full">
+              <AccordionItem value="item-1">
+                <AccordionTrigger>How do I maintain aspect ratio?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground">
+                  Check the "Maintain aspect ratio" checkbox. When enabled, changing the width will automatically 
+                  adjust the height proportionally, and vice versa, preventing image distortion.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="item-2">
+                <AccordionTrigger>Can I make images larger?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground">
+                  Yes, you can increase image dimensions. However, keep in mind that enlarging images may reduce 
+                  quality and sharpness. For best results, always start with the highest resolution image possible.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="item-3">
+                <AccordionTrigger>What formats are supported?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground">
+                  Our image resizer supports all common image formats including JPG, PNG, WEBP, GIF, and BMP. 
+                  The output format is PNG to preserve quality.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="item-4">
+                <AccordionTrigger>Is there a size limit?</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground">
+                  There's no strict file size limit, but very large images may take longer to process. For optimal 
+                  performance, we recommend images under 10MB.
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </CardContent>
+        </Card>
+
+        {/* Ad Placement */}
+        <AdPlaceholder slot="footer" />
       </div>
     </>
   );

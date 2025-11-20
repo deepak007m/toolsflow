@@ -18,6 +18,12 @@ import PDFtoJPG from "./pages/tools/PDFtoJPG";
 import BackgroundRemover from "./pages/tools/BackgroundRemover";
 import NotFound from "./pages/NotFound";
 import Auth from "./pages/Auth";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsOfService from "./pages/TermsOfService";
+import Disclaimer from "./pages/Disclaimer";
+import DMCA from "./pages/DMCA";
+import AboutUs from "./pages/AboutUs";
+import ContactUs from "./pages/ContactUs";
 import { useEffect } from "react";
 
 const queryClient = new QueryClient();
@@ -52,6 +58,12 @@ const App = () => {
               <Route path="/jpg-to-pdf" element={<JPGtoPDF />} />
               <Route path="/pdf-to-jpg" element={<PDFtoJPG />} />
               <Route path="/background-remover" element={<BackgroundRemover />} />
+              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+              <Route path="/terms-of-service" element={<TermsOfService />} />
+              <Route path="/disclaimer" element={<Disclaimer />} />
+              <Route path="/dmca" element={<DMCA />} />
+              <Route path="/about-us" element={<AboutUs />} />
+              <Route path="/contact-us" element={<ContactUs />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Layout>
