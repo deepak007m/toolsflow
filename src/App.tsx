@@ -24,6 +24,7 @@ import Disclaimer from "./pages/Disclaimer";
 import DMCA from "./pages/DMCA";
 import AboutUs from "./pages/AboutUs";
 import ContactUs from "./pages/ContactUs";
+import Pricing from "./pages/Pricing";
 import { useEffect } from "react";
 
 const queryClient = new QueryClient();
@@ -64,6 +65,7 @@ const App = () => {
               <Route path="/dmca" element={<DMCA />} />
               <Route path="/about-us" element={<AboutUs />} />
               <Route path="/contact-us" element={<ContactUs />} />
+              <Route path="/pricing" element={<Pricing />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Layout>
