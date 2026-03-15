@@ -24,6 +24,7 @@ import Disclaimer from "./pages/Disclaimer";
 import DMCA from "./pages/DMCA";
 import AboutUs from "./pages/AboutUs";
 import ContactUs from "./pages/ContactUs";
+import Pricing from "./pages/Pricing";
 import { useEffect } from "react";
 
 const queryClient = new QueryClient();
