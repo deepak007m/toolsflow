@@ -1,0 +1,614 @@
+export interface ToolContent {
+  slug: string;
+  name: string;
+  title: string;
+  metaDescription: string;
+  shortDescription: string;
+  features: string[];
+  description: string;
+  howToUse: { step: string; detail: string }[];
+  faqs: { question: string; answer: string }[];
+  tips: string[];
+  relatedTools: { name: string; path: string }[];
+}
+
+export const toolsContent: Record<string, ToolContent> = {
+  "word-counter": {
+    slug: "word-counter",
+    name: "Word Counter",
+    title: "Word Counter – Free Online Tool | All-in-One Tool",
+    metaDescription: "Free online word counter tool. Count words, characters, sentences, and paragraphs instantly. Perfect for writers, students, and content creators.",
+    shortDescription: "Count words, characters, sentences, and paragraphs in real-time with our free online word counter tool.",
+    features: [
+      "100% free to use with no limits",
+      "Real-time counting as you type",
+      "No installation or signup required",
+      "Works on mobile and desktop browsers",
+      "Secure – text never leaves your browser",
+      "Counts words, characters, sentences, and paragraphs"
+    ],
+    description: `The Word Counter tool is designed for writers, students, bloggers, and content creators who need to accurately track the length of their text. Whether you're writing an essay with a strict word limit, crafting a tweet within character constraints, or preparing a blog post, this tool gives you instant feedback on your text metrics.
+
+Unlike desktop software that requires installation, our Word Counter works entirely in your browser. Simply paste or type your content, and the tool instantly displays the number of words, characters (with and without spaces), sentences, and paragraphs. This makes it ideal for meeting academic requirements, optimizing SEO content, or staying within social media character limits.
+
+The tool processes all text locally in your browser, meaning your content is never uploaded to any server. This ensures complete privacy and security for sensitive documents. It's lightweight, fast, and accessible from any device with a modern web browser.`,
+    howToUse: [
+      { step: "Open the tool", detail: "Navigate to the Word Counter page on our website." },
+      { step: "Enter your text", detail: "Type directly into the text area or paste text from another source using Ctrl+V (Cmd+V on Mac)." },
+      { step: "View real-time stats", detail: "The word count, character count, sentences, and paragraphs update instantly as you type." },
+      { step: "Use the results", detail: "Reference the stats panel above the text area for all your metrics at a glance." }
+    ],
+    faqs: [
+      { question: "How accurate is the word count?", answer: "Our word counter is highly accurate and follows standard word counting rules. It counts words separated by spaces and ignores extra whitespace." },
+      { question: "What's the difference between characters and characters without spaces?", answer: "'Characters' counts every character including spaces, punctuation, and line breaks. 'No Spaces' counts only letters, numbers, and punctuation without spaces." },
+      { question: "How are sentences counted?", answer: "Sentences are counted by detecting periods, exclamation marks, and question marks. Empty sentences are not counted." },
+      { question: "Is my text saved or stored?", answer: "No. All counting happens entirely in your browser. Your content remains completely private and secure." },
+      { question: "Can I use this on my phone?", answer: "Yes! The Word Counter is fully responsive and works perfectly on smartphones and tablets." }
+    ],
+    tips: [
+      "Use Ctrl+A to select all text quickly before pasting new content.",
+      "For academic papers, focus on the word count metric as most institutions count words, not characters.",
+      "Social media platforms like Twitter count characters – use the character counter for those.",
+      "Paste your content from Google Docs or Word to get an accurate count without formatting issues.",
+      "Bookmark this page for quick access whenever you need to check word counts."
+    ],
+    relatedTools: [
+      { name: "Text to Speech", path: "/text-to-speech" },
+      { name: "Password Generator", path: "/password-generator" },
+      { name: "QR Code Generator", path: "/qr-generator" },
+      { name: "URL Shortener", path: "/url-shortener" }
+    ]
+  },
+  "password-generator": {
+    slug: "password-generator",
+    name: "Password Generator",
+    title: "Password Generator – Free Online Tool | All-in-One Tool",
+    metaDescription: "Generate secure, random passwords instantly. Customize length, include uppercase, lowercase, numbers, and symbols. Free password generator tool.",
+    shortDescription: "Create strong, secure, and random passwords with customizable options for maximum online security.",
+    features: [
+      "Cryptographically secure random generation",
+      "Customizable password length (8–64 characters)",
+      "Toggle uppercase, lowercase, numbers, and symbols",
+      "One-click copy to clipboard",
+      "No installation or signup required",
+      "Works on mobile and desktop"
+    ],
+    description: `The Password Generator helps you create strong, unique passwords that protect your online accounts from hackers and brute-force attacks. Weak passwords are the leading cause of data breaches, and our tool eliminates that risk by generating cryptographically secure random passwords.
+
+You can customize every aspect of your password: choose the length from 8 to 64 characters, and toggle uppercase letters, lowercase letters, numbers, and special symbols. The tool uses your browser's built-in crypto API (crypto.getRandomValues) to ensure truly random output that cannot be predicted.
+
+Whether you need a password for your email, banking, social media, or any other account, this generator provides a fast and reliable solution. All passwords are generated locally in your browser – nothing is sent to any server, keeping your credentials completely private.`,
+    howToUse: [
+      { step: "Set password length", detail: "Use the slider to choose your desired password length between 8 and 64 characters." },
+      { step: "Select character types", detail: "Check or uncheck uppercase, lowercase, numbers, and symbols based on the site's requirements." },
+      { step: "Generate password", detail: "Click the 'Generate Password' button to create a new random password." },
+      { step: "Copy to clipboard", detail: "Click the copy icon to copy the password and paste it where needed." },
+      { step: "Generate more", detail: "Click 'Generate' again for a new password anytime." }
+    ],
+    faqs: [
+      { question: "Are the passwords truly random?", answer: "Yes. We use crypto.getRandomValues(), a cryptographically secure random number generator built into your browser." },
+      { question: "Is it safe to generate passwords online?", answer: "Absolutely. The password is generated entirely in your browser and never transmitted to any server." },
+      { question: "What is the ideal password length?", answer: "Security experts recommend at least 12–16 characters. Longer passwords are exponentially harder to crack." },
+      { question: "Should I include special characters?", answer: "Yes, including symbols makes passwords significantly stronger. However, some websites restrict which symbols are allowed." },
+      { question: "Can I use this on mobile?", answer: "Yes, the tool is fully responsive and works on all smartphones and tablets." }
+    ],
+    tips: [
+      "Use at least 16 characters for important accounts like email and banking.",
+      "Never reuse passwords across multiple sites.",
+      "Consider using a password manager to store your generated passwords.",
+      "Enable two-factor authentication (2FA) alongside strong passwords for maximum security.",
+      "Change passwords periodically, especially after a known data breach."
+    ],
+    relatedTools: [
+      { name: "QR Code Generator", path: "/qr-generator" },
+      { name: "URL Shortener", path: "/url-shortener" },
+      { name: "Word Counter", path: "/word-counter" },
+      { name: "Color Picker", path: "/color-picker" }
+    ]
+  },
+  "qr-generator": {
+    slug: "qr-generator",
+    name: "QR Code Generator",
+    title: "QR Code Generator – Free Online Tool | All-in-One Tool",
+    metaDescription: "Free QR code generator. Create QR codes for URLs, text, contact info, and more. Download high-quality PNG files instantly.",
+    shortDescription: "Create QR codes for URLs, text, Wi-Fi credentials, and more. Download as high-quality PNG images.",
+    features: [
+      "Generate QR codes instantly",
+      "Supports URLs, plain text, and more",
+      "Download as high-quality PNG",
+      "No signup or installation required",
+      "Works on mobile and desktop",
+      "Completely free with no watermarks"
+    ],
+    description: `The QR Code Generator allows you to create scannable QR codes from any text or URL in seconds. QR codes are widely used in marketing, business cards, product packaging, event tickets, and more. Our tool makes it simple to generate one without any design skills or software.
+
+Simply type or paste your content – whether it's a website URL, plain text, email address, or phone number – and the QR code is generated in real time. You can then download it as a high-quality PNG image ready for printing or digital use.
+
+The tool works entirely in your browser, ensuring your data stays private. No account or subscription is needed. Whether you're a business owner wanting to link customers to your website, or a student creating an interactive poster, this QR Code Generator has you covered.`,
+    howToUse: [
+      { step: "Enter your content", detail: "Type or paste a URL, text, or any data you want to encode into the input field." },
+      { step: "Preview the QR code", detail: "The QR code generates automatically as you type." },
+      { step: "Download the QR code", detail: "Click the 'Download QR Code' button to save it as a PNG file." },
+      { step: "Use your QR code", detail: "Print it on business cards, posters, flyers, or share it digitally." }
+    ],
+    faqs: [
+      { question: "What can I encode in a QR code?", answer: "You can encode URLs, plain text, email addresses, phone numbers, Wi-Fi credentials, and more." },
+      { question: "Do QR codes expire?", answer: "No. Static QR codes like the ones generated here never expire. They'll work as long as the encoded content is valid." },
+      { question: "What size should I print QR codes?", answer: "For reliable scanning, QR codes should be at least 2cm × 2cm (about 0.8 inches). Larger codes scan better from a distance." },
+      { question: "Can I customize the QR code colors?", answer: "Currently the tool generates standard black-and-white QR codes for maximum compatibility with all scanners." },
+      { question: "Is there a character limit?", answer: "QR codes can hold up to about 4,000 characters, but shorter content produces simpler, more reliable codes." }
+    ],
+    tips: [
+      "Keep URLs short for simpler QR codes that scan faster.",
+      "Test your QR code with multiple devices before printing.",
+      "Ensure sufficient contrast between the QR code and background when printing.",
+      "Add a short call-to-action near the QR code like 'Scan to visit our website'.",
+      "Use HTTPS URLs for better security and trust."
+    ],
+    relatedTools: [
+      { name: "URL Shortener", path: "/url-shortener" },
+      { name: "Password Generator", path: "/password-generator" },
+      { name: "Color Picker", path: "/color-picker" },
+      { name: "Word Counter", path: "/word-counter" }
+    ]
+  },
+  "color-picker": {
+    slug: "color-picker",
+    name: "Color Picker",
+    title: "Color Picker – Free Online Tool | All-in-One Tool",
+    metaDescription: "Free online color picker tool. Pick colors and convert between HEX, RGB, and HSL formats instantly. Copy color codes with one click.",
+    shortDescription: "Pick colors and convert between HEX, RGB, and HSL formats. Copy color codes with a single click.",
+    features: [
+      "Interactive color picker with full spectrum",
+      "Instant conversion between HEX, RGB, and HSL",
+      "One-click copy for all color formats",
+      "No installation or signup required",
+      "Works on mobile and desktop",
+      "Real-time color preview"
+    ],
+    description: `The Color Picker tool is essential for web designers, graphic designers, and developers who need to find and convert colors quickly. Whether you're building a website, designing a logo, or choosing a color palette, this tool provides instant access to any color in HEX, RGB, and HSL formats.
+
+Use the interactive color picker to visually select your desired hue, or enter a HEX code directly to see its RGB and HSL equivalents. Each format can be copied to your clipboard with a single click, making it easy to use in CSS, design software, or any application.
+
+The tool runs entirely in your browser with no need for installation. It's perfect for front-end developers writing CSS, designers working with brand guidelines, or anyone who needs to work with colors in different formats.`,
+    howToUse: [
+      { step: "Pick a color", detail: "Use the interactive color picker to select any color from the full spectrum." },
+      { step: "View color values", detail: "See the HEX, RGB, and HSL values update in real time as you pick." },
+      { step: "Copy a format", detail: "Click the copy icon next to any format (HEX, RGB, or HSL) to copy it to your clipboard." },
+      { step: "Use in your project", detail: "Paste the copied color code into your CSS, design tool, or application." }
+    ],
+    faqs: [
+      { question: "What's the difference between HEX, RGB, and HSL?", answer: "HEX is a 6-digit code used in web design (#3B82F6). RGB uses red, green, blue values (0-255). HSL uses hue, saturation, and lightness percentages." },
+      { question: "Which format should I use for CSS?", answer: "All three work in CSS. HEX is most common, but HSL is easiest for creating color variations." },
+      { question: "Can I enter a specific HEX code?", answer: "Yes! You can use the native color input to enter any specific color." },
+      { question: "Does this work on mobile?", answer: "Yes, the color picker is fully responsive and works on all devices." }
+    ],
+    tips: [
+      "Use HSL format when you need to create lighter or darker variations of a color.",
+      "For web accessibility, ensure sufficient contrast between text and background colors.",
+      "Save frequently used colors in a document for your brand color palette.",
+      "Use the RGB format when working with design tools like Photoshop or Figma."
+    ],
+    relatedTools: [
+      { name: "Image Compressor", path: "/image-compressor" },
+      { name: "Image Resizer", path: "/image-resizer" },
+      { name: "QR Code Generator", path: "/qr-generator" },
+      { name: "Background Remover", path: "/background-remover" }
+    ]
+  },
+  "image-compressor": {
+    slug: "image-compressor",
+    name: "Image Compressor",
+    title: "Image Compressor – Free Online Tool | All-in-One Tool",
+    metaDescription: "Free online image compressor. Reduce image file size by up to 80% without losing quality. Supports JPG, PNG, WEBP formats.",
+    shortDescription: "Reduce image file sizes by up to 80% while maintaining visual quality. Supports JPG, PNG, and WEBP.",
+    features: [
+      "Reduce file size by up to 80%",
+      "Adjustable quality slider (10–100%)",
+      "Supports JPG, PNG, and WEBP formats",
+      "Browser-based – files never leave your device",
+      "No installation or signup required",
+      "Works on mobile and desktop"
+    ],
+    description: `The Image Compressor reduces the file size of your images without noticeably degrading visual quality. Large image files slow down websites, consume storage space, and take longer to upload or share. Our tool solves all of these problems.
+
+Using advanced compression algorithms, the tool intelligently removes unnecessary data from your images while preserving the details that matter. You can control the compression level with a simple quality slider – set it to 80% for a great balance between size and quality, or lower for maximum compression.
+
+All processing happens directly in your browser using Web Workers for fast performance. Your images are never uploaded to any server, ensuring complete privacy. Whether you're optimizing images for a website, preparing photos for email, or freeing up storage space, this tool delivers excellent results in seconds.`,
+    howToUse: [
+      { step: "Upload your image", detail: "Click the upload area or drag and drop an image file (JPG, PNG, or WEBP)." },
+      { step: "Adjust quality", detail: "Use the quality slider to set your desired compression level (default is 80%)." },
+      { step: "View results", detail: "See the original and compressed file sizes, along with the percentage reduction." },
+      { step: "Re-compress if needed", detail: "Adjust the quality slider and click 'Re-compress' to try different settings." },
+      { step: "Download", detail: "Click 'Download Compressed Image' to save the optimized file." }
+    ],
+    faqs: [
+      { question: "How much can I compress my images?", answer: "Typically 30–80% file size reduction while maintaining excellent visual quality. Results vary based on the original image." },
+      { question: "Will compressing reduce image quality?", answer: "Some quality loss is inevitable, but at 80% quality most users won't notice any difference. Adjust the slider to find your ideal balance." },
+      { question: "What image formats are supported?", answer: "Our compressor supports JPG, PNG, and WEBP formats – the most common web image formats." },
+      { question: "Is there a file size limit?", answer: "You can compress images up to 20MB in size." },
+      { question: "Are my images stored on your server?", answer: "No. All compression happens in your browser. Your images never leave your device." }
+    ],
+    tips: [
+      "For web images, 70–80% quality usually provides the best size-to-quality ratio.",
+      "Compress images before uploading to social media to save bandwidth.",
+      "Use our Image Resizer first to reduce dimensions, then compress for maximum savings.",
+      "PNG files with transparency may compress less than JPGs.",
+      "Test compressed images at actual display size to check quality."
+    ],
+    relatedTools: [
+      { name: "Image Resizer", path: "/image-resizer" },
+      { name: "Background Remover", path: "/background-remover" },
+      { name: "JPG to PDF", path: "/jpg-to-pdf" },
+      { name: "PDF to JPG", path: "/pdf-to-jpg" }
+    ]
+  },
+  "image-resizer": {
+    slug: "image-resizer",
+    name: "Image Resizer",
+    title: "Image Resizer – Free Online Tool | All-in-One Tool",
+    metaDescription: "Free online image resizer. Resize images to exact dimensions with aspect ratio lock. No signup required. Works on all devices.",
+    shortDescription: "Resize images to exact pixel dimensions. Maintain aspect ratio or set custom width and height.",
+    features: [
+      "Resize to exact pixel dimensions",
+      "Maintain or unlock aspect ratio",
+      "Supports all common image formats",
+      "Browser-based – fully private",
+      "No installation or signup required",
+      "Works on mobile and desktop"
+    ],
+    description: `The Image Resizer allows you to change the dimensions of any image to exact pixel values. Whether you need to create thumbnails, prepare images for social media, or meet specific size requirements for a website, this tool makes it simple.
+
+Upload any image, and the tool displays its original dimensions. You can then enter custom width and height values. With the aspect ratio lock enabled, changing one dimension automatically adjusts the other to prevent distortion. Unlock it for custom cropping ratios.
+
+All resizing is done client-side using HTML5 Canvas, so your images stay private and processing is instant. The resized image is available for download as a high-quality PNG file. No watermarks, no signup, no limits.`,
+    howToUse: [
+      { step: "Upload an image", detail: "Click the upload area or drag and drop any image file." },
+      { step: "Set dimensions", detail: "Enter the desired width and height in pixels." },
+      { step: "Toggle aspect ratio", detail: "Check 'Maintain aspect ratio' to prevent distortion, or uncheck for free resizing." },
+      { step: "Resize", detail: "Click 'Resize Image' to process the image." },
+      { step: "Download", detail: "Click 'Download Resized Image' to save the result." }
+    ],
+    faqs: [
+      { question: "Can I make images larger?", answer: "Yes, but enlarging images may reduce sharpness. Start with the highest resolution source for best results." },
+      { question: "What output format is used?", answer: "Resized images are saved as PNG files to preserve quality." },
+      { question: "Is there a size limit?", answer: "No strict limit, but very large images may take longer. We recommend files under 10MB for best performance." },
+      { question: "Does resizing affect quality?", answer: "Downscaling generally preserves quality well. Upscaling can cause blurriness." },
+      { question: "Can I resize multiple images?", answer: "Currently you can resize one image at a time. Process each image individually for best control." }
+    ],
+    tips: [
+      "For social media profile pictures, use square dimensions (e.g., 400×400 px).",
+      "Common web image widths: 800px for blog posts, 1200px for hero images.",
+      "Always keep the original file – resize copies instead.",
+      "Use our Image Compressor after resizing to further reduce file size.",
+      "For print, use 300 DPI as a guideline for image dimensions."
+    ],
+    relatedTools: [
+      { name: "Image Compressor", path: "/image-compressor" },
+      { name: "Background Remover", path: "/background-remover" },
+      { name: "JPG to PDF", path: "/jpg-to-pdf" },
+      { name: "PDF to JPG", path: "/pdf-to-jpg" }
+    ]
+  },
+  "text-to-speech": {
+    slug: "text-to-speech",
+    name: "Text to Speech",
+    title: "Text to Speech – Free Online Tool | All-in-One Tool",
+    metaDescription: "Free online text to speech converter. Convert text to natural-sounding audio with multiple voices, speeds, and languages. No signup required.",
+    shortDescription: "Convert text to natural-sounding speech with adjustable voice, speed, and pitch settings.",
+    features: [
+      "Multiple voice and language options",
+      "Adjustable speed and pitch controls",
+      "Play, pause, and stop controls",
+      "Uses browser's native speech synthesis",
+      "No installation or signup required",
+      "Works on mobile and desktop"
+    ],
+    description: `The Text to Speech tool converts written text into natural-sounding audio using your browser's built-in speech synthesis engine. It's perfect for proofreading documents, accessibility needs, language learning, or simply having content read aloud.
+
+Choose from multiple voices and languages available on your device, then customize the speed and pitch to your preference. The playback controls let you play, pause, resume, and stop at any time. This makes it easy to listen to long documents at your own pace.
+
+Since the tool uses the Web Speech API built into modern browsers, no data is sent to external servers. Your text remains completely private. It works on Chrome, Firefox, Safari, Edge, and most modern mobile browsers.`,
+    howToUse: [
+      { step: "Enter your text", detail: "Type or paste the text you want to hear into the text area (up to 5,000 characters)." },
+      { step: "Choose a voice", detail: "Select from the available voices and languages in the dropdown menu." },
+      { step: "Adjust settings", detail: "Use the speed slider (0.5x–2x) and pitch slider to customize the audio." },
+      { step: "Play", detail: "Click 'Speak' to start listening. Use Pause and Stop buttons to control playback." }
+    ],
+    faqs: [
+      { question: "Why are some voices not available?", answer: "Available voices depend on your browser and operating system. Chrome typically has the most options." },
+      { question: "Can I download the audio?", answer: "The Web Speech API doesn't support direct audio download. For downloadable audio, dedicated TTS services are needed." },
+      { question: "Is there a character limit?", answer: "Yes, the tool supports up to 5,000 characters per session for optimal performance." },
+      { question: "Does it work offline?", answer: "Some voices work offline (system voices), while others require an internet connection (cloud voices)." },
+      { question: "What languages are supported?", answer: "The tool supports all languages available in your browser's speech synthesis, including English, Spanish, French, German, and many more." }
+    ],
+    tips: [
+      "Use slower speeds (0.7x–0.8x) for proofreading to catch errors.",
+      "Try different voices to find one that sounds most natural for your content.",
+      "Break very long texts into sections for better playback control.",
+      "Use this tool to check pronunciation of unfamiliar words.",
+      "Combine with our Word Counter to ensure your text fits character limits."
+    ],
+    relatedTools: [
+      { name: "Word Counter", path: "/word-counter" },
+      { name: "QR Code Generator", path: "/qr-generator" },
+      { name: "Password Generator", path: "/password-generator" },
+      { name: "URL Shortener", path: "/url-shortener" }
+    ]
+  },
+  "url-shortener": {
+    slug: "url-shortener",
+    name: "URL Shortener",
+    title: "URL Shortener – Free Online Tool | All-in-One Tool",
+    metaDescription: "Free URL shortener tool. Create short, shareable links instantly. Manage and track your shortened URLs in your browser.",
+    shortDescription: "Create short, shareable links from long URLs. All data is stored locally in your browser for privacy.",
+    features: [
+      "Shorten long URLs instantly",
+      "Local storage – works without an account",
+      "Manage and delete shortened URLs",
+      "One-click copy to clipboard",
+      "No installation or signup required",
+      "Works on mobile and desktop"
+    ],
+    description: `The URL Shortener helps you create short, clean links from long, complex URLs. Long URLs are hard to share, look messy in messages, and can break in emails. Our tool transforms them into compact, shareable links in one click.
+
+Simply paste your long URL, click 'Shorten URL', and get a short link instantly. All your shortened URLs are stored locally in your browser's storage, so they persist between sessions without requiring an account.
+
+This is a client-side URL shortener, meaning it works entirely in your browser. It's ideal for personal use, organizing links, and quick sharing. For production-level short links with analytics and custom domains, consider pairing it with a backend service.`,
+    howToUse: [
+      { step: "Paste your URL", detail: "Enter the long URL you want to shorten into the input field." },
+      { step: "Click Shorten", detail: "Press the 'Shorten URL' button to generate a short link." },
+      { step: "Copy the short URL", detail: "Click the copy icon to copy the shortened link to your clipboard." },
+      { step: "Manage your links", detail: "View all your shortened URLs below. Delete any you no longer need." }
+    ],
+    faqs: [
+      { question: "Do shortened URLs expire?", answer: "Since URLs are stored locally in your browser, they persist as long as you don't clear your browser data." },
+      { question: "Can others use my short links?", answer: "This is a local tool, so short links work only on your device. For shareable short links, a server-based solution is needed." },
+      { question: "Is there a limit on URLs?", answer: "There's no hard limit, but browser local storage typically supports several megabytes of data." },
+      { question: "Are shortened URLs secure?", answer: "The tool validates that only HTTP and HTTPS URLs can be shortened for security." }
+    ],
+    tips: [
+      "Use short URLs in social media posts for a cleaner look.",
+      "Combine with QR Code Generator to create scannable short links.",
+      "Regularly clean up unused short URLs to keep your list organized.",
+      "Always verify the original URL is correct before shortening."
+    ],
+    relatedTools: [
+      { name: "QR Code Generator", path: "/qr-generator" },
+      { name: "Password Generator", path: "/password-generator" },
+      { name: "Word Counter", path: "/word-counter" },
+      { name: "Text to Speech", path: "/text-to-speech" }
+    ]
+  },
+  "pdf-to-jpg": {
+    slug: "pdf-to-jpg",
+    name: "PDF to JPG",
+    title: "PDF to JPG Converter – Free Online Tool | All-in-One Tool",
+    metaDescription: "Free PDF to JPG converter. Convert PDF pages to high-quality JPG images instantly in your browser. No upload required.",
+    shortDescription: "Convert PDF documents to high-quality JPG images. Each page becomes a separate downloadable image.",
+    features: [
+      "Convert multi-page PDFs to JPG",
+      "High-quality 2x scale rendering",
+      "Download individual pages or all at once",
+      "Browser-based – files stay private",
+      "No installation or signup required",
+      "Works on mobile and desktop"
+    ],
+    description: `The PDF to JPG Converter transforms PDF document pages into high-quality JPG images. Whether you need to extract images from a report, create an image gallery from a presentation, or prepare PDF content for social media, this tool handles it all.
+
+Using PDF.js technology, the tool renders each page of your PDF at 2x scale for crisp, clear results. Each page is converted to a separate JPG image with 95% quality, suitable for both web use and printing. You can download pages individually or all at once.
+
+The entire conversion process happens in your browser. No files are uploaded to any server, ensuring complete privacy and fast processing. The tool supports PDFs up to 10MB and works on all modern browsers.`,
+    howToUse: [
+      { step: "Upload your PDF", detail: "Click the upload area or drag and drop a PDF file (up to 10MB)." },
+      { step: "Wait for conversion", detail: "The tool processes each page automatically. Progress is shown in real time." },
+      { step: "Preview pages", detail: "All converted pages are displayed as image thumbnails." },
+      { step: "Download", detail: "Click any page to download it individually, or use 'Download All' for every page." }
+    ],
+    faqs: [
+      { question: "Is this converter really free?", answer: "Yes, 100% free with no hidden charges, watermarks, or limitations." },
+      { question: "Is my PDF secure?", answer: "Absolutely. All conversion happens in your browser. Files are never uploaded to any server." },
+      { question: "What is the maximum file size?", answer: "10MB per PDF. For larger files, consider splitting them first." },
+      { question: "Can I convert multi-page PDFs?", answer: "Yes! Each page becomes a separate JPG image that you can download individually or all at once." },
+      { question: "What quality are the output images?", answer: "Images are rendered at 2x scale with 95% JPEG quality for crisp, clear results." }
+    ],
+    tips: [
+      "For best quality, use PDFs with vector graphics rather than scanned documents.",
+      "Split large PDFs into smaller files before converting for faster processing.",
+      "Use our Image Compressor on the output JPGs if you need smaller file sizes.",
+      "The 'Download All' button saves time when converting multi-page documents.",
+      "Check each converted page to ensure text and images are rendered correctly."
+    ],
+    relatedTools: [
+      { name: "JPG to PDF", path: "/jpg-to-pdf" },
+      { name: "Image Compressor", path: "/image-compressor" },
+      { name: "Image Resizer", path: "/image-resizer" },
+      { name: "Background Remover", path: "/background-remover" }
+    ]
+  },
+  "jpg-to-pdf": {
+    slug: "jpg-to-pdf",
+    name: "JPG to PDF",
+    title: "JPG to PDF Converter – Free Online Tool | All-in-One Tool",
+    metaDescription: "Free JPG to PDF converter. Combine multiple images into a single PDF document. Supports JPG, PNG, WEBP. No signup required.",
+    shortDescription: "Convert and combine multiple images into a single PDF document. Supports JPG, PNG, and WEBP formats.",
+    features: [
+      "Combine multiple images into one PDF",
+      "Supports JPG, PNG, and WEBP formats",
+      "Automatic page sizing and centering",
+      "Reorder images before conversion",
+      "No installation or signup required",
+      "Works on mobile and desktop"
+    ],
+    description: `The JPG to PDF Converter combines one or more images into a single PDF document. It's perfect for creating photo albums, combining scanned documents, preparing portfolios, or packaging images for easy sharing.
+
+Upload multiple images in any order – the tool supports JPG, PNG, and WEBP formats. Each image is automatically scaled and centered on an A4-sized page for professional-looking results. You can remove unwanted images before converting.
+
+The entire process runs in your browser using jsPDF. No images are uploaded to any server. The resulting PDF maintains good image quality and is ready for printing, emailing, or archiving.`,
+    howToUse: [
+      { step: "Upload images", detail: "Click the upload area to select one or more image files (JPG, PNG, WEBP)." },
+      { step: "Review images", detail: "See all uploaded images with page numbers. Remove any you don't want." },
+      { step: "Add more images", detail: "Click upload again to add additional images to the collection." },
+      { step: "Convert to PDF", detail: "Click 'Convert to PDF' to generate and download your PDF document." }
+    ],
+    faqs: [
+      { question: "How many images can I combine?", answer: "There's no strict limit. Each image becomes one page in the PDF. However, very large collections may take longer to process." },
+      { question: "What page size is used?", answer: "The output PDF uses standard A4 page size (210mm × 297mm) with images centered on each page." },
+      { question: "Can I reorder the images?", answer: "Images appear in the order they are uploaded. Upload them in the sequence you want." },
+      { question: "Are my images stored on a server?", answer: "No. Everything is processed in your browser. Your images remain completely private." },
+      { question: "What quality are the images in the PDF?", answer: "Images are embedded at their original quality, automatically scaled to fit A4 pages." }
+    ],
+    tips: [
+      "Upload images in the order you want them to appear in the PDF.",
+      "For documents, scan at 300 DPI for best PDF quality.",
+      "Use our Image Compressor first if your images are very large.",
+      "Name your source files logically so you remember the order.",
+      "Check the PDF after downloading to verify all pages look correct."
+    ],
+    relatedTools: [
+      { name: "PDF to JPG", path: "/pdf-to-jpg" },
+      { name: "Image Compressor", path: "/image-compressor" },
+      { name: "Image Resizer", path: "/image-resizer" },
+      { name: "Background Remover", path: "/background-remover" }
+    ]
+  },
+  "background-remover": {
+    slug: "background-remover",
+    name: "Background Remover",
+    title: "Background Remover – Free Online Tool | All-in-One Tool",
+    metaDescription: "Free background remover tool. Remove backgrounds from images automatically. Download transparent PNG files. No signup required.",
+    shortDescription: "Remove backgrounds from images automatically and download transparent PNG files.",
+    features: [
+      "Automatic background detection",
+      "Download as transparent PNG",
+      "Side-by-side comparison view",
+      "Browser-based processing",
+      "No installation or signup required",
+      "Works on mobile and desktop"
+    ],
+    description: `The Background Remover tool helps you remove backgrounds from images quickly and easily. Whether you need product photos on white backgrounds, profile pictures without distracting scenery, or transparent logos, this tool simplifies the process.
+
+Upload any image and the tool processes it to separate the foreground subject from the background. The result is downloadable as a transparent PNG file that you can use in presentations, websites, social media, and more.
+
+The tool provides a side-by-side comparison of the original and processed images, so you can see the results before downloading. All processing happens in your browser for privacy. Note: This is a demo version – for production-level accuracy, ML-based segmentation models are recommended.`,
+    howToUse: [
+      { step: "Upload an image", detail: "Click the upload area and select an image with a clear foreground subject." },
+      { step: "Wait for processing", detail: "The tool automatically processes your image. A progress bar shows the status." },
+      { step: "Compare results", detail: "View the original and processed images side by side." },
+      { step: "Download", detail: "Click 'Download PNG' to save the image with a transparent background." }
+    ],
+    faqs: [
+      { question: "What image formats are supported?", answer: "JPG, PNG, and WEBP formats are supported for upload." },
+      { question: "Is the result always perfect?", answer: "This is a demo version. Results may vary. For production use, ML-based solutions provide more accurate results." },
+      { question: "What format is the output?", answer: "The output is always a PNG file with transparency support." },
+      { question: "Can I process multiple images?", answer: "Currently one image at a time. Upload a new image after downloading your result." },
+      { question: "Are my images stored?", answer: "No, all processing happens locally in your browser." }
+    ],
+    tips: [
+      "Use images with clear contrast between the subject and background for best results.",
+      "High-resolution images generally produce better results.",
+      "After removing the background, use our Image Resizer to adjust dimensions.",
+      "For product photos, use a simple, single-color background for best removal results.",
+      "Save the transparent PNG and add your own custom background in an image editor."
+    ],
+    relatedTools: [
+      { name: "Image Compressor", path: "/image-compressor" },
+      { name: "Image Resizer", path: "/image-resizer" },
+      { name: "JPG to PDF", path: "/jpg-to-pdf" },
+      { name: "Color Picker", path: "/color-picker" }
+    ]
+  }
+};
+
+export const guidesData = [
+  {
+    slug: "how-to-compress-images",
+    title: "How to Compress Images Without Losing Quality",
+    toolSlug: "image-compressor",
+    metaDescription: "Learn how to compress images without losing quality. Step-by-step guide with tips for web optimization, email, and social media.",
+  },
+  {
+    slug: "how-to-convert-pdf-to-jpg",
+    title: "How to Convert PDF to JPG – Complete Guide",
+    toolSlug: "pdf-to-jpg",
+    metaDescription: "Step-by-step guide on converting PDF documents to JPG images. Learn tips for best quality and common troubleshooting.",
+  },
+  {
+    slug: "how-to-generate-qr-codes",
+    title: "How to Generate QR Codes for Free",
+    toolSlug: "qr-generator",
+    metaDescription: "Complete guide to generating QR codes for URLs, text, and more. Learn best practices for printing and sharing.",
+  },
+  {
+    slug: "how-to-create-strong-passwords",
+    title: "How to Create Strong Passwords That Are Hard to Crack",
+    toolSlug: "password-generator",
+    metaDescription: "Learn how to create strong, secure passwords. Guide covers password best practices, common mistakes, and security tips.",
+  },
+  {
+    slug: "how-to-resize-images",
+    title: "How to Resize Images for Web, Social Media, and Print",
+    toolSlug: "image-resizer",
+    metaDescription: "Complete guide to resizing images for different purposes. Learn optimal dimensions for social media, web, and print.",
+  },
+  {
+    slug: "how-to-convert-jpg-to-pdf",
+    title: "How to Convert JPG Images to PDF Documents",
+    toolSlug: "jpg-to-pdf",
+    metaDescription: "Step-by-step guide on combining multiple images into a single PDF. Tips for document scanning and organization.",
+  },
+  {
+    slug: "how-to-remove-image-backgrounds",
+    title: "How to Remove Image Backgrounds Online",
+    toolSlug: "background-remover",
+    metaDescription: "Learn how to remove backgrounds from images for product photos, profile pictures, and more. Free online guide.",
+  },
+  {
+    slug: "how-to-use-text-to-speech",
+    title: "How to Use Text to Speech for Productivity",
+    toolSlug: "text-to-speech",
+    metaDescription: "Guide to using text to speech tools for proofreading, accessibility, and learning. Tips for best results.",
+  },
+  {
+    slug: "how-to-count-words-online",
+    title: "How to Count Words Online – Writer's Guide",
+    toolSlug: "word-counter",
+    metaDescription: "Complete guide to counting words, characters, and sentences online. Tips for meeting word count requirements.",
+  },
+  {
+    slug: "how-to-pick-colors-for-web-design",
+    title: "How to Pick Colors for Web Design – Color Theory Guide",
+    toolSlug: "color-picker",
+    metaDescription: "Learn how to pick and convert colors for web design. Guide covers HEX, RGB, HSL formats and color theory basics.",
+  },
+  {
+    slug: "how-to-shorten-urls",
+    title: "How to Shorten URLs for Better Sharing",
+    toolSlug: "url-shortener",
+    metaDescription: "Guide to shortening URLs for social media, email, and marketing. Learn why short links improve click-through rates.",
+  }
+];
+
+export const comparisonsData = [
+  {
+    slug: "png-vs-jpg",
+    title: "PNG vs JPG – Which Image Format Should You Use?",
+    metaDescription: "Compare PNG and JPG image formats. Learn when to use each, differences in quality, file size, and transparency support.",
+    toolA: { name: "PNG Format", slug: "image-compressor" },
+    toolB: { name: "JPG Format", slug: "image-compressor" },
+  },
+  {
+    slug: "image-compressor-vs-image-resizer",
+    title: "Image Compressor vs Image Resizer – What's the Difference?",
+    metaDescription: "Compare Image Compressor and Image Resizer tools. Learn which one to use for reducing file size vs changing dimensions.",
+    toolA: { name: "Image Compressor", slug: "image-compressor" },
+    toolB: { name: "Image Resizer", slug: "image-resizer" },
+  },
+  {
+    slug: "best-free-image-converter-tools",
+    title: "Best Free Image Converter Tools in 2025",
+    metaDescription: "Compare the best free online image converter tools. PDF to JPG, JPG to PDF, Image Compressor, and more.",
+    toolA: { name: "PDF to JPG", slug: "pdf-to-jpg" },
+    toolB: { name: "JPG to PDF", slug: "jpg-to-pdf" },
+  }
+];
