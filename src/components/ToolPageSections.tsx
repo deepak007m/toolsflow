@@ -1,0 +1,145 @@
+import { Link } from "react-router-dom";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { AdPlaceholder } from "@/components/AdPlaceholder";
+import { CheckCircle, Lightbulb, ArrowRight } from "lucide-react";
+import type { ToolContent } from "@/data/toolsData";
+
+interface ToolPageSectionsProps {
+  content: ToolContent;
+}
+
+export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
+  return (
+    <>
+      {/* Ad after tool */}
+      <AdPlaceholder slot="content" />
+
+      {/* Features */}
+      <Card className="card-hover">
+        <CardHeader>
+          <CardTitle className="text-xl">
+            <h2>Features</h2>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid sm:grid-cols-2 gap-3">
+            {content.features.map((feature, i) => (
+              <div key={i} className="flex items-start gap-2">
+                <CheckCircle className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                <span className="text-muted-foreground text-sm">{feature}</span>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Description */}
+      <Card className="card-hover">
+        <CardHeader>
+          <CardTitle className="text-xl">
+            <h2>What is {content.name}?</h2>
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4 text-muted-foreground">
+          {content.description.split("\n\n").map((paragraph, i) => (
+            <p key={i}>{paragraph.trim()}</p>
+          ))}
+        </CardContent>
+      </Card>
+
+      {/* How to Use */}
+      <Card className="card-hover">
+        <CardHeader>
+          <CardTitle className="text-xl">
+            <h2>How to Use {content.name}</h2>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ol className="space-y-4">
+            {content.howToUse.map((step, i) => (
+              <li key={i} className="flex gap-4">
+                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-sm">
+                  {i + 1}
+                </div>
+                <div>
+                  <p className="font-medium">{step.step}</p>
+                  <p className="text-sm text-muted-foreground mt-1">{step.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </CardContent>
+      </Card>
+
+      {/* Ad placement */}
+      <AdPlaceholder slot="content" />
+
+      {/* FAQ */}
+      <Card className="card-hover">
+        <CardHeader>
+          <CardTitle className="text-xl">
+            <h2>Frequently Asked Questions</h2>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Accordion type="single" collapsible className="w-full">
+            {content.faqs.map((faq, i) => (
+              <AccordionItem key={i} value={`faq-${i}`}>
+                <AccordionTrigger>{faq.question}</AccordionTrigger>
+                <AccordionContent className="text-muted-foreground">
+                  {faq.answer}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </CardContent>
+      </Card>
+
+      {/* Tips */}
+      <Card className="card-hover">
+        <CardHeader>
+          <CardTitle className="text-xl">
+            <h2>Tips for Better Results</h2>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ul className="space-y-3">
+            {content.tips.map((tip, i) => (
+              <li key={i} className="flex items-start gap-2">
+                <Lightbulb className="h-5 w-5 text-secondary mt-0.5 flex-shrink-0" />
+                <span className="text-sm text-muted-foreground">{tip}</span>
+              </li>
+            ))}
+          </ul>
+        </CardContent>
+      </Card>
+
+      {/* Related Tools */}
+      <Card className="card-hover">
+        <CardHeader>
+          <CardTitle className="text-xl">
+            <h2>Related Tools</h2>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid sm:grid-cols-2 gap-3">
+            {content.relatedTools.map((tool, i) => (
+              <Link
+                key={i}
+                to={tool.path}
+                className="flex items-center justify-between p-3 rounded-lg border border-border/50 hover:border-primary/30 hover:bg-muted/50 transition-all group"
+              >
+                <span className="font-medium text-sm group-hover:text-primary transition-colors">{tool.name}</span>
+                <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
+              </Link>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Footer Ad */}
+      <AdPlaceholder slot="footer" />
+    </>
+  );
+};

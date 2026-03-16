@@ -25,13 +25,16 @@ import DMCA from "./pages/DMCA";
 import AboutUs from "./pages/AboutUs";
 import ContactUs from "./pages/ContactUs";
 import Pricing from "./pages/Pricing";
+import Guides from "./pages/Guides";
+import GuideArticle from "./pages/guides/GuideArticle";
+import CompareTools from "./pages/CompareTools";
+import CompareArticle from "./pages/compare/CompareArticle";
 import { useEffect } from "react";
 
 const queryClient = new QueryClient();
 
 const App = () => {
   useEffect(() => {
-    // Auto-detect dark mode preference
     const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
     if (prefersDark) {
       document.documentElement.classList.add("dark");
@@ -59,6 +62,10 @@ const App = () => {
               <Route path="/jpg-to-pdf" element={<JPGtoPDF />} />
               <Route path="/pdf-to-jpg" element={<PDFtoJPG />} />
               <Route path="/background-remover" element={<BackgroundRemover />} />
+              <Route path="/guides" element={<Guides />} />
+              <Route path="/guides/:slug" element={<GuideArticle />} />
+              <Route path="/compare" element={<CompareTools />} />
+              <Route path="/compare/:slug" element={<CompareArticle />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/terms-of-service" element={<TermsOfService />} />
               <Route path="/disclaimer" element={<Disclaimer />} />
