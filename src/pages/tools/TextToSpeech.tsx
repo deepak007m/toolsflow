@@ -9,11 +9,12 @@ import { Slider } from "@/components/ui/slider";
 import { Play, Pause, Square } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
+import { AdPlaceholder } from "@/components/AdPlaceholder";
+import { ToolPageSections } from "@/components/ToolPageSections";
+import { toolsContent } from "@/data/toolsData";
 
-const textInputSchema = z.string()
-  .min(1, 'Text cannot be empty')
-  .max(5000, 'Text must be less than 5000 characters')
-  .trim();
+const content = toolsContent["text-to-speech"];
+const textInputSchema = z.string().min(1, 'Text cannot be empty').max(5000, 'Text must be less than 5000 characters').trim();
 
 const TextToSpeech = () => {
   const [text, setText] = useState("");
@@ -28,179 +29,78 @@ const TextToSpeech = () => {
     const loadVoices = () => {
       const availableVoices = window.speechSynthesis.getVoices();
       setVoices(availableVoices);
-      if (availableVoices.length > 0 && !selectedVoice) {
-        setSelectedVoice(availableVoices[0].name);
-      }
+      if (availableVoices.length > 0 && !selectedVoice) setSelectedVoice(availableVoices[0].name);
     };
-
     loadVoices();
     window.speechSynthesis.onvoiceschanged = loadVoices;
   }, []);
 
   const speak = () => {
     const validation = textInputSchema.safeParse(text);
-    if (!validation.success) {
-      toast.error(validation.error.errors[0].message);
-      return;
-    }
-
-    if (paused) {
-      window.speechSynthesis.resume();
-      setPaused(false);
-      setSpeaking(true);
-      return;
-    }
-
+    if (!validation.success) { toast.error(validation.error.errors[0].message); return; }
+    if (paused) { window.speechSynthesis.resume(); setPaused(false); setSpeaking(true); return; }
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
-    
     const voice = voices.find((v) => v.name === selectedVoice);
     if (voice) utterance.voice = voice;
-    
-    utterance.rate = rate[0];
-    utterance.pitch = pitch[0];
-
-    utterance.onstart = () => {
-      setSpeaking(true);
-      setPaused(false);
-    };
-
-    utterance.onend = () => {
-      setSpeaking(false);
-      setPaused(false);
-    };
-
-    utterance.onerror = () => {
-      toast.error("Speech synthesis failed");
-      setSpeaking(false);
-      setPaused(false);
-    };
-
+    utterance.rate = rate[0]; utterance.pitch = pitch[0];
+    utterance.onstart = () => { setSpeaking(true); setPaused(false); };
+    utterance.onend = () => { setSpeaking(false); setPaused(false); };
+    utterance.onerror = () => { toast.error("Speech synthesis failed"); setSpeaking(false); setPaused(false); };
     window.speechSynthesis.speak(utterance);
     toast.success("Speaking...");
   };
 
-  const pause = () => {
-    window.speechSynthesis.pause();
-    setPaused(true);
-    setSpeaking(false);
-  };
-
-  const stop = () => {
-    window.speechSynthesis.cancel();
-    setSpeaking(false);
-    setPaused(false);
-  };
+  const pause = () => { window.speechSynthesis.pause(); setPaused(true); setSpeaking(false); };
+  const stop = () => { window.speechSynthesis.cancel(); setSpeaking(false); setPaused(false); };
 
   return (
     <>
       <Helmet>
-        <title>Text to Speech - Convert Text to Audio Online | All-in-One Tools Website</title>
-        <meta name="description" content="Free online text to speech converter. Convert text to natural-sounding speech with multiple voices and languages." />
+        <title>{content.title}</title>
+        <meta name="description" content={content.metaDescription} />
       </Helmet>
 
       <div className="max-w-3xl mx-auto space-y-6 animate-in">
         <div>
-          <h1 className="text-3xl font-bold mb-2">Text to Speech</h1>
-          <p className="text-muted-foreground">Convert text to natural-sounding speech</p>
+          <h1 className="text-3xl font-bold mb-2">{content.name}</h1>
+          <p className="text-muted-foreground">{content.shortDescription}</p>
         </div>
 
+        <AdPlaceholder slot="header" />
+
         <Card>
-          <CardHeader>
-            <CardTitle>Enter Text</CardTitle>
-            <CardDescription>Type or paste the text you want to hear</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Textarea
-              placeholder="Enter text here..."
-              className="min-h-[200px] resize-y"
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-            />
-          </CardContent>
+          <CardHeader><CardTitle>Enter Text</CardTitle><CardDescription>Type or paste the text you want to hear</CardDescription></CardHeader>
+          <CardContent><Textarea placeholder="Enter text here..." className="min-h-[200px] resize-y" value={text} onChange={(e) => setText(e.target.value)} /></CardContent>
         </Card>
 
         <Card>
-          <CardHeader>
-            <CardTitle>Voice Settings</CardTitle>
-          </CardHeader>
+          <CardHeader><CardTitle>Voice Settings</CardTitle></CardHeader>
           <CardContent className="space-y-6">
             <div className="space-y-2">
               <Label>Voice</Label>
               <Select value={selectedVoice} onValueChange={setSelectedVoice}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Select a voice" />
-                </SelectTrigger>
-                <SelectContent>
-                  {voices.map((voice) => (
-                    <SelectItem key={voice.name} value={voice.name}>
-                      {voice.name} ({voice.lang})
-                    </SelectItem>
-                  ))}
-                </SelectContent>
+                <SelectTrigger><SelectValue placeholder="Select a voice" /></SelectTrigger>
+                <SelectContent>{voices.map((voice) => (<SelectItem key={voice.name} value={voice.name}>{voice.name} ({voice.lang})</SelectItem>))}</SelectContent>
               </Select>
             </div>
-
-            <div className="space-y-2">
-              <div className="flex justify-between">
-                <Label>Speed: {rate[0].toFixed(1)}x</Label>
-              </div>
-              <Slider
-                value={rate}
-                onValueChange={setRate}
-                min={0.5}
-                max={2}
-                step={0.1}
-                className="w-full"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <div className="flex justify-between">
-                <Label>Pitch: {pitch[0].toFixed(1)}</Label>
-              </div>
-              <Slider
-                value={pitch}
-                onValueChange={setPitch}
-                min={0.5}
-                max={2}
-                step={0.1}
-                className="w-full"
-              />
-            </div>
+            <div className="space-y-2"><div className="flex justify-between"><Label>Speed: {rate[0].toFixed(1)}x</Label></div><Slider value={rate} onValueChange={setRate} min={0.5} max={2} step={0.1} className="w-full" /></div>
+            <div className="space-y-2"><div className="flex justify-between"><Label>Pitch: {pitch[0].toFixed(1)}</Label></div><Slider value={pitch} onValueChange={setPitch} min={0.5} max={2} step={0.1} className="w-full" /></div>
           </CardContent>
         </Card>
 
         <Card>
           <CardContent className="pt-6">
             <div className="flex gap-2 justify-center">
-              {!speaking && !paused && (
-                <Button onClick={speak} size="lg" className="flex-1">
-                  <Play className="h-4 w-4 mr-2" />
-                  Speak
-                </Button>
-              )}
-              {speaking && (
-                <Button onClick={pause} size="lg" variant="secondary" className="flex-1">
-                  <Pause className="h-4 w-4 mr-2" />
-                  Pause
-                </Button>
-              )}
-              {paused && (
-                <Button onClick={speak} size="lg" className="flex-1">
-                  <Play className="h-4 w-4 mr-2" />
-                  Resume
-                </Button>
-              )}
-              {(speaking || paused) && (
-                <Button onClick={stop} size="lg" variant="destructive" className="flex-1">
-                  <Square className="h-4 w-4 mr-2" />
-                  Stop
-                </Button>
-              )}
+              {!speaking && !paused && (<Button onClick={speak} size="lg" className="flex-1"><Play className="h-4 w-4 mr-2" />Speak</Button>)}
+              {speaking && (<Button onClick={pause} size="lg" variant="secondary" className="flex-1"><Pause className="h-4 w-4 mr-2" />Pause</Button>)}
+              {paused && (<Button onClick={speak} size="lg" className="flex-1"><Play className="h-4 w-4 mr-2" />Resume</Button>)}
+              {(speaking || paused) && (<Button onClick={stop} size="lg" variant="destructive" className="flex-1"><Square className="h-4 w-4 mr-2" />Stop</Button>)}
             </div>
           </CardContent>
         </Card>
+
+        <ToolPageSections content={content} />
       </div>
     </>
   );
