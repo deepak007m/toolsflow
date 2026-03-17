@@ -1,8 +1,7 @@
 import { Helmet } from "react-helmet";
-import { FileImage, FileText, Image, Scissors, Volume2, Type, QrCode, Link2, Lock, Palette, Trash2, Search, Zap, Shield, Smartphone, Download, CheckCircle, ArrowRight, BookOpen, BarChart3 } from "lucide-react";
+import { FileImage, FileText, Image, Scissors, Volume2, Type, QrCode, Link2, Lock, Palette, Trash2, Search, Zap, Shield, Smartphone, Download, CheckCircle, ArrowRight, BookOpen, BarChart3, Target } from "lucide-react";
 import { ToolCard } from "@/components/ToolCard";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import { NavLink } from "@/components/NavLink";
 import { useState } from "react";
 
@@ -35,6 +34,19 @@ const whyUs = [
   { icon: Shield, title: "Secure & Private", desc: "Your files never leave your device. Everything stays local." },
 ];
 
+const seoLinks = [
+  { title: "Compress Image to 20KB", path: "/compress-image-to-20kb" },
+  { title: "Compress Image to 50KB", path: "/compress-image-to-50kb" },
+  { title: "Passport Size Photo Maker India", path: "/passport-size-photo-maker-india" },
+  { title: "Signature Resize Online", path: "/signature-resize-online" },
+  { title: "Convert JPG to PDF Under 100KB", path: "/convert-jpg-to-pdf-under-100kb" },
+  { title: "Image Compressor for Online Forms", path: "/image-compressor-for-online-forms" },
+  { title: "Resize Image for WhatsApp DP", path: "/resize-image-for-whatsapp-dp" },
+  { title: "Convert PNG to JPG Online", path: "/convert-png-to-jpg-online" },
+  { title: "Reduce Image Size Without Losing Quality", path: "/reduce-image-size-without-losing-quality" },
+  { title: "Free QR Code Generator", path: "/free-qr-code-generator" },
+];
+
 const guides = [
   { title: "How to Compress Images for Online Forms", slug: "how-to-compress-images" },
   { title: "How to Convert JPG to PDF Online", slug: "how-to-convert-jpg-to-pdf" },
@@ -55,8 +67,9 @@ const Home = () => {
   return (
     <>
       <Helmet>
-        <title>Free Online Tools for Images, PDFs & Text | All-in-One Tools</title>
-        <meta name="description" content="Free online tools to convert, compress, resize images, generate QR codes, shorten URLs, and more. Fast, secure, and no sign-up required." />
+        <title>Free Online Tools for Image, PDF & Text – Fast & Secure</title>
+        <meta name="description" content="Use free online tools to compress images, convert PDF, generate QR codes, and more. Fast, secure, and easy-to-use tools for everyday needs." />
+        <link rel="canonical" href="https://all-in-onetool.lovable.app/" />
       </Helmet>
 
       <div className="space-y-16 animate-slide-up">
@@ -66,7 +79,7 @@ const Home = () => {
             Free Online Tools for Images, PDFs, and Text
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-            Fast, free, secure, and easy-to-use tools for everyday tasks. No sign-up required, no watermarks, unlimited usage — everything runs in your browser.
+            Fast, free, secure, and easy-to-use tools for everyday tasks. <strong>Compress images online</strong>, <strong>convert JPG to PDF</strong>, <strong>resize images online</strong>, generate QR codes, and more — no sign-up required, everything runs in your browser.
           </p>
           <div className="max-w-lg mx-auto relative">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
@@ -82,7 +95,7 @@ const Home = () => {
 
         {/* Popular Tools */}
         <section>
-          <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">Popular Tools</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">Popular Free Online Tools</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {(search ? filtered : allTools).map((tool, i) => (
               <div key={tool.path} className="animate-fade-in" style={{ animationDelay: `${i * 0.05}s` }}>
@@ -126,9 +139,23 @@ const Home = () => {
           </div>
         </section>
 
+        {/* SEO Pages Section */}
+        <section>
+          <h2 className="text-2xl md:text-3xl font-bold text-center mb-3">Popular Solutions</h2>
+          <p className="text-center text-muted-foreground mb-8">Quick tools for specific needs — compress to exact sizes, resize for forms, and more.</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {seoLinks.map((link) => (
+              <NavLink key={link.path} to={link.path} className="p-4 rounded-xl bg-card border border-border/50 shadow-card hover:shadow-hover transition-all group flex items-center gap-3">
+                <Target className="h-5 w-5 text-primary shrink-0" />
+                <span className="font-medium text-sm group-hover:text-primary transition-colors">{link.title}</span>
+              </NavLink>
+            ))}
+          </div>
+        </section>
+
         {/* Why Use Our Tools */}
         <section>
-          <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">Why Use Our Tools</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">Why Use Our Free Online Tools</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
             {whyUs.map((item) => (
               <div key={item.title} className="text-center p-5 rounded-2xl bg-card border border-border/50 shadow-card hover:shadow-hover transition-all">
@@ -144,16 +171,16 @@ const Home = () => {
 
         {/* About Our Tools */}
         <section className="p-8 md:p-10 bg-gradient-to-br from-card to-muted/30 rounded-2xl border border-border/50 shadow-hover">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">About Our Tools</h2>
+          <h2 className="text-2xl md:text-3xl font-bold mb-4">About Our Free Online Tools</h2>
           <div className="text-muted-foreground space-y-4 max-w-4xl">
             <p>
-              All-in-One Tools is a free online platform offering useful utilities for everyday tasks. Our tools help users convert files, compress images, generate QR codes, and perform other tasks quickly without installing software. Whether you need to convert a PDF to JPG, compress large images for email, or create a strong password, we have the right tool for you.
+              All-in-One Tools is a free online platform offering useful utilities for everyday tasks. Our tools help users <NavLink to="/image-compressor" className="text-primary hover:underline">compress images online</NavLink>, <NavLink to="/jpg-to-pdf" className="text-primary hover:underline">convert JPG to PDF</NavLink>, <NavLink to="/qr-generator" className="text-primary hover:underline">generate QR codes</NavLink>, <NavLink to="/image-resizer" className="text-primary hover:underline">resize images online</NavLink>, and perform other tasks quickly without installing software. Whether you need to <NavLink to="/compress-image-to-20kb" className="text-primary hover:underline">compress an image to 20KB</NavLink> or <NavLink to="/convert-png-to-jpg-online" className="text-primary hover:underline">convert PNG to JPG</NavLink>, we have the right tool for you.
             </p>
             <p>
               All tools run directly in your browser, ensuring speed, security, and privacy. Your files are processed locally on your device and are never uploaded to any server. This means your sensitive documents, personal photos, and private data remain completely under your control at all times.
             </p>
             <p>
-              Whether you are a student preparing assignments, a professional handling documents, or a casual user looking for quick solutions, our tools are designed to simplify your daily work. We continuously improve our tools and add new ones to meet the growing needs of our users. Every tool is optimized for both desktop and mobile use, so you can work from anywhere.
+              Whether you are a student preparing assignments, a professional handling documents, or a casual user looking for quick solutions, our <strong>free online tools</strong> are designed to simplify your daily work. We continuously improve our tools and add new ones to meet the growing needs of our users. Every tool is optimized for both desktop and mobile use, so you can work from anywhere.
             </p>
           </div>
         </section>
