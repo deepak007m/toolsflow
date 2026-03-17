@@ -1,17 +1,9 @@
-import { useState, useEffect } from "react";
-import { Menu, Moon, Sun, X, Search, LogOut, User } from "lucide-react";
+import { useState } from "react";
+import { Menu, Moon, Sun, X, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NavLink } from "@/components/NavLink";
 import { useLocation, useNavigate } from "react-router-dom";
-import { supabase } from "@/integrations/supabase/client";
-import { toast } from "sonner";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -35,32 +27,10 @@ export const Layout = ({ children }: LayoutProps) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
-  const [user, setUser] = useState<any>(null);
-  const location = useLocation();
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    // Check auth state
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null);
-    });
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
-    });
-
-    return () => subscription.unsubscribe();
-  }, []);
 
   const toggleDarkMode = () => {
     setDarkMode(!darkMode);
     document.documentElement.classList.toggle("dark");
-  };
-
-  const handleSignOut = async () => {
-    await supabase.auth.signOut();
-    toast.success("Signed out successfully");
-    navigate("/");
   };
 
   const filteredTools = tools.filter((tool) =>
@@ -105,31 +75,6 @@ export const Layout = ({ children }: LayoutProps) => {
             <Button variant="ghost" size="icon" onClick={toggleDarkMode} className="transition-transform hover:scale-105">
               {darkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </Button>
-
-            {user ? (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="icon" className="transition-transform hover:scale-105">
-                    <User className="h-5 w-5" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-48">
-                  <DropdownMenuItem onClick={handleSignOut}>
-                    <LogOut className="mr-2 h-4 w-4" />
-                    Sign Out
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            ) : (
-              <Button
-                variant="default"
-                size="sm"
-                onClick={() => navigate("/auth")}
-                className="transition-all hover:shadow-glow"
-              >
-                Sign In
-              </Button>
-            )}
           </div>
         </div>
 
@@ -159,15 +104,22 @@ export const Layout = ({ children }: LayoutProps) => {
           `}
         >
           <nav className="p-4 space-y-2">
-            <NavLink
-              to="/"
-              className="flex items-center px-3 py-2 rounded-lg text-sm transition-all hover:bg-sidebar-accent hover:shadow-card"
-              activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium shadow-glow"
-              onClick={() => setSidebarOpen(false)}
-            >
+            <NavLink to="/" className="flex items-center px-3 py-2 rounded-lg text-sm transition-all hover:bg-sidebar-accent hover:shadow-card" activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium shadow-glow" onClick={() => setSidebarOpen(false)}>
               Home
             </NavLink>
-            
+            <NavLink to="/guides" className="flex items-center px-3 py-2 rounded-lg text-sm transition-all hover:bg-sidebar-accent hover:shadow-card" activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium shadow-glow" onClick={() => setSidebarOpen(false)}>
+              Guides
+            </NavLink>
+            <NavLink to="/compare" className="flex items-center px-3 py-2 rounded-lg text-sm transition-all hover:bg-sidebar-accent hover:shadow-card" activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium shadow-glow" onClick={() => setSidebarOpen(false)}>
+              Compare Tools
+            </NavLink>
+            <NavLink to="/about-us" className="flex items-center px-3 py-2 rounded-lg text-sm transition-all hover:bg-sidebar-accent hover:shadow-card" activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium shadow-glow" onClick={() => setSidebarOpen(false)}>
+              About
+            </NavLink>
+            <NavLink to="/contact-us" className="flex items-center px-3 py-2 rounded-lg text-sm transition-all hover:bg-sidebar-accent hover:shadow-card" activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium shadow-glow" onClick={() => setSidebarOpen(false)}>
+              Contact
+            </NavLink>
+
             <div className="pt-4">
               <p className="px-3 text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wider">Tools</p>
               {(searchQuery ? filteredTools : tools).map((tool) => (
@@ -221,7 +173,6 @@ export const Layout = ({ children }: LayoutProps) => {
                 <NavLink to="/" className="hover:text-primary transition-colors">Home</NavLink>
                 <NavLink to="/guides" className="hover:text-primary transition-colors">Guides</NavLink>
                 <NavLink to="/compare" className="hover:text-primary transition-colors">Compare Tools</NavLink>
-                <NavLink to="/pricing" className="hover:text-primary transition-colors">Pricing</NavLink>
               </div>
             </div>
 

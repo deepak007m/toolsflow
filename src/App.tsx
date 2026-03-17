@@ -17,14 +17,12 @@ import JPGtoPDF from "./pages/tools/JPGtoPDF";
 import PDFtoJPG from "./pages/tools/PDFtoJPG";
 import BackgroundRemover from "./pages/tools/BackgroundRemover";
 import NotFound from "./pages/NotFound";
-import Auth from "./pages/Auth";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
 import Disclaimer from "./pages/Disclaimer";
 import DMCA from "./pages/DMCA";
 import AboutUs from "./pages/AboutUs";
 import ContactUs from "./pages/ContactUs";
-import Pricing from "./pages/Pricing";
 import Guides from "./pages/Guides";
 import GuideArticle from "./pages/guides/GuideArticle";
 import CompareTools from "./pages/CompareTools";
@@ -50,7 +48,6 @@ const App = () => {
           <Layout>
             <Routes>
               <Route path="/" element={<Home />} />
-              <Route path="/auth" element={<Auth />} />
               <Route path="/word-counter" element={<WordCounter />} />
               <Route path="/password-generator" element={<PasswordGenerator />} />
               <Route path="/qr-generator" element={<QRGenerator />} />
@@ -72,7 +69,6 @@ const App = () => {
               <Route path="/dmca" element={<DMCA />} />
               <Route path="/about-us" element={<AboutUs />} />
               <Route path="/contact-us" element={<ContactUs />} />
-              <Route path="/pricing" element={<Pricing />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Layout>
