@@ -10,18 +10,18 @@ interface LayoutProps {
 }
 
 const tools = [
-  { name: "PDF to JPG", path: "/pdf-to-jpg" },
-  { name: "JPG to PDF", path: "/jpg-to-pdf" },
-  { name: "Image Compressor", path: "/image-compressor" },
-  { name: "Image Resizer", path: "/image-resizer" },
-  { name: "Background Remover", path: "/background-remover" },
-  { name: "Text to Speech", path: "/text-to-speech" },
-  { name: "Word Counter", path: "/word-counter" },
-  { name: "QR Code Generator", path: "/qr-generator" },
-  { name: "URL Shortener", path: "/url-shortener" },
-  { name: "Password Generator", path: "/password-generator" },
-  { name: "Color Picker", path: "/color-picker" },
-];
+{ name: "PDF to JPG", path: "/pdf-to-jpg" },
+{ name: "JPG to PDF", path: "/jpg-to-pdf" },
+{ name: "Image Compressor", path: "/image-compressor" },
+{ name: "Image Resizer", path: "/image-resizer" },
+{ name: "Background Remover", path: "/background-remover" },
+{ name: "Text to Speech", path: "/text-to-speech" },
+{ name: "Word Counter", path: "/word-counter" },
+{ name: "QR Code Generator", path: "/qr-generator" },
+{ name: "URL Shortener", path: "/url-shortener" },
+{ name: "Password Generator", path: "/password-generator" },
+{ name: "Color Picker", path: "/color-picker" }];
+
 
 export const Layout = ({ children }: LayoutProps) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -34,7 +34,7 @@ export const Layout = ({ children }: LayoutProps) => {
   };
 
   const filteredTools = tools.filter((tool) =>
-    tool.name.toLowerCase().includes(searchQuery.toLowerCase())
+  tool.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   return (
@@ -46,14 +46,14 @@ export const Layout = ({ children }: LayoutProps) => {
             variant="ghost"
             size="icon"
             className="md:hidden mr-2 transition-transform hover:scale-105"
-            onClick={() => setSidebarOpen(!sidebarOpen)}
-          >
+            onClick={() => setSidebarOpen(!sidebarOpen)}>
+            
             {sidebarOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
           
           <NavLink to="/" className="flex items-center space-x-2 font-bold text-xl">
             <span className="bg-gradient-primary bg-clip-text text-transparent">
-              All-in-One Tools
+              ​FlowTool 
             </span>
           </NavLink>
 
@@ -66,8 +66,8 @@ export const Layout = ({ children }: LayoutProps) => {
                 placeholder="Search tools..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-9 bg-muted/50 border-border/50 transition-all focus:shadow-glow"
-              />
+                className="pl-9 bg-muted/50 border-border/50 transition-all focus:shadow-glow" />
+              
             </div>
           </div>
 
@@ -87,8 +87,8 @@ export const Layout = ({ children }: LayoutProps) => {
               placeholder="Search tools..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-9 bg-muted/50 border-border/50"
-            />
+              className="pl-9 bg-muted/50 border-border/50" />
+            
           </div>
         </div>
       </header>
@@ -101,8 +101,8 @@ export const Layout = ({ children }: LayoutProps) => {
             md:translate-x-0 fixed md:sticky top-16 left-0 z-40 w-64 h-[calc(100vh-4rem)]
             bg-sidebar border-r border-border/50 transition-transform duration-300 overflow-y-auto
             shadow-card
-          `}
-        >
+          `}>
+          
           <nav className="p-4 space-y-2">
             <NavLink to="/" className="flex items-center px-3 py-2 rounded-lg text-sm transition-all hover:bg-sidebar-accent hover:shadow-card" activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium shadow-glow" onClick={() => setSidebarOpen(false)}>
               Home
@@ -122,31 +122,31 @@ export const Layout = ({ children }: LayoutProps) => {
 
             <div className="pt-4">
               <p className="px-3 text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wider">Tools</p>
-              {(searchQuery ? filteredTools : tools).map((tool) => (
-                <NavLink
-                  key={tool.path}
-                  to={tool.path}
-                  className="flex items-center px-3 py-2 rounded-lg text-sm transition-all hover:bg-sidebar-accent hover:shadow-card"
-                  activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium shadow-glow"
-                  onClick={() => setSidebarOpen(false)}
-                >
+              {(searchQuery ? filteredTools : tools).map((tool) =>
+              <NavLink
+                key={tool.path}
+                to={tool.path}
+                className="flex items-center px-3 py-2 rounded-lg text-sm transition-all hover:bg-sidebar-accent hover:shadow-card"
+                activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium shadow-glow"
+                onClick={() => setSidebarOpen(false)}>
+                
                   {tool.name}
                 </NavLink>
-              ))}
-              {searchQuery && filteredTools.length === 0 && (
-                <p className="px-3 py-2 text-sm text-muted-foreground">No tools found</p>
               )}
+              {searchQuery && filteredTools.length === 0 &&
+              <p className="px-3 py-2 text-sm text-muted-foreground">No tools found</p>
+              }
             </div>
           </nav>
         </aside>
 
         {/* Overlay for mobile */}
-        {sidebarOpen && (
-          <div
-            className="fixed inset-0 z-30 bg-background/80 backdrop-blur-sm md:hidden"
-            onClick={() => setSidebarOpen(false)}
-          />
-        )}
+        {sidebarOpen &&
+        <div
+          className="fixed inset-0 z-30 bg-background/80 backdrop-blur-sm md:hidden"
+          onClick={() => setSidebarOpen(false)} />
+
+        }
 
         {/* Main Content */}
         <main className="flex-1 w-full animate-fade-in">
@@ -223,6 +223,6 @@ export const Layout = ({ children }: LayoutProps) => {
           </div>
         </div>
       </footer>
-    </div>
-  );
+    </div>);
+
 };
