@@ -94,7 +94,7 @@ const URLShortener = () => {
                       </div>
                       <div className="flex gap-1 flex-shrink-0">
                         <Button variant="ghost" size="icon" onClick={() => copyToClipboard(item.short)}><Copy className="h-4 w-4" /></Button>
-                        <Button variant="ghost" size="icon" <Button variant="ghost" size="icon" onClick={() => window.open(item.original, "_blank", "noopener,noreferrer")}><ExternalLink className="h-4 w-4" /></Button>><ExternalLink className="h-4 w-4" /></Button>
+                        <Button variant="ghost" size="icon" onClick={() => window.open(item.original, "_blank", "noopener,noreferrer")}><ExternalLink className="h-4 w-4" /></Button>
                         <Button variant="ghost" size="icon" onClick={() => deleteUrl(item.id)} className="text-destructive hover:text-destructive">×</Button>
                       </div>
                     </div>
