@@ -10,6 +10,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { AdPlaceholder } from "@/components/AdPlaceholder";
 import { ToolPageSections } from "@/components/ToolPageSections";
 import { toolsContent } from "@/data/toolsData";
+import { ProcessingOverlay } from "@/components/ProcessingOverlay";
 
 const content = toolsContent["image-resizer"];
 
@@ -20,13 +21,16 @@ const ImageResizer = () => {
   const [maintainAspect, setMaintainAspect] = useState(true);
   const [originalAspect, setOriginalAspect] = useState(1);
   const [fileName, setFileName] = useState("");
+  const [resized, setResized] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [showComplete, setShowComplete] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     if (!file.type.startsWith("image/")) { toast.error("Please upload an image file"); return; }
-    setFileName(file.name);
+    setFileName(file.name); setResized(false);
     const reader = new FileReader();
     reader.onload = (event) => {
       const img = new Image();
@@ -41,12 +45,18 @@ const ImageResizer = () => {
 
   const resizeImage = () => {
     if (!originalImage || !canvasRef.current) return;
-    const canvas = canvasRef.current;
-    canvas.width = width; canvas.height = height;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    ctx.drawImage(originalImage, 0, 0, width, height);
-    toast.success("Image resized!");
+    setLoading(true); setShowComplete(false);
+    // Use requestAnimationFrame to let the overlay render first
+    requestAnimationFrame(() => {
+      const canvas = canvasRef.current!;
+      canvas.width = width; canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) { setLoading(false); return; }
+      ctx.drawImage(originalImage, 0, 0, width, height);
+      setResized(true); setLoading(false); setShowComplete(true);
+      setTimeout(() => setShowComplete(false), 1500);
+      toast.success("Image resized!");
+    });
   };
 
   const downloadResized = () => {
@@ -67,6 +77,8 @@ const ImageResizer = () => {
         <title>{content.title}</title>
         <meta name="description" content={content.metaDescription} />
       </Helmet>
+
+      <ProcessingOverlay isProcessing={loading} message="Resizing your image..." isComplete={showComplete} />
 
       <div className="max-w-3xl mx-auto space-y-6 animate-in">
         <div>
@@ -105,7 +117,7 @@ const ImageResizer = () => {
                   <div className="space-y-2"><Label htmlFor="width">Width (px)</Label><Input id="width" type="number" value={width} onChange={(e) => handleWidthChange(parseInt(e.target.value) || 0)} min={1} /></div>
                   <div className="space-y-2"><Label htmlFor="height">Height (px)</Label><Input id="height" type="number" value={height} onChange={(e) => handleHeightChange(parseInt(e.target.value) || 0)} min={1} /></div>
                 </div>
-                <Button onClick={resizeImage} className="w-full">Resize Image</Button>
+                <Button onClick={resizeImage} className="w-full" disabled={loading}>Resize Image</Button>
               </CardContent>
             </Card>
             <Card>
@@ -114,7 +126,9 @@ const ImageResizer = () => {
                 <div className="bg-muted/50 rounded-lg p-4 flex items-center justify-center min-h-[200px]">
                   <canvas ref={canvasRef} className="max-w-full h-auto border border-border" />
                 </div>
-                <Button onClick={downloadResized} className="w-full" size="lg"><Download className="h-4 w-4 mr-2" />Download Resized Image</Button>
+                {resized && (
+                  <Button onClick={downloadResized} className="w-full animate-scale-in" size="lg"><Download className="h-4 w-4 mr-2" />Download Resized Image</Button>
+                )}
               </CardContent>
             </Card>
           </>
