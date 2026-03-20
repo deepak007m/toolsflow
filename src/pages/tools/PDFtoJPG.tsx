@@ -4,11 +4,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Upload, Download } from "lucide-react";
 import { toast } from "sonner";
-import { Progress } from "@/components/ui/progress";
 import { z } from "zod";
 import { AdPlaceholder } from "@/components/AdPlaceholder";
 import { ToolPageSections } from "@/components/ToolPageSections";
 import { toolsContent } from "@/data/toolsData";
+import { ProcessingOverlay } from "@/components/ProcessingOverlay";
 
 const content = toolsContent["pdf-to-jpg"];
 
@@ -23,6 +23,8 @@ const PDFtoJPG = () => {
   const [images, setImages] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [showComplete, setShowComplete] = useState(false);
+  const [showError, setShowError] = useState(false);
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -34,7 +36,7 @@ const PDFtoJPG = () => {
   };
 
   const convertPDFToImages = async (file: File) => {
-    setLoading(true); setProgress(10);
+    setLoading(true); setProgress(10); setShowComplete(false); setShowError(false);
     try {
       const arrayBuffer = await file.arrayBuffer(); setProgress(20);
       const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
@@ -51,9 +53,15 @@ const PDFtoJPG = () => {
         setProgress(30 + (pageNum / numPages) * 60);
       }
       setImages(convertedImages); setProgress(100);
+      setLoading(false); setShowComplete(true);
+      setTimeout(() => setShowComplete(false), 1500);
       toast.success(`Successfully converted ${numPages} page(s) to JPG!`);
-    } catch (error) { console.error("PDF conversion error:", error); toast.error("Failed to convert PDF."); }
-    finally { setLoading(false); setTimeout(() => setProgress(0), 500); }
+    } catch (error) {
+      console.error("PDF conversion error:", error);
+      setLoading(false); setShowError(true);
+      setTimeout(() => setShowError(false), 2000);
+      toast.error("Failed to convert PDF.");
+    }
   };
 
   const downloadImage = (imageUrl: string, index: number) => {
@@ -69,6 +77,8 @@ const PDFtoJPG = () => {
         <title>{content.title}</title>
         <meta name="description" content={content.metaDescription} />
       </Helmet>
+
+      <ProcessingOverlay isProcessing={loading} progress={progress} message="Converting your file..." subMessage="Extracting pages from your PDF" isComplete={showComplete} isError={showError} />
 
       <div className="max-w-4xl mx-auto space-y-6 animate-in">
         <div>
@@ -94,20 +104,18 @@ const PDFtoJPG = () => {
           </CardContent>
         </Card>
 
-        {loading && (<Card><CardHeader><CardTitle>Converting...</CardTitle></CardHeader><CardContent><div className="space-y-2"><Progress value={progress} /><p className="text-sm text-center text-muted-foreground">{progress}%</p></div></CardContent></Card>)}
-
         {images.length > 0 && (
-          <Card>
+          <Card className="animate-fade-in">
             <CardHeader>
               <div className="flex items-center justify-between">
                 <div><CardTitle>Converted Images ({images.length})</CardTitle><CardDescription>Click on an image to download</CardDescription></div>
-                <Button onClick={downloadAll} variant="secondary"><Download className="h-4 w-4 mr-2" />Download All</Button>
+                <Button onClick={downloadAll} variant="secondary" className="animate-scale-in"><Download className="h-4 w-4 mr-2" />Download All</Button>
               </div>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {images.map((img, index) => (
-                  <div key={index} className="relative group cursor-pointer" onClick={() => downloadImage(img, index)}>
+                  <div key={index} className="relative group cursor-pointer animate-fade-in" style={{ animationDelay: `${index * 50}ms` }} onClick={() => downloadImage(img, index)}>
                     <img src={img} alt={`Page ${index + 1}`} className="w-full h-auto rounded-lg border shadow-sm group-hover:shadow-lg transition-shadow" />
                     <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
                       <div className="text-white text-center"><Download className="h-8 w-8 mx-auto mb-2" /><p className="text-sm font-medium">Download Page {index + 1}</p></div>

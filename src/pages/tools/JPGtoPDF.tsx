@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { AdPlaceholder } from "@/components/AdPlaceholder";
 import { ToolPageSections } from "@/components/ToolPageSections";
 import { toolsContent } from "@/data/toolsData";
+import { ProcessingOverlay } from "@/components/ProcessingOverlay";
 
 const content = toolsContent["jpg-to-pdf"];
 
@@ -15,6 +16,10 @@ interface ImageFile { file: File; url: string; id: string; }
 
 const JPGtoPDF = () => {
   const [images, setImages] = useState<ImageFile[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [showComplete, setShowComplete] = useState(false);
+  const [showError, setShowError] = useState(false);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
@@ -29,10 +34,12 @@ const JPGtoPDF = () => {
 
   const convertToPDF = async () => {
     if (images.length === 0) { toast.error("Please add at least one image"); return; }
+    setLoading(true); setProgress(0); setShowComplete(false); setShowError(false);
     try {
       const pdf = new jsPDF();
       let isFirstPage = true;
-      for (const image of images) {
+      for (let i = 0; i < images.length; i++) {
+        const image = images[i];
         const img = new Image(); img.src = image.url;
         await new Promise((resolve) => { img.onload = resolve; });
         const pdfWidth = 210, pdfHeight = 297;
@@ -42,10 +49,18 @@ const JPGtoPDF = () => {
         if (!isFirstPage) pdf.addPage();
         isFirstPage = false;
         pdf.addImage(image.url, "JPEG", x, y, scaledWidth, scaledHeight);
+        setProgress(Math.round(((i + 1) / images.length) * 100));
       }
       pdf.save("converted-images.pdf");
+      setLoading(false); setShowComplete(true);
+      setTimeout(() => setShowComplete(false), 1500);
       toast.success("PDF created and downloaded!");
-    } catch (error) { console.error("PDF conversion error:", error); toast.error("Failed to create PDF"); }
+    } catch (error) {
+      console.error("PDF conversion error:", error);
+      setLoading(false); setShowError(true);
+      setTimeout(() => setShowError(false), 2000);
+      toast.error("Failed to create PDF");
+    }
   };
 
   return (
@@ -54,6 +69,8 @@ const JPGtoPDF = () => {
         <title>{content.title}</title>
         <meta name="description" content={content.metaDescription} />
       </Helmet>
+
+      <ProcessingOverlay isProcessing={loading} progress={progress} message="Converting your file..." subMessage="Creating PDF from your images" isComplete={showComplete} isError={showError} />
 
       <div className="max-w-3xl mx-auto space-y-6 animate-in">
         <div>
@@ -73,7 +90,7 @@ const JPGtoPDF = () => {
                   <p className="mb-2 text-sm text-muted-foreground"><span className="font-semibold">Click to upload</span> or drag and drop</p>
                   <p className="text-xs text-muted-foreground">JPG, PNG, WEBP (Multiple files allowed)</p>
                 </div>
-                <input type="file" className="hidden" accept="image/*" multiple onChange={handleFileChange} />
+                <input type="file" className="hidden" accept="image/*" multiple onChange={handleFileChange} disabled={loading} />
               </label>
             </div>
           </CardContent>
@@ -81,7 +98,7 @@ const JPGtoPDF = () => {
 
         {images.length > 0 && (
           <>
-            <Card>
+            <Card className="animate-fade-in">
               <CardHeader><CardTitle>Images ({images.length})</CardTitle><CardDescription>Images will be added to PDF in this order</CardDescription></CardHeader>
               <CardContent>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
@@ -97,7 +114,7 @@ const JPGtoPDF = () => {
             </Card>
             <Card>
               <CardContent className="pt-6">
-                <Button onClick={convertToPDF} className="w-full" size="lg"><Download className="h-4 w-4 mr-2" />Convert to PDF</Button>
+                <Button onClick={convertToPDF} className="w-full" size="lg" disabled={loading}><Download className="h-4 w-4 mr-2" />Convert to PDF</Button>
               </CardContent>
             </Card>
           </>

@@ -4,10 +4,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Upload, Download } from "lucide-react";
 import { toast } from "sonner";
-import { Progress } from "@/components/ui/progress";
 import { AdPlaceholder } from "@/components/AdPlaceholder";
 import { ToolPageSections } from "@/components/ToolPageSections";
 import { toolsContent } from "@/data/toolsData";
+import { ProcessingOverlay } from "@/components/ProcessingOverlay";
 
 const content = toolsContent["background-remover"];
 
@@ -17,6 +17,8 @@ const BackgroundRemover = () => {
   const [loading, setLoading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [fileName, setFileName] = useState("");
+  const [showComplete, setShowComplete] = useState(false);
+  const [showError, setShowError] = useState(false);
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -34,7 +36,7 @@ const BackgroundRemover = () => {
   };
 
   const removeBackground = async (imageUrl: string) => {
-    setLoading(true); setProgress(0);
+    setLoading(true); setProgress(0); setShowComplete(false); setShowError(false);
     try {
       const img = new Image(); img.src = imageUrl;
       await new Promise((resolve) => { img.onload = resolve; });
@@ -47,11 +49,15 @@ const BackgroundRemover = () => {
       const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
       ctx.putImageData(imageData, 0, 0);
       setProcessedImage(canvas.toDataURL("image/png"));
+      setLoading(false); setShowComplete(true);
+      setTimeout(() => setShowComplete(false), 1500);
       toast.success("Background removed! (Demo mode)");
     } catch (error) {
       console.error("Background removal error:", error);
+      setLoading(false); setShowError(true);
+      setTimeout(() => setShowError(false), 2000);
       toast.error("Failed to remove background");
-    } finally { setLoading(false); setProgress(0); }
+    }
   };
 
   const downloadImage = () => {
@@ -68,6 +74,8 @@ const BackgroundRemover = () => {
         <title>{content.title}</title>
         <meta name="description" content={content.metaDescription} />
       </Helmet>
+
+      <ProcessingOverlay isProcessing={loading} progress={progress} message="Removing background..." subMessage="AI is analyzing your image" isComplete={showComplete} isError={showError} />
 
       <div className="max-w-3xl mx-auto space-y-6 animate-in">
         <div>
@@ -93,16 +101,14 @@ const BackgroundRemover = () => {
           </CardContent>
         </Card>
 
-        {loading && (<Card><CardHeader><CardTitle>Processing...</CardTitle></CardHeader><CardContent><div className="space-y-2"><Progress value={progress} /><p className="text-sm text-center text-muted-foreground">{progress}%</p></div></CardContent></Card>)}
-
         {(originalImage || processedImage) && !loading && (
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-2 gap-6 animate-fade-in">
             {originalImage && (<Card><CardHeader><CardTitle>Original</CardTitle></CardHeader><CardContent><img src={originalImage} alt="Original" className="w-full h-auto rounded-lg border" /></CardContent></Card>)}
             {processedImage && (<Card><CardHeader><CardTitle>Background Removed</CardTitle></CardHeader><CardContent className="space-y-4">
               <div className="bg-[repeating-linear-gradient(45deg,#ddd,#ddd_10px,#fff_10px,#fff_20px)] dark:bg-[repeating-linear-gradient(45deg,#333,#333_10px,#222_10px,#222_20px)] rounded-lg p-4">
                 <img src={processedImage} alt="Processed" className="w-full h-auto" />
               </div>
-              <Button onClick={downloadImage} className="w-full" size="lg"><Download className="h-4 w-4 mr-2" />Download PNG</Button>
+              <Button onClick={downloadImage} className="w-full animate-scale-in" size="lg"><Download className="h-4 w-4 mr-2" />Download PNG</Button>
             </CardContent></Card>)}
           </div>
         )}

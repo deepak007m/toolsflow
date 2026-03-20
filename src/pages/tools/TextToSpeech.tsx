@@ -6,7 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
-import { Play, Pause, Square } from "lucide-react";
+import { Play, Pause, Square, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
 import { AdPlaceholder } from "@/components/AdPlaceholder";
@@ -24,6 +24,7 @@ const TextToSpeech = () => {
   const [pitch, setPitch] = useState([1]);
   const [speaking, setSpeaking] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [preparing, setPreparing] = useState(false);
 
   useEffect(() => {
     const loadVoices = () => {
@@ -39,20 +40,21 @@ const TextToSpeech = () => {
     const validation = textInputSchema.safeParse(text);
     if (!validation.success) { toast.error(validation.error.errors[0].message); return; }
     if (paused) { window.speechSynthesis.resume(); setPaused(false); setSpeaking(true); return; }
+    setPreparing(true);
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     const voice = voices.find((v) => v.name === selectedVoice);
     if (voice) utterance.voice = voice;
     utterance.rate = rate[0]; utterance.pitch = pitch[0];
-    utterance.onstart = () => { setSpeaking(true); setPaused(false); };
-    utterance.onend = () => { setSpeaking(false); setPaused(false); };
-    utterance.onerror = () => { toast.error("Speech synthesis failed"); setSpeaking(false); setPaused(false); };
+    utterance.onstart = () => { setSpeaking(true); setPaused(false); setPreparing(false); };
+    utterance.onend = () => { setSpeaking(false); setPaused(false); setPreparing(false); };
+    utterance.onerror = () => { toast.error("Speech synthesis failed"); setSpeaking(false); setPaused(false); setPreparing(false); };
     window.speechSynthesis.speak(utterance);
-    toast.success("Speaking...");
+    toast.success("Generating audio...");
   };
 
   const pause = () => { window.speechSynthesis.pause(); setPaused(true); setSpeaking(false); };
-  const stop = () => { window.speechSynthesis.cancel(); setSpeaking(false); setPaused(false); };
+  const stop = () => { window.speechSynthesis.cancel(); setSpeaking(false); setPaused(false); setPreparing(false); };
 
   return (
     <>
@@ -92,11 +94,26 @@ const TextToSpeech = () => {
         <Card>
           <CardContent className="pt-6">
             <div className="flex gap-2 justify-center">
-              {!speaking && !paused && (<Button onClick={speak} size="lg" className="flex-1"><Play className="h-4 w-4 mr-2" />Speak</Button>)}
+              {!speaking && !paused && (
+                <Button onClick={speak} size="lg" className="flex-1" disabled={preparing}>
+                  {preparing ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Play className="h-4 w-4 mr-2" />}
+                  {preparing ? "Generating audio..." : "Speak"}
+                </Button>
+              )}
               {speaking && (<Button onClick={pause} size="lg" variant="secondary" className="flex-1"><Pause className="h-4 w-4 mr-2" />Pause</Button>)}
               {paused && (<Button onClick={speak} size="lg" className="flex-1"><Play className="h-4 w-4 mr-2" />Resume</Button>)}
               {(speaking || paused) && (<Button onClick={stop} size="lg" variant="destructive" className="flex-1"><Square className="h-4 w-4 mr-2" />Stop</Button>)}
             </div>
+            {speaking && (
+              <div className="mt-4 flex items-center justify-center gap-2 text-sm text-primary animate-fade-in">
+                <span className="flex gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-primary animate-bounce" style={{ animationDelay: "0ms" }} />
+                  <span className="w-1.5 h-1.5 rounded-full bg-primary animate-bounce" style={{ animationDelay: "150ms" }} />
+                  <span className="w-1.5 h-1.5 rounded-full bg-primary animate-bounce" style={{ animationDelay: "300ms" }} />
+                </span>
+                <span>Playing audio...</span>
+              </div>
+            )}
           </CardContent>
         </Card>
 
