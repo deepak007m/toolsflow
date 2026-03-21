@@ -18,13 +18,13 @@
     <meta name="twitter:site" content="@AllInOneTools" />
     <meta name="twitter:image" content="https://storage.googleapis.com/gpt-engineer-file-uploads/9fRI4n6OljOq8WKB7P7B7qg10Eo1/social-images/social-1773824245678-ChatGPT_Image_Mar_18,_2026,_02_25_27_PM.webp">
     
-    <!-- PDF.js Library -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-    <script>
-      if (typeof pdfjsLib !== 'undefined') {
-        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-      }
-    </script>
+    <!-- Preload critical font -->
+    <link rel="preconnect" href="https://cdn.gpteng.co" crossorigin>
+    
+    <!-- Font display optimization -->
+    <style>
+      @font-face { font-display: swap; }
+    </style>
     
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272205546072182"
