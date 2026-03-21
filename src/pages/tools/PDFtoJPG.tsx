@@ -35,9 +35,24 @@ const PDFtoJPG = () => {
     await convertPDFToImages(file);
   };
 
+  const loadPdfJs = async () => {
+    if (window.pdfjsLib) return;
+    await new Promise<void>((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+      script.onload = () => {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        resolve();
+      };
+      script.onerror = reject;
+      document.head.appendChild(script);
+    });
+  };
+
   const convertPDFToImages = async (file: File) => {
     setLoading(true); setProgress(10); setShowComplete(false); setShowError(false);
     try {
+      await loadPdfJs(); setProgress(15);
       const arrayBuffer = await file.arrayBuffer(); setProgress(20);
       const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
       const numPages = pdf.numPages; setProgress(30);
