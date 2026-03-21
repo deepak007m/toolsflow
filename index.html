@@ -26,9 +26,16 @@
       @font-face { font-display: swap; }
     </style>
     
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272205546072182"
-     crossorigin="anonymous"></script>
+    <!-- Google AdSense - deferred to avoid render blocking -->
+    <script>
+      window.addEventListener('load', function() {
+        var s = document.createElement('script');
+        s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272205546072182';
+        s.async = true;
+        s.crossOrigin = 'anonymous';
+        document.head.appendChild(s);
+      });
+    </script>
     <meta property="og:title" content="All-in-One Tools Website - Free Online Tools for Everyone">
   <meta name="twitter:title" content="All-in-One Tools Website - Free Online Tools for Everyone">
   <meta property="og:description" content="Free online tools for PDF conversion, image editing, text utilities, and more. No registration required. 100% free and easy to use.">
