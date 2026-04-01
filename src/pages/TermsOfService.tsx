@@ -5,8 +5,8 @@ const TermsOfService = () => {
   return (
     <>
       <Helmet>
-        <title>Terms & Conditions | All-in-One Tools Website</title>
-        <meta name="description" content="Terms and Conditions for using All-in-One Tools Website. Read our terms of service before using our free online tools." />
+        <title>Terms & Conditions | ToolsFlow</title>
+        <meta name="description" content="Terms and Conditions for using ToolsFlow. Read our terms of service before using our free online tools." />
       </Helmet>
 
       <div className="max-w-4xl mx-auto space-y-6 animate-fade-in">
@@ -21,7 +21,7 @@ const TermsOfService = () => {
           </CardHeader>
           <CardContent className="space-y-4 text-muted-foreground">
             <p>
-              By accessing and using All-in-One Tools Website, you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to these terms, please do not use our services.
+              By accessing and using ToolsFlow, you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to these terms, please do not use our services.
             </p>
           </CardContent>
         </Card>
@@ -62,7 +62,7 @@ const TermsOfService = () => {
           </CardHeader>
           <CardContent className="space-y-4 text-muted-foreground">
             <p>
-              The website and its original content, features, and functionality are owned by All-in-One Tools Website and are protected by international copyright, trademark, and other intellectual property laws.
+              The website and its original content, features, and functionality are owned by ToolsFlow and are protected by international copyright, trademark, and other intellectual property laws.
             </p>
           </CardContent>
         </Card>
@@ -89,7 +89,7 @@ const TermsOfService = () => {
           </CardHeader>
           <CardContent className="space-y-4 text-muted-foreground">
             <p>
-              In no event shall All-in-One Tools Website be liable for any indirect, incidental, special, consequential or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses.
+              In no event shall ToolsFlow be liable for any indirect, incidental, special, consequential or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses.
             </p>
           </CardContent>
         </Card>

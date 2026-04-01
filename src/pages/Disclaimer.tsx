@@ -5,8 +5,8 @@ const Disclaimer = () => {
   return (
     <>
       <Helmet>
-        <title>Disclaimer | All-in-One Tools Website</title>
-        <meta name="description" content="Disclaimer for All-in-One Tools Website. Important information about the use of our free online tools and services." />
+        <title>Disclaimer | ToolsFlow</title>
+        <meta name="description" content="Disclaimer for ToolsFlow. Important information about the use of our free online tools and services." />
       </Helmet>
 
       <div className="max-w-4xl mx-auto space-y-6 animate-fade-in">
@@ -21,7 +21,7 @@ const Disclaimer = () => {
           </CardHeader>
           <CardContent className="space-y-4 text-muted-foreground">
             <p>
-              The information provided by All-in-One Tools Website ("we," "us," or "our") on our website is for general informational purposes only. All information on the site is provided in good faith, however we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability, or completeness of any information on the site.
+              The information provided by ToolsFlow ("we," "us," or "our") on our website is for general informational purposes only. All information on the site is provided in good faith, however we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability, or completeness of any information on the site.
             </p>
           </CardContent>
         </Card>
@@ -43,7 +43,7 @@ const Disclaimer = () => {
           </CardHeader>
           <CardContent className="space-y-4 text-muted-foreground">
             <p>
-              Our website may contain links to external websites that are not provided or maintained by or in any way affiliated with All-in-One Tools Website. We do not guarantee the accuracy, relevance, timeliness, or completeness of any information on these external websites.
+              Our website may contain links to external websites that are not provided or maintained by or in any way affiliated with ToolsFlow. We do not guarantee the accuracy, relevance, timeliness, or completeness of any information on these external websites.
             </p>
           </CardContent>
         </Card>
@@ -76,7 +76,7 @@ const Disclaimer = () => {
           </CardHeader>
           <CardContent className="space-y-4 text-muted-foreground">
             <p>
-              The information on this website is provided with the understanding that All-in-One Tools Website is not engaged in rendering legal, accounting, tax, or other professional advice and services. As such, it should not be used as a substitute for consultation with professional accounting, tax, legal or other competent advisors.
+              The information on this website is provided with the understanding that ToolsFlow is not engaged in rendering legal, accounting, tax, or other professional advice and services. As such, it should not be used as a substitute for consultation with professional accounting, tax, legal or other competent advisors.
             </p>
           </CardContent>
         </Card>
@@ -87,7 +87,7 @@ const Disclaimer = () => {
           </CardHeader>
           <CardContent className="space-y-4 text-muted-foreground">
             <p>
-              All information on this website is provided "as is," with no guarantee of completeness, accuracy, timeliness or of the results obtained from the use of this information, and without warranty of any kind, express or implied. Under no circumstance shall All-in-One Tools Website have any liability to you for any loss or damage of any kind incurred as a result of the use of the site or reliance on any information provided on the site.
+              All information on this website is provided "as is," with no guarantee of completeness, accuracy, timeliness or of the results obtained from the use of this information, and without warranty of any kind, express or implied. Under no circumstance shall ToolsFlow have any liability to you for any loss or damage of any kind incurred as a result of the use of the site or reliance on any information provided on the site.
             </p>
           </CardContent>
         </Card>
