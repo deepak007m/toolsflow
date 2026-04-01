@@ -12,7 +12,7 @@ const AboutUs = () => {
 
       <div className="max-w-4xl mx-auto space-y-6 animate-fade-in">
         <div className="text-center">
-          <h1 className="text-4xl font-bold mb-4">About All-in-One Tools</h1>
+          <h1 className="text-4xl font-bold mb-4">About ToolsFlow</h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Your comprehensive collection of free online tools designed to make your digital tasks easier and faster.
           </p>
