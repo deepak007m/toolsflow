@@ -69,7 +69,7 @@ const Home = () => {
       <Helmet>
         <title>Free Online Tools for Image, PDF & Text – Fast & Secure</title>
         <meta name="description" content="Use free online tools to compress images, convert PDF, generate QR codes, and more. Fast, secure, and easy-to-use tools for everyday needs." />
-        <link rel="canonical" href="https://all-in-onetool.lovable.app/" />
+        <link rel="canonical" href="https://toolsflow.lovable.app/" />
       </Helmet>
 
       <div className="space-y-16 animate-slide-up">
