@@ -161,7 +161,7 @@ export const Layout = ({ children }: LayoutProps) => {
         <div className="container mx-auto px-4 py-8">
           <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
             <div className="col-span-2 md:col-span-1 space-y-3">
-              <h3 className="font-semibold text-lg">All-in-One Tools</h3>
+              <h3 className="font-semibold text-lg">ToolsFlow</h3>
               <p className="text-sm text-muted-foreground">
                 Your comprehensive collection of free online tools for everyday tasks.
               </p>
