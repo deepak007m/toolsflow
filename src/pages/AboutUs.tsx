@@ -7,27 +7,30 @@ const AboutUs = () => {
     <>
       <Helmet>
         <title>About Us | ToolsFlow</title>
-        <meta name="description" content="Learn about ToolsFlow - your free online toolkit for image processing, text tools, QR codes, and more. Discover our mission and features." />
+        <meta name="description" content="Learn about ToolsFlow — a privacy-first suite of free browser-based tools for image processing, PDF conversion, and more." />
       </Helmet>
 
       <div className="max-w-4xl mx-auto space-y-6 animate-fade-in">
         <div className="text-center">
           <h1 className="text-4xl font-bold mb-4">About ToolsFlow</h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Your comprehensive collection of free online tools designed to make your digital tasks easier and faster.
+            Privacy-first, browser-based tools — free for everyone.
           </p>
         </div>
 
         <Card className="card-hover">
           <CardHeader>
-            <CardTitle>Our Mission</CardTitle>
+            <CardTitle>Our Story</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 text-muted-foreground">
             <p>
-              ToolsFlow was created with a simple mission: to provide everyone with access to powerful, easy-to-use tools without any cost or complexity. We believe that essential digital tools should be accessible to everyone, whether you're a student, professional, or just someone looking to get things done quickly.
+              ToolsFlow was born out of a simple frustration: every time we needed to compress an image, convert a file, or generate a QR code, we were forced to upload sensitive files to unknown servers, sit through intrusive ads, or pay for basic features that should be free. We knew there had to be a better way — tools that respect your privacy and just work, right in your browser.
             </p>
             <p>
-              Our platform offers a comprehensive suite of tools ranging from image processing to text manipulation, all designed with user experience and privacy in mind.
+              That's why we built ToolsFlow as a completely browser-based platform. Every tool processes your files locally on your device. Nothing is uploaded to our servers, nothing is stored, and nothing is shared. Whether you're resizing a passport photo, compressing an image for a government form, or converting a PDF, your data never leaves your machine.
+            </p>
+            <p>
+              Today, ToolsFlow serves thousands of users who trust us for fast, private, and reliable tools. We're committed to keeping every tool 100% free with no hidden fees, no signups, and no compromises on privacy. Our mission is simple: give people the digital tools they need without asking for anything in return.
             </p>
           </CardContent>
         </Card>
@@ -37,15 +40,13 @@ const AboutUs = () => {
             <CardHeader>
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-primary/10">
-                  <Wrench className="h-6 w-6 text-primary" />
+                  <Shield className="h-6 w-6 text-primary" />
                 </div>
-                <CardTitle>Comprehensive Toolkit</CardTitle>
+                <CardTitle>Privacy First</CardTitle>
               </div>
             </CardHeader>
             <CardContent className="text-muted-foreground">
-              <p>
-                From image compression and resizing to PDF conversion and QR code generation, we provide all the essential tools you need in one convenient location.
-              </p>
+              <p>All files are processed locally in your browser. ToolsFlow never uploads, stores, or accesses your data.</p>
             </CardContent>
           </Card>
 
@@ -59,9 +60,7 @@ const AboutUs = () => {
               </div>
             </CardHeader>
             <CardContent className="text-muted-foreground">
-              <p>
-                Most of our tools process files directly in your browser, ensuring fast performance and instant results without waiting for server uploads.
-              </p>
+              <p>No server uploads means instant results. Process files in seconds, not minutes.</p>
             </CardContent>
           </Card>
 
@@ -69,15 +68,13 @@ const AboutUs = () => {
             <CardHeader>
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-primary/10">
-                  <Shield className="h-6 w-6 text-primary" />
+                  <Wrench className="h-6 w-6 text-primary" />
                 </div>
-                <CardTitle>Privacy First</CardTitle>
+                <CardTitle>Comprehensive Toolkit</CardTitle>
               </div>
             </CardHeader>
             <CardContent className="text-muted-foreground">
-              <p>
-                Your privacy matters. We process most files locally in your browser, and we never store your personal files on our servers.
-              </p>
+              <p>Image compression, PDF conversion, QR codes, background removal, and more — all in one place.</p>
             </CardContent>
           </Card>
 
@@ -91,43 +88,10 @@ const AboutUs = () => {
               </div>
             </CardHeader>
             <CardContent className="text-muted-foreground">
-              <p>
-                All our tools are completely free to use with no hidden charges, subscriptions, or premium features. We believe in keeping things simple and accessible.
-              </p>
+              <p>No signups, no subscriptions, no hidden charges. Every ToolsFlow feature is completely free.</p>
             </CardContent>
           </Card>
         </div>
-
-        <Card className="card-hover">
-          <CardHeader>
-            <CardTitle>What We Offer</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4 text-muted-foreground">
-            <p>Our platform includes a wide range of tools categorized into different areas:</p>
-            <ul className="list-disc list-inside space-y-2 ml-4">
-              <li><strong>Image Tools:</strong> Compress, resize, convert (JPG to PDF, PDF to JPG), and remove backgrounds from images</li>
-              <li><strong>Text Tools:</strong> Word counter and text-to-speech converter</li>
-              <li><strong>Utility Tools:</strong> QR code generator, URL shortener, password generator, and color picker</li>
-            </ul>
-            <p>
-              We continuously work on improving existing tools and adding new ones based on user feedback and demand.
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card className="card-hover">
-          <CardHeader>
-            <CardTitle>Our Commitment</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4 text-muted-foreground">
-            <p>
-              We are committed to maintaining a high-quality, user-friendly platform that respects your privacy and provides real value. We regularly update our tools to ensure they remain fast, reliable, and secure.
-            </p>
-            <p>
-              Thank you for choosing ToolsFlow. We hope our tools make your digital life easier!
-            </p>
-          </CardContent>
-        </Card>
       </div>
     </>
   );
