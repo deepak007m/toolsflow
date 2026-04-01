@@ -6,13 +6,13 @@ const PrivacyPolicy = () => {
     <>
       <Helmet>
         <title>Privacy Policy | ToolsFlow</title>
-        <meta name="description" content="Privacy Policy for ToolsFlow. Learn how we collect, use, and protect your personal information." />
+        <meta name="description" content="ToolsFlow Privacy Policy. Learn how we protect your data — all processing happens locally in your browser." />
       </Helmet>
 
       <div className="max-w-4xl mx-auto space-y-6 animate-fade-in">
         <div>
           <h1 className="text-4xl font-bold mb-4">Privacy Policy</h1>
-          <p className="text-muted-foreground">Last updated: {new Date().toLocaleDateString()}</p>
+          <p className="text-muted-foreground">Last updated: April 1, 2026</p>
         </div>
 
         <Card className="card-hover">
@@ -21,62 +21,49 @@ const PrivacyPolicy = () => {
           </CardHeader>
           <CardContent className="space-y-4 text-muted-foreground">
             <p>
-              Welcome to ToolsFlow. We respect your privacy and are committed to protecting your personal data. This privacy policy will inform you about how we look after your personal data and tell you about your privacy rights.
+              At ToolsFlow, your privacy is our top priority. This Privacy Policy explains what information we collect, how we use it, and the measures we take to keep your data safe.
             </p>
           </CardContent>
         </Card>
 
         <Card className="card-hover">
           <CardHeader>
-            <CardTitle>Information We Collect</CardTitle>
+            <CardTitle>Local Processing — No Data Storage</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 text-muted-foreground">
-            <p>We may collect, use, store and transfer different kinds of personal data about you:</p>
+            <p>
+              ToolsFlow is designed as a privacy-first platform. All tools — including image compression, PDF conversion, background removal, and more — process your files <strong>entirely within your browser</strong>. Your files are never uploaded to our servers, and we do not store, access, or share any user files or personal data.
+            </p>
+            <p>
+              Once you close or refresh the page, all processed data is discarded from your browser's memory. ToolsFlow has no ability to recover or retrieve your files at any point.
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card className="card-hover">
+          <CardHeader>
+            <CardTitle>Information We May Collect</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4 text-muted-foreground">
+            <p>While we do not collect personal files, we may collect minimal anonymous data to improve our services:</p>
             <ul className="list-disc list-inside space-y-2 ml-4">
-              <li>Identity Data: email address, username</li>
-              <li>Technical Data: IP address, browser type, time zone setting, browser plug-in types</li>
-              <li>Usage Data: information about how you use our website and services</li>
+              <li><strong>Technical Data:</strong> Browser type, device type, and general geographic region (via analytics)</li>
+              <li><strong>Usage Data:</strong> Pages visited, tools used, and session duration</li>
             </ul>
+            <p>This data is collected anonymously and cannot be used to identify individual users.</p>
           </CardContent>
         </Card>
 
         <Card className="card-hover">
           <CardHeader>
-            <CardTitle>How We Use Your Information</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4 text-muted-foreground">
-            <p>We use your personal data for the following purposes:</p>
-            <ul className="list-disc list-inside space-y-2 ml-4">
-              <li>To provide and maintain our services</li>
-              <li>To notify you about changes to our services</li>
-              <li>To provide customer support</li>
-              <li>To gather analysis or valuable information to improve our services</li>
-              <li>To monitor the usage of our services</li>
-            </ul>
-          </CardContent>
-        </Card>
-
-        <Card className="card-hover">
-          <CardHeader>
-            <CardTitle>Cookies and Tracking Technologies</CardTitle>
+            <CardTitle>Cookies & Third-Party Advertising</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 text-muted-foreground">
             <p>
-              We use cookies and similar tracking technologies to track activity on our website and store certain information. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent.
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card className="card-hover">
-          <CardHeader>
-            <CardTitle>Third-Party Advertising</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4 text-muted-foreground">
-            <p>
-              We may use third-party advertising companies (including Google AdSense) to serve ads when you visit our website. These companies may use information about your visits to this and other websites to provide advertisements about goods and services of interest to you.
+              ToolsFlow uses cookies for basic site functionality and analytics. We also use third-party advertising services, including Google AdSense, which may use cookies to serve personalized ads based on your browsing history.
             </p>
             <p>
-              Google AdSense uses cookies to serve ads based on your prior visits to our website or other websites. You may opt out of personalized advertising by visiting Google's Ads Settings.
+              You can manage or disable cookies through your browser settings. You may also opt out of personalized advertising by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-primary underline">Google Ads Settings</a>.
             </p>
           </CardContent>
         </Card>
@@ -87,7 +74,7 @@ const PrivacyPolicy = () => {
           </CardHeader>
           <CardContent className="space-y-4 text-muted-foreground">
             <p>
-              We have implemented appropriate security measures to prevent your personal data from being accidentally lost, used, or accessed in an unauthorized way. However, no method of transmission over the Internet is 100% secure.
+              Since ToolsFlow processes all files locally in your browser, there is no server-side data to protect. Your files remain on your device at all times. We employ HTTPS across our entire site to ensure secure communication.
             </p>
           </CardContent>
         </Card>
@@ -97,25 +84,17 @@ const PrivacyPolicy = () => {
             <CardTitle>Your Rights</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 text-muted-foreground">
-            <p>You have the right to:</p>
-            <ul className="list-disc list-inside space-y-2 ml-4">
-              <li>Request access to your personal data</li>
-              <li>Request correction of your personal data</li>
-              <li>Request erasure of your personal data</li>
-              <li>Object to processing of your personal data</li>
-              <li>Request restriction of processing your personal data</li>
-              <li>Request transfer of your personal data</li>
-            </ul>
+            <p>Because ToolsFlow does not store personal data, there is no user data to access, modify, or delete. If you have questions about your privacy, please contact us at <a href="mailto:support@toolsflow.lovable.app" className="text-primary underline">support@toolsflow.lovable.app</a>.</p>
           </CardContent>
         </Card>
 
         <Card className="card-hover">
           <CardHeader>
-            <CardTitle>Contact Us</CardTitle>
+            <CardTitle>Changes to This Policy</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 text-muted-foreground">
             <p>
-              If you have any questions about this Privacy Policy, please contact us through our Contact Us page.
+              We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated revision date. Continued use of ToolsFlow after changes constitutes acceptance of the revised policy.
             </p>
           </CardContent>
         </Card>
