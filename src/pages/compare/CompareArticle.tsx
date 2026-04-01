@@ -63,7 +63,7 @@ const comparisonContent: Record<string, {
     ],
   },
   "best-free-image-converter-tools": {
-    intro: "Looking for free tools to convert, compress, and manipulate images? Our All-in-One Tools platform offers a comprehensive suite of image tools that work directly in your browser. Here's a comparison of our most popular image conversion tools.",
+    intro: "Looking for free tools to convert, compress, and manipulate images? Our ToolsFlow platform offers a comprehensive suite of image tools that work directly in your browser. Here's a comparison of our most popular image conversion tools.",
     overviewA: "The PDF to JPG converter transforms PDF document pages into high-quality JPG images. Using PDF.js technology, it renders each page at 2x scale for crisp results. Each page becomes a separate downloadable image. Perfect for extracting content from PDFs for web use.",
     overviewB: "The JPG to PDF converter combines one or more images into a single PDF document. It supports JPG, PNG, and WEBP formats, automatically scaling and centering images on A4-sized pages. Ideal for creating document packages from photo collections.",
     comparison: [
@@ -97,7 +97,7 @@ const CompareArticle = () => {
   return (
     <>
       <Helmet>
-        <title>{comparison.title} | All-in-One Tool</title>
+        <title>{comparison.title} | ToolsFlow</title>
         <meta name="description" content={comparison.metaDescription} />
       </Helmet>
 

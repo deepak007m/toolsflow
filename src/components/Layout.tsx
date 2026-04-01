@@ -161,7 +161,7 @@ export const Layout = ({ children }: LayoutProps) => {
         <div className="container mx-auto px-4 py-8">
           <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
             <div className="col-span-2 md:col-span-1 space-y-3">
-              <h3 className="font-semibold text-lg">All-in-One Tools</h3>
+              <h3 className="font-semibold text-lg">ToolsFlow</h3>
               <p className="text-sm text-muted-foreground">
                 Your comprehensive collection of free online tools for everyday tasks.
               </p>
@@ -218,7 +218,7 @@ export const Layout = ({ children }: LayoutProps) => {
           </div>
           
           <div className="border-t border-border/50 mt-8 pt-6 text-center text-sm text-muted-foreground">
-            <p>&copy; {new Date().getFullYear()} All-in-One Tools Website. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} ToolsFlow. All rights reserved.</p>
             <p className="mt-2">Contact: <a href="mailto:support@toolsflow.lovable.app" className="text-primary hover:underline">support@toolsflow.lovable.app</a></p>
           </div>
         </div>

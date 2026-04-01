@@ -6,13 +6,13 @@ const AboutUs = () => {
   return (
     <>
       <Helmet>
-        <title>About Us | All-in-One Tools Website</title>
-        <meta name="description" content="Learn about All-in-One Tools Website - your free online toolkit for image processing, text tools, QR codes, and more. Discover our mission and features." />
+        <title>About Us | ToolsFlow</title>
+        <meta name="description" content="Learn about ToolsFlow - your free online toolkit for image processing, text tools, QR codes, and more. Discover our mission and features." />
       </Helmet>
 
       <div className="max-w-4xl mx-auto space-y-6 animate-fade-in">
         <div className="text-center">
-          <h1 className="text-4xl font-bold mb-4">About All-in-One Tools</h1>
+          <h1 className="text-4xl font-bold mb-4">About ToolsFlow</h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Your comprehensive collection of free online tools designed to make your digital tasks easier and faster.
           </p>
@@ -24,7 +24,7 @@ const AboutUs = () => {
           </CardHeader>
           <CardContent className="space-y-4 text-muted-foreground">
             <p>
-              All-in-One Tools Website was created with a simple mission: to provide everyone with access to powerful, easy-to-use tools without any cost or complexity. We believe that essential digital tools should be accessible to everyone, whether you're a student, professional, or just someone looking to get things done quickly.
+              ToolsFlow was created with a simple mission: to provide everyone with access to powerful, easy-to-use tools without any cost or complexity. We believe that essential digital tools should be accessible to everyone, whether you're a student, professional, or just someone looking to get things done quickly.
             </p>
             <p>
               Our platform offers a comprehensive suite of tools ranging from image processing to text manipulation, all designed with user experience and privacy in mind.
@@ -124,7 +124,7 @@ const AboutUs = () => {
               We are committed to maintaining a high-quality, user-friendly platform that respects your privacy and provides real value. We regularly update our tools to ensure they remain fast, reliable, and secure.
             </p>
             <p>
-              Thank you for choosing All-in-One Tools Website. We hope our tools make your digital life easier!
+              Thank you for choosing ToolsFlow. We hope our tools make your digital life easier!
             </p>
           </CardContent>
         </Card>

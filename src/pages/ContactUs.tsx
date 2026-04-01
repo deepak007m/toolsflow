@@ -39,8 +39,8 @@ const ContactUs = () => {
   return (
     <>
       <Helmet>
-        <title>Contact Us | All-in-One Tools Website</title>
-        <meta name="description" content="Get in touch with All-in-One Tools Website. Send us your questions, feedback, or suggestions. We'd love to hear from you!" />
+        <title>Contact Us | ToolsFlow</title>
+        <meta name="description" content="Get in touch with ToolsFlow. Send us your questions, feedback, or suggestions. We'd love to hear from you!" />
       </Helmet>
 
       <div className="max-w-4xl mx-auto space-y-6 animate-fade-in">

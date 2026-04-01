@@ -5,8 +5,8 @@ const PrivacyPolicy = () => {
   return (
     <>
       <Helmet>
-        <title>Privacy Policy | All-in-One Tools Website</title>
-        <meta name="description" content="Privacy Policy for All-in-One Tools Website. Learn how we collect, use, and protect your personal information." />
+        <title>Privacy Policy | ToolsFlow</title>
+        <meta name="description" content="Privacy Policy for ToolsFlow. Learn how we collect, use, and protect your personal information." />
       </Helmet>
 
       <div className="max-w-4xl mx-auto space-y-6 animate-fade-in">
@@ -21,7 +21,7 @@ const PrivacyPolicy = () => {
           </CardHeader>
           <CardContent className="space-y-4 text-muted-foreground">
             <p>
-              Welcome to All-in-One Tools Website. We respect your privacy and are committed to protecting your personal data. This privacy policy will inform you about how we look after your personal data and tell you about your privacy rights.
+              Welcome to ToolsFlow. We respect your privacy and are committed to protecting your personal data. This privacy policy will inform you about how we look after your personal data and tell you about your privacy rights.
             </p>
           </CardContent>
         </Card>

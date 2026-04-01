@@ -8,7 +8,7 @@ const Guides = () => {
   return (
     <>
       <Helmet>
-        <title>Guides & Tutorials – Free Online Tool Guides | All-in-One Tool</title>
+        <title>Guides & Tutorials – Free Online Tool Guides | ToolsFlow</title>
         <meta name="description" content="Comprehensive guides and tutorials for all our free online tools. Learn how to compress images, convert PDFs, generate QR codes, and more." />
       </Helmet>
 

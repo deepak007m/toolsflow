@@ -5,8 +5,8 @@ const DMCA = () => {
   return (
     <>
       <Helmet>
-        <title>DMCA Policy | All-in-One Tools Website</title>
-        <meta name="description" content="DMCA Copyright Policy for All-in-One Tools Website. Learn how to report copyright infringement." />
+        <title>DMCA Policy | ToolsFlow</title>
+        <meta name="description" content="DMCA Copyright Policy for ToolsFlow. Learn how to report copyright infringement." />
       </Helmet>
 
       <div className="max-w-4xl mx-auto space-y-6 animate-fade-in">
@@ -21,7 +21,7 @@ const DMCA = () => {
           </CardHeader>
           <CardContent className="space-y-4 text-muted-foreground">
             <p>
-              All-in-One Tools Website respects the intellectual property rights of others and expects its users to do the same. In accordance with the Digital Millennium Copyright Act of 1998 (DMCA), we will respond expeditiously to claims of copyright infringement committed using our website.
+              ToolsFlow respects the intellectual property rights of others and expects its users to do the same. In accordance with the Digital Millennium Copyright Act of 1998 (DMCA), we will respond expeditiously to claims of copyright infringement committed using our website.
             </p>
           </CardContent>
         </Card>

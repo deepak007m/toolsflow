@@ -20,7 +20,7 @@ const GuideArticle = () => {
   return (
     <>
       <Helmet>
-        <title>{guide.title} | All-in-One Tool</title>
+        <title>{guide.title} | ToolsFlow</title>
         <meta name="description" content={guide.metaDescription} />
       </Helmet>
 

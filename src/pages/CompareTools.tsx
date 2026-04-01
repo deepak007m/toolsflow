@@ -8,7 +8,7 @@ const CompareTools = () => {
   return (
     <>
       <Helmet>
-        <title>Compare Tools – Side-by-Side Tool Comparisons | All-in-One Tool</title>
+        <title>Compare Tools – Side-by-Side Tool Comparisons | ToolsFlow</title>
         <meta name="description" content="Compare popular online tools side by side. Find the best tool for your needs with our detailed comparison articles." />
       </Helmet>
 
