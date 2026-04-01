@@ -219,7 +219,7 @@ export const Layout = ({ children }: LayoutProps) => {
           
           <div className="border-t border-border/50 mt-8 pt-6 text-center text-sm text-muted-foreground">
             <p>&copy; {new Date().getFullYear()} All-in-One Tools Website. All rights reserved.</p>
-            <p className="mt-2">Contact: <a href="mailto:support@all-in-onetool.lovable.app" className="text-primary hover:underline">support@all-in-onetool.lovable.app</a></p>
+            <p className="mt-2">Contact: <a href="mailto:support@toolsflow.lovable.app" className="text-primary hover:underline">support@toolsflow.lovable.app</a></p>
           </div>
         </div>
       </footer>

@@ -17,7 +17,7 @@ export const SeoLandingPage = ({ page, children }: SeoLandingPageProps) => {
       <Helmet>
         <title>{page.metaTitle}</title>
         <meta name="description" content={page.metaDescription} />
-        <link rel="canonical" href={`https://all-in-onetool.lovable.app/${page.slug}`} />
+        <link rel="canonical" href={`https://toolsflow.lovable.app/${page.slug}`} />
       </Helmet>
 
       <div className="max-w-3xl mx-auto space-y-6 animate-in">
