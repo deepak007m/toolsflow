@@ -16,7 +16,7 @@ export const toolsContent: Record<string, ToolContent> = {
   "word-counter": {
     slug: "word-counter",
     name: "Word Counter",
-    title: "Word Counter – Free Online Tool | All-in-One Tool",
+    title: "Word Counter – Free Online Tool | ToolsFlow",
     metaDescription: "Free online word counter tool. Count words, characters, sentences, and paragraphs instantly. Perfect for writers, students, and content creators.",
     shortDescription: "Count words, characters, sentences, and paragraphs in real-time with our free online word counter tool.",
     features: [
@@ -62,7 +62,7 @@ The tool processes all text locally in your browser, meaning your content is nev
   "password-generator": {
     slug: "password-generator",
     name: "Password Generator",
-    title: "Password Generator – Free Online Tool | All-in-One Tool",
+    title: "Password Generator – Free Online Tool | ToolsFlow",
     metaDescription: "Generate secure, random passwords instantly. Customize length, include uppercase, lowercase, numbers, and symbols. Free password generator tool.",
     shortDescription: "Create strong, secure, and random passwords with customizable options for maximum online security.",
     features: [
@@ -109,7 +109,7 @@ Whether you need a password for your email, banking, social media, or any other 
   "qr-generator": {
     slug: "qr-generator",
     name: "QR Code Generator",
-    title: "QR Code Generator – Free Online Tool | All-in-One Tool",
+    title: "QR Code Generator – Free Online Tool | ToolsFlow",
     metaDescription: "Free QR code generator. Create QR codes for URLs, text, contact info, and more. Download high-quality PNG files instantly.",
     shortDescription: "Create QR codes for URLs, text, Wi-Fi credentials, and more. Download as high-quality PNG images.",
     features: [
@@ -155,7 +155,7 @@ The tool works entirely in your browser, ensuring your data stays private. No ac
   "color-picker": {
     slug: "color-picker",
     name: "Color Picker",
-    title: "Color Picker – Free Online Tool | All-in-One Tool",
+    title: "Color Picker – Free Online Tool | ToolsFlow",
     metaDescription: "Free online color picker tool. Pick colors and convert between HEX, RGB, and HSL formats instantly. Copy color codes with one click.",
     shortDescription: "Pick colors and convert between HEX, RGB, and HSL formats. Copy color codes with a single click.",
     features: [
@@ -199,7 +199,7 @@ The tool runs entirely in your browser with no need for installation. It's perfe
   "image-compressor": {
     slug: "image-compressor",
     name: "Image Compressor",
-    title: "Image Compressor – Free Online Tool | All-in-One Tool",
+    title: "Image Compressor – Free Online Tool | ToolsFlow",
     metaDescription: "Free online image compressor. Reduce image file size by up to 80% without losing quality. Supports JPG, PNG, WEBP formats.",
     shortDescription: "Reduce image file sizes by up to 80% while maintaining visual quality. Supports JPG, PNG, and WEBP.",
     features: [
@@ -246,7 +246,7 @@ All processing happens directly in your browser using Web Workers for fast perfo
   "image-resizer": {
     slug: "image-resizer",
     name: "Image Resizer",
-    title: "Image Resizer – Free Online Tool | All-in-One Tool",
+    title: "Image Resizer – Free Online Tool | ToolsFlow",
     metaDescription: "Free online image resizer. Resize images to exact dimensions with aspect ratio lock. No signup required. Works on all devices.",
     shortDescription: "Resize images to exact pixel dimensions. Maintain aspect ratio or set custom width and height.",
     features: [
@@ -293,7 +293,7 @@ All resizing is done client-side using HTML5 Canvas, so your images stay private
   "text-to-speech": {
     slug: "text-to-speech",
     name: "Text to Speech",
-    title: "Text to Speech – Free Online Tool | All-in-One Tool",
+    title: "Text to Speech – Free Online Tool | ToolsFlow",
     metaDescription: "Free online text to speech converter. Convert text to natural-sounding audio with multiple voices, speeds, and languages. No signup required.",
     shortDescription: "Convert text to natural-sounding speech with adjustable voice, speed, and pitch settings.",
     features: [
@@ -339,7 +339,7 @@ Since the tool uses the Web Speech API built into modern browsers, no data is se
   "url-shortener": {
     slug: "url-shortener",
     name: "URL Shortener",
-    title: "URL Shortener – Free Online Tool | All-in-One Tool",
+    title: "URL Shortener – Free Online Tool | ToolsFlow",
     metaDescription: "Free URL shortener tool. Create short, shareable links instantly. Manage and track your shortened URLs in your browser.",
     shortDescription: "Create short, shareable links from long URLs. All data is stored locally in your browser for privacy.",
     features: [
@@ -383,7 +383,7 @@ This is a client-side URL shortener, meaning it works entirely in your browser. 
   "pdf-to-jpg": {
     slug: "pdf-to-jpg",
     name: "PDF to JPG",
-    title: "PDF to JPG Converter – Free Online Tool | All-in-One Tool",
+    title: "PDF to JPG Converter – Free Online Tool | ToolsFlow",
     metaDescription: "Free PDF to JPG converter. Convert PDF pages to high-quality JPG images instantly in your browser. No upload required.",
     shortDescription: "Convert PDF documents to high-quality JPG images. Each page becomes a separate downloadable image.",
     features: [
@@ -429,7 +429,7 @@ The entire conversion process happens in your browser. No files are uploaded to 
   "jpg-to-pdf": {
     slug: "jpg-to-pdf",
     name: "JPG to PDF",
-    title: "JPG to PDF Converter – Free Online Tool | All-in-One Tool",
+    title: "JPG to PDF Converter – Free Online Tool | ToolsFlow",
     metaDescription: "Free JPG to PDF converter. Combine multiple images into a single PDF document. Supports JPG, PNG, WEBP. No signup required.",
     shortDescription: "Convert and combine multiple images into a single PDF document. Supports JPG, PNG, and WEBP formats.",
     features: [
@@ -475,7 +475,7 @@ The entire process runs in your browser using jsPDF. No images are uploaded to a
   "background-remover": {
     slug: "background-remover",
     name: "Background Remover",
-    title: "Background Remover – Free Online Tool | All-in-One Tool",
+    title: "Background Remover – Free Online Tool | ToolsFlow",
     metaDescription: "Free background remover tool. Remove backgrounds from images automatically. Download transparent PNG files. No signup required.",
     shortDescription: "Remove backgrounds from images automatically and download transparent PNG files.",
     features: [
