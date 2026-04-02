@@ -18,7 +18,7 @@ export const seoPages: Record<string, SeoPage> = {
   "compress-image-to-20kb": {
     slug: "compress-image-to-20kb",
     title: "Compress Image to 20KB Online Free",
-    metaTitle: "Compress Image to 20KB – Free Online Tool | All-in-One Tool",
+    metaTitle: "Compress Image to 20KB – Free Online Tool | ToolsFlow",
     metaDescription: "Compress any image to 20KB or less online for free. Reduce JPG, PNG, WEBP file size instantly. No signup, no watermarks. Fast and secure.",
     keyword: "compress image to 20kb",
     toolPath: "/image-compressor",
@@ -61,7 +61,7 @@ export const seoPages: Record<string, SeoPage> = {
   "compress-image-to-50kb": {
     slug: "compress-image-to-50kb",
     title: "Compress Image to 50KB Online Free",
-    metaTitle: "Compress Image to 50KB – Free Online Tool | All-in-One Tool",
+    metaTitle: "Compress Image to 50KB – Free Online Tool | ToolsFlow",
     metaDescription: "Compress any image to 50KB or under online for free. Supports JPG, PNG, WEBP. No signup needed. Fast, secure, browser-based compression.",
     keyword: "compress image to 50kb",
     toolPath: "/image-compressor",
@@ -102,7 +102,7 @@ export const seoPages: Record<string, SeoPage> = {
   "passport-size-photo-maker-india": {
     slug: "passport-size-photo-maker-india",
     title: "Passport Size Photo Maker India – Online Free",
-    metaTitle: "Passport Size Photo Maker India – Free Online Tool | All-in-One Tool",
+    metaTitle: "Passport Size Photo Maker India – Free Online Tool | ToolsFlow",
     metaDescription: "Create passport size photos for Indian documents online for free. Resize images to 3.5x4.5 cm or 2x2 inches. No software needed.",
     keyword: "passport size photo maker india",
     toolPath: "/image-resizer",
@@ -144,7 +144,7 @@ export const seoPages: Record<string, SeoPage> = {
   "signature-resize-online": {
     slug: "signature-resize-online",
     title: "Signature Resize Online Free",
-    metaTitle: "Signature Resize Online – Free Tool | All-in-One Tool",
+    metaTitle: "Signature Resize Online – Free Tool | ToolsFlow",
     metaDescription: "Resize your signature image online for free. Perfect for government forms, exam applications, and official documents. No software needed.",
     keyword: "signature resize online",
     toolPath: "/image-resizer",
@@ -185,7 +185,7 @@ export const seoPages: Record<string, SeoPage> = {
   "convert-jpg-to-pdf-under-100kb": {
     slug: "convert-jpg-to-pdf-under-100kb",
     title: "Convert JPG to PDF Under 100KB Online Free",
-    metaTitle: "Convert JPG to PDF Under 100KB – Free Online Tool | All-in-One Tool",
+    metaTitle: "Convert JPG to PDF Under 100KB – Free Online Tool | ToolsFlow",
     metaDescription: "Convert JPG images to PDF under 100KB for free. Perfect for form submissions, applications, and document uploads. No signup needed.",
     keyword: "convert jpg to pdf under 100kb",
     toolPath: "/jpg-to-pdf",
@@ -226,7 +226,7 @@ export const seoPages: Record<string, SeoPage> = {
   "image-compressor-for-online-forms": {
     slug: "image-compressor-for-online-forms",
     title: "Image Compressor for Online Forms – Free Tool",
-    metaTitle: "Image Compressor for Online Forms – Free Online Tool | All-in-One Tool",
+    metaTitle: "Image Compressor for Online Forms – Free Online Tool | ToolsFlow",
     metaDescription: "Compress images for online forms, government portals, and applications. Reduce photo size to meet upload limits. Free, fast, and secure.",
     keyword: "image compressor for online forms",
     toolPath: "/image-compressor",
@@ -268,7 +268,7 @@ export const seoPages: Record<string, SeoPage> = {
   "resize-image-for-whatsapp-dp": {
     slug: "resize-image-for-whatsapp-dp",
     title: "Resize Image for WhatsApp DP Online Free",
-    metaTitle: "Resize Image for WhatsApp DP – Free Online Tool | All-in-One Tool",
+    metaTitle: "Resize Image for WhatsApp DP – Free Online Tool | ToolsFlow",
     metaDescription: "Resize any image for WhatsApp profile picture (DP) online for free. Set perfect 500x500 dimensions. No app needed, works in browser.",
     keyword: "resize image for whatsapp dp",
     toolPath: "/image-resizer",
@@ -309,7 +309,7 @@ export const seoPages: Record<string, SeoPage> = {
   "convert-png-to-jpg-online": {
     slug: "convert-png-to-jpg-online",
     title: "Convert PNG to JPG Online Free",
-    metaTitle: "Convert PNG to JPG Online – Free Tool | All-in-One Tool",
+    metaTitle: "Convert PNG to JPG Online – Free Tool | ToolsFlow",
     metaDescription: "Convert PNG images to JPG format online for free. Reduce file size by switching formats. No software, no signup. Fast and secure.",
     keyword: "convert png to jpg online",
     toolPath: "/image-compressor",
@@ -350,7 +350,7 @@ export const seoPages: Record<string, SeoPage> = {
   "reduce-image-size-without-losing-quality": {
     slug: "reduce-image-size-without-losing-quality",
     title: "Reduce Image Size Without Losing Quality – Online Free",
-    metaTitle: "Reduce Image Size Without Losing Quality – Free Tool | All-in-One Tool",
+    metaTitle: "Reduce Image Size Without Losing Quality – Free Tool | ToolsFlow",
     metaDescription: "Reduce image file size without losing visible quality. Smart compression for JPG, PNG, WEBP. Free online tool, no signup required.",
     keyword: "reduce image size without losing quality",
     toolPath: "/image-compressor",
@@ -392,7 +392,7 @@ export const seoPages: Record<string, SeoPage> = {
   "free-qr-code-generator": {
     slug: "free-qr-code-generator",
     title: "Free QR Code Generator – Create QR Codes Online",
-    metaTitle: "Free QR Code Generator – Create QR Codes Online | All-in-One Tool",
+    metaTitle: "Free QR Code Generator – Create QR Codes Online | ToolsFlow",
     metaDescription: "Generate free QR codes for URLs, text, Wi-Fi, and more. Download high-quality PNG. No signup, no watermarks. Fast and easy to use.",
     keyword: "free qr code generator",
     toolPath: "/qr-generator",
