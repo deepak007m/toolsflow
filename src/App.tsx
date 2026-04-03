@@ -4,49 +4,74 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Layout } from "@/components/Layout";
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, type ComponentType } from "react";
 import { Loader2 } from "lucide-react";
+
+const lazyWithRetry = <T extends ComponentType<unknown>>(
+  importer: () => Promise<{ default: T }>,
+  cacheKey: string,
+) =>
+  lazy(async () => {
+    const retryKey = `lazy-retry:${cacheKey}`;
+
+    try {
+      const module = await importer();
+      sessionStorage.removeItem(retryKey);
+      return module;
+    } catch (error) {
+      const alreadyRetried = sessionStorage.getItem(retryKey) === "true";
+
+      if (!alreadyRetried) {
+        sessionStorage.setItem(retryKey, "true");
+        window.location.reload();
+        return new Promise<{ default: T }>(() => {});
+      }
+
+      sessionStorage.removeItem(retryKey);
+      throw error;
+    }
+  });
 
 // Eager load only the homepage
 import Home from "./pages/Home";
 
 // Lazy load all tool pages
-const WordCounter = lazy(() => import("./pages/tools/WordCounter"));
-const PasswordGenerator = lazy(() => import("./pages/tools/PasswordGenerator"));
-const QRGenerator = lazy(() => import("./pages/tools/QRGenerator"));
-const ColorPicker = lazy(() => import("./pages/tools/ColorPicker"));
-const ImageCompressor = lazy(() => import("./pages/tools/ImageCompressor"));
-const ImageResizer = lazy(() => import("./pages/tools/ImageResizer"));
-const TextToSpeech = lazy(() => import("./pages/tools/TextToSpeech"));
-const URLShortener = lazy(() => import("./pages/tools/URLShortener"));
-const JPGtoPDF = lazy(() => import("./pages/tools/JPGtoPDF"));
-const PDFtoJPG = lazy(() => import("./pages/tools/PDFtoJPG"));
-const BackgroundRemover = lazy(() => import("./pages/tools/BackgroundRemover"));
+const WordCounter = lazyWithRetry(() => import("./pages/tools/WordCounter"), "WordCounter");
+const PasswordGenerator = lazyWithRetry(() => import("./pages/tools/PasswordGenerator"), "PasswordGenerator");
+const QRGenerator = lazyWithRetry(() => import("./pages/tools/QRGenerator"), "QRGenerator");
+const ColorPicker = lazyWithRetry(() => import("./pages/tools/ColorPicker"), "ColorPicker");
+const ImageCompressor = lazyWithRetry(() => import("./pages/tools/ImageCompressor"), "ImageCompressor");
+const ImageResizer = lazyWithRetry(() => import("./pages/tools/ImageResizer"), "ImageResizer");
+const TextToSpeech = lazyWithRetry(() => import("./pages/tools/TextToSpeech"), "TextToSpeech");
+const URLShortener = lazyWithRetry(() => import("./pages/tools/URLShortener"), "URLShortener");
+const JPGtoPDF = lazyWithRetry(() => import("./pages/tools/JPGtoPDF"), "JPGtoPDF");
+const PDFtoJPG = lazyWithRetry(() => import("./pages/tools/PDFtoJPG"), "PDFtoJPG");
+const BackgroundRemover = lazyWithRetry(() => import("./pages/tools/BackgroundRemover"), "BackgroundRemover");
 
 // Lazy load content pages
-const NotFound = lazy(() => import("./pages/NotFound"));
-const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
-const TermsOfService = lazy(() => import("./pages/TermsOfService"));
-const Disclaimer = lazy(() => import("./pages/Disclaimer"));
-const DMCA = lazy(() => import("./pages/DMCA"));
-const AboutUs = lazy(() => import("./pages/AboutUs"));
-const ContactUs = lazy(() => import("./pages/ContactUs"));
-const Guides = lazy(() => import("./pages/Guides"));
-const GuideArticle = lazy(() => import("./pages/guides/GuideArticle"));
-const CompareTools = lazy(() => import("./pages/CompareTools"));
-const CompareArticle = lazy(() => import("./pages/compare/CompareArticle"));
+const NotFound = lazyWithRetry(() => import("./pages/NotFound"), "NotFound");
+const PrivacyPolicy = lazyWithRetry(() => import("./pages/PrivacyPolicy"), "PrivacyPolicy");
+const TermsOfService = lazyWithRetry(() => import("./pages/TermsOfService"), "TermsOfService");
+const Disclaimer = lazyWithRetry(() => import("./pages/Disclaimer"), "Disclaimer");
+const DMCA = lazyWithRetry(() => import("./pages/DMCA"), "DMCA");
+const AboutUs = lazyWithRetry(() => import("./pages/AboutUs"), "AboutUs");
+const ContactUs = lazyWithRetry(() => import("./pages/ContactUs"), "ContactUs");
+const Guides = lazyWithRetry(() => import("./pages/Guides"), "Guides");
+const GuideArticle = lazyWithRetry(() => import("./pages/guides/GuideArticle"), "GuideArticle");
+const CompareTools = lazyWithRetry(() => import("./pages/CompareTools"), "CompareTools");
+const CompareArticle = lazyWithRetry(() => import("./pages/compare/CompareArticle"), "CompareArticle");
 
 // Lazy load SEO pages
-const CompressImageTo20KB = lazy(() => import("./pages/seo/CompressImageTo20KB"));
-const CompressImageTo50KB = lazy(() => import("./pages/seo/CompressImageTo50KB"));
-const PassportSizePhotoMakerIndia = lazy(() => import("./pages/seo/PassportSizePhotoMakerIndia"));
-const SignatureResizeOnline = lazy(() => import("./pages/seo/SignatureResizeOnline"));
-const ConvertJpgToPdfUnder100KB = lazy(() => import("./pages/seo/ConvertJpgToPdfUnder100KB"));
-const ImageCompressorForOnlineForms = lazy(() => import("./pages/seo/ImageCompressorForOnlineForms"));
-const ResizeImageForWhatsAppDP = lazy(() => import("./pages/seo/ResizeImageForWhatsAppDP"));
-const ConvertPngToJpgOnline = lazy(() => import("./pages/seo/ConvertPngToJpgOnline"));
-const ReduceImageSizeWithoutLosingQuality = lazy(() => import("./pages/seo/ReduceImageSizeWithoutLosingQuality"));
-const FreeQRCodeGenerator = lazy(() => import("./pages/seo/FreeQRCodeGenerator"));
+const CompressImageTo20KB = lazyWithRetry(() => import("./pages/seo/CompressImageTo20KB"), "CompressImageTo20KB");
+const CompressImageTo50KB = lazyWithRetry(() => import("./pages/seo/CompressImageTo50KB"), "CompressImageTo50KB");
+const PassportSizePhotoMakerIndia = lazyWithRetry(() => import("./pages/seo/PassportSizePhotoMakerIndia"), "PassportSizePhotoMakerIndia");
+const SignatureResizeOnline = lazyWithRetry(() => import("./pages/seo/SignatureResizeOnline"), "SignatureResizeOnline");
+const ConvertJpgToPdfUnder100KB = lazyWithRetry(() => import("./pages/seo/ConvertJpgToPdfUnder100KB"), "ConvertJpgToPdfUnder100KB");
+const ImageCompressorForOnlineForms = lazyWithRetry(() => import("./pages/seo/ImageCompressorForOnlineForms"), "ImageCompressorForOnlineForms");
+const ResizeImageForWhatsAppDP = lazyWithRetry(() => import("./pages/seo/ResizeImageForWhatsAppDP"), "ResizeImageForWhatsAppDP");
+const ConvertPngToJpgOnline = lazyWithRetry(() => import("./pages/seo/ConvertPngToJpgOnline"), "ConvertPngToJpgOnline");
+const ReduceImageSizeWithoutLosingQuality = lazyWithRetry(() => import("./pages/seo/ReduceImageSizeWithoutLosingQuality"), "ReduceImageSizeWithoutLosingQuality");
+const FreeQRCodeGenerator = lazyWithRetry(() => import("./pages/seo/FreeQRCodeGenerator"), "FreeQRCodeGenerator");
 
 const queryClient = new QueryClient();
 
