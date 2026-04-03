@@ -1,15 +1,39 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { Helmet } from "react-helmet";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Upload, Download } from "lucide-react";
+import { Upload, Download, ImageIcon } from "lucide-react";
 import { toast } from "sonner";
 import { AdPlaceholder } from "@/components/AdPlaceholder";
 import { ToolPageSections } from "@/components/ToolPageSections";
 import { toolsContent } from "@/data/toolsData";
 import { ProcessingOverlay } from "@/components/ProcessingOverlay";
+import { supabase } from "@/integrations/supabase/client";
+import browserImageCompression from "browser-image-compression";
 
 const content = toolsContent["background-remover"];
+
+const DAILY_LIMIT = 3;
+const STORAGE_KEY = "bg_remover_usage";
+
+function getUsageToday(): number {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return 0;
+    const data = JSON.parse(raw);
+    const today = new Date().toDateString();
+    if (data.date !== today) return 0;
+    return data.count || 0;
+  } catch {
+    return 0;
+  }
+}
+
+function incrementUsage() {
+  const today = new Date().toDateString();
+  const current = getUsageToday();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({ date: today, count: current + 1 }));
+}
 
 const BackgroundRemover = () => {
   const [originalImage, setOriginalImage] = useState<string>("");
@@ -19,83 +43,191 @@ const BackgroundRemover = () => {
   const [fileName, setFileName] = useState("");
   const [showComplete, setShowComplete] = useState(false);
   const [showError, setShowError] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+  const [remaining, setRemaining] = useState(DAILY_LIMIT - getUsageToday());
 
-  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (!file.type.startsWith("image/")) { toast.error("Please upload an image file"); return; }
+  const processFile = async (file: File) => {
+    if (!file.type.startsWith("image/")) {
+      toast.error("Please upload a valid image file (JPG, PNG, or WEBP)");
+      return;
+    }
+
+    if (getUsageToday() >= DAILY_LIMIT) {
+      toast.error("Free limit reached. Try again tomorrow.");
+      return;
+    }
+
     setFileName(file.name);
+
+    // Show preview
     const reader = new FileReader();
-    reader.onload = async (event) => {
-      const imageUrl = event.target?.result as string;
-      setOriginalImage(imageUrl);
-      setProcessedImage("");
-      await removeBackground(imageUrl);
-    };
+    reader.onload = (event) => setOriginalImage(event.target?.result as string);
     reader.readAsDataURL(file);
+
+    // Compress if needed
+    let processedFile = file;
+    if (file.size > 4 * 1024 * 1024) {
+      try {
+        processedFile = await browserImageCompression(file, {
+          maxSizeMB: 4,
+          maxWidthOrHeight: 4000,
+          useWebWorker: true,
+        });
+      } catch {
+        // Use original if compression fails
+      }
+    }
+
+    await removeBackground(processedFile);
   };
 
-  const removeBackground = async (imageUrl: string) => {
-    setLoading(true); setProgress(0); setShowComplete(false); setShowError(false);
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) processFile(file);
+  };
+
+  const handleDrop = useCallback((e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDragging(false);
+    const file = e.dataTransfer.files?.[0];
+    if (file) processFile(file);
+  }, []);
+
+  const handleDragOver = useCallback((e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDragging(true);
+  }, []);
+
+  const handleDragLeave = useCallback(() => setIsDragging(false), []);
+
+  const removeBackground = async (file: File) => {
+    setLoading(true);
+    setProgress(0);
+    setShowComplete(false);
+    setShowError(false);
+    setProcessedImage("");
+
+    // Simulate progress
+    const progressInterval = setInterval(() => {
+      setProgress((prev) => Math.min(prev + 5, 90));
+    }, 500);
+
     try {
-      const img = new Image(); img.src = imageUrl;
-      await new Promise((resolve) => { img.onload = resolve; });
-      for (let i = 0; i <= 100; i += 10) { setProgress(i); await new Promise(resolve => setTimeout(resolve, 200)); }
-      const canvas = document.createElement("canvas");
-      canvas.width = img.width; canvas.height = img.height;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) throw new Error("Could not get canvas context");
-      ctx.drawImage(img, 0, 0);
-      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      ctx.putImageData(imageData, 0, 0);
-      setProcessedImage(canvas.toDataURL("image/png"));
-      setLoading(false); setShowComplete(true);
+      const formData = new FormData();
+      formData.append("image_file", file);
+
+      const { data, error } = await supabase.functions.invoke("remove-background", {
+        body: formData,
+      });
+
+      clearInterval(progressInterval);
+
+      if (error) {
+        throw new Error(error.message || "Failed to remove background");
+      }
+
+      if (data?.rateLimited) {
+        toast.error("Free limit reached. Try again tomorrow.");
+        setLoading(false);
+        setShowError(true);
+        setTimeout(() => setShowError(false), 2000);
+        return;
+      }
+
+      if (data?.error) {
+        throw new Error(data.error);
+      }
+
+      setProgress(100);
+      setProcessedImage(data.image);
+      incrementUsage();
+      setRemaining(DAILY_LIMIT - getUsageToday());
+      setLoading(false);
+      setShowComplete(true);
       setTimeout(() => setShowComplete(false), 1500);
-      toast.success("Background removed! (Demo mode)");
-    } catch (error) {
+      toast.success("Background removed successfully!");
+    } catch (error: unknown) {
+      clearInterval(progressInterval);
       console.error("Background removal error:", error);
-      setLoading(false); setShowError(true);
+      setLoading(false);
+      setShowError(true);
       setTimeout(() => setShowError(false), 2000);
-      toast.error("Failed to remove background");
+      const msg = error instanceof Error ? error.message : "Failed to remove background";
+      toast.error(msg);
     }
   };
 
   const downloadImage = () => {
-    if (processedImage) {
-      const link = document.createElement("a");
-      link.href = processedImage; link.download = `no-bg_${fileName}`; link.click();
-      toast.success("Download started!");
-    }
+    if (!processedImage) return;
+    const link = document.createElement("a");
+    link.href = processedImage;
+    link.download = `no-bg_${fileName.replace(/\.[^.]+$/, "")}.png`;
+    link.click();
+    toast.success("Download started!");
   };
 
   return (
     <>
       <Helmet>
-        <title>{content.title}</title>
-        <meta name="description" content={content.metaDescription} />
+        <title>Free Background Remover Online – AI Powered | ToolsFlow</title>
+        <meta name="description" content="Remove backgrounds from images instantly with AI-powered background remover. Upload JPG or PNG, get transparent PNG in seconds. Free, fast, and high-quality. No signup required. Powered by ToolsFlow." />
       </Helmet>
 
-      <ProcessingOverlay isProcessing={loading} progress={progress} message="Removing background..." subMessage="AI is analyzing your image" isComplete={showComplete} isError={showError} />
+      <ProcessingOverlay
+        isProcessing={loading}
+        progress={progress}
+        message="Removing background..."
+        subMessage="AI is analyzing your image"
+        isComplete={showComplete}
+        isError={showError}
+      />
 
       <div className="max-w-3xl mx-auto space-y-6 animate-in">
         <div>
-          <h1 className="text-3xl font-bold mb-2">{content.name}</h1>
-          <p className="text-muted-foreground">{content.shortDescription}</p>
+          <h1 className="text-3xl font-bold mb-2">Free Background Remover Online</h1>
+          <p className="text-muted-foreground">
+            Remove image backgrounds instantly with AI. Upload your photo, get a transparent PNG in seconds.
+          </p>
+          <p className="text-xs text-muted-foreground mt-1">
+            {remaining > 0
+              ? `${remaining} free removal${remaining !== 1 ? "s" : ""} remaining today`
+              : "Free limit reached. Try again tomorrow."}
+          </p>
         </div>
 
         <AdPlaceholder slot="header" />
 
         <Card>
-          <CardHeader><CardTitle>Upload Image</CardTitle><CardDescription>Select an image to remove its background</CardDescription></CardHeader>
+          <CardHeader>
+            <CardTitle>Upload Image</CardTitle>
+            <CardDescription>Drag & drop or click to select an image (JPG, PNG, WEBP — max 12MB)</CardDescription>
+          </CardHeader>
           <CardContent>
-            <div className="flex items-center justify-center w-full">
-              <label className="flex flex-col items-center justify-center w-full h-48 border-2 border-dashed rounded-lg cursor-pointer bg-muted/50 hover:bg-muted transition-colors">
+            <div
+              className={`flex items-center justify-center w-full transition-colors ${isDragging ? "border-primary bg-primary/5" : ""}`}
+              onDrop={handleDrop}
+              onDragOver={handleDragOver}
+              onDragLeave={handleDragLeave}
+            >
+              <label className={`flex flex-col items-center justify-center w-full h-48 border-2 border-dashed rounded-lg cursor-pointer bg-muted/50 hover:bg-muted transition-colors ${isDragging ? "border-primary" : ""}`}>
                 <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                  <Upload className="h-10 w-10 text-muted-foreground mb-3" />
-                  <p className="mb-2 text-sm text-muted-foreground"><span className="font-semibold">Click to upload</span></p>
-                  <p className="text-xs text-muted-foreground">JPG, PNG, WEBP</p>
+                  {isDragging ? (
+                    <ImageIcon className="h-10 w-10 text-primary mb-3 animate-bounce" />
+                  ) : (
+                    <Upload className="h-10 w-10 text-muted-foreground mb-3" />
+                  )}
+                  <p className="mb-2 text-sm text-muted-foreground">
+                    <span className="font-semibold">{isDragging ? "Drop your image here" : "Click to upload or drag & drop"}</span>
+                  </p>
+                  <p className="text-xs text-muted-foreground">JPG, PNG, WEBP (max 12MB)</p>
                 </div>
-                <input type="file" className="hidden" accept="image/*" onChange={handleFileChange} disabled={loading} />
+                <input
+                  type="file"
+                  className="hidden"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={handleFileChange}
+                  disabled={loading || remaining <= 0}
+                />
               </label>
             </div>
           </CardContent>
@@ -103,13 +235,28 @@ const BackgroundRemover = () => {
 
         {(originalImage || processedImage) && !loading && (
           <div className="grid md:grid-cols-2 gap-6 animate-fade-in">
-            {originalImage && (<Card><CardHeader><CardTitle>Original</CardTitle></CardHeader><CardContent><img src={originalImage} alt="Original" className="w-full h-auto rounded-lg border" /></CardContent></Card>)}
-            {processedImage && (<Card><CardHeader><CardTitle>Background Removed</CardTitle></CardHeader><CardContent className="space-y-4">
-              <div className="bg-[repeating-linear-gradient(45deg,#ddd,#ddd_10px,#fff_10px,#fff_20px)] dark:bg-[repeating-linear-gradient(45deg,#333,#333_10px,#222_10px,#222_20px)] rounded-lg p-4">
-                <img src={processedImage} alt="Processed" className="w-full h-auto" />
-              </div>
-              <Button onClick={downloadImage} className="w-full animate-scale-in" size="lg"><Download className="h-4 w-4 mr-2" />Download PNG</Button>
-            </CardContent></Card>)}
+            {originalImage && (
+              <Card>
+                <CardHeader><CardTitle className="text-lg">Original</CardTitle></CardHeader>
+                <CardContent>
+                  <img src={originalImage} alt="Original uploaded image" className="w-full h-auto rounded-lg border" />
+                </CardContent>
+              </Card>
+            )}
+            {processedImage && (
+              <Card>
+                <CardHeader><CardTitle className="text-lg">Background Removed</CardTitle></CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="bg-[repeating-conic-gradient(#e0e0e0_0%_25%,#fff_0%_50%)] dark:bg-[repeating-conic-gradient(#333_0%_25%,#222_0%_50%)] bg-[length:20px_20px] rounded-lg p-4">
+                    <img src={processedImage} alt="Image with background removed" className="w-full h-auto" />
+                  </div>
+                  <Button onClick={downloadImage} className="w-full animate-scale-in" size="lg">
+                    <Download className="h-4 w-4 mr-2" />
+                    Download PNG
+                  </Button>
+                </CardContent>
+              </Card>
+            )}
           </div>
         )}
 
