@@ -475,41 +475,44 @@ The entire process runs in your browser using jsPDF. No images are uploaded to a
   "background-remover": {
     slug: "background-remover",
     name: "Background Remover",
-    title: "Background Remover – Free Online Tool | ToolsFlow",
-    metaDescription: "Free background remover tool. Remove backgrounds from images automatically. Download transparent PNG files. No signup required.",
-    shortDescription: "Remove backgrounds from images automatically and download transparent PNG files.",
+    title: "Free Background Remover Online – AI Powered | ToolsFlow",
+    metaDescription: "Remove backgrounds from images instantly with AI. Upload JPG or PNG, get transparent PNG in seconds. Free, fast, and high-quality. No signup required.",
+    shortDescription: "Remove image backgrounds instantly with AI. Upload your photo, get a transparent PNG in seconds.",
     features: [
-      "Automatic background detection",
+      "AI-powered background removal",
+      "Supports JPG, PNG, and WEBP formats",
       "Download as transparent PNG",
-      "Side-by-side comparison view",
-      "Browser-based processing",
-      "No installation or signup required",
-      "Works on mobile and desktop"
+      "Before & after comparison view",
+      "Drag & drop upload support",
+      "3 free removals per day",
+      "Auto-compresses large images for fast processing",
+      "No signup or installation required"
     ],
-    description: `The Background Remover tool helps you remove backgrounds from images quickly and easily. Whether you need product photos on white backgrounds, profile pictures without distracting scenery, or transparent logos, this tool simplifies the process.
+    description: `ToolsFlow Background Remover uses advanced AI technology to instantly remove backgrounds from your images. Whether you need clean product photos for your online store, transparent logos for your website, professional headshots, or creative social media graphics, our tool delivers high-quality results in seconds.
 
-Upload any image and the tool processes it to separate the foreground subject from the background. The result is downloadable as a transparent PNG file that you can use in presentations, websites, social media, and more.
+Simply upload your image in JPG, PNG, or WEBP format, and our AI analyzes the foreground subject, separating it from the background with precision. The result is a transparent PNG file ready for immediate use in presentations, e-commerce listings, graphic design projects, and more.
 
-The tool provides a side-by-side comparison of the original and processed images, so you can see the results before downloading. All processing happens in your browser for privacy. Note: This is a demo version – for production-level accuracy, ML-based segmentation models are recommended.`,
+Our tool automatically compresses large images before processing to ensure fast results without sacrificing quality. You get 3 free background removals per day — no account or signup required. The before-and-after comparison view lets you verify the quality before downloading. For best results, use images with clear contrast between the subject and background.`,
     howToUse: [
-      { step: "Upload an image", detail: "Click the upload area and select an image with a clear foreground subject." },
-      { step: "Wait for processing", detail: "The tool automatically processes your image. A progress bar shows the status." },
-      { step: "Compare results", detail: "View the original and processed images side by side." },
-      { step: "Download", detail: "Click 'Download PNG' to save the image with a transparent background." }
+      { step: "Upload an image", detail: "Click the upload area or drag & drop an image file (JPG, PNG, or WEBP, up to 12MB)." },
+      { step: "AI processes your image", detail: "Our AI automatically detects and removes the background. A progress bar shows the status." },
+      { step: "Compare results", detail: "View the original and processed images side by side to verify quality." },
+      { step: "Download", detail: "Click 'Download PNG' to save your image with a transparent background." }
     ],
     faqs: [
-      { question: "What image formats are supported?", answer: "JPG, PNG, and WEBP formats are supported for upload." },
-      { question: "Is the result always perfect?", answer: "This is a demo version. Results may vary. For production use, ML-based solutions provide more accurate results." },
-      { question: "What format is the output?", answer: "The output is always a PNG file with transparency support." },
-      { question: "Can I process multiple images?", answer: "Currently one image at a time. Upload a new image after downloading your result." },
-      { question: "Are my images stored?", answer: "No, all processing happens locally in your browser." }
+      { question: "What image formats are supported?", answer: "You can upload JPG, PNG, and WEBP images up to 12MB in size." },
+      { question: "How accurate is the background removal?", answer: "Our tool uses AI-powered processing for high-quality results. It works best with clear contrast between the subject and background." },
+      { question: "What format is the output?", answer: "The output is always a PNG file with full transparency support." },
+      { question: "How many images can I process per day?", answer: "You get 3 free background removals per day. The limit resets every 24 hours." },
+      { question: "Are my images stored on your servers?", answer: "Images are sent to our secure backend for AI processing, then the result is returned immediately. We do not store your images." },
+      { question: "Can I process multiple images?", answer: "Yes, one at a time. Upload a new image after downloading your result." }
     ],
     tips: [
       "Use images with clear contrast between the subject and background for best results.",
-      "High-resolution images generally produce better results.",
-      "After removing the background, use our Image Resizer to adjust dimensions.",
-      "For product photos, use a simple, single-color background for best removal results.",
-      "Save the transparent PNG and add your own custom background in an image editor."
+      "High-resolution images generally produce better and more detailed results.",
+      "After removing the background, use our Image Resizer to adjust dimensions for your needs.",
+      "For product photos, use a simple, single-color background for the cleanest removal.",
+      "Large images are automatically compressed before processing — no need to resize manually."
     ],
     relatedTools: [
       { name: "Image Compressor", path: "/image-compressor" },
