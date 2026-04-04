@@ -691,5 +691,26 @@ export const comparisonsData = [
     metaDescription: "Compare the best free online image converter tools. PDF to JPG, JPG to PDF, Image Compressor, and more.",
     toolA: { name: "PDF to JPG", slug: "pdf-to-jpg" },
     toolB: { name: "JPG to PDF", slug: "jpg-to-pdf" },
-  }
+  },
+  {
+    slug: "background-remover-vs-image-compressor",
+    title: "Background Remover vs Image Compressor – When to Use Which?",
+    metaDescription: "Compare Background Remover and Image Compressor tools. Learn which tool to use for product photos and web optimization.",
+    toolA: { name: "Background Remover", slug: "background-remover" },
+    toolB: { name: "Image Compressor", slug: "image-compressor" },
+  },
+  {
+    slug: "text-to-speech-vs-word-counter",
+    title: "Text to Speech vs Word Counter – Complementary Writing Tools",
+    metaDescription: "Compare Text to Speech and Word Counter tools. Learn how combining both improves your writing workflow.",
+    toolA: { name: "Text to Speech", slug: "text-to-speech" },
+    toolB: { name: "Word Counter", slug: "word-counter" },
+  },
+  {
+    slug: "qr-code-generator-vs-url-shortener",
+    title: "QR Code Generator vs URL Shortener – Which to Use?",
+    metaDescription: "Compare QR Code Generator and URL Shortener tools. Learn the best use cases for each and when to combine them.",
+    toolA: { name: "QR Code Generator", slug: "qr-generator" },
+    toolB: { name: "URL Shortener", slug: "url-shortener" },
+  },
 ];
