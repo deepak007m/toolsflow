@@ -72,6 +72,12 @@ export const Layout = ({ children }: LayoutProps) => {
           </div>
 
           <div className="flex items-center gap-2">
+            <Button variant="default" size="sm" asChild className="hidden sm:inline-flex">
+              <NavLink to="/support-us">
+                <Heart className="h-4 w-4 mr-1" fill="currentColor" />
+                Support Us
+              </NavLink>
+            </Button>
             <Button variant="ghost" size="icon" onClick={toggleDarkMode} className="transition-transform hover:scale-105">
               {darkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </Button>
