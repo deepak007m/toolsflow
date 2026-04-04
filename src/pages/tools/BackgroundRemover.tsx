@@ -8,6 +8,7 @@ import { AdPlaceholder } from "@/components/AdPlaceholder";
 import { ToolPageSections } from "@/components/ToolPageSections";
 import { toolsContent } from "@/data/toolsData";
 import { ProcessingOverlay } from "@/components/ProcessingOverlay";
+import { UsageLimitReached } from "@/components/UsageLimitReached";
 import { supabase } from "@/integrations/supabase/client";
 import browserImageCompression from "browser-image-compression";
 
@@ -44,7 +45,10 @@ const BackgroundRemover = () => {
   const [showComplete, setShowComplete] = useState(false);
   const [showError, setShowError] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
-  const [remaining, setRemaining] = useState(DAILY_LIMIT - getUsageToday());
+  const [usageCount, setUsageCount] = useState(getUsageToday());
+
+  const remaining = DAILY_LIMIT - usageCount;
+  const limitReached = remaining <= 0;
 
   const processFile = async (file: File) => {
     if (!file.type.startsWith("image/")) {
@@ -52,19 +56,17 @@ const BackgroundRemover = () => {
       return;
     }
 
-    if (getUsageToday() >= DAILY_LIMIT) {
+    if (limitReached) {
       toast.error("Free limit reached. Try again tomorrow.");
       return;
     }
 
     setFileName(file.name);
 
-    // Show preview
     const reader = new FileReader();
     reader.onload = (event) => setOriginalImage(event.target?.result as string);
     reader.readAsDataURL(file);
 
-    // Compress if needed
     let processedFile = file;
     if (file.size > 4 * 1024 * 1024) {
       try {
@@ -91,7 +93,7 @@ const BackgroundRemover = () => {
     setIsDragging(false);
     const file = e.dataTransfer.files?.[0];
     if (file) processFile(file);
-  }, []);
+  }, [limitReached]);
 
   const handleDragOver = useCallback((e: React.DragEvent) => {
     e.preventDefault();
@@ -107,7 +109,6 @@ const BackgroundRemover = () => {
     setShowError(false);
     setProcessedImage("");
 
-    // Simulate progress
     const progressInterval = setInterval(() => {
       setProgress((prev) => Math.min(prev + 5, 90));
     }, 500);
@@ -122,9 +123,7 @@ const BackgroundRemover = () => {
 
       clearInterval(progressInterval);
 
-      if (error) {
-        throw new Error(error.message || "Failed to remove background");
-      }
+      if (error) throw new Error(error.message || "Failed to remove background");
 
       if (data?.rateLimited) {
         toast.error("Free limit reached. Try again tomorrow.");
@@ -134,14 +133,12 @@ const BackgroundRemover = () => {
         return;
       }
 
-      if (data?.error) {
-        throw new Error(data.error);
-      }
+      if (data?.error) throw new Error(data.error);
 
       setProgress(100);
       setProcessedImage(data.image);
       incrementUsage();
-      setRemaining(DAILY_LIMIT - getUsageToday());
+      setUsageCount(getUsageToday());
       setLoading(false);
       setShowComplete(true);
       setTimeout(() => setShowComplete(false), 1500);
@@ -188,52 +185,54 @@ const BackgroundRemover = () => {
           <p className="text-muted-foreground">
             Remove image backgrounds instantly with AI. Upload your photo, get a transparent PNG in seconds.
           </p>
-          <p className="text-xs text-muted-foreground mt-1">
-            {remaining > 0
-              ? `${remaining} free removal${remaining !== 1 ? "s" : ""} remaining today`
-              : "Free limit reached. Try again tomorrow."}
+          <p className="text-sm font-medium mt-2">
+            You have used {usageCount}/{DAILY_LIMIT} free uses today
           </p>
         </div>
 
         <AdPlaceholder slot="header" />
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Upload Image</CardTitle>
-            <CardDescription>Drag & drop or click to select an image (JPG, PNG, WEBP — max 12MB)</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div
-              className={`flex items-center justify-center w-full transition-colors ${isDragging ? "border-primary bg-primary/5" : ""}`}
-              onDrop={handleDrop}
-              onDragOver={handleDragOver}
-              onDragLeave={handleDragLeave}
-            >
-              <label className={`flex flex-col items-center justify-center w-full h-48 border-2 border-dashed rounded-lg cursor-pointer bg-muted/50 hover:bg-muted transition-colors ${isDragging ? "border-primary" : ""}`}>
-                <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                  {isDragging ? (
-                    <ImageIcon className="h-10 w-10 text-primary mb-3 animate-bounce" />
-                  ) : (
-                    <Upload className="h-10 w-10 text-muted-foreground mb-3" />
-                  )}
-                  <p className="mb-2 text-sm text-muted-foreground">
-                    <span className="font-semibold">{isDragging ? "Drop your image here" : "Click to upload or drag & drop"}</span>
-                  </p>
-                  <p className="text-xs text-muted-foreground">JPG, PNG, WEBP (max 12MB)</p>
-                </div>
-                <input
-                  type="file"
-                  className="hidden"
-                  accept="image/jpeg,image/png,image/webp"
-                  onChange={handleFileChange}
-                  disabled={loading || remaining <= 0}
-                />
-              </label>
-            </div>
-          </CardContent>
-        </Card>
+        {limitReached ? (
+          <UsageLimitReached toolName="Background Remover" />
+        ) : (
+          <Card>
+            <CardHeader>
+              <CardTitle>Upload Image</CardTitle>
+              <CardDescription>Drag & drop or click to select an image (JPG, PNG, WEBP — max 12MB)</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div
+                className={`flex items-center justify-center w-full transition-colors ${isDragging ? "border-primary bg-primary/5" : ""}`}
+                onDrop={handleDrop}
+                onDragOver={handleDragOver}
+                onDragLeave={handleDragLeave}
+              >
+                <label className={`flex flex-col items-center justify-center w-full h-48 border-2 border-dashed rounded-lg cursor-pointer bg-muted/50 hover:bg-muted transition-colors ${isDragging ? "border-primary" : ""}`}>
+                  <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                    {isDragging ? (
+                      <ImageIcon className="h-10 w-10 text-primary mb-3 animate-bounce" />
+                    ) : (
+                      <Upload className="h-10 w-10 text-muted-foreground mb-3" />
+                    )}
+                    <p className="mb-2 text-sm text-muted-foreground">
+                      <span className="font-semibold">{isDragging ? "Drop your image here" : "Click to upload or drag & drop"}</span>
+                    </p>
+                    <p className="text-xs text-muted-foreground">JPG, PNG, WEBP (max 12MB)</p>
+                  </div>
+                  <input
+                    type="file"
+                    className="hidden"
+                    accept="image/jpeg,image/png,image/webp"
+                    onChange={handleFileChange}
+                    disabled={loading}
+                  />
+                </label>
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
-        {(originalImage || processedImage) && !loading && (
+        {(originalImage || processedImage) && !loading && !limitReached && (
           <div className="grid md:grid-cols-2 gap-6 animate-fade-in">
             {originalImage && (
               <Card>
@@ -259,6 +258,10 @@ const BackgroundRemover = () => {
             )}
           </div>
         )}
+
+        <p className="text-xs text-center text-muted-foreground">
+          Free tool • Limited daily usage • No signup required
+        </p>
 
         <ToolPageSections content={content} />
       </div>

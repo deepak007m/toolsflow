@@ -60,6 +60,7 @@ const Guides = lazyWithRetry(() => import("./pages/Guides"), "Guides");
 const GuideArticle = lazyWithRetry(() => import("./pages/guides/GuideArticle"), "GuideArticle");
 const CompareTools = lazyWithRetry(() => import("./pages/CompareTools"), "CompareTools");
 const CompareArticle = lazyWithRetry(() => import("./pages/compare/CompareArticle"), "CompareArticle");
+const SupportUs = lazyWithRetry(() => import("./pages/SupportUs"), "SupportUs");
 
 // Lazy load SEO pages
 const CompressImageTo20KB = lazyWithRetry(() => import("./pages/seo/CompressImageTo20KB"), "CompressImageTo20KB");
@@ -134,6 +135,7 @@ const App = () => {
                 <Route path="/dmca" element={<DMCA />} />
                 <Route path="/about-us" element={<AboutUs />} />
                 <Route path="/contact-us" element={<ContactUs />} />
+                <Route path="/support-us" element={<SupportUs />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
