@@ -125,6 +125,10 @@ export const Layout = ({ children }: LayoutProps) => {
             <NavLink to="/contact-us" className="flex items-center px-3 py-2 rounded-lg text-sm transition-all hover:bg-sidebar-accent hover:shadow-card" activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium shadow-glow" onClick={() => setSidebarOpen(false)}>
               Contact
             </NavLink>
+            <NavLink to="/support-us" className="flex items-center px-3 py-2 rounded-lg text-sm transition-all hover:bg-sidebar-accent hover:shadow-card text-primary font-medium" activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium shadow-glow" onClick={() => setSidebarOpen(false)}>
+              <Heart className="h-4 w-4 mr-2" fill="currentColor" />
+              Support Us
+            </NavLink>
 
             <div className="pt-4">
               <p className="px-3 text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wider">Tools</p>

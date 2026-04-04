@@ -7,6 +7,7 @@ export interface ToolContent {
   features: string[];
   description: string;
   howToUse: { step: string; detail: string }[];
+  useCases: string[];
   faqs: { question: string; answer: string }[];
   tips: string[];
   relatedTools: { name: string; path: string }[];
