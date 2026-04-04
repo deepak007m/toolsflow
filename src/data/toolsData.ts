@@ -7,6 +7,7 @@ export interface ToolContent {
   features: string[];
   description: string;
   howToUse: { step: string; detail: string }[];
+  useCases: string[];
   faqs: { question: string; answer: string }[];
   tips: string[];
   relatedTools: { name: string; path: string }[];
@@ -38,7 +39,14 @@ The tool processes all text locally in your browser, meaning your content is nev
       { step: "View real-time stats", detail: "The word count, character count, sentences, and paragraphs update instantly as you type." },
       { step: "Use the results", detail: "Reference the stats panel above the text area for all your metrics at a glance." }
     ],
-    faqs: [
+    useCases: [
+        "Students checking essay word limits",
+        "Bloggers optimizing content length for SEO",
+        "Social media managers staying within character limits",
+        "Freelance writers tracking deliverable length",
+        "Academics meeting paper requirements"
+],
+        faqs: [
       { question: "How accurate is the word count?", answer: "Our word counter is highly accurate and follows standard word counting rules. It counts words separated by spaces and ignores extra whitespace." },
       { question: "What's the difference between characters and characters without spaces?", answer: "'Characters' counts every character including spaces, punctuation, and line breaks. 'No Spaces' counts only letters, numbers, and punctuation without spaces." },
       { question: "How are sentences counted?", answer: "Sentences are counted by detecting periods, exclamation marks, and question marks. Empty sentences are not counted." },
@@ -85,7 +93,14 @@ Whether you need a password for your email, banking, social media, or any other 
       { step: "Copy to clipboard", detail: "Click the copy icon to copy the password and paste it where needed." },
       { step: "Generate more", detail: "Click 'Generate' again for a new password anytime." }
     ],
-    faqs: [
+    useCases: [
+        "Creating secure passwords for banking accounts",
+        "IT professionals generating credentials for team members",
+        "Students securing school and university accounts",
+        "Small business owners protecting online services",
+        "Anyone replacing weak or reused passwords"
+],
+        faqs: [
       { question: "Are the passwords truly random?", answer: "Yes. We use crypto.getRandomValues(), a cryptographically secure random number generator built into your browser." },
       { question: "Is it safe to generate passwords online?", answer: "Absolutely. The password is generated entirely in your browser and never transmitted to any server." },
       { question: "What is the ideal password length?", answer: "Security experts recommend at least 12–16 characters. Longer passwords are exponentially harder to crack." },
@@ -131,7 +146,14 @@ The tool works entirely in your browser, ensuring your data stays private. No ac
       { step: "Download the QR code", detail: "Click the 'Download QR Code' button to save it as a PNG file." },
       { step: "Use your QR code", detail: "Print it on business cards, posters, flyers, or share it digitally." }
     ],
-    faqs: [
+    useCases: [
+        "Restaurants linking to digital menus",
+        "Event organizers sharing ticket links",
+        "Business cards with contact info QR codes",
+        "Teachers sharing resource links with students",
+        "Marketers adding QR codes to print ads"
+],
+        faqs: [
       { question: "What can I encode in a QR code?", answer: "You can encode URLs, plain text, email addresses, phone numbers, Wi-Fi credentials, and more." },
       { question: "Do QR codes expire?", answer: "No. Static QR codes like the ones generated here never expire. They'll work as long as the encoded content is valid." },
       { question: "What size should I print QR codes?", answer: "For reliable scanning, QR codes should be at least 2cm × 2cm (about 0.8 inches). Larger codes scan better from a distance." },
@@ -177,7 +199,14 @@ The tool runs entirely in your browser with no need for installation. It's perfe
       { step: "Copy a format", detail: "Click the copy icon next to any format (HEX, RGB, or HSL) to copy it to your clipboard." },
       { step: "Use in your project", detail: "Paste the copied color code into your CSS, design tool, or application." }
     ],
-    faqs: [
+    useCases: [
+        "Web developers choosing CSS colors",
+        "Graphic designers matching brand palettes",
+        "UI/UX designers creating consistent themes",
+        "Social media creators picking post colors",
+        "Students learning about color theory"
+],
+        faqs: [
       { question: "What's the difference between HEX, RGB, and HSL?", answer: "HEX is a 6-digit code used in web design (#3B82F6). RGB uses red, green, blue values (0-255). HSL uses hue, saturation, and lightness percentages." },
       { question: "Which format should I use for CSS?", answer: "All three work in CSS. HEX is most common, but HSL is easiest for creating color variations." },
       { question: "Can I enter a specific HEX code?", answer: "Yes! You can use the native color input to enter any specific color." },
@@ -222,7 +251,14 @@ All processing happens directly in your browser using Web Workers for fast perfo
       { step: "Re-compress if needed", detail: "Adjust the quality slider and click 'Re-compress' to try different settings." },
       { step: "Download", detail: "Click 'Download Compressed Image' to save the optimized file." }
     ],
-    faqs: [
+    useCases: [
+        "Website owners optimizing page load speed",
+        "Students compressing photos for online forms",
+        "Bloggers reducing image sizes before uploading",
+        "E-commerce sellers optimizing product photos",
+        "Email marketers reducing attachment sizes"
+],
+        faqs: [
       { question: "How much can I compress my images?", answer: "Typically 30–80% file size reduction while maintaining excellent visual quality. Results vary based on the original image." },
       { question: "Will compressing reduce image quality?", answer: "Some quality loss is inevitable, but at 80% quality most users won't notice any difference. Adjust the slider to find your ideal balance." },
       { question: "What image formats are supported?", answer: "Our compressor supports JPG, PNG, and WEBP formats – the most common web image formats." },
@@ -269,7 +305,14 @@ All resizing is done client-side using HTML5 Canvas, so your images stay private
       { step: "Resize", detail: "Click 'Resize Image' to process the image." },
       { step: "Download", detail: "Click 'Download Resized Image' to save the result." }
     ],
-    faqs: [
+    useCases: [
+        "Social media creators resizing for platform requirements",
+        "E-commerce sellers standardizing product image sizes",
+        "Students preparing images for presentations",
+        "Web developers creating thumbnails",
+        "Job applicants resizing passport-size photos"
+],
+        faqs: [
       { question: "Can I make images larger?", answer: "Yes, but enlarging images may reduce sharpness. Start with the highest resolution source for best results." },
       { question: "What output format is used?", answer: "Resized images are saved as PNG files to preserve quality." },
       { question: "Is there a size limit?", answer: "No strict limit, but very large images may take longer. We recommend files under 10MB for best performance." },
@@ -315,7 +358,14 @@ Since the tool uses the Web Speech API built into modern browsers, no data is se
       { step: "Adjust settings", detail: "Use the speed slider (0.5x–2x) and pitch slider to customize the audio." },
       { step: "Play", detail: "Click 'Speak' to start listening. Use Pause and Stop buttons to control playback." }
     ],
-    faqs: [
+    useCases: [
+        "Students listening to study materials",
+        "Writers proofreading by listening to their text",
+        "Content creators preparing voiceover scripts",
+        "Language learners practicing pronunciation",
+        "Visually impaired users accessing written content"
+],
+        faqs: [
       { question: "Why are some voices not available?", answer: "Available voices depend on your browser and operating system. Chrome typically has the most options." },
       { question: "Can I download the audio?", answer: "The Web Speech API doesn't support direct audio download. For downloadable audio, dedicated TTS services are needed." },
       { question: "Is there a character limit?", answer: "Yes, the tool supports up to 5,000 characters per session for optimal performance." },
@@ -361,7 +411,14 @@ This is a client-side URL shortener, meaning it works entirely in your browser. 
       { step: "Copy the short URL", detail: "Click the copy icon to copy the shortened link to your clipboard." },
       { step: "Manage your links", detail: "View all your shortened URLs below. Delete any you no longer need." }
     ],
-    faqs: [
+    useCases: [
+        "Social media managers sharing clean links",
+        "Marketers creating trackable campaign URLs",
+        "Teachers sharing resource links with students",
+        "Business owners adding short links to print materials",
+        "Content creators linking in bio sections"
+],
+        faqs: [
       { question: "Do shortened URLs expire?", answer: "Since URLs are stored locally in your browser, they persist as long as you don't clear your browser data." },
       { question: "Can others use my short links?", answer: "This is a local tool, so short links work only on your device. For shareable short links, a server-based solution is needed." },
       { question: "Is there a limit on URLs?", answer: "There's no hard limit, but browser local storage typically supports several megabytes of data." },
@@ -405,7 +462,14 @@ The entire conversion process happens in your browser. No files are uploaded to 
       { step: "Preview pages", detail: "All converted pages are displayed as image thumbnails." },
       { step: "Download", detail: "Click any page to download it individually, or use 'Download All' for every page." }
     ],
-    faqs: [
+    useCases: [
+        "Students extracting images from PDF textbooks",
+        "Professionals converting reports for presentations",
+        "Social media managers creating shareable graphics from PDFs",
+        "Designers reviewing PDF proofs as images",
+        "Teachers converting worksheets for online sharing"
+],
+        faqs: [
       { question: "Is this converter really free?", answer: "Yes, 100% free with no hidden charges, watermarks, or limitations." },
       { question: "Is my PDF secure?", answer: "Absolutely. All conversion happens in your browser. Files are never uploaded to any server." },
       { question: "What is the maximum file size?", answer: "10MB per PDF. For larger files, consider splitting them first." },
@@ -451,7 +515,14 @@ The entire process runs in your browser using jsPDF. No images are uploaded to a
       { step: "Add more images", detail: "Click upload again to add additional images to the collection." },
       { step: "Convert to PDF", detail: "Click 'Convert to PDF' to generate and download your PDF document." }
     ],
-    faqs: [
+    useCases: [
+        "Students combining assignment scans into one PDF",
+        "Photographers creating PDF portfolios",
+        "Business professionals compiling receipts",
+        "Job applicants combining documents for applications",
+        "Teachers creating PDF handouts from images"
+],
+        faqs: [
       { question: "How many images can I combine?", answer: "There's no strict limit. Each image becomes one page in the PDF. However, very large collections may take longer to process." },
       { question: "What page size is used?", answer: "The output PDF uses standard A4 page size (210mm × 297mm) with images centered on each page." },
       { question: "Can I reorder the images?", answer: "Images appear in the order they are uploaded. Upload them in the sequence you want." },
@@ -499,7 +570,14 @@ Our tool automatically compresses large images before processing to ensure fast 
       { step: "Compare results", detail: "View the original and processed images side by side to verify quality." },
       { step: "Download", detail: "Click 'Download PNG' to save your image with a transparent background." }
     ],
-    faqs: [
+    useCases: [
+        "E-commerce sellers creating clean product photos",
+        "Social media creators making transparent overlays",
+        "Designers removing backgrounds for graphics projects",
+        "Job applicants creating professional headshots",
+        "YouTubers preparing transparent thumbnails"
+],
+        faqs: [
       { question: "What image formats are supported?", answer: "You can upload JPG, PNG, and WEBP images up to 12MB in size." },
       { question: "How accurate is the background removal?", answer: "Our tool uses AI-powered processing for high-quality results. It works best with clear contrast between the subject and background." },
       { question: "What format is the output?", answer: "The output is always a PNG file with full transparency support." },
@@ -613,5 +691,26 @@ export const comparisonsData = [
     metaDescription: "Compare the best free online image converter tools. PDF to JPG, JPG to PDF, Image Compressor, and more.",
     toolA: { name: "PDF to JPG", slug: "pdf-to-jpg" },
     toolB: { name: "JPG to PDF", slug: "jpg-to-pdf" },
-  }
+  },
+  {
+    slug: "background-remover-vs-image-compressor",
+    title: "Background Remover vs Image Compressor – When to Use Which?",
+    metaDescription: "Compare Background Remover and Image Compressor tools. Learn which tool to use for product photos and web optimization.",
+    toolA: { name: "Background Remover", slug: "background-remover" },
+    toolB: { name: "Image Compressor", slug: "image-compressor" },
+  },
+  {
+    slug: "text-to-speech-vs-word-counter",
+    title: "Text to Speech vs Word Counter – Complementary Writing Tools",
+    metaDescription: "Compare Text to Speech and Word Counter tools. Learn how combining both improves your writing workflow.",
+    toolA: { name: "Text to Speech", slug: "text-to-speech" },
+    toolB: { name: "Word Counter", slug: "word-counter" },
+  },
+  {
+    slug: "qr-code-generator-vs-url-shortener",
+    title: "QR Code Generator vs URL Shortener – Which to Use?",
+    metaDescription: "Compare QR Code Generator and URL Shortener tools. Learn the best use cases for each and when to combine them.",
+    toolA: { name: "QR Code Generator", slug: "qr-generator" },
+    toolB: { name: "URL Shortener", slug: "url-shortener" },
+  },
 ];

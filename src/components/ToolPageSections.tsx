@@ -2,12 +2,22 @@ import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { AdPlaceholder } from "@/components/AdPlaceholder";
-import { CheckCircle, Lightbulb, ArrowRight } from "lucide-react";
+import { CheckCircle, Lightbulb, ArrowRight, Users, Star } from "lucide-react";
 import type { ToolContent } from "@/data/toolsData";
+import { toolsContent } from "@/data/toolsData";
 
 interface ToolPageSectionsProps {
   content: ToolContent;
 }
+
+const popularTools = [
+  { name: "Image Compressor", path: "/image-compressor" },
+  { name: "Background Remover", path: "/background-remover" },
+  { name: "Image Resizer", path: "/image-resizer" },
+  { name: "JPG to PDF", path: "/jpg-to-pdf" },
+  { name: "PDF to JPG", path: "/pdf-to-jpg" },
+  { name: "QR Code Generator", path: "/qr-generator" },
+];
 
 export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
   return (
@@ -72,6 +82,27 @@ export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
         </CardContent>
       </Card>
 
+      {/* Use Cases */}
+      {content.useCases && content.useCases.length > 0 && (
+        <Card className="card-hover">
+          <CardHeader>
+            <CardTitle className="text-xl">
+              <h2>Who Uses {content.name}?</h2>
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid sm:grid-cols-2 gap-3">
+              {content.useCases.map((useCase, i) => (
+                <div key={i} className="flex items-start gap-2">
+                  <Users className="h-5 w-5 text-secondary mt-0.5 flex-shrink-0" />
+                  <span className="text-muted-foreground text-sm">{useCase}</span>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
       {/* Ad placement */}
       <AdPlaceholder slot="content" />
 
@@ -134,6 +165,34 @@ export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
                 <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
               </Link>
             ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Popular Tools */}
+      <Card className="card-hover">
+        <CardHeader>
+          <CardTitle className="text-xl">
+            <h2>
+              <Star className="inline h-5 w-5 text-primary mr-2" />
+              Popular Tools
+            </h2>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3">
+            {popularTools
+              .filter((t) => t.path !== `/${content.slug}`)
+              .map((tool, i) => (
+                <Link
+                  key={i}
+                  to={tool.path}
+                  className="flex items-center justify-between p-3 rounded-lg border border-border/50 hover:border-primary/30 hover:bg-muted/50 transition-all group"
+                >
+                  <span className="font-medium text-sm group-hover:text-primary transition-colors">{tool.name}</span>
+                  <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                </Link>
+              ))}
           </div>
         </CardContent>
       </Card>

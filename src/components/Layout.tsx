@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Menu, Moon, Sun, X, Search } from "lucide-react";
+import { Menu, Moon, Sun, X, Search, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NavLink } from "@/components/NavLink";
@@ -72,6 +72,12 @@ export const Layout = ({ children }: LayoutProps) => {
           </div>
 
           <div className="flex items-center gap-2">
+            <Button variant="default" size="sm" asChild className="hidden sm:inline-flex">
+              <NavLink to="/support-us">
+                <Heart className="h-4 w-4 mr-1" fill="currentColor" />
+                Support Us
+              </NavLink>
+            </Button>
             <Button variant="ghost" size="icon" onClick={toggleDarkMode} className="transition-transform hover:scale-105">
               {darkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </Button>
@@ -118,6 +124,10 @@ export const Layout = ({ children }: LayoutProps) => {
             </NavLink>
             <NavLink to="/contact-us" className="flex items-center px-3 py-2 rounded-lg text-sm transition-all hover:bg-sidebar-accent hover:shadow-card" activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium shadow-glow" onClick={() => setSidebarOpen(false)}>
               Contact
+            </NavLink>
+            <NavLink to="/support-us" className="flex items-center px-3 py-2 rounded-lg text-sm transition-all hover:bg-sidebar-accent hover:shadow-card text-primary font-medium" activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium shadow-glow" onClick={() => setSidebarOpen(false)}>
+              <Heart className="h-4 w-4 mr-2" fill="currentColor" />
+              Support Us
             </NavLink>
 
             <div className="pt-4">
