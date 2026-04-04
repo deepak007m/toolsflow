@@ -135,6 +135,7 @@ const App = () => {
                 <Route path="/dmca" element={<DMCA />} />
                 <Route path="/about-us" element={<AboutUs />} />
                 <Route path="/contact-us" element={<ContactUs />} />
+                <Route path="/support-us" element={<SupportUs />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
