@@ -47,6 +47,10 @@ const URLShortener = lazyWithRetry(() => import("./pages/tools/URLShortener"), "
 const JPGtoPDF = lazyWithRetry(() => import("./pages/tools/JPGtoPDF"), "JPGtoPDF");
 const PDFtoJPG = lazyWithRetry(() => import("./pages/tools/PDFtoJPG"), "PDFtoJPG");
 const BackgroundRemover = lazyWithRetry(() => import("./pages/tools/BackgroundRemover"), "BackgroundRemover");
+const AIImageEnhancer = lazyWithRetry(() => import("./pages/tools/AIImageEnhancer"), "AIImageEnhancer");
+const CaptionGenerator = lazyWithRetry(() => import("./pages/tools/CaptionGenerator"), "CaptionGenerator");
+const JSONFormatter = lazyWithRetry(() => import("./pages/tools/JSONFormatter"), "JSONFormatter");
+const Base64Tool = lazyWithRetry(() => import("./pages/tools/Base64Tool"), "Base64Tool");
 
 // Lazy load content pages
 const NotFound = lazyWithRetry(() => import("./pages/NotFound"), "NotFound");
@@ -112,6 +116,10 @@ const App = () => {
                 <Route path="/jpg-to-pdf" element={<JPGtoPDF />} />
                 <Route path="/pdf-to-jpg" element={<PDFtoJPG />} />
                 <Route path="/background-remover" element={<BackgroundRemover />} />
+                <Route path="/ai-image-enhancer" element={<AIImageEnhancer />} />
+                <Route path="/caption-generator" element={<CaptionGenerator />} />
+                <Route path="/json-formatter" element={<JSONFormatter />} />
+                <Route path="/base64-tool" element={<Base64Tool />} />
                 {/* SEO Landing Pages */}
                 <Route path="/compress-image-to-20kb" element={<CompressImageTo20KB />} />
                 <Route path="/compress-image-to-50kb" element={<CompressImageTo50KB />} />

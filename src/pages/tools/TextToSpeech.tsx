@@ -6,6 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Play, Pause, Square, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -16,6 +17,11 @@ import { toolsContent } from "@/data/toolsData";
 const content = toolsContent["text-to-speech"];
 const textInputSchema = z.string().min(1, 'Text cannot be empty').max(5000, 'Text must be less than 5000 characters').trim();
 
+const cleanText = (text: string, ignoreSymbols: boolean): string => {
+  if (!ignoreSymbols) return text;
+  return text.replace(/[^\w\s.,!?'"()]/g, ' ').replace(/\s+/g, ' ').trim();
+};
+
 const TextToSpeech = () => {
   const [text, setText] = useState("");
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
@@ -25,6 +31,8 @@ const TextToSpeech = () => {
   const [speaking, setSpeaking] = useState(false);
   const [paused, setPaused] = useState(false);
   const [preparing, setPreparing] = useState(false);
+  const [ignoreSymbols, setIgnoreSymbols] = useState(false);
+  const [selectedLang, setSelectedLang] = useState("all");
 
   useEffect(() => {
     const loadVoices = () => {
@@ -36,13 +44,17 @@ const TextToSpeech = () => {
     window.speechSynthesis.onvoiceschanged = loadVoices;
   }, []);
 
+  const languages = Array.from(new Set(voices.map(v => v.lang.split("-")[0]))).sort();
+  const filteredVoices = selectedLang === "all" ? voices : voices.filter(v => v.lang.startsWith(selectedLang));
+
   const speak = () => {
     const validation = textInputSchema.safeParse(text);
     if (!validation.success) { toast.error(validation.error.errors[0].message); return; }
     if (paused) { window.speechSynthesis.resume(); setPaused(false); setSpeaking(true); return; }
     setPreparing(true);
     window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
+    const processedText = cleanText(text, ignoreSymbols);
+    const utterance = new SpeechSynthesisUtterance(processedText);
     const voice = voices.find((v) => v.name === selectedVoice);
     if (voice) utterance.voice = voice;
     utterance.rate = rate[0]; utterance.pitch = pitch[0];
@@ -62,29 +74,45 @@ const TextToSpeech = () => {
         <title>{content.title}</title>
         <meta name="description" content={content.metaDescription} />
       </Helmet>
-
       <div className="max-w-3xl mx-auto space-y-6 animate-in">
         <div>
           <h1 className="text-3xl font-bold mb-2">{content.name}</h1>
           <p className="text-muted-foreground">{content.shortDescription}</p>
         </div>
-
         <AdPlaceholder slot="header" />
 
         <Card>
           <CardHeader><CardTitle>Enter Text</CardTitle><CardDescription>Type or paste the text you want to hear</CardDescription></CardHeader>
-          <CardContent><Textarea placeholder="Enter text here..." className="min-h-[200px] resize-y" value={text} onChange={(e) => setText(e.target.value)} /></CardContent>
+          <CardContent className="space-y-3">
+            <Textarea placeholder="Enter text here..." className="min-h-[200px] resize-y" value={text} onChange={(e) => setText(e.target.value)} />
+            <div className="flex items-center space-x-2">
+              <Checkbox id="ignoreSymbols" checked={ignoreSymbols} onCheckedChange={(c) => setIgnoreSymbols(c as boolean)} />
+              <Label htmlFor="ignoreSymbols" className="cursor-pointer text-sm">Ignore special symbols (-, /, @, etc.)</Label>
+            </div>
+          </CardContent>
         </Card>
 
         <Card>
           <CardHeader><CardTitle>Voice Settings</CardTitle></CardHeader>
           <CardContent className="space-y-6">
-            <div className="space-y-2">
-              <Label>Voice</Label>
-              <Select value={selectedVoice} onValueChange={setSelectedVoice}>
-                <SelectTrigger><SelectValue placeholder="Select a voice" /></SelectTrigger>
-                <SelectContent>{voices.map((voice) => (<SelectItem key={voice.name} value={voice.name}>{voice.name} ({voice.lang})</SelectItem>))}</SelectContent>
-              </Select>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label>Language Filter</Label>
+                <Select value={selectedLang} onValueChange={setSelectedLang}>
+                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Languages</SelectItem>
+                    {languages.map(l => <SelectItem key={l} value={l}>{l.toUpperCase()}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <Label>Voice</Label>
+                <Select value={selectedVoice} onValueChange={setSelectedVoice}>
+                  <SelectTrigger><SelectValue placeholder="Select a voice" /></SelectTrigger>
+                  <SelectContent>{filteredVoices.map((voice) => (<SelectItem key={voice.name} value={voice.name}>{voice.name} ({voice.lang})</SelectItem>))}</SelectContent>
+                </Select>
+              </div>
             </div>
             <div className="space-y-2"><div className="flex justify-between"><Label>Speed: {rate[0].toFixed(1)}x</Label></div><Slider value={rate} onValueChange={setRate} min={0.5} max={2} step={0.1} className="w-full" /></div>
             <div className="space-y-2"><div className="flex justify-between"><Label>Pitch: {pitch[0].toFixed(1)}</Label></div><Slider value={pitch} onValueChange={setPitch} min={0.5} max={2} step={0.1} className="w-full" /></div>

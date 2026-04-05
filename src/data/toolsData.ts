@@ -543,6 +543,211 @@ The entire process runs in your browser using jsPDF. No images are uploaded to a
       { name: "Background Remover", path: "/background-remover" }
     ]
   },
+  "ai-image-enhancer": {
+    slug: "ai-image-enhancer",
+    name: "AI Image Enhancer",
+    title: "AI Image Enhancer – Upscale & Sharpen Free | ToolsFlow",
+    metaDescription: "Free AI image enhancer. Upscale images 2x or 4x, add sharpening and noise reduction. Before & after preview. No signup required.",
+    shortDescription: "Enhance and upscale images with AI-powered sharpening and noise reduction. Get clearer, sharper images instantly.",
+    features: [
+      "Upscale images 2x or 4x",
+      "AI-powered sharpening filter",
+      "Noise reduction for cleaner images",
+      "Before & after comparison",
+      "Download enhanced PNG",
+      "No signup required"
+    ],
+    description: `The AI Image Enhancer uses advanced image processing algorithms to upscale your images and improve visual quality. Whether you have a low-resolution photo that needs to be larger, or an image with noise that needs cleaning up, this tool provides instant results.
+
+Choose between 2x and 4x upscaling, enable sharpening to bring out details, and use noise reduction to smooth out grainy images. The before-and-after preview lets you compare results before downloading. All processing happens in your browser — your images are never uploaded to any server.
+
+Perfect for photographers, content creators, social media managers, and anyone who needs higher-quality images without expensive software.`,
+    howToUse: [
+      { step: "Upload an image", detail: "Click upload or drag & drop an image file (max 10MB)." },
+      { step: "Choose upscale level", detail: "Select 2x or 4x upscaling based on your needs." },
+      { step: "Toggle enhancements", detail: "Enable sharpening and/or noise reduction." },
+      { step: "Enhance", detail: "Click 'Enhance Image' and wait for processing." },
+      { step: "Download", detail: "Compare before & after, then download the enhanced image." }
+    ],
+    useCases: [
+      "Photographers upscaling low-resolution images",
+      "E-commerce sellers enhancing product photos",
+      "Social media creators improving image quality",
+      "Students cleaning up scanned documents",
+      "Designers preparing images for print"
+    ],
+    faqs: [
+      { question: "How does the upscaling work?", answer: "The tool uses high-quality interpolation and enhancement algorithms to increase image dimensions while maintaining clarity." },
+      { question: "Will it improve blurry images?", answer: "Sharpening can improve slightly soft images, but heavily blurred photos may not see dramatic improvement." },
+      { question: "What formats are supported?", answer: "All common image formats including JPG, PNG, and WEBP." },
+      { question: "Is there a file size limit?", answer: "Maximum 10MB per image for optimal performance." },
+      { question: "Are my images stored?", answer: "No. All processing happens locally in your browser." }
+    ],
+    tips: [
+      "Use 2x upscale for most cases — 4x works best for very small images.",
+      "Enable both sharpening and noise reduction for best overall results.",
+      "Start with the original highest-quality source available.",
+      "Check the before/after preview carefully before downloading."
+    ],
+    relatedTools: [
+      { name: "Image Compressor", path: "/image-compressor" },
+      { name: "Image Resizer", path: "/image-resizer" },
+      { name: "Background Remover", path: "/background-remover" },
+      { name: "Color Picker", path: "/color-picker" }
+    ]
+  },
+  "caption-generator": {
+    slug: "caption-generator",
+    name: "Caption & Hashtag Generator",
+    title: "Caption & Hashtag Generator – Free Online Tool | ToolsFlow",
+    metaDescription: "Generate Instagram captions and hashtags instantly. Choose professional, funny, or motivational tone. Free caption generator tool.",
+    shortDescription: "Generate engaging captions and relevant hashtags for social media posts instantly. Choose your tone and topic.",
+    features: [
+      "Generate captions for any topic",
+      "Multiple tone options (Professional, Funny, Motivational)",
+      "Auto-generated relevant hashtags",
+      "One-click copy to clipboard",
+      "No signup required",
+      "Works on mobile and desktop"
+    ],
+    description: `The Caption & Hashtag Generator helps you create engaging social media content in seconds. Whether you need a professional LinkedIn post, a funny Instagram caption, or a motivational quote, this tool generates ready-to-use text based on your topic and preferred tone.
+
+Simply enter a topic or keyword, select your desired tone, and get a unique caption along with relevant hashtags. Copy everything with one click and paste directly into your social media platform. It's perfect for content creators, social media managers, and anyone who wants to save time on content creation.
+
+All generation happens locally — no data is sent to external servers.`,
+    howToUse: [
+      { step: "Enter a topic", detail: "Type a keyword or subject for your caption (e.g., fitness, photography, startup)." },
+      { step: "Choose a tone", detail: "Select Professional, Funny, or Motivational." },
+      { step: "Generate", detail: "Click 'Generate Caption & Hashtags' to create content." },
+      { step: "Copy & use", detail: "Copy the caption, hashtags, or both with one click." }
+    ],
+    useCases: [
+      "Social media managers planning content calendars",
+      "Instagram influencers needing daily captions",
+      "Small business owners promoting products",
+      "Content creators looking for inspiration",
+      "Students managing social media accounts"
+    ],
+    faqs: [
+      { question: "Can I edit the generated captions?", answer: "The captions are displayed in editable text areas, so you can modify them before copying." },
+      { question: "How many hashtags are generated?", answer: "Each generation produces around 10 relevant hashtags tailored to your topic and tone." },
+      { question: "Is there a limit on generations?", answer: "No, you can generate unlimited captions and hashtags." },
+      { question: "Does it work for all social media platforms?", answer: "Yes! The captions work for Instagram, Twitter, LinkedIn, Facebook, and more." }
+    ],
+    tips: [
+      "Use specific topics for more relevant captions.",
+      "Mix tones to keep your feed varied and engaging.",
+      "Add personal details to generated captions for authenticity.",
+      "Use fewer hashtags on LinkedIn (3-5) and more on Instagram (15-25)."
+    ],
+    relatedTools: [
+      { name: "Word Counter", path: "/word-counter" },
+      { name: "Text to Speech", path: "/text-to-speech" },
+      { name: "QR Code Generator", path: "/qr-generator" },
+      { name: "Password Generator", path: "/password-generator" }
+    ]
+  },
+  "json-formatter": {
+    slug: "json-formatter",
+    name: "JSON Formatter",
+    title: "JSON Formatter & Validator – Free Online Tool | ToolsFlow",
+    metaDescription: "Free JSON formatter and validator. Beautify, minify, and validate JSON data online. No signup required.",
+    shortDescription: "Format, beautify, minify, and validate JSON data instantly. Perfect for developers and API debugging.",
+    features: [
+      "Beautify/format JSON with proper indentation",
+      "Minify JSON to compact form",
+      "JSON validation with error messages",
+      "One-click copy output",
+      "No signup required",
+      "Works on mobile and desktop"
+    ],
+    description: `The JSON Formatter tool helps developers format, beautify, minify, and validate JSON data. Whether you're debugging API responses, preparing configuration files, or working with data structures, this tool makes JSON readable and clean.
+
+Paste your JSON data, click Format to beautify it with proper indentation, or Minify to compress it. Invalid JSON is caught with clear error messages showing exactly what went wrong. Copy the result with one click for use in your code or tools.
+
+All processing happens in your browser — your data is never sent to any server.`,
+    howToUse: [
+      { step: "Paste JSON", detail: "Enter or paste your JSON data into the input area." },
+      { step: "Format or Minify", detail: "Click 'Format / Beautify' for readable output or 'Minify' for compact output." },
+      { step: "Check for errors", detail: "Invalid JSON will show an error message." },
+      { step: "Copy output", detail: "Click the copy button to copy formatted JSON." }
+    ],
+    useCases: [
+      "Developers debugging API responses",
+      "Backend engineers formatting config files",
+      "QA testers validating JSON payloads",
+      "Data analysts cleaning up data exports",
+      "Students learning JSON structure"
+    ],
+    faqs: [
+      { question: "Does it validate JSON?", answer: "Yes, invalid JSON shows a clear error message with the issue." },
+      { question: "Is there a size limit?", answer: "No strict limit, but very large JSON may take a moment to process." },
+      { question: "Is my data secure?", answer: "Yes, all processing happens in your browser. Nothing is sent to any server." },
+      { question: "Can I minify JSON?", answer: "Yes, click the 'Minify' button to compress JSON to a single line." }
+    ],
+    tips: [
+      "Use Format to make nested JSON readable before debugging.",
+      "Minify JSON before storing in databases to save space.",
+      "Check for trailing commas — they're a common JSON error.",
+      "Use this tool to compare two JSON objects visually."
+    ],
+    relatedTools: [
+      { name: "Base64 Encoder/Decoder", path: "/base64-tool" },
+      { name: "Word Counter", path: "/word-counter" },
+      { name: "Password Generator", path: "/password-generator" },
+      { name: "URL Shortener", path: "/url-shortener" }
+    ]
+  },
+  "base64-tool": {
+    slug: "base64-tool",
+    name: "Base64 Encoder / Decoder",
+    title: "Base64 Encoder & Decoder – Free Online Tool | ToolsFlow",
+    metaDescription: "Free Base64 encoder and decoder. Encode text to Base64 or decode Base64 strings instantly. No signup required.",
+    shortDescription: "Encode text to Base64 or decode Base64 strings instantly. Essential tool for developers.",
+    features: [
+      "Encode text to Base64",
+      "Decode Base64 to text",
+      "Supports Unicode characters",
+      "One-click copy output",
+      "No signup required",
+      "Works on mobile and desktop"
+    ],
+    description: `The Base64 Encoder/Decoder tool converts text to Base64 encoding and back. Base64 is widely used in web development for encoding data in URLs, embedding images in CSS, handling API tokens, and more.
+
+Simply paste your text and click Encode to convert it to Base64, or paste a Base64 string and click Decode to reveal the original text. The tool supports full Unicode characters, including special characters and emojis.
+
+All processing happens in your browser — your data stays completely private.`,
+    howToUse: [
+      { step: "Enter text", detail: "Type or paste text to encode, or a Base64 string to decode." },
+      { step: "Encode or Decode", detail: "Click 'Encode' to convert to Base64, or 'Decode' to convert from Base64." },
+      { step: "Copy result", detail: "Click the copy button to copy the output." }
+    ],
+    useCases: [
+      "Developers encoding API tokens",
+      "Web developers embedding images as data URIs",
+      "DevOps engineers working with configuration files",
+      "Security professionals analyzing encoded payloads",
+      "Students learning about encoding"
+    ],
+    faqs: [
+      { question: "What is Base64?", answer: "Base64 is an encoding scheme that converts binary data to ASCII text using 64 characters. It's commonly used for data transfer." },
+      { question: "Does it support Unicode?", answer: "Yes, the tool handles Unicode characters including non-Latin scripts and emojis." },
+      { question: "Is Base64 encryption?", answer: "No, Base64 is encoding, not encryption. Anyone can decode it. Don't use it for security." },
+      { question: "Is my data secure?", answer: "Yes, all processing happens locally in your browser." }
+    ],
+    tips: [
+      "Don't confuse Base64 encoding with encryption — it's not secure.",
+      "Use Base64 for embedding small images in HTML/CSS.",
+      "Base64 encoded data is about 33% larger than the original.",
+      "Test decode before sending encoded data to verify correctness."
+    ],
+    relatedTools: [
+      { name: "JSON Formatter", path: "/json-formatter" },
+      { name: "Password Generator", path: "/password-generator" },
+      { name: "Word Counter", path: "/word-counter" },
+      { name: "URL Shortener", path: "/url-shortener" }
+    ]
+  },
   "background-remover": {
     slug: "background-remover",
     name: "Background Remover",

@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet";
-import { FileImage, FileText, Image, Scissors, Volume2, Type, QrCode, Link2, Lock, Palette, Trash2, Search, Zap, Shield, Smartphone, Download, CheckCircle, ArrowRight, BookOpen, BarChart3, Target } from "lucide-react";
+import { FileImage, FileText, Image, Scissors, Volume2, Type, QrCode, Link2, Lock, Palette, Trash2, Search, Zap, Shield, Smartphone, Download, CheckCircle, ArrowRight, BookOpen, BarChart3, Target, Sparkles, Code, Hash } from "lucide-react";
 import { ToolCard } from "@/components/ToolCard";
 import { Input } from "@/components/ui/input";
 import { NavLink } from "@/components/NavLink";
@@ -11,12 +11,16 @@ const allTools = [
   { title: "Image Compressor", description: "Reduce image file size without losing quality", icon: Image, path: "/image-compressor", category: "Image Tools" },
   { title: "Image Resizer", description: "Resize images to specific dimensions", icon: Scissors, path: "/image-resizer", category: "Image Tools" },
   { title: "Background Remover", description: "Remove background from images automatically", icon: Trash2, path: "/background-remover", category: "Image Tools" },
+  { title: "AI Image Enhancer", description: "Upscale and sharpen images with AI", icon: Sparkles, path: "/ai-image-enhancer", category: "Image Tools" },
   { title: "Text to Speech", description: "Convert text to natural-sounding speech", icon: Volume2, path: "/text-to-speech", category: "Text Tools" },
   { title: "Word Counter", description: "Count words, characters, and sentences", icon: Type, path: "/word-counter", category: "Text Tools" },
+  { title: "Caption Generator", description: "Generate captions & hashtags for social media", icon: Hash, path: "/caption-generator", category: "Text Tools" },
   { title: "QR Code Generator", description: "Create QR codes for URLs, text, and more", icon: QrCode, path: "/qr-generator", category: "Utility Tools" },
   { title: "URL Shortener", description: "Create short, shareable links", icon: Link2, path: "/url-shortener", category: "Utility Tools" },
   { title: "Password Generator", description: "Generate secure random passwords", icon: Lock, path: "/password-generator", category: "Utility Tools" },
   { title: "Color Picker", description: "Pick and convert colors between formats", icon: Palette, path: "/color-picker", category: "Utility Tools" },
+  { title: "JSON Formatter", description: "Format, validate, and minify JSON", icon: Code, path: "/json-formatter", category: "Developer Tools" },
+  { title: "Base64 Tool", description: "Encode & decode Base64 strings", icon: Lock, path: "/base64-tool", category: "Developer Tools" },
 ];
 
 const categories = [
@@ -24,6 +28,7 @@ const categories = [
   { name: "PDF Tools", icon: FileText, tools: allTools.filter(t => t.category === "PDF Tools"), color: "from-blue-500/20 to-blue-600/10 border-blue-500/30" },
   { name: "Text Tools", icon: Type, tools: allTools.filter(t => t.category === "Text Tools"), color: "from-amber-500/20 to-amber-600/10 border-amber-500/30" },
   { name: "Utility Tools", icon: Zap, tools: allTools.filter(t => t.category === "Utility Tools"), color: "from-violet-500/20 to-violet-600/10 border-violet-500/30" },
+  { name: "Developer Tools", icon: Code, tools: allTools.filter(t => t.category === "Developer Tools"), color: "from-rose-500/20 to-rose-600/10 border-rose-500/30" },
 ];
 
 const whyUs = [

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Helmet } from "react-helmet";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -6,13 +6,31 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Slider } from "@/components/ui/slider";
-import { Copy, RefreshCw, CheckCircle } from "lucide-react";
+import { Progress } from "@/components/ui/progress";
+import { Copy, RefreshCw, CheckCircle, Shield } from "lucide-react";
 import { toast } from "sonner";
 import { AdPlaceholder } from "@/components/AdPlaceholder";
 import { ToolPageSections } from "@/components/ToolPageSections";
 import { toolsContent } from "@/data/toolsData";
 
 const content = toolsContent["password-generator"];
+
+const getStrength = (pw: string): { score: number; label: string; color: string } => {
+  if (!pw) return { score: 0, label: "None", color: "bg-muted" };
+  let score = 0;
+  if (pw.length >= 8) score += 15;
+  if (pw.length >= 12) score += 15;
+  if (pw.length >= 16) score += 10;
+  if (pw.length >= 24) score += 10;
+  if (/[a-z]/.test(pw)) score += 10;
+  if (/[A-Z]/.test(pw)) score += 10;
+  if (/[0-9]/.test(pw)) score += 10;
+  if (/[^a-zA-Z0-9]/.test(pw)) score += 20;
+  if (score <= 25) return { score, label: "Weak", color: "bg-destructive" };
+  if (score <= 50) return { score, label: "Fair", color: "bg-orange-500" };
+  if (score <= 75) return { score, label: "Strong", color: "bg-yellow-500" };
+  return { score: Math.min(score, 100), label: "Very Strong", color: "bg-green-500" };
+};
 
 const PasswordGenerator = () => {
   const [password, setPassword] = useState("");
@@ -22,6 +40,8 @@ const PasswordGenerator = () => {
   const [options, setOptions] = useState({
     uppercase: true, lowercase: true, numbers: true, symbols: true,
   });
+
+  const strength = useMemo(() => getStrength(password), [password]);
 
   const generatePassword = () => {
     let chars = "";
@@ -55,13 +75,11 @@ const PasswordGenerator = () => {
         <title>{content.title}</title>
         <meta name="description" content={content.metaDescription} />
       </Helmet>
-
       <div className="max-w-2xl mx-auto space-y-6 animate-in">
         <div>
           <h1 className="text-3xl font-bold mb-2">{content.name}</h1>
           <p className="text-muted-foreground">{content.shortDescription}</p>
         </div>
-
         <AdPlaceholder slot="header" />
 
         <Card>
@@ -73,6 +91,18 @@ const PasswordGenerator = () => {
                 {justCopied ? <CheckCircle className="h-4 w-4 text-primary" /> : <Copy className="h-4 w-4" />}
               </Button>
             </div>
+            {/* Strength Meter */}
+            {password && (
+              <div className="space-y-1 animate-fade-in">
+                <div className="flex items-center justify-between text-sm">
+                  <span className="flex items-center gap-1 text-muted-foreground"><Shield className="h-3.5 w-3.5" />Strength</span>
+                  <span className="font-medium">{strength.label}</span>
+                </div>
+                <div className="h-2 rounded-full bg-muted overflow-hidden">
+                  <div className={`h-full rounded-full transition-all duration-500 ${strength.color}`} style={{ width: `${strength.score}%` }} />
+                </div>
+              </div>
+            )}
             <Button onClick={generatePassword} className="w-full" size="lg">
               <RefreshCw className={`h-4 w-4 mr-2 ${justGenerated ? "animate-spin" : ""}`} />
               Generate Password
