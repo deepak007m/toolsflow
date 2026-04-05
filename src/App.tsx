@@ -116,6 +116,10 @@ const App = () => {
                 <Route path="/jpg-to-pdf" element={<JPGtoPDF />} />
                 <Route path="/pdf-to-jpg" element={<PDFtoJPG />} />
                 <Route path="/background-remover" element={<BackgroundRemover />} />
+                <Route path="/ai-image-enhancer" element={<AIImageEnhancer />} />
+                <Route path="/caption-generator" element={<CaptionGenerator />} />
+                <Route path="/json-formatter" element={<JSONFormatter />} />
+                <Route path="/base64-tool" element={<Base64Tool />} />
                 {/* SEO Landing Pages */}
                 <Route path="/compress-image-to-20kb" element={<CompressImageTo20KB />} />
                 <Route path="/compress-image-to-50kb" element={<CompressImageTo50KB />} />

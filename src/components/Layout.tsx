@@ -15,12 +15,16 @@ const tools = [
 { name: "Image Compressor", path: "/image-compressor" },
 { name: "Image Resizer", path: "/image-resizer" },
 { name: "Background Remover", path: "/background-remover" },
+{ name: "AI Image Enhancer", path: "/ai-image-enhancer" },
 { name: "Text to Speech", path: "/text-to-speech" },
 { name: "Word Counter", path: "/word-counter" },
+{ name: "Caption Generator", path: "/caption-generator" },
 { name: "QR Code Generator", path: "/qr-generator" },
 { name: "URL Shortener", path: "/url-shortener" },
 { name: "Password Generator", path: "/password-generator" },
-{ name: "Color Picker", path: "/color-picker" }];
+{ name: "Color Picker", path: "/color-picker" },
+{ name: "JSON Formatter", path: "/json-formatter" },
+{ name: "Base64 Tool", path: "/base64-tool" }];
 
 
 export const Layout = ({ children }: LayoutProps) => {
