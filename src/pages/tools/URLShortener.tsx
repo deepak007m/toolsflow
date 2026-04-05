@@ -1,10 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Helmet } from "react-helmet";
+import QRCode from "qrcode";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Copy, Link2, ExternalLink } from "lucide-react";
+import { Copy, Link2, ExternalLink, QrCode, MousePointer } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
 import { AdPlaceholder } from "@/components/AdPlaceholder";
@@ -13,7 +14,7 @@ import { toolsContent } from "@/data/toolsData";
 
 const content = toolsContent["url-shortener"];
 
-interface ShortURL { id: string; original: string; short: string; created: string; }
+interface ShortURL { id: string; original: string; short: string; created: string; clicks: number; }
 
 const urlSchema = z.string().url('Invalid URL format').refine(url => {
   try { const parsed = new URL(url); return ['http:', 'https:'].includes(parsed.protocol); } catch { return false; }
@@ -22,6 +23,8 @@ const urlSchema = z.string().url('Invalid URL format').refine(url => {
 const URLShortener = () => {
   const [url, setUrl] = useState("");
   const [shortUrls, setShortUrls] = useState<ShortURL[]>([]);
+  const [qrUrl, setQrUrl] = useState<string | null>(null);
+  const qrCanvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const saved = localStorage.getItem("shortUrls");
@@ -42,7 +45,7 @@ const URLShortener = () => {
     const validation = urlSchema.safeParse(url);
     if (!validation.success) { toast.error(validation.error.errors[0].message); return; }
     const shortCode = generateShortCode();
-    const shortUrl: ShortURL = { id: Date.now().toString(), original: url, short: `${window.location.origin}/s/${shortCode}`, created: new Date().toISOString() };
+    const shortUrl: ShortURL = { id: Date.now().toString(), original: url, short: `${window.location.origin}/s/${shortCode}`, created: new Date().toISOString(), clicks: 0 };
     const updated = [shortUrl, ...shortUrls];
     setShortUrls(updated);
     localStorage.setItem("shortUrls", JSON.stringify(updated));
@@ -51,6 +54,30 @@ const URLShortener = () => {
   };
 
   const copyToClipboard = (text: string) => { navigator.clipboard.writeText(text); toast.success("Copied to clipboard!"); };
+  
+  const trackClick = (id: string) => {
+    const updated = shortUrls.map(u => u.id === id ? { ...u, clicks: u.clicks + 1 } : u);
+    setShortUrls(updated);
+    localStorage.setItem("shortUrls", JSON.stringify(updated));
+  };
+
+  const openOriginal = (item: ShortURL) => {
+    trackClick(item.id);
+    window.open(item.original, "_blank", "noopener,noreferrer");
+  };
+
+  const showQR = (shortUrl: string) => {
+    setQrUrl(qrUrl === shortUrl ? null : shortUrl);
+  };
+
+  useEffect(() => {
+    if (qrUrl && qrCanvasRef.current) {
+      QRCode.toCanvas(qrCanvasRef.current, qrUrl, { width: 200, margin: 2 }, (err) => {
+        if (err) toast.error("QR generation failed");
+      });
+    }
+  }, [qrUrl]);
+
   const deleteUrl = (id: string) => { const updated = shortUrls.filter((u) => u.id !== id); setShortUrls(updated); localStorage.setItem("shortUrls", JSON.stringify(updated)); toast.success("URL deleted"); };
 
   return (
@@ -59,13 +86,11 @@ const URLShortener = () => {
         <title>{content.title}</title>
         <meta name="description" content={content.metaDescription} />
       </Helmet>
-
       <div className="max-w-3xl mx-auto space-y-6 animate-in">
         <div>
           <h1 className="text-3xl font-bold mb-2">{content.name}</h1>
           <p className="text-muted-foreground">{content.shortDescription}</p>
         </div>
-
         <AdPlaceholder slot="header" />
 
         <Card>
@@ -90,14 +115,25 @@ const URLShortener = () => {
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-medium text-primary break-all">{item.short}</p>
                         <p className="text-xs text-muted-foreground break-all mt-1">→ {item.original}</p>
-                        <p className="text-xs text-muted-foreground mt-1">Created: {new Date(item.created).toLocaleDateString()}</p>
+                        <div className="flex items-center gap-3 mt-1">
+                          <p className="text-xs text-muted-foreground">Created: {new Date(item.created).toLocaleDateString()}</p>
+                          <p className="text-xs text-muted-foreground flex items-center gap-1"><MousePointer className="h-3 w-3" />{item.clicks} clicks</p>
+                        </div>
                       </div>
                       <div className="flex gap-1 flex-shrink-0">
-                        <Button variant="ghost" size="icon" onClick={() => copyToClipboard(item.short)}><Copy className="h-4 w-4" /></Button>
-                        <Button variant="ghost" size="icon" onClick={() => window.open(item.original, "_blank", "noopener,noreferrer")}><ExternalLink className="h-4 w-4" /></Button>
+                        <Button variant="ghost" size="icon" onClick={() => copyToClipboard(item.short)} title="Copy"><Copy className="h-4 w-4" /></Button>
+                        <Button variant="ghost" size="icon" onClick={() => showQR(item.short)} title="QR Code"><QrCode className="h-4 w-4" /></Button>
+                        <Button variant="ghost" size="icon" onClick={() => openOriginal(item)} title="Open"><ExternalLink className="h-4 w-4" /></Button>
                         <Button variant="ghost" size="icon" onClick={() => deleteUrl(item.id)} className="text-destructive hover:text-destructive">×</Button>
                       </div>
                     </div>
+                    {qrUrl === item.short && (
+                      <div className="flex justify-center pt-2 animate-fade-in">
+                        <div className="bg-white p-3 rounded-lg">
+                          <canvas ref={qrCanvasRef} />
+                        </div>
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>

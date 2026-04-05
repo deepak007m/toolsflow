@@ -14,6 +14,15 @@ import { ProcessingOverlay } from "@/components/ProcessingOverlay";
 
 const content = toolsContent["image-resizer"];
 
+const PRESETS = [
+  { label: "Passport Size (India)", width: 413, height: 531 },
+  { label: "Signature Size", width: 300, height: 80 },
+  { label: "WhatsApp DP", width: 500, height: 500 },
+  { label: "Instagram Post", width: 1080, height: 1080 },
+  { label: "Facebook Cover", width: 820, height: 312 },
+  { label: "Twitter Header", width: 1500, height: 500 },
+];
+
 const ImageResizer = () => {
   const [originalImage, setOriginalImage] = useState<HTMLImageElement | null>(null);
   const [width, setWidth] = useState(800);
@@ -43,10 +52,16 @@ const ImageResizer = () => {
   const handleWidthChange = (newWidth: number) => { setWidth(newWidth); if (maintainAspect && originalAspect) setHeight(Math.round(newWidth / originalAspect)); };
   const handleHeightChange = (newHeight: number) => { setHeight(newHeight); if (maintainAspect && originalAspect) setWidth(Math.round(newHeight * originalAspect)); };
 
+  const applyPreset = (preset: typeof PRESETS[0]) => {
+    setWidth(preset.width);
+    setHeight(preset.height);
+    setMaintainAspect(false);
+    toast.success(`Preset applied: ${preset.label}`);
+  };
+
   const resizeImage = () => {
     if (!originalImage || !canvasRef.current) return;
     setLoading(true); setShowComplete(false);
-    // Use requestAnimationFrame to let the overlay render first
     requestAnimationFrame(() => {
       const canvas = canvasRef.current!;
       canvas.width = width; canvas.height = height;
@@ -77,35 +92,45 @@ const ImageResizer = () => {
         <title>{content.title}</title>
         <meta name="description" content={content.metaDescription} />
       </Helmet>
-
       <ProcessingOverlay isProcessing={loading} message="Resizing your image..." isComplete={showComplete} />
-
       <div className="max-w-3xl mx-auto space-y-6 animate-in">
         <div>
           <h1 className="text-3xl font-bold mb-2">{content.name}</h1>
           <p className="text-muted-foreground">{content.shortDescription}</p>
         </div>
-
         <AdPlaceholder slot="header" />
 
         <Card>
           <CardHeader><CardTitle>Upload Image</CardTitle><CardDescription>Select an image to resize</CardDescription></CardHeader>
           <CardContent>
-            <div className="flex items-center justify-center w-full">
-              <label className="flex flex-col items-center justify-center w-full h-48 border-2 border-dashed rounded-lg cursor-pointer bg-muted/50 hover:bg-muted transition-colors">
-                <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                  <Upload className="h-10 w-10 text-muted-foreground mb-3" />
-                  <p className="mb-2 text-sm text-muted-foreground"><span className="font-semibold">Click to upload</span></p>
-                  <p className="text-xs text-muted-foreground">Any image format</p>
-                </div>
-                <input type="file" className="hidden" accept="image/*" onChange={handleFileChange} />
-              </label>
-            </div>
+            <label className="flex flex-col items-center justify-center w-full h-48 border-2 border-dashed rounded-lg cursor-pointer bg-muted/50 hover:bg-muted transition-colors">
+              <Upload className="h-10 w-10 text-muted-foreground mb-3" />
+              <p className="text-sm text-muted-foreground"><span className="font-semibold">Click to upload</span></p>
+              <p className="text-xs text-muted-foreground">Any image format</p>
+              <input type="file" className="hidden" accept="image/*" onChange={handleFileChange} />
+            </label>
           </CardContent>
         </Card>
 
         {originalImage && (
           <>
+            {/* Presets */}
+            <Card>
+              <CardHeader><CardTitle>Quick Presets</CardTitle><CardDescription>Select a common size</CardDescription></CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  {PRESETS.map((p) => (
+                    <Button key={p.label} variant="outline" size="sm" onClick={() => applyPreset(p)} className="text-xs h-auto py-2 px-3">
+                      <div className="text-left">
+                        <div className="font-medium">{p.label}</div>
+                        <div className="text-muted-foreground">{p.width}×{p.height}px</div>
+                      </div>
+                    </Button>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
             <Card>
               <CardHeader><CardTitle>Dimensions</CardTitle><CardDescription>Original: {originalImage.width} × {originalImage.height}px</CardDescription></CardHeader>
               <CardContent className="space-y-4">
@@ -120,6 +145,7 @@ const ImageResizer = () => {
                 <Button onClick={resizeImage} className="w-full" disabled={loading}>Resize Image</Button>
               </CardContent>
             </Card>
+
             <Card>
               <CardHeader><CardTitle>Preview</CardTitle></CardHeader>
               <CardContent className="space-y-4">
