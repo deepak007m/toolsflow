@@ -47,6 +47,10 @@ const URLShortener = lazyWithRetry(() => import("./pages/tools/URLShortener"), "
 const JPGtoPDF = lazyWithRetry(() => import("./pages/tools/JPGtoPDF"), "JPGtoPDF");
 const PDFtoJPG = lazyWithRetry(() => import("./pages/tools/PDFtoJPG"), "PDFtoJPG");
 const BackgroundRemover = lazyWithRetry(() => import("./pages/tools/BackgroundRemover"), "BackgroundRemover");
+const AIImageEnhancer = lazyWithRetry(() => import("./pages/tools/AIImageEnhancer"), "AIImageEnhancer");
+const CaptionGenerator = lazyWithRetry(() => import("./pages/tools/CaptionGenerator"), "CaptionGenerator");
+const JSONFormatter = lazyWithRetry(() => import("./pages/tools/JSONFormatter"), "JSONFormatter");
+const Base64Tool = lazyWithRetry(() => import("./pages/tools/Base64Tool"), "Base64Tool");
 
 // Lazy load content pages
 const NotFound = lazyWithRetry(() => import("./pages/NotFound"), "NotFound");
