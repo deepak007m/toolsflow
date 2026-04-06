@@ -3,6 +3,7 @@ import { Menu, Moon, Sun, X, Search, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NavLink } from "@/components/NavLink";
+import { StickySupport } from "@/components/StickySupport";
 import { useLocation, useNavigate } from "react-router-dom";
 
 interface LayoutProps {
@@ -169,6 +170,8 @@ export const Layout = ({ children }: LayoutProps) => {
           </div>
         </main>
       </div>
+
+      <StickySupport />
 
       {/* Footer */}
       <footer className="w-full border-t bg-sidebar/50 backdrop-blur-sm mt-auto">

@@ -67,6 +67,7 @@ const CompareArticle = lazyWithRetry(() => import("./pages/compare/CompareArticl
 const SupportUs = lazyWithRetry(() => import("./pages/SupportUs"), "SupportUs");
 
 // Lazy load SEO pages
+const ChildSeoPage = lazyWithRetry(() => import("./pages/seo/ChildSeoPage"), "ChildSeoPage");
 const CompressImageTo20KB = lazyWithRetry(() => import("./pages/seo/CompressImageTo20KB"), "CompressImageTo20KB");
 const CompressImageTo50KB = lazyWithRetry(() => import("./pages/seo/CompressImageTo50KB"), "CompressImageTo50KB");
 const PassportSizePhotoMakerIndia = lazyWithRetry(() => import("./pages/seo/PassportSizePhotoMakerIndia"), "PassportSizePhotoMakerIndia");
@@ -131,6 +132,8 @@ const App = () => {
                 <Route path="/convert-png-to-jpg-online" element={<ConvertPngToJpgOnline />} />
                 <Route path="/reduce-image-size-without-losing-quality" element={<ReduceImageSizeWithoutLosingQuality />} />
                 <Route path="/free-qr-code-generator" element={<FreeQRCodeGenerator />} />
+                {/* Child SEO Pages */}
+                <Route path="/seo/:slug" element={<ChildSeoPage />} />
                 {/* Content */}
                 <Route path="/guides" element={<Guides />} />
                 <Route path="/guides/:slug" element={<GuideArticle />} />
