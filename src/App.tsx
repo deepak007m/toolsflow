@@ -67,6 +67,7 @@ const CompareArticle = lazyWithRetry(() => import("./pages/compare/CompareArticl
 const SupportUs = lazyWithRetry(() => import("./pages/SupportUs"), "SupportUs");
 
 // Lazy load SEO pages
+const ChildSeoPage = lazyWithRetry(() => import("./pages/seo/ChildSeoPage"), "ChildSeoPage");
 const CompressImageTo20KB = lazyWithRetry(() => import("./pages/seo/CompressImageTo20KB"), "CompressImageTo20KB");
 const CompressImageTo50KB = lazyWithRetry(() => import("./pages/seo/CompressImageTo50KB"), "CompressImageTo50KB");
 const PassportSizePhotoMakerIndia = lazyWithRetry(() => import("./pages/seo/PassportSizePhotoMakerIndia"), "PassportSizePhotoMakerIndia");
