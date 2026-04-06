@@ -200,6 +200,38 @@ export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
         </CardContent>
       </Card>
 
+      {/* Before/After Comparison */}
+      {(content.slug === "background-remover" || content.slug === "ai-image-enhancer" || content.slug === "image-compressor") && (
+        <Card className="card-hover">
+          <CardHeader>
+            <CardTitle className="text-xl"><h2>See the Difference</h2></CardTitle>
+          </CardHeader>
+          <CardContent>
+            <BeforeAfterSlider />
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Video Tutorial */}
+      <VideoPlaceholder title={`How to use ${content.name} — Video Tutorial`} />
+
+      {/* Support CTA */}
+      <div className="text-center py-4 space-y-2">
+        <p className="text-sm text-muted-foreground">Used by thousands of users • We may introduce premium features in future</p>
+        <Link to="/support-us" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 transition-opacity">
+          <Heart className="h-4 w-4" fill="currentColor" />
+          Like this tool? Support us ❤️
+        </Link>
+      </div>
+
+      {/* Structured Data */}
+      <StructuredData
+        toolName={content.name}
+        toolSlug={content.slug}
+        description={content.metaDescription}
+        faqs={content.faqs}
+      />
+
       {/* Footer Ad */}
       <AdPlaceholder slot="footer" />
     </>

@@ -132,6 +132,8 @@ const App = () => {
                 <Route path="/convert-png-to-jpg-online" element={<ConvertPngToJpgOnline />} />
                 <Route path="/reduce-image-size-without-losing-quality" element={<ReduceImageSizeWithoutLosingQuality />} />
                 <Route path="/free-qr-code-generator" element={<FreeQRCodeGenerator />} />
+                {/* Child SEO Pages */}
+                <Route path="/seo/:slug" element={<ChildSeoPage />} />
                 {/* Content */}
                 <Route path="/guides" element={<Guides />} />
                 <Route path="/guides/:slug" element={<GuideArticle />} />

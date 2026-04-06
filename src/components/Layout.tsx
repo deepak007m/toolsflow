@@ -171,6 +171,8 @@ export const Layout = ({ children }: LayoutProps) => {
         </main>
       </div>
 
+      <StickySupport />
+
       {/* Footer */}
       <footer className="w-full border-t bg-sidebar/50 backdrop-blur-sm mt-auto">
         <div className="container mx-auto px-4 py-8">
