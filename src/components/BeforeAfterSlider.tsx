@@ -3,9 +3,16 @@ import { useState, useRef, useCallback } from "react";
 interface BeforeAfterSliderProps {
   beforeLabel?: string;
   afterLabel?: string;
+  beforeImage?: string;
+  afterImage?: string;
 }
 
-export const BeforeAfterSlider = ({ beforeLabel = "Before", afterLabel = "After" }: BeforeAfterSliderProps) => {
+export const BeforeAfterSlider = ({
+  beforeLabel = "Before",
+  afterLabel = "After",
+  beforeImage,
+  afterImage,
+}: BeforeAfterSliderProps) => {
   const [position, setPosition] = useState(50);
   const containerRef = useRef<HTMLDivElement>(null);
   const isDragging = useRef(false);
@@ -33,25 +40,35 @@ export const BeforeAfterSlider = ({ beforeLabel = "Before", afterLabel = "After"
       onTouchMove={handleTouchMove}
     >
       {/* Before (full width background) */}
-      <div className="absolute inset-0 bg-gradient-to-br from-muted to-muted/80 flex items-center justify-center">
-        <div className="text-center space-y-2">
-          <div className="w-16 h-16 rounded-full bg-destructive/20 mx-auto flex items-center justify-center">
-            <span className="text-2xl">📷</span>
+      <div className="absolute inset-0">
+        {beforeImage ? (
+          <img src={beforeImage} alt={beforeLabel} className="w-full h-full object-cover" loading="lazy" />
+        ) : (
+          <div className="w-full h-full bg-gradient-to-br from-muted to-muted/80 flex items-center justify-center">
+            <div className="text-center space-y-2">
+              <div className="w-16 h-16 rounded-full bg-destructive/20 mx-auto flex items-center justify-center">
+                <span className="text-2xl">📷</span>
+              </div>
+              <p className="text-sm font-medium text-muted-foreground">Original Image</p>
+            </div>
           </div>
-          <p className="text-sm font-medium text-muted-foreground">Original Image</p>
-        </div>
+        )}
       </div>
 
       {/* After (clipped) */}
       <div className="absolute inset-0 overflow-hidden" style={{ clipPath: `inset(0 0 0 ${position}%)` }}>
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-secondary/10 flex items-center justify-center">
-          <div className="text-center space-y-2">
-            <div className="w-16 h-16 rounded-full bg-primary/20 mx-auto flex items-center justify-center">
-              <span className="text-2xl">✨</span>
+        {afterImage ? (
+          <img src={afterImage} alt={afterLabel} className="w-full h-full object-cover" loading="lazy" />
+        ) : (
+          <div className="w-full h-full bg-gradient-to-br from-primary/10 to-secondary/10 flex items-center justify-center">
+            <div className="text-center space-y-2">
+              <div className="w-16 h-16 rounded-full bg-primary/20 mx-auto flex items-center justify-center">
+                <span className="text-2xl">✨</span>
+              </div>
+              <p className="text-sm font-medium text-muted-foreground">Enhanced Result</p>
             </div>
-            <p className="text-sm font-medium text-muted-foreground">Enhanced Result</p>
           </div>
-        </div>
+        )}
       </div>
 
       {/* Slider line */}
