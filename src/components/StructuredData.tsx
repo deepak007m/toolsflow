@@ -45,7 +45,7 @@ export const StructuredData = ({ toolName, toolSlug, description, faqs }: Struct
     name: `How to Use ${toolName} - Tutorial`,
     description: `Learn how to use ${toolName} online for free. Step-by-step video guide.`,
     thumbnailUrl: "https://toolsflow.lovable.app/placeholder.svg",
-    uploadDate: new Date().toISOString().split("T")[0],
+    uploadDate: new Date().toISOString(),
     contentUrl: `https://toolsflow.lovable.app/${toolSlug}`,
     embedUrl: `https://toolsflow.lovable.app/${toolSlug}`,
   };
