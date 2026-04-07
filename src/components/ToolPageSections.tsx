@@ -9,9 +9,59 @@ import { CheckCircle, Lightbulb, ArrowRight, Users, Star, Heart } from "lucide-r
 import type { ToolContent } from "@/data/toolsData";
 import { toolsContent } from "@/data/toolsData";
 
+import beforeCompressor from "@/assets/before-compressor.jpg";
+import afterCompressor from "@/assets/after-compressor.jpg";
+import beforeBgremover from "@/assets/before-bgremover.jpg";
+import afterBgremover from "@/assets/after-bgremover.jpg";
+import beforeEnhancer from "@/assets/before-enhancer.jpg";
+import afterEnhancer from "@/assets/after-enhancer.jpg";
+import beforeResizer from "@/assets/before-resizer.jpg";
+import afterResizer from "@/assets/after-resizer.jpg";
+
+import videoCompressor from "@/assets/video-compressor.mp4.asset.json";
+import videoBgremover from "@/assets/video-bgremover.mp4.asset.json";
+import videoEnhancer from "@/assets/video-enhancer.mp4.asset.json";
+import videoResizer from "@/assets/video-resizer.mp4.asset.json";
+import videoQr from "@/assets/video-qr.mp4.asset.json";
+import videoJpgtopdf from "@/assets/video-jpgtopdf.mp4.asset.json";
+import videoPdftojpg from "@/assets/video-pdftojpg.mp4.asset.json";
+import videoTts from "@/assets/video-tts.mp4.asset.json";
+import videoPassword from "@/assets/video-password.mp4.asset.json";
+import videoUrlshortener from "@/assets/video-urlshortener.mp4.asset.json";
+import videoCaption from "@/assets/video-caption.mp4.asset.json";
+import videoColorpicker from "@/assets/video-colorpicker.mp4.asset.json";
+import videoWordcounter from "@/assets/video-wordcounter.mp4.asset.json";
+import videoJson from "@/assets/video-json.mp4.asset.json";
+import videoBase64 from "@/assets/video-base64.mp4.asset.json";
+
 interface ToolPageSectionsProps {
   content: ToolContent;
 }
+
+const beforeAfterMap: Record<string, { before: string; after: string }> = {
+  "image-compressor": { before: beforeCompressor, after: afterCompressor },
+  "background-remover": { before: beforeBgremover, after: afterBgremover },
+  "ai-image-enhancer": { before: beforeEnhancer, after: afterEnhancer },
+  "image-resizer": { before: beforeResizer, after: afterResizer },
+};
+
+const videoMap: Record<string, string> = {
+  "image-compressor": videoCompressor.url,
+  "background-remover": videoBgremover.url,
+  "ai-image-enhancer": videoEnhancer.url,
+  "image-resizer": videoResizer.url,
+  "qr-generator": videoQr.url,
+  "jpg-to-pdf": videoJpgtopdf.url,
+  "pdf-to-jpg": videoPdftojpg.url,
+  "text-to-speech": videoTts.url,
+  "password-generator": videoPassword.url,
+  "url-shortener": videoUrlshortener.url,
+  "caption-generator": videoCaption.url,
+  "color-picker": videoColorpicker.url,
+  "word-counter": videoWordcounter.url,
+  "json-formatter": videoJson.url,
+  "base64-tool": videoBase64.url,
+};
 
 const popularTools = [
   { name: "Image Compressor", path: "/image-compressor" },
@@ -23,6 +73,9 @@ const popularTools = [
 ];
 
 export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
+  const ba = beforeAfterMap[content.slug];
+  const videoUrl = videoMap[content.slug];
+
   return (
     <>
       {/* Ad after tool */}
@@ -108,6 +161,21 @@ export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
 
       {/* Ad placement */}
       <AdPlaceholder slot="content" />
+
+      {/* Before/After Comparison */}
+      {ba && (
+        <Card className="card-hover">
+          <CardHeader>
+            <CardTitle className="text-xl"><h2>See the Difference</h2></CardTitle>
+          </CardHeader>
+          <CardContent>
+            <BeforeAfterSlider beforeImage={ba.before} afterImage={ba.after} />
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Video Tutorial */}
+      <VideoPlaceholder title={`How to use ${content.name} — Video Tutorial`} videoUrl={videoUrl} />
 
       {/* FAQ */}
       <Card className="card-hover">
@@ -199,21 +267,6 @@ export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
           </div>
         </CardContent>
       </Card>
-
-      {/* Before/After Comparison */}
-      {(content.slug === "background-remover" || content.slug === "ai-image-enhancer" || content.slug === "image-compressor") && (
-        <Card className="card-hover">
-          <CardHeader>
-            <CardTitle className="text-xl"><h2>See the Difference</h2></CardTitle>
-          </CardHeader>
-          <CardContent>
-            <BeforeAfterSlider />
-          </CardContent>
-        </Card>
-      )}
-
-      {/* Video Tutorial */}
-      <VideoPlaceholder title={`How to use ${content.name} — Video Tutorial`} />
 
       {/* Support CTA */}
       <div className="text-center py-4 space-y-2">
