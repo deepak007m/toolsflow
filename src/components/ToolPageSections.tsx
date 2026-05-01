@@ -12,7 +12,9 @@ import { toolsContent } from "@/data/toolsData";
 import beforeCompressor from "@/assets/before-compressor.jpg";
 import afterCompressor from "@/assets/after-compressor.jpg";
 import beforeBgremover from "@/assets/before-bgremover.jpg";
+import afterBgremover from "@/assets/after-bgremover.png";
 import beforeEnhancer from "@/assets/before-enhancer.jpg";
+import afterEnhancer from "@/assets/after-enhancer.png";
 import beforeResizer from "@/assets/before-resizer.jpg";
 import afterResizer from "@/assets/after-resizer.jpg";
 
@@ -33,16 +35,11 @@ type BAEntry = {
 const beforeAfterMap: Record<string, BAEntry> = {
   "image-compressor": { before: beforeCompressor, after: afterCompressor },
   "image-resizer": { before: beforeResizer, after: afterResizer },
-  // Same image on both sides — Before is desaturated/blurred to mimic dull original
-  "ai-image-enhancer": {
-    before: beforeEnhancer,
-    after: beforeEnhancer,
-    beforeFilter: "blur(2px) saturate(0.5)",
-  },
-  // Same image — After shows it on a checkerboard (transparent BG simulation)
+  "ai-image-enhancer": { before: beforeEnhancer, after: afterEnhancer },
+  // Real transparent PNG — show on checkerboard to highlight removed background
   "background-remover": {
     before: beforeBgremover,
-    after: beforeBgremover,
+    after: afterBgremover,
     afterCheckerboard: true,
   },
 };
