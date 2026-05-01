@@ -156,6 +156,16 @@ const SupportUs = () => {
           </p>
         </section>
 
+        {/* ── Contact ── */}
+        <section className="text-center space-y-2">
+          <p className="text-sm text-muted-foreground">
+            Questions or want to get in touch? Email us at{" "}
+            <a href="mailto:pawanmahto1038@gmail.com" className="text-primary hover:underline font-medium">
+              pawanmahto1038@gmail.com
+            </a>
+          </p>
+        </section>
+
         {/* ── Back ── */}
         <div className="text-center pb-4">
           <Button variant="outline" asChild size="lg">
