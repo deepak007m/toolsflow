@@ -172,7 +172,13 @@ export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
             <CardTitle className="text-xl"><h2>See the Difference</h2></CardTitle>
           </CardHeader>
           <CardContent>
-            <BeforeAfterSlider beforeImage={ba.before} afterImage={ba.after} />
+            <BeforeAfterSlider
+              beforeImage={ba.before}
+              afterImage={ba.after}
+              beforeFilter={ba.beforeFilter}
+              afterFilter={ba.afterFilter}
+              afterCheckerboard={ba.afterCheckerboard}
+            />
           </CardContent>
         </Card>
       )}
