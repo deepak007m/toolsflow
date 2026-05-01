@@ -235,8 +235,8 @@ export const Layout = ({ children }: LayoutProps) => {
           </div>
           
           <div className="border-t border-border/50 mt-8 pt-6 text-center text-sm text-muted-foreground">
-            <p>&copy; {new Date().getFullYear()} Pawankumar Loknath Matho. All rights reserved.</p>
-            <p className="mt-2">Contact: <a href="mailto:support@toolsflow.lovable.app" className="text-primary hover:underline">support@toolsflow.lovable.app</a></p>
+            <p>&copy; 2026 Pawankumar Loknath Matho. All rights reserved.</p>
+            <p className="mt-2">Contact: <a href="mailto:pawanmahto1038@gmail.com" className="text-primary hover:underline">pawanmahto1038@gmail.com</a></p>
           </div>
         </div>
       </footer>

@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { Play, Pause } from "lucide-react";
+import { Play } from "lucide-react";
 import { Card } from "@/components/ui/card";
 
 interface VideoPlaceholderProps {
@@ -7,19 +7,13 @@ interface VideoPlaceholderProps {
   videoUrl?: string;
 }
 
+// Detect Guidde or other iframe embed URLs
+const isEmbedUrl = (url: string) =>
+  /guidde\.com|youtube\.com\/embed|youtu\.be|vimeo\.com\/video|player\.vimeo/.test(url);
+
 export const VideoPlaceholder = ({ title = "How this tool works", videoUrl }: VideoPlaceholderProps) => {
   const [playing, setPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
-
-  const togglePlay = () => {
-    if (!videoRef.current) return;
-    if (playing) {
-      videoRef.current.pause();
-    } else {
-      videoRef.current.play();
-    }
-    setPlaying(!playing);
-  };
 
   if (!videoUrl) {
     return (
@@ -33,6 +27,31 @@ export const VideoPlaceholder = ({ title = "How this tool works", videoUrl }: Vi
       </Card>
     );
   }
+
+  // Render iframe for embed providers (Guidde, YouTube, Vimeo)
+  if (isEmbedUrl(videoUrl)) {
+    return (
+      <Card className="overflow-hidden">
+        <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
+          <iframe
+            src={videoUrl}
+            title={title}
+            className="absolute inset-0 w-full h-full border-0"
+            allowFullScreen
+            loading="lazy"
+          />
+        </div>
+        <p className="text-sm text-muted-foreground p-3">{title}</p>
+      </Card>
+    );
+  }
+
+  const togglePlay = () => {
+    if (!videoRef.current) return;
+    if (playing) videoRef.current.pause();
+    else videoRef.current.play();
+    setPlaying(!playing);
+  };
 
   return (
     <Card className="overflow-hidden">

@@ -12,55 +12,58 @@ import { toolsContent } from "@/data/toolsData";
 import beforeCompressor from "@/assets/before-compressor.jpg";
 import afterCompressor from "@/assets/after-compressor.jpg";
 import beforeBgremover from "@/assets/before-bgremover.jpg";
-import afterBgremover from "@/assets/after-bgremover.jpg";
 import beforeEnhancer from "@/assets/before-enhancer.jpg";
-import afterEnhancer from "@/assets/after-enhancer.jpg";
 import beforeResizer from "@/assets/before-resizer.jpg";
 import afterResizer from "@/assets/after-resizer.jpg";
-
-import videoCompressor from "@/assets/video-compressor.mp4.asset.json";
-import videoBgremover from "@/assets/video-bgremover.mp4.asset.json";
-import videoEnhancer from "@/assets/video-enhancer.mp4.asset.json";
-import videoResizer from "@/assets/video-resizer.mp4.asset.json";
-import videoQr from "@/assets/video-qr.mp4.asset.json";
-import videoJpgtopdf from "@/assets/video-jpgtopdf.mp4.asset.json";
-import videoPdftojpg from "@/assets/video-pdftojpg.mp4.asset.json";
-import videoTts from "@/assets/video-tts.mp4.asset.json";
-import videoPassword from "@/assets/video-password.mp4.asset.json";
-import videoUrlshortener from "@/assets/video-urlshortener.mp4.asset.json";
-import videoCaption from "@/assets/video-caption.mp4.asset.json";
-import videoColorpicker from "@/assets/video-colorpicker.mp4.asset.json";
-import videoWordcounter from "@/assets/video-wordcounter.mp4.asset.json";
-import videoJson from "@/assets/video-json.mp4.asset.json";
-import videoBase64 from "@/assets/video-base64.mp4.asset.json";
 
 interface ToolPageSectionsProps {
   content: ToolContent;
 }
 
-const beforeAfterMap: Record<string, { before: string; after: string }> = {
-  "image-compressor": { before: beforeCompressor, after: afterCompressor },
-  "background-remover": { before: beforeBgremover, after: afterBgremover },
-  "ai-image-enhancer": { before: beforeEnhancer, after: afterEnhancer },
-  "image-resizer": { before: beforeResizer, after: afterResizer },
+// Use the SAME source image on both sides; the slider applies a filter or checkerboard
+// to simulate the tool's effect (no more "two different cats" problem).
+type BAEntry = {
+  before: string;
+  after: string;
+  beforeFilter?: string;
+  afterFilter?: string;
+  afterCheckerboard?: boolean;
 };
 
+const beforeAfterMap: Record<string, BAEntry> = {
+  "image-compressor": { before: beforeCompressor, after: afterCompressor },
+  "image-resizer": { before: beforeResizer, after: afterResizer },
+  // Same image on both sides — Before is desaturated/blurred to mimic dull original
+  "ai-image-enhancer": {
+    before: beforeEnhancer,
+    after: beforeEnhancer,
+    beforeFilter: "blur(2px) saturate(0.5)",
+  },
+  // Same image — After shows it on a checkerboard (transparent BG simulation)
+  "background-remover": {
+    before: beforeBgremover,
+    after: beforeBgremover,
+    afterCheckerboard: true,
+  },
+};
+
+// Guidde video tutorial embeds (one per tool)
 const videoMap: Record<string, string> = {
-  "image-compressor": videoCompressor.url,
-  "background-remover": videoBgremover.url,
-  "ai-image-enhancer": videoEnhancer.url,
-  "image-resizer": videoResizer.url,
-  "qr-generator": videoQr.url,
-  "jpg-to-pdf": videoJpgtopdf.url,
-  "pdf-to-jpg": videoPdftojpg.url,
-  "text-to-speech": videoTts.url,
-  "password-generator": videoPassword.url,
-  "url-shortener": videoUrlshortener.url,
-  "caption-generator": videoCaption.url,
-  "color-picker": videoColorpicker.url,
-  "word-counter": videoWordcounter.url,
-  "json-formatter": videoJson.url,
-  "base64-tool": videoBase64.url,
+  "pdf-to-jpg": "https://embed.app.guidde.com/playbooks/8bvsYiMR3zEZMe4D87XAci?mode=videoOnly",
+  "jpg-to-pdf": "https://embed.app.guidde.com/playbooks/8cMk2EHeV8LKDaNTNGGZsy?mode=videoOnly",
+  "image-compressor": "https://embed.app.guidde.com/playbooks/kufKzseJJUqXCo48unu3i7?mode=videoOnly",
+  "image-resizer": "https://embed.app.guidde.com/playbooks/aD2UGsawd8tjfAx9qG46fz?mode=videoOnly",
+  "background-remover": "https://embed.app.guidde.com/playbooks/puv9owoy7qGEanGRwZMcXR?mode=videoOnly",
+  "ai-image-enhancer": "https://embed.app.guidde.com/playbooks/nFYCjcb3Xx18tHyGshSnQS?mode=videoOnly",
+  "text-to-speech": "https://embed.app.guidde.com/playbooks/nXeYs2S3YyrH4qFboTRUGR?mode=videoOnly",
+  "word-counter": "https://embed.app.guidde.com/playbooks/3XBuzfLs4mo9Nx2Euz29T4?mode=videoOnly",
+  "caption-generator": "https://embed.app.guidde.com/playbooks/mHuZawmSeUKh8i63LbdEjK?mode=videoOnly",
+  "qr-generator": "https://embed.app.guidde.com/playbooks/qKLfF8Wx5oeKdMzdCx6VqX?mode=videoOnly",
+  "url-shortener": "https://embed.app.guidde.com/playbooks/98zVjqVL2Z9Qdy53RjnHZY?mode=videoOnly",
+  "password-generator": "https://embed.app.guidde.com/playbooks/w2wUcRGLB3GXn4Bwc4t6gx?mode=videoOnly",
+  "color-picker": "https://embed.app.guidde.com/playbooks/6xCtFQ9Wd9W943a9x5nvT5?mode=videoOnly",
+  "json-formatter": "https://embed.app.guidde.com/playbooks/cR9xRGafqNMRgwZGeNggyY?mode=videoOnly",
+  "base64-tool": "https://embed.app.guidde.com/playbooks/7XyStakSQBHaDohCCJc7rr?mode=videoOnly",
 };
 
 const popularTools = [
@@ -169,7 +172,13 @@ export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
             <CardTitle className="text-xl"><h2>See the Difference</h2></CardTitle>
           </CardHeader>
           <CardContent>
-            <BeforeAfterSlider beforeImage={ba.before} afterImage={ba.after} />
+            <BeforeAfterSlider
+              beforeImage={ba.before}
+              afterImage={ba.after}
+              beforeFilter={ba.beforeFilter}
+              afterFilter={ba.afterFilter}
+              afterCheckerboard={ba.afterCheckerboard}
+            />
           </CardContent>
         </Card>
       )}
