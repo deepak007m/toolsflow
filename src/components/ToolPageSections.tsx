@@ -183,6 +183,20 @@ export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
       {/* Video Tutorial */}
       <VideoPlaceholder title={`How to use ${content.name} — Video Tutorial`} videoUrl={videoUrl} />
 
+      {/* About this Tool (short, content-rich blurb below the video) */}
+      <Card className="card-hover">
+        <CardHeader>
+          <CardTitle className="text-xl"><h2>About this Tool</h2></CardTitle>
+        </CardHeader>
+        <CardContent className="text-muted-foreground leading-relaxed">
+          <p>
+            {content.name} is a free, browser-based utility from ToolsFlow built to make {content.shortDescription.toLowerCase()} effortless for everyone.
+            It runs entirely on your device whenever possible, so your files and data stay private and the results are delivered in seconds without any signup, watermark, or hidden limit.
+            Whether you are a student, creator, or working professional, this tool is designed to fit naturally into your daily workflow with a clean interface and dependable output.
+          </p>
+        </CardContent>
+      </Card>
+
       {/* How It Works (boosts text-to-HTML ratio for AdSense quality) */}
       <Card className="card-hover">
         <CardHeader>
