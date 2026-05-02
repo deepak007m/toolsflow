@@ -37,6 +37,16 @@ const legalPages = [
   "/privacy-policy", "/terms-of-service", "/disclaimer", "/dmca",
 ];
 
+// Pull dynamic guide & comparison slugs straight from the source-of-truth data.
+// Any new guide/article added to toolsData.ts will be picked up automatically.
+import { guidesData, comparisonsData, editorialGuides } from "../src/data/toolsData";
+
+const guideArticlePages = [
+  ...guidesData.map((g) => `/guides/${g.slug}`),
+  ...editorialGuides.map((a) => `/guides/${a.slug}`),
+];
+const comparePages = comparisonsData.map((c) => `/compare/${c.slug}`);
+
 interface UrlEntry {
   loc: string;
   changefreq: string;
@@ -49,6 +59,8 @@ const urls: UrlEntry[] = [
   ...seoPages.map((p) => ({ loc: p, changefreq: "monthly", priority: "0.7" })),
   ...childSeoPages.map((p) => ({ loc: p, changefreq: "monthly", priority: "0.6" })),
   ...contentPages.map((p) => ({ loc: p, changefreq: "weekly", priority: "0.5" })),
+  ...guideArticlePages.map((p) => ({ loc: p, changefreq: "monthly", priority: "0.6" })),
+  ...comparePages.map((p) => ({ loc: p, changefreq: "monthly", priority: "0.6" })),
   ...legalPages.map((p) => ({ loc: p, changefreq: "yearly", priority: "0.3" })),
 ];
 

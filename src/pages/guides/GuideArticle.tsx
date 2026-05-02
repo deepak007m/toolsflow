@@ -4,12 +4,70 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, BookOpen } from "lucide-react";
-import { guidesData, toolsContent } from "@/data/toolsData";
+import { guidesData, toolsContent, editorialGuides } from "@/data/toolsData";
 import { AdPlaceholder } from "@/components/AdPlaceholder";
 import NotFound from "@/pages/NotFound";
 
 const GuideArticle = () => {
   const { slug } = useParams<{ slug: string }>();
+
+  // Editorial long-form article branch
+  const editorial = editorialGuides.find(a => a.slug === slug);
+  if (editorial) {
+    const relatedTool = editorial.relatedToolSlug ? toolsContent[editorial.relatedToolSlug] : undefined;
+    const otherEditorials = editorialGuides.filter(a => a.slug !== slug);
+    return (
+      <>
+        <Helmet>
+          <title>{editorial.title} | ToolsFlow</title>
+          <meta name="description" content={editorial.metaDescription} />
+        </Helmet>
+        <article className="max-w-4xl mx-auto space-y-6 animate-in">
+          <div>
+            <Link to="/guides" className="text-sm text-primary hover:underline mb-4 inline-block">← Back to Guides</Link>
+            <h1 className="text-3xl font-bold mb-2">{editorial.title}</h1>
+            <p className="text-muted-foreground">{editorial.metaDescription}</p>
+          </div>
+
+          {editorial.sections.map((section, i) => (
+            <Card key={i}>
+              <CardHeader><CardTitle><h2>{section.heading}</h2></CardTitle></CardHeader>
+              <CardContent className="space-y-4 text-muted-foreground leading-relaxed">
+                {section.paragraphs.map((p, j) => <p key={j}>{p}</p>)}
+              </CardContent>
+            </Card>
+          ))}
+
+          {relatedTool && (
+            <Card className="bg-primary/5 border-primary/20">
+              <CardContent className="pt-6 text-center space-y-4">
+                <h2 className="text-xl font-bold">Try {relatedTool.name} Now</h2>
+                <p className="text-muted-foreground">Free, browser-based, and 100% private — no signup required.</p>
+                <Link to={`/${relatedTool.slug}`}>
+                  <Button size="lg">Open {relatedTool.name} <ArrowRight className="h-4 w-4 ml-2" /></Button>
+                </Link>
+              </CardContent>
+            </Card>
+          )}
+
+          <Card>
+            <CardHeader><CardTitle><h2>More Articles</h2></CardTitle></CardHeader>
+            <CardContent>
+              <div className="grid sm:grid-cols-2 gap-3">
+                {otherEditorials.map((a) => (
+                  <Link key={a.slug} to={`/guides/${a.slug}`} className="flex items-center gap-3 p-3 rounded-lg border border-border/50 hover:border-primary/30 hover:bg-muted/50 transition-all group">
+                    <BookOpen className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
+                    <span className="text-sm font-medium group-hover:text-primary transition-colors">{a.title}</span>
+                  </Link>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </article>
+      </>
+    );
+  }
+
   const guide = guidesData.find(g => g.slug === slug);
 
   if (!guide) return <NotFound />;
