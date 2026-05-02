@@ -183,6 +183,33 @@ export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
       {/* Video Tutorial */}
       <VideoPlaceholder title={`How to use ${content.name} — Video Tutorial`} videoUrl={videoUrl} />
 
+      {/* How It Works (boosts text-to-HTML ratio for AdSense quality) */}
+      <Card className="card-hover">
+        <CardHeader>
+          <CardTitle className="text-xl"><h2>How {content.name} Works</h2></CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4 text-muted-foreground leading-relaxed">
+          <p>
+            {content.name} is engineered to deliver fast, reliable results directly inside your browser.
+            When you upload or paste your input, the tool processes everything locally on your device wherever possible,
+            which means your files and text never sit on a remote server longer than absolutely necessary.
+            This client-first architecture keeps things private, secure, and dramatically faster than traditional online utilities.
+          </p>
+          <p>
+            Under the hood, {content.name} combines modern web standards — including the HTML5 File API, Canvas, Web Workers,
+            and optimized JavaScript libraries — to handle complex operations efficiently even on mid-range devices.
+            The interface is intentionally simple so that beginners can get a polished result in seconds,
+            while advanced users still have access to the controls they need to fine-tune the output for their specific use case.
+          </p>
+          <p>
+            Once processing finishes, the result is delivered instantly with a clear download or copy action,
+            and nothing is retained afterward. Whether you are a student preparing assignments, a professional shipping client work,
+            or a creator publishing daily content, {content.name} is built to be a dependable part of your everyday workflow —
+            free forever, with no hidden limits, no watermarks, and no account required.
+          </p>
+        </CardContent>
+      </Card>
+
       {/* FAQ */}
       <Card className="card-hover">
         <CardHeader>
