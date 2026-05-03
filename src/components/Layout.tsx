@@ -30,13 +30,21 @@ const tools = [
 
 export const Layout = ({ children }: LayoutProps) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [darkMode, setDarkMode] = useState(true);
+  const [darkMode, setDarkMode] = useState(() => {
+    if (typeof window === "undefined") return true;
+    const stored = localStorage.getItem("theme");
+    if (stored) return stored === "dark";
+    return document.documentElement.classList.contains("dark") || true;
+  });
   const [searchQuery, setSearchQuery] = useState("");
 
-  const toggleDarkMode = () => {
-    setDarkMode(!darkMode);
-    document.documentElement.classList.toggle("dark");
-  };
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", darkMode);
+    try { localStorage.setItem("theme", darkMode ? "dark" : "light"); } catch {}
+  }, [darkMode]);
+
+  const toggleDarkMode = () => setDarkMode((d) => !d);
+
 
   const filteredTools = tools.filter((tool) =>
   tool.name.toLowerCase().includes(searchQuery.toLowerCase())
