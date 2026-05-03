@@ -1,15 +1,32 @@
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+const ALLOWED_ORIGINS = [
+  'https://toolsflow.lovable.app',
+  'https://id-preview--7937ca8f-bebe-4306-92cd-88e720699a4d.lovable.app',
+];
+
+function buildCorsHeaders(req: Request): Record<string, string> {
+  const origin = req.headers.get('origin') || '';
+  const allowOrigin = ALLOWED_ORIGINS.includes(origin)
+    || /^https:\/\/.*\.lovable\.app$/.test(origin)
+    || /^https:\/\/.*\.lovableproject\.com$/.test(origin)
+    ? origin
+    : ALLOWED_ORIGINS[0];
+  return {
+    'Access-Control-Allow-Origin': allowOrigin,
+    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+    'Vary': 'Origin',
+  };
 }
 
 const RATE_LIMIT_MAP = new Map<string, { count: number; resetAt: number }>();
 const MAX_REQUESTS_PER_DAY = 3;
 
-function getRateLimitKey(req: Request): string {
-  const forwarded = req.headers.get('x-forwarded-for');
-  const ip = forwarded?.split(',')[0]?.trim() || 'unknown';
-  return ip;
+// Use Supabase/Deno-provided connection info; never trust client-supplied x-forwarded-for header.
+function getRateLimitKey(req: Request, info?: Deno.ServeHandlerInfo): string {
+  const remoteAddr = (info?.remoteAddr as Deno.NetAddr | undefined)?.hostname;
+  if (remoteAddr) return remoteAddr;
+  // Fallback: hash of user-agent + accept-language to provide weak bucketing
+  const ua = req.headers.get('user-agent') || 'unknown';
+  return `ua:${ua.slice(0, 64)}`;
 }
 
 function checkRateLimit(key: string): { allowed: boolean; remaining: number } {
