@@ -46,7 +46,8 @@ function checkRateLimit(key: string): { allowed: boolean; remaining: number } {
   return { allowed: true, remaining: MAX_REQUESTS_PER_DAY - entry.count };
 }
 
-Deno.serve(async (req) => {
+Deno.serve(async (req, info) => {
+  const corsHeaders = buildCorsHeaders(req);
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders });
   }
