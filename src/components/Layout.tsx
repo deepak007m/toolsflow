@@ -58,6 +58,7 @@ export const Layout = ({ children }: LayoutProps) => {
           <Button
             variant="ghost"
             size="icon"
+            aria-label={sidebarOpen ? "Close menu" : "Open menu"}
             className="md:hidden mr-2 transition-transform hover:scale-105"
             onClick={() => setSidebarOpen(!sidebarOpen)}>
             
