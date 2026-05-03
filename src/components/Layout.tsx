@@ -92,7 +92,7 @@ export const Layout = ({ children }: LayoutProps) => {
                 Support Us
               </NavLink>
             </Button>
-            <Button variant="ghost" size="icon" onClick={toggleDarkMode} className="transition-transform hover:scale-105">
+            <Button variant="ghost" size="icon" onClick={toggleDarkMode} aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"} className="transition-transform hover:scale-105">
               {darkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </Button>
           </div>
