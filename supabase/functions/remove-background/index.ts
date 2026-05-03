@@ -61,7 +61,7 @@ Deno.serve(async (req, info) => {
       });
     }
 
-    const rateLimitKey = getRateLimitKey(req);
+    const rateLimitKey = getRateLimitKey(req, info);
     const { allowed, remaining } = checkRateLimit(rateLimitKey);
 
     if (!allowed) {
