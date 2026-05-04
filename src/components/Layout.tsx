@@ -32,9 +32,14 @@ export const Layout = ({ children }: LayoutProps) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(() => {
     if (typeof window === "undefined") return true;
-    const stored = localStorage.getItem("theme");
-    if (stored) return stored === "dark";
-    return document.documentElement.classList.contains("dark") || true;
+    try {
+      const stored = localStorage.getItem("theme");
+      if (stored === "dark") return true;
+      if (stored === "light") return false;
+    } catch {}
+    // No stored preference: follow system, default to dark
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) return false;
+    return true;
   });
   const [searchQuery, setSearchQuery] = useState("");
 
