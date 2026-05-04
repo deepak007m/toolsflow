@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Menu, Moon, Sun, X, Search, Heart } from "lucide-react";
+import { Menu, X, Search, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NavLink } from "@/components/NavLink";
@@ -30,25 +30,13 @@ const tools = [
 
 export const Layout = ({ children }: LayoutProps) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [darkMode, setDarkMode] = useState(() => {
-    if (typeof window === "undefined") return true;
-    try {
-      const stored = localStorage.getItem("theme");
-      if (stored === "dark") return true;
-      if (stored === "light") return false;
-    } catch {}
-    // No stored preference: follow system, default to dark
-    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) return false;
-    return true;
-  });
   const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", darkMode);
-    try { localStorage.setItem("theme", darkMode ? "dark" : "light"); } catch {}
-  }, [darkMode]);
-
-  const toggleDarkMode = () => setDarkMode((d) => !d);
+    // Lock to dark theme
+    document.documentElement.classList.add("dark");
+    try { localStorage.setItem("theme", "dark"); } catch {}
+  }, []);
 
 
   const filteredTools = tools.filter((tool) =>
@@ -96,9 +84,6 @@ export const Layout = ({ children }: LayoutProps) => {
                 <Heart className="h-4 w-4 mr-1" fill="currentColor" />
                 Support Us
               </NavLink>
-            </Button>
-            <Button variant="ghost" size="icon" onClick={toggleDarkMode} aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"} className="transition-transform hover:scale-105">
-              {darkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </Button>
           </div>
         </div>
