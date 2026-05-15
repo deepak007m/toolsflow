@@ -14,7 +14,26 @@
       "@type": "WebSite",
       "name": "ToolsFlow",
       "alternateName": ["FlowTool", "ToolsFlow Online"],
-      "url": "https://toolsflow.lovable.app/"
+      "url": "https://toolsflow.lovable.app/",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://toolsflow.lovable.app/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "ToolsFlow",
+      "url": "https://toolsflow.lovable.app/",
+      "logo": "https://toolsflow.lovable.app/favicon.png",
+      "description": "Free online tools for compressing images, converting PDFs, generating QR codes, removing backgrounds, and more — all running in your browser.",
+      "sameAs": []
     }
     </script>
     <meta name="keywords" content="free online tools, PDF to JPG, image compressor, background remover, QR code generator, password generator" />
