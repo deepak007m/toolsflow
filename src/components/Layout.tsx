@@ -32,6 +32,7 @@ const tools = [
 export const Layout = ({ children }: LayoutProps) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const navigate = useNavigate();
 
   useEffect(() => {
     // Lock to dark theme
@@ -43,6 +44,15 @@ export const Layout = ({ children }: LayoutProps) => {
   const filteredTools = tools.filter((tool) =>
   tool.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (filteredTools.length > 0) {
+      navigate(filteredTools[0].path);
+      setSearchQuery("");
+      setSidebarOpen(false);
+    }
+  };
 
   return (
     <div className="min-h-screen flex flex-col w-full">
