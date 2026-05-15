@@ -3,7 +3,8 @@ import { FileImage, FileText, Image, Scissors, Volume2, Type, QrCode, Link2, Loc
 import { ToolCard } from "@/components/ToolCard";
 import { Input } from "@/components/ui/input";
 import { NavLink } from "@/components/NavLink";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
 const allTools = [
   { title: "PDF to JPG", description: "Convert PDF pages to high-quality JPG images", icon: FileImage, path: "/pdf-to-jpg", category: "PDF Tools" },
