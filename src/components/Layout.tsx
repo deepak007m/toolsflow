@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NavLink } from "@/components/NavLink";
 import { StickySupport } from "@/components/StickySupport";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { useLocation, useNavigate } from "react-router-dom";
 
 interface LayoutProps {
@@ -31,6 +32,7 @@ const tools = [
 export const Layout = ({ children }: LayoutProps) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const navigate = useNavigate();
 
   useEffect(() => {
     // Lock to dark theme
@@ -42,6 +44,15 @@ export const Layout = ({ children }: LayoutProps) => {
   const filteredTools = tools.filter((tool) =>
   tool.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (filteredTools.length > 0) {
+      navigate(filteredTools[0].path);
+      setSearchQuery("");
+      setSidebarOpen(false);
+    }
+  };
 
   return (
     <div className="min-h-screen flex flex-col w-full">
@@ -66,16 +77,16 @@ export const Layout = ({ children }: LayoutProps) => {
 
           {/* Search Bar - Hidden on mobile */}
           <div className="hidden md:flex flex-1 max-w-md">
-            <div className="relative w-full">
+            <form onSubmit={handleSearchSubmit} className="relative w-full" role="search">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 type="search"
-                placeholder="Search tools..."
+                placeholder="Search tools... (press Enter)"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
+                aria-label="Search tools"
                 className="pl-9 bg-muted/50 border-border/50 transition-all focus:shadow-glow" />
-              
-            </div>
+            </form>
           </div>
 
           <div className="flex items-center gap-2">
@@ -90,16 +101,16 @@ export const Layout = ({ children }: LayoutProps) => {
 
         {/* Mobile Search */}
         <div className="md:hidden px-4 pb-3">
-          <div className="relative w-full">
+          <form onSubmit={handleSearchSubmit} className="relative w-full" role="search">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
               type="search"
               placeholder="Search tools..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              aria-label="Search tools"
               className="pl-9 bg-muted/50 border-border/50" />
-            
-          </div>
+          </form>
         </div>
       </header>
 
@@ -165,6 +176,7 @@ export const Layout = ({ children }: LayoutProps) => {
         {/* Main Content */}
         <main className="flex-1 w-full animate-fade-in">
           <div className="container max-w-6xl mx-auto p-4 md:p-8">
+            <Breadcrumbs />
             {children}
           </div>
         </main>
