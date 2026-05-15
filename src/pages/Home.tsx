@@ -67,7 +67,12 @@ const comparisons = [
 ];
 
 const Home = () => {
-  const [search, setSearch] = useState("");
+  const [searchParams] = useSearchParams();
+  const [search, setSearch] = useState(searchParams.get("q") ?? "");
+  useEffect(() => {
+    const q = searchParams.get("q");
+    if (q !== null) setSearch(q);
+  }, [searchParams]);
   const filtered = allTools.filter(t => t.title.toLowerCase().includes(search.toLowerCase()));
 
   return (
