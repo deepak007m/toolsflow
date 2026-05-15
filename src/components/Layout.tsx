@@ -77,17 +77,42 @@ export const Layout = ({ children }: LayoutProps) => {
 
           {/* Search Bar - Hidden on mobile */}
           <div className="hidden md:flex flex-1 max-w-md">
-            <div className="relative w-full">
+            <form onSubmit={handleSearchSubmit} className="relative w-full" role="search">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 type="search"
-                placeholder="Search tools..."
+                placeholder="Search tools... (press Enter)"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
+                aria-label="Search tools"
                 className="pl-9 bg-muted/50 border-border/50 transition-all focus:shadow-glow" />
-              
-            </div>
+            </form>
           </div>
+
+          <div className="flex items-center gap-2">
+            <Button variant="default" size="sm" asChild className="hidden sm:inline-flex">
+              <NavLink to="/support-us">
+                <Heart className="h-4 w-4 mr-1" fill="currentColor" />
+                Support Us
+              </NavLink>
+            </Button>
+          </div>
+        </div>
+
+        {/* Mobile Search */}
+        <div className="md:hidden px-4 pb-3">
+          <form onSubmit={handleSearchSubmit} className="relative w-full" role="search">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input
+              type="search"
+              placeholder="Search tools..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              aria-label="Search tools"
+              className="pl-9 bg-muted/50 border-border/50" />
+          </form>
+        </div>
+      </header>
 
           <div className="flex items-center gap-2">
             <Button variant="default" size="sm" asChild className="hidden sm:inline-flex">
