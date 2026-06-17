@@ -58,23 +58,32 @@ const toolSlugToPath: Record<string, string> = {
   "base64-tool": "/base64-tool",
 };
 
+const toolFallbacks: Record<string, { title: string; description: string; h1: string; intro: string }> = {
+  "base64-tool": {
+    title: "Base64 Encoder / Decoder – Free Online Tool | ToolsFlow",
+    description:
+      "Free online Base64 encoder and decoder. Convert text to Base64 and decode Base64 strings back to plain text instantly in your browser.",
+    h1: "Base64 Encoder & Decoder",
+    intro:
+      "Encode any text to Base64 or decode Base64 strings back to plain text — instantly, in your browser, with no upload required.",
+  },
+};
+
 for (const [key, path] of Object.entries(toolSlugToPath)) {
-  // toolsContent may use slightly different keys for a couple of tools.
-  const c =
-    (toolsContent as Record<string, any>)[key] ||
-    (toolsContent as Record<string, any>)[key.replace(/-/g, "")] ||
-    (toolsContent as Record<string, any>)["wordCounter"];
-  const lookup = (toolsContent as Record<string, any>)[key];
-  const data = lookup || c;
-  if (!data) continue;
-  routes.push({
-    path,
-    title: data.title || `${data.name} | ToolsFlow`,
-    description: data.metaDescription || data.shortDescription || "",
-    h1: data.name || key,
-    intro: data.shortDescription || data.metaDescription || "",
-  });
+  const data = (toolsContent as Record<string, any>)[key];
+  if (data) {
+    routes.push({
+      path,
+      title: data.title || `${data.name} | ToolsFlow`,
+      description: data.metaDescription || data.shortDescription || "",
+      h1: data.name || key,
+      intro: data.shortDescription || data.metaDescription || "",
+    });
+  } else if (toolFallbacks[key]) {
+    routes.push({ path, ...toolFallbacks[key] });
+  }
 }
+
 
 // SEO landing pages
 for (const p of Object.values(seoPages)) {
