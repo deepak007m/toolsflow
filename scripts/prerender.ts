@@ -292,17 +292,27 @@ function patch(html: string, m: RouteMeta): string {
   return out;
 }
 
+import { dirname } from "path";
+
 let written = 0;
 for (const r of routes) {
   const html = patch(template, r);
   if (r.path === "/") {
     writeFileSync(templatePath, html, "utf-8");
   } else {
-    const dir = join(distDir, r.path.replace(/^\//, ""));
+    const relPath = r.path.replace(/^\//, "");
+    // Write as <route>/index.html — served at /<route>/
+    const dir = join(distDir, relPath);
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, "index.html"), html, "utf-8");
+    // ALSO write as <route>.html — Cloudflare-style hosts serve this
+    // for the extensionless /<route> URL, bypassing the SPA fallback.
+    const flatPath = join(distDir, `${relPath}.html`);
+    mkdirSync(dirname(flatPath), { recursive: true });
+    writeFileSync(flatPath, html, "utf-8");
   }
   written++;
 }
 
-console.log(`✅ Prerendered ${written} routes into dist/`);
+console.log(`✅ Prerendered ${written} routes into dist/ (both <route>.html and <route>/index.html)`);
+
