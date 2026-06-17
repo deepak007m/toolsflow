@@ -64,10 +64,15 @@ const urls: UrlEntry[] = [
   ...legalPages.map((p) => ({ loc: p, changefreq: "yearly", priority: "0.3" })),
 ];
 
+function canonicalUrl(loc: string): string {
+  if (loc === "/") return `${DOMAIN}/`;
+  return `${DOMAIN}${loc.replace(/\/$/, "")}/`;
+}
+
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url>
-    <loc>${DOMAIN}${u.loc}</loc>
+    <loc>${canonicalUrl(u.loc)}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
