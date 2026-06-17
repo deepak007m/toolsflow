@@ -17,13 +17,28 @@ function sitemapPlugin(): Plugin {
   };
 }
 
+function prerenderPlugin(): Plugin {
+  return {
+    name: "prerender-routes",
+    apply: "build",
+    closeBundle() {
+      try {
+        execSync("npx tsx scripts/prerender.ts", { stdio: "inherit" });
+      } catch (e) {
+        console.warn("Prerender skipped:", e);
+      }
+    },
+  };
+}
+
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
     port: 8080,
   },
-  plugins: [react(), mode === "development" && componentTagger(), sitemapPlugin()].filter(Boolean),
+  plugins: [react(), mode === "development" && componentTagger(), sitemapPlugin(), prerenderPlugin()].filter(Boolean),
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
