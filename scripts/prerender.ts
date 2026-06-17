@@ -235,7 +235,11 @@ if (!existsSync(templatePath)) {
 const template = readFileSync(templatePath, "utf-8");
 
 function patch(html: string, m: RouteMeta): string {
-  const url = `${DOMAIN}${m.path === "/" ? "/" : m.path}`;
+  // Use trailing-slash canonical for non-root routes. Lovable's static host
+  // serves dist/<route>/index.html at /<route>/ reliably, while the bare
+  // /<route> URL falls through to the SPA fallback (root index.html).
+  const url =
+    m.path === "/" ? `${DOMAIN}/` : `${DOMAIN}${m.path.replace(/\/$/, "")}/`;
   const title = esc(m.title);
   const desc = esc(m.description);
   const h1 = esc(m.h1);
