@@ -129,22 +129,22 @@ routes.push({
 
 try {
   for (const g of [...guidesData, ...editorialGuides]) {
-    const title: string = g.title || g.slug;
-    const desc: string = g.excerpt || g.description || `${title} – step-by-step guide on ToolsFlow.`;
+    const title: string = (g as any).title || (g as any).slug;
+    const desc: string = (g as any).metaDescription || `${title} – step-by-step guide on ToolsFlow.`;
     routes.push({
-      path: `/guides/${g.slug}`,
-      title: `${title} – Guide | ToolsFlow`,
+      path: `/guides/${(g as any).slug}`,
+      title: `${title} | ToolsFlow`,
       description: String(desc).slice(0, 200),
       h1: title,
       intro: String(desc).slice(0, 280),
     });
   }
   for (const c of comparisonsData) {
-    const title: string = c.title || c.slug;
-    const desc: string = c.excerpt || c.description || `${title} – comparison on ToolsFlow.`;
+    const title: string = (c as any).title || (c as any).slug;
+    const desc: string = (c as any).metaDescription || `${title} – comparison on ToolsFlow.`;
     routes.push({
-      path: `/compare/${c.slug}`,
-      title: `${title} – Comparison | ToolsFlow`,
+      path: `/compare/${(c as any).slug}`,
+      title: `${title} | ToolsFlow`,
       description: String(desc).slice(0, 200),
       h1: title,
       intro: String(desc).slice(0, 280),
@@ -153,6 +153,7 @@ try {
 } catch (e) {
   console.warn("Guide/compare metadata skipped:", e);
 }
+
 
 // Content + legal pages
 const staticPages: RouteMeta[] = [
