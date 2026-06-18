@@ -11,7 +11,8 @@ function sitemapPlugin(): Plugin {
       try {
         execSync("npx tsx scripts/generate-sitemap.ts", { stdio: "inherit" });
       } catch (e) {
-        console.warn("Sitemap generation skipped:", e);
+        console.error("Sitemap generation failed:", e);
+        throw e;
       }
     },
   };
@@ -25,7 +26,8 @@ function prerenderPlugin(): Plugin {
       try {
         execSync("npx tsx scripts/prerender.ts", { stdio: "inherit" });
       } catch (e) {
-        console.warn("Prerender skipped:", e);
+        console.error("Prerender failed:", e);
+        throw e;
       }
     },
   };
