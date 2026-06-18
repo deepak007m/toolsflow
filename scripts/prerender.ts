@@ -235,11 +235,10 @@ if (!existsSync(templatePath)) {
 const template = readFileSync(templatePath, "utf-8");
 
 function patch(html: string, m: RouteMeta): string {
-  // Use trailing-slash canonical for non-root routes. Lovable's static host
-  // serves dist/<route>/index.html at /<route>/ reliably, while the bare
-  // /<route> URL falls through to the SPA fallback (root index.html).
+  // Use extensionless, no-trailing-slash canonicals because this is the exact
+  // URL format crawlers receive from the sitemap and fetch on Lovable hosting.
   const url =
-    m.path === "/" ? `${DOMAIN}/` : `${DOMAIN}${m.path.replace(/\/$/, "")}/`;
+    m.path === "/" ? `${DOMAIN}/` : `${DOMAIN}${m.path.replace(/\/$/, "")}`;
   const title = esc(m.title);
   const desc = esc(m.description);
   const h1 = esc(m.h1);
@@ -291,7 +290,7 @@ function patch(html: string, m: RouteMeta): string {
   // Replace the no-JS root content with per-route H1 + intro so crawlers
   // that don't execute JS see unique content.
   const rootBlock = `<div id="root"><div style="max-width:1200px;margin:0 auto;padding:64px 16px 32px;text-align:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><h1 style="font-size:2.25rem;font-weight:800;line-height:1.15;margin:0 0 16px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent">${h1}</h1><p style="font-size:1.125rem;color:#94a3b8;max-width:48rem;margin:0 auto">${intro}</p></div></div>`;
-  out = out.replace(/<div id="root">[\s\S]*?<\/div><\/div>/, rootBlock);
+  out = out.replace(/<div id="root"[^>]*>[\s\S]*?<\/div>\s*<script\s+type="module"/i, `${rootBlock}\n    <script type="module"`);
 
   return out;
 }

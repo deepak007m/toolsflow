@@ -66,7 +66,7 @@ const urls: UrlEntry[] = [
 
 function canonicalUrl(loc: string): string {
   if (loc === "/") return `${DOMAIN}/`;
-  return `${DOMAIN}${loc.replace(/\/$/, "")}/`;
+  return `${DOMAIN}${loc.replace(/\/$/, "")}`;
 }
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -79,9 +79,17 @@ ${urls.map((u) => `  <url>
   </url>`).join("\n")}
 </urlset>`;
 
-import { writeFileSync } from "fs";
+import { existsSync, writeFileSync } from "fs";
 import { resolve } from "path";
 
-const outPath = resolve(process.cwd(), "public/sitemap.xml");
-writeFileSync(outPath, xml, "utf-8");
-console.log(`✅ Sitemap generated with ${urls.length} URLs → ${outPath}`);
+const publicOutPath = resolve(process.cwd(), "public/sitemap.xml");
+writeFileSync(publicOutPath, xml, "utf-8");
+
+const distDir = resolve(process.cwd(), "dist");
+if (existsSync(distDir)) {
+  const distOutPath = resolve(distDir, "sitemap.xml");
+  writeFileSync(distOutPath, xml, "utf-8");
+  console.log(`✅ Sitemap generated with ${urls.length} URLs → ${publicOutPath} and ${distOutPath}`);
+} else {
+  console.log(`✅ Sitemap generated with ${urls.length} URLs → ${publicOutPath}`);
+}
