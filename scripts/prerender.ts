@@ -288,9 +288,20 @@ function patch(html: string, m: RouteMeta): string {
   );
 
   // Replace the no-JS root content with per-route H1 + intro so crawlers
-  // that don't execute JS see unique content.
+  // that don't execute JS see unique content. Vite moves the module script
+  // into <head> in production, so this must not depend on a script tag
+  // appearing after #root.
   const rootBlock = `<div id="root"><div style="max-width:1200px;margin:0 auto;padding:64px 16px 32px;text-align:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><h1 style="font-size:2.25rem;font-weight:800;line-height:1.15;margin:0 0 16px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent">${h1}</h1><p style="font-size:1.125rem;color:#94a3b8;max-width:48rem;margin:0 auto">${intro}</p></div></div>`;
-  out = out.replace(/<div id="root"[^>]*>[\s\S]*?<\/div>\s*<script\s+type="module"/i, `${rootBlock}\n    <script type="module"`);
+  const rootWithFallbackPattern = /<div\s+id=["']root["'][^>]*>\s*<div\s+style=["'][^"']*["']>\s*<h1\s+style=["'][^"']*["']>[\s\S]*?<\/h1>\s*<p\s+style=["'][^"']*["']>[\s\S]*?<\/p>\s*<\/div>\s*<\/div>/i;
+  const emptyRootPattern = /<div\s+id=["']root["'][^>]*>\s*<\/div>/i;
+
+  if (rootWithFallbackPattern.test(out)) {
+    out = out.replace(rootWithFallbackPattern, rootBlock);
+  } else if (emptyRootPattern.test(out)) {
+    out = out.replace(emptyRootPattern, rootBlock);
+  } else {
+    throw new Error(`Unable to replace #root prerender fallback for ${m.path}`);
+  }
 
   return out;
 }
