@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { Menu, X, Search, Heart } from "lucide-react";
+import { Menu, X, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NavLink } from "@/components/NavLink";
-import { StickySupport } from "@/components/StickySupport";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { useLocation, useNavigate } from "react-router-dom";
+
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -89,14 +89,6 @@ export const Layout = ({ children }: LayoutProps) => {
             </form>
           </div>
 
-          <div className="flex items-center gap-2">
-            <Button variant="default" size="sm" asChild className="hidden sm:inline-flex">
-              <NavLink to="/support-us">
-                <Heart className="h-4 w-4 mr-1" fill="currentColor" />
-                Support Us
-              </NavLink>
-            </Button>
-          </div>
         </div>
 
         {/* Mobile Search */}
@@ -140,10 +132,6 @@ export const Layout = ({ children }: LayoutProps) => {
             <NavLink to="/contact-us" className="flex items-center px-3 py-2 rounded-lg text-sm transition-all hover:bg-sidebar-accent hover:shadow-card" activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium shadow-glow" onClick={() => setSidebarOpen(false)}>
               Contact
             </NavLink>
-            <NavLink to="/support-us" className="flex items-center px-3 py-2 rounded-lg text-sm transition-all hover:bg-sidebar-accent hover:shadow-card text-primary font-medium" activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium shadow-glow" onClick={() => setSidebarOpen(false)}>
-              <Heart className="h-4 w-4 mr-2" fill="currentColor" />
-              Support Us
-            </NavLink>
 
             <div className="pt-4">
               <p className="px-3 text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wider">Tools</p>
@@ -182,7 +170,7 @@ export const Layout = ({ children }: LayoutProps) => {
         </main>
       </div>
 
-      <StickySupport />
+      
 
       {/* Footer */}
       <footer className="w-full border-t bg-sidebar/50 backdrop-blur-sm mt-auto">
@@ -231,6 +219,7 @@ export const Layout = ({ children }: LayoutProps) => {
               <div className="flex flex-col space-y-2 text-sm text-muted-foreground">
                 <NavLink to="/about-us" className="hover:text-primary transition-colors">About Us</NavLink>
                 <NavLink to="/contact-us" className="hover:text-primary transition-colors">Contact Us</NavLink>
+                <NavLink to="/support-us" className="hover:text-primary transition-colors">Support Us</NavLink>
               </div>
             </div>
 
