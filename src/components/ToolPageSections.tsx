@@ -139,6 +139,9 @@ export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
         </CardContent>
       </Card>
 
+      {/* Technical Specifications & User Guide (SEO-rich, client-side execution) */}
+      <TechnicalSpecs toolName={content.name} />
+
       {/* Use Cases */}
       {content.useCases && content.useCases.length > 0 && (
         <Card className="card-hover">
