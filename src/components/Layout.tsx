@@ -35,9 +35,9 @@ export const Layout = ({ children }: LayoutProps) => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Lock to dark theme
-    document.documentElement.classList.add("dark");
-    try { localStorage.setItem("theme", "dark"); } catch {}
+    // Modern light SaaS theme
+    document.documentElement.classList.remove("dark");
+    try { localStorage.setItem("theme", "light"); } catch {}
   }, []);
 
 

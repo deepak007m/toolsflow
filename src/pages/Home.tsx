@@ -85,12 +85,16 @@ const Home = () => {
 
       <div className="space-y-16 animate-slide-up">
         {/* Hero Section */}
-        <section className="text-center space-y-6 py-8 md:py-12">
-          <h1 className="text-4xl md:text-6xl font-extrabold bg-gradient-primary bg-clip-text text-transparent leading-tight">
+        <section className="ambient-glow text-center space-y-6 py-10 md:py-16">
+          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 backdrop-blur px-3 py-1 text-xs font-medium text-muted-foreground">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            Trusted by developers &amp; students worldwide
+          </div>
+          <h1 className="text-4xl md:text-6xl font-extrabold text-foreground leading-[1.1] max-w-4xl mx-auto">
             Free Online Tools for Images, PDFs, and Text
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-            Fast, free, secure, and easy-to-use tools for everyday tasks. <strong>Compress images online</strong>, <strong>convert JPG to PDF</strong>, <strong>resize images online</strong>, generate QR codes, and more — no sign-up required, everything runs in your browser.
+            Fast, free, secure, and easy-to-use tools for everyday tasks. <strong className="text-foreground">Compress images online</strong>, <strong className="text-foreground">convert JPG to PDF</strong>, <strong className="text-foreground">resize images online</strong>, generate QR codes, and more — no sign-up required, everything runs in your browser.
           </p>
           <div className="max-w-lg mx-auto relative">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
@@ -99,10 +103,17 @@ const Home = () => {
               placeholder="Search tools... (e.g. Image Compressor, QR Code)"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-12 h-12 text-base bg-muted/50 border-border/50 rounded-xl transition-all focus:shadow-glow"
+              className="pl-12 h-12 text-base bg-card border-border rounded-xl shadow-card transition-all focus:shadow-hover"
             />
           </div>
+          {/* Trust bar */}
+          <div className="pt-4">
+            <p className="inline-block text-xs md:text-sm text-muted-foreground bg-muted/60 border border-border rounded-full px-4 py-1.5">
+              Built for speed, accuracy, and absolute data privacy
+            </p>
+          </div>
         </section>
+
 
         {/* Popular Tools */}
         <section>
