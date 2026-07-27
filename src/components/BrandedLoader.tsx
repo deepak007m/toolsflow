@@ -106,7 +106,7 @@ export const BrandedLoader = ({
 
           {/* Logo */}
           <motion.img
-            src={logoAsset.url}
+            src={flowtoolLogo}
             alt="FlowTool"
             width={112}
             height={112}
@@ -164,7 +164,7 @@ export const BrandedLoader = ({
 
         {state === "success" && (
           <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
-            <p className="font-semibold text-foreground">✅ Your file is ready!</p>
+            <p className="font-semibold text-foreground">Your file is ready!</p>
             <p className="mt-1 text-sm text-muted-foreground">Scroll down to see your results</p>
           </motion.div>
         )}
