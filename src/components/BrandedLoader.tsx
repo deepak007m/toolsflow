@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Check, AlertCircle, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import logoAsset from "@/assets/flowtool-logo.png.asset.json";
+import flowtoolLogo from "@/assets/flowtool-logo.png";
 
 export type LoaderState = "processing" | "success" | "error";
 
