@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { NavLink } from "@/components/NavLink";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { useLocation, useNavigate } from "react-router-dom";
+import flowtoolMark from "@/assets/flowtool-mark.png";
 
 
 interface LayoutProps {
@@ -69,7 +70,14 @@ export const Layout = ({ children }: LayoutProps) => {
             {sidebarOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
           
-          <NavLink to="/" className="flex items-center space-x-2 font-bold text-xl">
+          <NavLink to="/" className="flex items-center gap-2 font-bold text-xl">
+            <img
+              src={flowtoolMark}
+              alt="FlowTool logo"
+              width={40}
+              height={40}
+              className="h-9 w-9 md:h-10 md:w-10 object-contain shrink-0"
+            />
             <span className="bg-gradient-primary bg-clip-text text-transparent">
               ​FlowTool 
             </span>
