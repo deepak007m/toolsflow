@@ -13,6 +13,7 @@ import { z } from "zod";
 import { AdPlaceholder } from "@/components/AdPlaceholder";
 import { ToolPageSections } from "@/components/ToolPageSections";
 import { toolsContent } from "@/data/toolsData";
+import { ProcessingOverlay } from "@/components/ProcessingOverlay";
 
 const content = toolsContent["text-to-speech"];
 const textInputSchema = z.string().min(1, 'Text cannot be empty').max(5000, 'Text must be less than 5000 characters').trim();
@@ -74,6 +75,10 @@ const TextToSpeech = () => {
         <title>{content.title}</title>
         <meta name="description" content={content.metaDescription} />
       </Helmet>
+
+      <ProcessingOverlay isProcessing={preparing} message="Generating audio" subMessage="Preparing your speech output" />
+
+
       <div className="max-w-3xl mx-auto space-y-6 animate-in">
         <div>
           <h1 className="text-3xl font-bold mb-2">{content.name}</h1>
