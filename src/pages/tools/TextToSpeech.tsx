@@ -75,6 +75,10 @@ const TextToSpeech = () => {
         <title>{content.title}</title>
         <meta name="description" content={content.metaDescription} />
       </Helmet>
+
+      <ProcessingOverlay isProcessing={preparing} message="Generating audio" subMessage="Preparing your speech output" />
+
+
       <div className="max-w-3xl mx-auto space-y-6 animate-in">
         <div>
           <h1 className="text-3xl font-bold mb-2">{content.name}</h1>
