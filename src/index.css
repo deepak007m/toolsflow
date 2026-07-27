@@ -53,6 +53,11 @@
     --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.04), 0 1px 3px 0 rgb(0 0 0 / 0.06);
     --shadow-hover: 0 8px 24px -6px rgb(15 23 42 / 0.08), 0 4px 8px -4px rgb(15 23 42 / 0.06);
     --shadow-glow: 0 0 40px hsl(262 83% 68% / 0.15);
+
+    /* Branded loader */
+    --loader-wave: 199 89% 60%;
+    --gradient-loader-glow: radial-gradient(circle, hsl(199 89% 60% / 0.55), hsl(45 93% 60% / 0.25) 55%, transparent 72%);
+    --gradient-loader-bar: linear-gradient(90deg, hsl(199 89% 60%), hsl(45 93% 60%));
   }
 
   .dark {
