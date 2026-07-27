@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { NavLink } from "@/components/NavLink";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { useLocation, useNavigate } from "react-router-dom";
+import flowtoolMark from "@/assets/flowtool-mark.png";
 
 
 interface LayoutProps {
