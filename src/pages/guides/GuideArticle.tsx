@@ -1,9 +1,9 @@
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, Navigate } from "react-router-dom";
 import { Helmet } from "react-helmet";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, BookOpen } from "lucide-react";
-import { toolsContent, editorialGuides } from "@/data/toolsData";
+import { guidesData, toolsContent, editorialGuides } from "@/data/toolsData";
 import NotFound from "@/pages/NotFound";
 
 const GuideArticle = () => {
@@ -67,6 +67,9 @@ const GuideArticle = () => {
       </>
     );
   }
+
+  const retiredGuide = guidesData.find((guide) => guide.slug === slug);
+  if (retiredGuide) return <Navigate to={`/${retiredGuide.toolSlug}`} replace />;
 
   return <NotFound />;
 };

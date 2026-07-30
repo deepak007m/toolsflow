@@ -214,8 +214,7 @@ export const Layout = ({ children }: LayoutProps) => {
             <div className="space-y-3">
               <h4 className="font-semibold text-sm">Popular Solutions</h4>
               <div className="flex flex-col space-y-2 text-sm text-muted-foreground">
-                <NavLink to="/compress-image-to-20kb" className="hover:text-primary transition-colors">Compress Image to 20KB</NavLink>
-                <NavLink to="/compress-image-to-50kb" className="hover:text-primary transition-colors">Compress Image to 50KB</NavLink>
+                <NavLink to="/image-compressor-for-online-forms" className="hover:text-primary transition-colors">Compress Images for Forms</NavLink>
                 <NavLink to="/passport-size-photo-maker-india" className="hover:text-primary transition-colors">Passport Size Photo Maker</NavLink>
                 <NavLink to="/reduce-image-size-without-losing-quality" className="hover:text-primary transition-colors">Reduce Image Size</NavLink>
                 <NavLink to="/free-qr-code-generator" className="hover:text-primary transition-colors">Free QR Code Generator</NavLink>
