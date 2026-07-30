@@ -84,6 +84,69 @@ const comparisonContent: Record<string, {
       { q: "What browsers are supported?", a: "Our tools work on all modern browsers: Chrome, Firefox, Safari, and Edge on both desktop and mobile." },
     ],
   },
+  "background-remover-vs-image-compressor": {
+    intro: "Background removal and image compression solve different stages of a product-photo workflow. One changes what is visible in the image; the other reduces how much storage and bandwidth the finished image uses.",
+    overviewA: "Background Remover isolates the main subject and returns a transparent PNG. It is useful when a product, portrait, or graphic must be placed on a new background. Images are securely transmitted to the processing service, and the free tool is limited to three removals per day.",
+    overviewB: "Image Compressor keeps the image composition intact while reducing its file size. It runs in the browser and provides a quality control so you can compare visual detail against the resulting file size before downloading.",
+    comparison: [
+      { feature: "Primary job", a: "Remove the scene background", b: "Reduce image file size" },
+      { feature: "Output", a: "Transparent PNG", b: "Compressed image" },
+      { feature: "Processing", a: "Secure API processing", b: "In-browser processing" },
+      { feature: "Best for", a: "Products, portraits, cut-outs", b: "Web pages, forms, email" },
+      { feature: "Daily allowance", a: "3 removals", b: "No account required" },
+      { feature: "Changes composition", a: "Yes", b: "No" },
+    ],
+    advantagesA: ["Creates transparent cut-outs", "Useful for product catalogues", "Avoids manual masking", "Works with portraits and objects"],
+    advantagesB: ["Reduces transfer size", "Offers a quality control", "Keeps the original scene", "Runs locally in the browser"],
+    conclusion: "Choose Background Remover when the background itself must disappear. Choose Image Compressor when the picture already looks right but the file is too large. For product listings, remove the background first and compress the exported PNG only if the destination accepts it.",
+    faqs: [
+      { q: "Does compression remove a background?", a: "No. Compression changes file encoding and quality, not the visible scene." },
+      { q: "Why does background removal return PNG?", a: "PNG supports transparency, while JPG does not." },
+      { q: "Which tool should I use for an upload-size limit?", a: "Use Image Compressor unless the form also requires a plain or transparent background." },
+    ],
+  },
+  "text-to-speech-vs-word-counter": {
+    intro: "Text to Speech and Word Counter support different parts of editing. Word Counter measures a draft; Text to Speech lets you hear it. Used together, they provide both objective length checks and an auditory proofreading pass.",
+    overviewA: "Text to Speech reads entered text aloud using voices available through the browser. Listening can reveal missing words, repeated phrases, and sentences that feel unnatural when spoken.",
+    overviewB: "Word Counter reports words, characters, sentences, paragraphs, and estimated reading time as you type or paste text. It is designed for assignments, applications, articles, and other work with length requirements.",
+    comparison: [
+      { feature: "Main purpose", a: "Listen and proofread", b: "Measure and analyse" },
+      { feature: "Input", a: "Text to be spoken", b: "Text to be counted" },
+      { feature: "Output", a: "Browser audio", b: "Live statistics" },
+      { feature: "Useful for", a: "Pacing and accessibility", b: "Length requirements" },
+      { feature: "Changes your text", a: "No", b: "No" },
+      { feature: "Account needed", a: "No", b: "No" },
+    ],
+    advantagesA: ["Catches awkward phrasing", "Supports auditory review", "Offers voice and speed controls", "Useful for pronunciation checks"],
+    advantagesB: ["Instant word and character totals", "Shows reading-time estimates", "Helps meet submission limits", "Updates while you edit"],
+    conclusion: "Use Word Counter while drafting to stay within the required length, then use Text to Speech for a final listening pass. Neither replaces human editing, but the combination catches different classes of problems.",
+    faqs: [
+      { q: "Does Text to Speech create an audio file?", a: "The tool uses browser speech playback; available voices depend on your device and browser." },
+      { q: "Does Word Counter store my writing?", a: "The counter analyses text in the browser and does not require an account." },
+      { q: "Which should I use for proofreading?", a: "Use both: counts for structure and speech playback for flow." },
+    ],
+  },
+  "qr-code-generator-vs-url-shortener": {
+    intro: "QR codes and short links both make destinations easier to reach, but they serve different contexts. A QR code is scanned from a physical or visual surface; a short URL is tapped, typed, or shared as text.",
+    overviewA: "QR Code Generator turns a URL or text value into a downloadable code image. It is suited to posters, menus, packaging, slides, and other places where users have a camera but no clickable link.",
+    overviewB: "URL Shortener creates a compact link that is easier to paste into messages, documents, and social posts. The destination remains a web page, but the shared text occupies less space.",
+    comparison: [
+      { feature: "How users open it", a: "Scan with a camera", b: "Tap or type a link" },
+      { feature: "Best channel", a: "Print and screens", b: "Messages and social posts" },
+      { feature: "Output", a: "Downloadable QR image", b: "Compact URL" },
+      { feature: "Best fallback", a: "Printed short URL", b: "Descriptive link text" },
+      { feature: "Readable by people", a: "Not directly", b: "Yes" },
+      { feature: "Can be printed", a: "Designed for print", b: "Can be printed as text" },
+    ],
+    advantagesA: ["Fast camera access", "Works well on printed material", "Can encode text or URLs", "Downloadable for design layouts"],
+    advantagesB: ["Easy to copy and paste", "Fits character-limited spaces", "Can be opened without a camera", "Useful in email and chat"],
+    conclusion: "Use a QR code when the audience will see the destination on paper, signage, packaging, or another screen. Use a short URL when the audience can click or copy text. For event posters, including both gives users a fallback if scanning is inconvenient.",
+    faqs: [
+      { q: "Can a QR code contain a short URL?", a: "Yes. A short destination can make the encoded pattern less dense, though the redirect service must remain available." },
+      { q: "Which is better for printed posters?", a: "A QR code is usually faster, with a readable short URL printed below it as a fallback." },
+      { q: "Do QR codes expire?", a: "A static QR code does not expire, but a linked web page or redirect can stop working." },
+    ],
+  },
 };
 
 const CompareArticle = () => {
@@ -92,13 +155,16 @@ const CompareArticle = () => {
 
   if (!comparison) return <NotFound />;
 
-  const articleContent = comparisonContent[slug || ""] || comparisonContent["png-vs-jpg"];
+  const articleContent = slug ? comparisonContent[slug] : undefined;
+
+  if (!articleContent) return <NotFound />;
 
   return (
     <>
       <Helmet>
         <title>{comparison.title} | ToolsFlow</title>
         <meta name="description" content={comparison.metaDescription} />
+        <link rel="canonical" href={`https://toolsflow.lovable.app/compare/${comparison.slug}`} />
       </Helmet>
 
       <div className="max-w-4xl mx-auto space-y-6 animate-in">

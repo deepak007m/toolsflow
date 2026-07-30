@@ -4,8 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "fs";
 import { resolve, join } from "path";
 import { toolsContent } from "../src/data/toolsData";
 import { seoPages } from "../src/data/seoPages";
-import { childSeoPagesList } from "../src/data/childSeoPages";
-import { guidesData, comparisonsData, editorialGuides } from "../src/data/toolsData";
+import { comparisonsData, editorialGuides } from "../src/data/toolsData";
 
 const DOMAIN = "https://toolsflow.lovable.app";
 
@@ -87,23 +86,13 @@ for (const [key, path] of Object.entries(toolSlugToPath)) {
 
 // SEO landing pages
 for (const p of Object.values(seoPages)) {
+  if (p.slug === "compress-image-to-20kb" || p.slug === "compress-image-to-50kb") continue;
   routes.push({
     path: `/${p.slug}`,
     title: p.metaTitle,
     description: p.metaDescription,
     h1: p.title,
     intro: p.introduction.slice(0, 280),
-  });
-}
-
-// Child SEO pages
-for (const p of childSeoPagesList) {
-  routes.push({
-    path: `/seo/${p.slug}`,
-    title: p.metaTitle,
-    description: p.metaDescription,
-    h1: p.h1,
-    intro: p.quickAnswer,
   });
 }
 
@@ -128,7 +117,7 @@ routes.push({
 });
 
 try {
-  for (const g of [...guidesData, ...editorialGuides]) {
+  for (const g of editorialGuides) {
     const title: string = (g as any).title || (g as any).slug;
     const desc: string = (g as any).metaDescription || `${title} – step-by-step guide on ToolsFlow.`;
     routes.push({

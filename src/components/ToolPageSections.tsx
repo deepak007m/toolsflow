@@ -5,8 +5,7 @@ import { AdPlaceholder } from "@/components/AdPlaceholder";
 import { BeforeAfterSlider } from "@/components/BeforeAfterSlider";
 import { VideoPlaceholder } from "@/components/VideoPlaceholder";
 import { StructuredData } from "@/components/StructuredData";
-import { TechnicalSpecs } from "@/components/TechnicalSpecs";
-import { CheckCircle, Lightbulb, ArrowRight, Users, Star, Heart } from "lucide-react";
+import { CheckCircle, Lightbulb, ArrowRight, Users, Star } from "lucide-react";
 import type { ToolContent } from "@/data/toolsData";
 import { toolsContent } from "@/data/toolsData";
 
@@ -139,9 +138,6 @@ export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
         </CardContent>
       </Card>
 
-      {/* Technical Specifications & User Guide (SEO-rich, client-side execution) */}
-      <TechnicalSpecs toolName={content.name} />
-
       {/* Use Cases */}
       {content.useCases && content.useCases.length > 0 && (
         <Card className="card-hover">
@@ -186,47 +182,6 @@ export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
 
       {/* Video Tutorial */}
       <VideoPlaceholder title={`How to use ${content.name} — Video Tutorial`} videoUrl={videoUrl} />
-
-      {/* About this Tool (short, content-rich blurb below the video) */}
-      <Card className="card-hover">
-        <CardHeader>
-          <CardTitle className="text-xl"><h2>About this Tool</h2></CardTitle>
-        </CardHeader>
-        <CardContent className="text-muted-foreground leading-relaxed">
-          <p>
-            {content.name} is a free, browser-based utility from ToolsFlow built to make {content.shortDescription.toLowerCase()} effortless for everyone.
-            It runs entirely on your device whenever possible, so your files and data stay private and the results are delivered in seconds without any signup, watermark, or hidden limit.
-            Whether you are a student, creator, or working professional, this tool is designed to fit naturally into your daily workflow with a clean interface and dependable output.
-          </p>
-        </CardContent>
-      </Card>
-
-      {/* How It Works (boosts text-to-HTML ratio for AdSense quality) */}
-      <Card className="card-hover">
-        <CardHeader>
-          <CardTitle className="text-xl"><h2>How {content.name} Works</h2></CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4 text-muted-foreground leading-relaxed">
-          <p>
-            {content.name} is engineered to deliver fast, reliable results directly inside your browser.
-            When you upload or paste your input, the tool processes everything locally on your device wherever possible,
-            which means your files and text never sit on a remote server longer than absolutely necessary.
-            This client-first architecture keeps things private, secure, and dramatically faster than traditional online utilities.
-          </p>
-          <p>
-            Under the hood, {content.name} combines modern web standards — including the HTML5 File API, Canvas, Web Workers,
-            and optimized JavaScript libraries — to handle complex operations efficiently even on mid-range devices.
-            The interface is intentionally simple so that beginners can get a polished result in seconds,
-            while advanced users still have access to the controls they need to fine-tune the output for their specific use case.
-          </p>
-          <p>
-            Once processing finishes, the result is delivered instantly with a clear download or copy action,
-            and nothing is retained afterward. Whether you are a student preparing assignments, a professional shipping client work,
-            or a creator publishing daily content, {content.name} is built to be a dependable part of your everyday workflow —
-            free forever, with no hidden limits, no watermarks, and no account required.
-          </p>
-        </CardContent>
-      </Card>
 
       {/* FAQ */}
       <Card className="card-hover">
@@ -318,15 +273,6 @@ export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
           </div>
         </CardContent>
       </Card>
-
-      {/* Support CTA */}
-      <div className="text-center py-4 space-y-2">
-        <p className="text-sm text-muted-foreground">Used by thousands of users • We may introduce premium features in future</p>
-        <Link to="/support-us" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 transition-opacity">
-          <Heart className="h-4 w-4" fill="currentColor" />
-          Like this tool? Support us ❤️
-        </Link>
-      </div>
 
       {/* Structured Data */}
       <StructuredData
