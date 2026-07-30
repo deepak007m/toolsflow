@@ -4,8 +4,9 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Layout } from "@/components/Layout";
-import { lazy, Suspense, useEffect, type ComponentType } from "react";
+import { lazy, Suspense, type ComponentType } from "react";
 import { Loader2 } from "lucide-react";
+import { LegacyRedirect } from "@/components/LegacyRedirect";
 
 const lazyWithRetry = <T extends ComponentType<unknown>>(
   importer: () => Promise<{ default: T }>,
@@ -67,9 +68,6 @@ const CompareArticle = lazyWithRetry(() => import("./pages/compare/CompareArticl
 const SupportUs = lazyWithRetry(() => import("./pages/SupportUs"), "SupportUs");
 
 // Lazy load SEO pages
-const ChildSeoPage = lazyWithRetry(() => import("./pages/seo/ChildSeoPage"), "ChildSeoPage");
-const CompressImageTo20KB = lazyWithRetry(() => import("./pages/seo/CompressImageTo20KB"), "CompressImageTo20KB");
-const CompressImageTo50KB = lazyWithRetry(() => import("./pages/seo/CompressImageTo50KB"), "CompressImageTo50KB");
 const PassportSizePhotoMakerIndia = lazyWithRetry(() => import("./pages/seo/PassportSizePhotoMakerIndia"), "PassportSizePhotoMakerIndia");
 const SignatureResizeOnline = lazyWithRetry(() => import("./pages/seo/SignatureResizeOnline"), "SignatureResizeOnline");
 const ConvertJpgToPdfUnder100KB = lazyWithRetry(() => import("./pages/seo/ConvertJpgToPdfUnder100KB"), "ConvertJpgToPdfUnder100KB");
@@ -116,8 +114,8 @@ const App = () => {
                 <Route path="/json-formatter" element={<JSONFormatter />} />
                 <Route path="/base64-tool" element={<Base64Tool />} />
                 {/* SEO Landing Pages */}
-                <Route path="/compress-image-to-20kb" element={<CompressImageTo20KB />} />
-                <Route path="/compress-image-to-50kb" element={<CompressImageTo50KB />} />
+                <Route path="/compress-image-to-20kb" element={<LegacyRedirect to="/image-compressor-for-online-forms" />} />
+                <Route path="/compress-image-to-50kb" element={<LegacyRedirect to="/image-compressor-for-online-forms" />} />
                 <Route path="/passport-size-photo-maker-india" element={<PassportSizePhotoMakerIndia />} />
                 <Route path="/signature-resize-online" element={<SignatureResizeOnline />} />
                 <Route path="/convert-jpg-to-pdf-under-100kb" element={<ConvertJpgToPdfUnder100KB />} />
@@ -126,11 +124,12 @@ const App = () => {
                 <Route path="/convert-png-to-jpg-online" element={<ConvertPngToJpgOnline />} />
                 <Route path="/reduce-image-size-without-losing-quality" element={<ReduceImageSizeWithoutLosingQuality />} />
                 <Route path="/free-qr-code-generator" element={<FreeQRCodeGenerator />} />
-                {/* Child SEO Pages */}
-                <Route path="/seo/:slug" element={<ChildSeoPage />} />
+                {/* Retired thin-content URLs redirect to their functional parent tool. */}
+                <Route path="/seo/:slug" element={<LegacyRedirect type="child-seo" />} />
                 {/* Content */}
                 <Route path="/guides" element={<Guides />} />
                 <Route path="/guides/:slug" element={<GuideArticle />} />
+                <Route path="/legacy-guide/:slug" element={<LegacyRedirect type="guide" />} />
                 <Route path="/compare" element={<CompareTools />} />
                 <Route path="/compare/:slug" element={<CompareArticle />} />
                 {/* Legal & Info */}

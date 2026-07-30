@@ -1,8 +1,8 @@
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { guidesData, toolsContent, editorialGuides } from "@/data/toolsData";
-import { BookOpen, FileText } from "lucide-react";
+import { editorialGuides } from "@/data/toolsData";
+import { FileText } from "lucide-react";
 
 const Guides = () => {
   return (
@@ -46,37 +46,6 @@ const Guides = () => {
           </div>
         </section>
 
-        {/* Tool-specific guides */}
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold">Tool Guides</h2>
-          <div className="grid gap-4">
-            {guidesData.map((guide) => {
-              const tool = toolsContent[guide.toolSlug];
-              return (
-                <Link key={guide.slug} to={`/guides/${guide.slug}`} className="group block">
-                  <Card className="card-hover border-border/50 hover:border-primary/30">
-                    <CardHeader className="flex flex-row items-center gap-4">
-                      <div className="p-3 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
-                        <BookOpen className="h-6 w-6 text-primary" />
-                      </div>
-                      <div>
-                        <CardTitle className="text-lg group-hover:text-primary transition-colors">
-                          {guide.title}
-                        </CardTitle>
-                        <CardDescription className="mt-1">
-                          {guide.metaDescription}
-                        </CardDescription>
-                        {tool && (
-                          <p className="text-xs text-primary mt-2">Related tool: {tool.name}</p>
-                        )}
-                      </div>
-                    </CardHeader>
-                  </Card>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
       </div>
     </>
   );
