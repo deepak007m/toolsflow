@@ -129,7 +129,6 @@ const App = () => {
                 {/* Content */}
                 <Route path="/guides" element={<Guides />} />
                 <Route path="/guides/:slug" element={<GuideArticle />} />
-                <Route path="/legacy-guide/:slug" element={<LegacyRedirect type="guide" />} />
                 <Route path="/compare" element={<CompareTools />} />
                 <Route path="/compare/:slug" element={<CompareArticle />} />
                 {/* Legal & Info */}
