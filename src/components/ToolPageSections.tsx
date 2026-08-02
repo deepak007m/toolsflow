@@ -5,6 +5,7 @@ import { AdPlaceholder } from "@/components/AdPlaceholder";
 import { BeforeAfterSlider } from "@/components/BeforeAfterSlider";
 import { VideoPlaceholder } from "@/components/VideoPlaceholder";
 import { StructuredData } from "@/components/StructuredData";
+import { TechnicalSpecs } from "@/components/TechnicalSpecs";
 import { CheckCircle, Lightbulb, ArrowRight, Users, Star } from "lucide-react";
 import type { ToolContent } from "@/data/toolsData";
 import { toolsContent } from "@/data/toolsData";
