@@ -67,13 +67,13 @@ export const VideoPlaceholder = ({ title = "How this tool works", videoUrl }: Vi
           onEnded={() => setPlaying(false)}
         />
         {!playing && (
-          <div className="absolute inset-0 bg-black/30 flex items-center justify-center transition-opacity">
+          <div className="absolute inset-0 bg-foreground/30 flex items-center justify-center transition-opacity">
             <div className="w-16 h-16 rounded-full bg-primary/90 flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-300">
               <Play className="h-7 w-7 text-primary-foreground ml-1" />
             </div>
           </div>
         )}
-        <p className="absolute bottom-4 left-4 text-sm text-white/80 drop-shadow-md">{title}</p>
+        <p className="absolute bottom-4 left-4 text-sm text-background/90 drop-shadow-md">{title}</p>
       </div>
     </Card>
   );

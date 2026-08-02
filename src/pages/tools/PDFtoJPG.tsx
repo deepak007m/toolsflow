@@ -132,8 +132,8 @@ const PDFtoJPG = () => {
                 {images.map((img, index) => (
                   <div key={index} className="relative group cursor-pointer animate-fade-in" style={{ animationDelay: `${index * 50}ms` }} onClick={() => downloadImage(img, index)}>
                     <img src={img} alt={`Page ${index + 1}`} className="w-full h-auto rounded-lg border shadow-sm group-hover:shadow-lg transition-shadow" />
-                    <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
-                      <div className="text-white text-center"><Download className="h-8 w-8 mx-auto mb-2" /><p className="text-sm font-medium">Download Page {index + 1}</p></div>
+                    <div className="absolute inset-0 bg-foreground/50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
+                      <div className="text-background text-center"><Download className="h-8 w-8 mx-auto mb-2" /><p className="text-sm font-medium">Download Page {index + 1}</p></div>
                     </div>
                   </div>
                 ))}
