@@ -2,13 +2,12 @@
 // Collects all routes and generates public/sitemap.xml
 
 const DOMAIN = "https://toolsflow.lovable.app";
-// All tool pages
-const toolPages = [
-  "/word-counter", "/password-generator", "/qr-generator", "/color-picker",
-  "/image-compressor", "/image-resizer", "/text-to-speech", "/url-shortener",
-  "/jpg-to-pdf", "/pdf-to-jpg", "/background-remover", "/ai-image-enhancer",
-  "/caption-generator", "/json-formatter", "/base64-tool",
-];
+
+// Tool pages come straight from the single source of truth so any tool added to
+// the registry is automatically indexed.
+import { registryTools } from "../src/data/toolRegistry";
+
+const toolPages = registryTools.map((tool) => tool.path);
 
 // SEO landing pages
 const seoPages = [

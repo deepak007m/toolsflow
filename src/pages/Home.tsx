@@ -182,7 +182,7 @@ const Home = () => {
             {whyUs.map((item) => (
               <div key={item.title} className="text-center p-5 rounded-2xl bg-card border border-border/50 shadow-card hover:shadow-hover transition-all">
                 <div className="mx-auto w-12 h-12 rounded-xl bg-gradient-primary flex items-center justify-center mb-3 shadow-glow">
-                  <item.icon className="h-6 w-6 text-white" />
+                  <item.icon className="h-6 w-6 text-primary-foreground" />
                 </div>
                 <h3 className="font-semibold mb-1">{item.title}</h3>
                 <p className="text-sm text-muted-foreground">{item.desc}</p>

@@ -1,76 +1,42 @@
-import { useEffect, useState } from "react";
-import { Menu, X, Search } from "lucide-react";
+import { useState } from "react";
+import { Menu, X, Search, Moon, Sun, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { NavLink } from "@/components/NavLink";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { useLocation, useNavigate } from "react-router-dom";
+import { MegaMenu } from "@/components/MegaMenu";
+import { CommandPalette, useCommandPalette } from "@/components/CommandPalette";
+import { useTheme } from "@/hooks/use-theme";
+import { useFavorites } from "@/hooks/use-favorites";
+import { registryTools, toolCategories } from "@/data/toolRegistry";
 import flowtoolMark from "@/assets/flowtool-mark.png";
-
 
 interface LayoutProps {
   children: React.ReactNode;
 }
 
-const tools = [
-{ name: "PDF to JPG", path: "/pdf-to-jpg" },
-{ name: "JPG to PDF", path: "/jpg-to-pdf" },
-{ name: "Image Compressor", path: "/image-compressor" },
-{ name: "Image Resizer", path: "/image-resizer" },
-{ name: "Background Remover", path: "/background-remover" },
-{ name: "AI Image Enhancer", path: "/ai-image-enhancer" },
-{ name: "Text to Speech", path: "/text-to-speech" },
-{ name: "Word Counter", path: "/word-counter" },
-{ name: "Caption Generator", path: "/caption-generator" },
-{ name: "QR Code Generator", path: "/qr-generator" },
-{ name: "URL Shortener", path: "/url-shortener" },
-{ name: "Password Generator", path: "/password-generator" },
-{ name: "Color Picker", path: "/color-picker" },
-{ name: "JSON Formatter", path: "/json-formatter" },
-{ name: "Base64 Tool", path: "/base64-tool" }];
-
-
 export const Layout = ({ children }: LayoutProps) => {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
-  const navigate = useNavigate();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
+  const { open: paletteOpen, setOpen: setPaletteOpen } = useCommandPalette();
+  const { favorites } = useFavorites();
 
-  useEffect(() => {
-    // Modern light SaaS theme
-    document.documentElement.classList.remove("dark");
-    try { localStorage.setItem("theme", "light"); } catch {}
-  }, []);
-
-
-  const filteredTools = tools.filter((tool) =>
-  tool.name.toLowerCase().includes(searchQuery.toLowerCase())
-  );
-
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (filteredTools.length > 0) {
-      navigate(filteredTools[0].path);
-      setSearchQuery("");
-      setSidebarOpen(false);
-    }
-  };
+  const favoriteTools = registryTools.filter((tool) => favorites.includes(tool.slug));
 
   return (
-    <div className="min-h-screen flex flex-col w-full">
-      {/* Header */}
-      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur-xl supports-[backdrop-filter]:bg-background/80 shadow-card">
-        <div className="container flex h-16 items-center gap-4 px-4">
+    <div className="min-h-screen flex flex-col w-full bg-background text-foreground">
+      <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur-xl supports-[backdrop-filter]:bg-background/80">
+        <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-3 px-4">
           <Button
             variant="ghost"
             size="icon"
-            aria-label={sidebarOpen ? "Close menu" : "Open menu"}
-            className="md:hidden mr-2 transition-transform hover:scale-105"
-            onClick={() => setSidebarOpen(!sidebarOpen)}>
-            
-            {sidebarOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            className="lg:hidden"
+            onClick={() => setMobileOpen((prev) => !prev)}
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
-          
-          <NavLink to="/" className="flex items-center gap-2 font-bold text-xl">
+
+          <NavLink to="/" className="flex items-center gap-2 font-bold text-xl shrink-0">
             <img
               src={flowtoolMark}
               alt="FlowTool logo"
@@ -78,111 +44,130 @@ export const Layout = ({ children }: LayoutProps) => {
               height={40}
               className="h-9 w-9 md:h-10 md:w-10 object-contain shrink-0"
             />
-            <span className="bg-gradient-primary bg-clip-text text-transparent">
-              ​FlowTool 
-            </span>
+            <span className="bg-gradient-primary bg-clip-text text-transparent">FlowTool</span>
           </NavLink>
 
-          {/* Search Bar - Hidden on mobile */}
-          <div className="hidden md:flex flex-1 max-w-md">
-            <form onSubmit={handleSearchSubmit} className="relative w-full" role="search">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input
-                type="search"
-                placeholder="Search tools... (press Enter)"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                aria-label="Search tools"
-                className="pl-9 bg-muted/50 border-border/50 transition-all focus:shadow-glow" />
-            </form>
+          <div className="flex-1 flex justify-center">
+            <MegaMenu />
           </div>
 
+          <button
+            type="button"
+            onClick={() => setPaletteOpen(true)}
+            className="hidden sm:inline-flex items-center gap-2 rounded-lg border border-border bg-muted/50 px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+            aria-label="Search tools"
+          >
+            <Search className="h-4 w-4" />
+            <span className="hidden md:inline">Search tools</span>
+            <kbd className="hidden md:inline rounded border border-border px-1.5 text-[10px] font-medium">
+              ⌘K
+            </kbd>
+          </button>
+
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setPaletteOpen(true)}
+            aria-label="Search tools"
+            className="sm:hidden"
+          >
+            <Search className="h-5 w-5" />
+          </Button>
+
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={toggleTheme}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+          </Button>
         </div>
 
-        {/* Mobile Search */}
-        <div className="md:hidden px-4 pb-3">
-          <form onSubmit={handleSearchSubmit} className="relative w-full" role="search">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input
-              type="search"
-              placeholder="Search tools..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              aria-label="Search tools"
-              className="pl-9 bg-muted/50 border-border/50" />
-          </form>
-        </div>
+        {/* Mobile navigation */}
+        {mobileOpen && (
+          <div className="lg:hidden border-t border-border bg-popover text-popover-foreground max-h-[70vh] overflow-y-auto">
+            <nav className="mx-auto max-w-7xl px-4 py-4 space-y-5">
+              {favoriteTools.length > 0 && (
+                <div>
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    Favorites
+                  </p>
+                  <div className="grid grid-cols-2 gap-1">
+                    {favoriteTools.map((tool) => (
+                      <NavLink
+                        key={tool.slug}
+                        to={tool.path}
+                        onClick={() => setMobileOpen(false)}
+                        className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent hover:text-accent-foreground"
+                      >
+                        <Star className="h-4 w-4 fill-current text-secondary" />
+                        {tool.name}
+                      </NavLink>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {toolCategories.map((category) => {
+                const tools = registryTools.filter((tool) => tool.category === category.id);
+                if (tools.length === 0) return null;
+                return (
+                  <div key={category.id}>
+                    <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      {category.label}
+                    </p>
+                    <div className="grid grid-cols-2 gap-1">
+                      {tools.map((tool) => (
+                        <NavLink
+                          key={tool.slug}
+                          to={tool.path}
+                          onClick={() => setMobileOpen(false)}
+                          className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent hover:text-accent-foreground"
+                          activeClassName="bg-accent text-accent-foreground font-medium"
+                        >
+                          <tool.icon className="h-4 w-4 text-muted-foreground" />
+                          {tool.name}
+                        </NavLink>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+
+              <div className="grid grid-cols-2 gap-1 border-t border-border pt-4">
+                {[
+                  { to: "/guides", label: "Guides" },
+                  { to: "/compare", label: "Compare Tools" },
+                  { to: "/about-us", label: "About Us" },
+                  { to: "/contact-us", label: "Contact Us" },
+                ].map((item) => (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    onClick={() => setMobileOpen(false)}
+                    className="rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent hover:text-accent-foreground"
+                  >
+                    {item.label}
+                  </NavLink>
+                ))}
+              </div>
+            </nav>
+          </div>
+        )}
       </header>
 
-      <div className="flex-1 flex w-full">
-        {/* Sidebar */}
-        <aside
-          className={`
-            ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}
-            md:translate-x-0 fixed md:sticky top-16 left-0 z-40 w-64 h-[calc(100vh-4rem)]
-            bg-sidebar border-r border-border/50 transition-transform duration-300 overflow-y-auto
-            shadow-card
-          `}>
-          
-          <nav className="p-4 space-y-2">
-            <NavLink to="/" className="flex items-center px-3 py-2 rounded-lg text-sm transition-all hover:bg-sidebar-accent hover:shadow-card" activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium shadow-glow" onClick={() => setSidebarOpen(false)}>
-              Home
-            </NavLink>
-            <NavLink to="/guides" className="flex items-center px-3 py-2 rounded-lg text-sm transition-all hover:bg-sidebar-accent hover:shadow-card" activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium shadow-glow" onClick={() => setSidebarOpen(false)}>
-              Guides
-            </NavLink>
-            <NavLink to="/compare" className="flex items-center px-3 py-2 rounded-lg text-sm transition-all hover:bg-sidebar-accent hover:shadow-card" activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium shadow-glow" onClick={() => setSidebarOpen(false)}>
-              Compare Tools
-            </NavLink>
-            <NavLink to="/about-us" className="flex items-center px-3 py-2 rounded-lg text-sm transition-all hover:bg-sidebar-accent hover:shadow-card" activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium shadow-glow" onClick={() => setSidebarOpen(false)}>
-              About
-            </NavLink>
-            <NavLink to="/contact-us" className="flex items-center px-3 py-2 rounded-lg text-sm transition-all hover:bg-sidebar-accent hover:shadow-card" activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium shadow-glow" onClick={() => setSidebarOpen(false)}>
-              Contact
-            </NavLink>
+      <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
 
-            <div className="pt-4">
-              <p className="px-3 text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wider">Tools</p>
-              {(searchQuery ? filteredTools : tools).map((tool) =>
-              <NavLink
-                key={tool.path}
-                to={tool.path}
-                className="flex items-center px-3 py-2 rounded-lg text-sm transition-all hover:bg-sidebar-accent hover:shadow-card"
-                activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium shadow-glow"
-                onClick={() => setSidebarOpen(false)}>
-                
-                  {tool.name}
-                </NavLink>
-              )}
-              {searchQuery && filteredTools.length === 0 &&
-              <p className="px-3 py-2 text-sm text-muted-foreground">No tools found</p>
-              }
-            </div>
-          </nav>
-        </aside>
+      <main className="flex-1 w-full animate-fade-in">
+        <div className="mx-auto w-full max-w-7xl px-4 py-6 md:px-8 md:py-10">
+          <Breadcrumbs />
+          {children}
+        </div>
+      </main>
 
-        {/* Overlay for mobile */}
-        {sidebarOpen &&
-        <div
-          className="fixed inset-0 z-30 bg-background/80 backdrop-blur-sm md:hidden"
-          onClick={() => setSidebarOpen(false)} />
-
-        }
-
-        {/* Main Content */}
-        <main className="flex-1 w-full animate-fade-in">
-          <div className="container max-w-6xl mx-auto p-4 md:p-8">
-            <Breadcrumbs />
-            {children}
-          </div>
-        </main>
-      </div>
-
-      
-
-      {/* Footer */}
-      <footer className="w-full border-t bg-sidebar/50 backdrop-blur-sm mt-auto">
-        <div className="container mx-auto px-4 py-8">
+      <footer className="w-full border-t border-border bg-muted/30 mt-auto">
+        <div className="mx-auto max-w-7xl px-4 py-8">
           <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
             <div className="col-span-2 md:col-span-1 space-y-3">
               <h3 className="font-semibold text-lg">ToolsFlow</h3>
@@ -190,7 +175,7 @@ export const Layout = ({ children }: LayoutProps) => {
                 Your comprehensive collection of free online tools for everyday tasks.
               </p>
             </div>
-            
+
             <div className="space-y-3">
               <h4 className="font-semibold text-sm">Navigation</h4>
               <div className="flex flex-col space-y-2 text-sm text-muted-foreground">
@@ -210,7 +195,7 @@ export const Layout = ({ children }: LayoutProps) => {
                 <NavLink to="/background-remover" className="hover:text-primary transition-colors">Background Remover</NavLink>
               </div>
             </div>
-            
+
             <div className="space-y-3">
               <h4 className="font-semibold text-sm">Popular Solutions</h4>
               <div className="flex flex-col space-y-2 text-sm text-muted-foreground">
@@ -220,7 +205,7 @@ export const Layout = ({ children }: LayoutProps) => {
                 <NavLink to="/free-qr-code-generator" className="hover:text-primary transition-colors">Free QR Code Generator</NavLink>
               </div>
             </div>
-            
+
             <div className="space-y-3">
               <h4 className="font-semibold text-sm">Company</h4>
               <div className="flex flex-col space-y-2 text-sm text-muted-foreground">
@@ -234,19 +219,21 @@ export const Layout = ({ children }: LayoutProps) => {
               <h4 className="font-semibold text-sm">Legal</h4>
               <div className="flex flex-col space-y-2 text-sm text-muted-foreground">
                 <NavLink to="/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</NavLink>
-                <NavLink to="/terms-of-service" className="hover:text-primary transition-colors">Terms & Conditions</NavLink>
+                <NavLink to="/terms-of-service" className="hover:text-primary transition-colors">Terms &amp; Conditions</NavLink>
                 <NavLink to="/disclaimer" className="hover:text-primary transition-colors">Disclaimer</NavLink>
                 <NavLink to="/dmca" className="hover:text-primary transition-colors">DMCA</NavLink>
               </div>
             </div>
           </div>
-          
-          <div className="border-t border-border/50 mt-8 pt-6 text-center text-sm text-muted-foreground">
+
+          <div className="border-t border-border mt-8 pt-6 text-center text-sm text-muted-foreground">
             <p>&copy; 2026 Pawankumar Loknath Matho. All rights reserved.</p>
-            <p className="mt-2">Contact: <a href="mailto:pawanmahto1038@gmail.com" className="text-primary hover:underline">pawanmahto1038@gmail.com</a></p>
+            <p className="mt-2">
+              Contact: <a href="mailto:pawanmahto1038@gmail.com" className="text-primary hover:underline">pawanmahto1038@gmail.com</a>
+            </p>
           </div>
         </div>
       </footer>
-    </div>);
-
+    </div>
+  );
 };
