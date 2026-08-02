@@ -39,48 +39,10 @@ export const TechnicalSpecs = ({ toolName }: TechnicalSpecsProps) => {
         </div>
       </div>
 
-      {/* 3-step guide */}
-      <Card className="card-hover">
-        <CardHeader>
-          <CardTitle className="text-xl">
-            <h2>How to Use {toolName} Safely & Efficiently</h2>
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <ol className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {[
-              {
-                n: "01",
-                t: "Prepare your input",
-                d: `Have the file or text ready that you want to process with ${toolName}. Because everything runs locally, even large or sensitive inputs are safe to load directly.`,
-              },
-              {
-                n: "02",
-                t: "Run the tool",
-                d: `Click the primary action button — ${toolName} will process the input in-browser using optimized JavaScript, WebAssembly, and Canvas APIs on your device.`,
-              },
-              {
-                n: "03",
-                t: "Download or copy the result",
-                d: `Save the output immediately. Once you leave the page, nothing is retained — no cache, no logs, no server-side copy exists anywhere.`,
-              },
-            ].map((s) => (
-              <li key={s.n} className="rounded-xl border border-border bg-background p-5">
-                <div className="text-xs font-semibold text-muted-foreground tracking-widest mb-2">{s.n}</div>
-                <div className="font-semibold mb-1">{s.t}</div>
-                <p className="text-sm text-muted-foreground leading-relaxed">{s.d}</p>
-              </li>
-            ))}
-          </ol>
-        </CardContent>
-      </Card>
-
       {/* Browser-based execution & data privacy */}
       <Card className="card-hover">
         <CardHeader>
-          <CardTitle className="text-xl">
-            <h2>Browser-Based Execution & Data Privacy</h2>
-          </CardTitle>
+          <CardTitle className="text-xl">Browser-Based Execution & Data Privacy</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4 text-muted-foreground leading-relaxed">
           <p>
@@ -103,7 +65,7 @@ export const TechnicalSpecs = ({ toolName }: TechnicalSpecsProps) => {
           </p>
           <p>
             In short, when you use {toolName} on ToolsFlow, your files remain your files. Nothing is uploaded, nothing is
-            logged against your identity, and nothing is retained after you close the tab — giving you enterprise-grade data
+            logged against your identity, and nothing is retained after you close the tab — giving you rigorous data
             handling in a free, no-signup tool that respects your privacy by design.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
