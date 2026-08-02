@@ -85,9 +85,7 @@ export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
       {/* Features */}
       <Card className="card-hover">
         <CardHeader>
-          <CardTitle className="text-xl">
-            <h2>Features</h2>
-          </CardTitle>
+          <h2 className="text-xl font-bold tracking-tight">Features</h2>
         </CardHeader>
         <CardContent>
           <div className="grid sm:grid-cols-2 gap-3">
@@ -104,9 +102,7 @@ export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
       {/* Description */}
       <Card className="card-hover">
         <CardHeader>
-          <CardTitle className="text-xl">
-            <h2>What is {content.name}?</h2>
-          </CardTitle>
+          <h2 className="text-xl font-bold tracking-tight">What is {content.name}?</h2>
         </CardHeader>
         <CardContent className="space-y-4 text-muted-foreground">
           {content.description.split("\n\n").map((paragraph, i) => (
@@ -118,9 +114,7 @@ export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
       {/* How to Use */}
       <Card className="card-hover">
         <CardHeader>
-          <CardTitle className="text-xl">
-            <h2>How to Use {content.name}</h2>
-          </CardTitle>
+          <h2 className="text-xl font-bold tracking-tight">How to Use {content.name}</h2>
         </CardHeader>
         <CardContent>
           <ol className="space-y-4">
@@ -141,9 +135,7 @@ export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
       {/* Technical & Security Specifications */}
       <Card className="card-hover">
         <CardHeader>
-          <CardTitle className="text-xl">
-            <h2>Technical &amp; Security Specifications</h2>
-          </CardTitle>
+          <h2 className="text-xl font-bold tracking-tight">Technical &amp; Security Specifications</h2>
         </CardHeader>
         <CardContent>
           <TechnicalSpecs toolName={content.name} />
@@ -155,9 +147,7 @@ export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
       {content.useCases && content.useCases.length > 0 && (
         <Card className="card-hover">
           <CardHeader>
-            <CardTitle className="text-xl">
-              <h2>Who Uses {content.name}?</h2>
-            </CardTitle>
+            <h2 className="text-xl font-bold tracking-tight">Who Uses {content.name}?</h2>
           </CardHeader>
           <CardContent>
             <div className="grid sm:grid-cols-2 gap-3">
@@ -179,7 +169,7 @@ export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
       {ba && (
         <Card className="card-hover">
           <CardHeader>
-            <CardTitle className="text-xl"><h2>See the Difference</h2></CardTitle>
+            <h2 className="text-xl font-bold tracking-tight">See the Difference</h2>
           </CardHeader>
           <CardContent>
             <BeforeAfterSlider
@@ -199,9 +189,7 @@ export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
       {/* FAQ */}
       <Card className="card-hover">
         <CardHeader>
-          <CardTitle className="text-xl">
-            <h2>Frequently Asked Questions</h2>
-          </CardTitle>
+          <h2 className="text-xl font-bold tracking-tight">Frequently Asked Questions</h2>
         </CardHeader>
         <CardContent>
           <Accordion type="single" collapsible className="w-full">
@@ -220,9 +208,7 @@ export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
       {/* Tips */}
       <Card className="card-hover">
         <CardHeader>
-          <CardTitle className="text-xl">
-            <h2>Tips for Better Results</h2>
-          </CardTitle>
+          <h2 className="text-xl font-bold tracking-tight">Tips for Better Results</h2>
         </CardHeader>
         <CardContent>
           <ul className="space-y-3">
@@ -239,9 +225,7 @@ export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
       {/* Related Tools */}
       <Card className="card-hover">
         <CardHeader>
-          <CardTitle className="text-xl">
-            <h2>Related Tools</h2>
-          </CardTitle>
+          <h2 className="text-xl font-bold tracking-tight">Related Tools</h2>
         </CardHeader>
         <CardContent>
           <div className="grid sm:grid-cols-2 gap-3">
@@ -262,12 +246,8 @@ export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
       {/* Popular Tools */}
       <Card className="card-hover">
         <CardHeader>
-          <CardTitle className="text-xl">
-            <h2>
-              <Star className="inline h-5 w-5 text-primary mr-2" />
-              Popular Tools
-            </h2>
-          </CardTitle>
+          <h2 className="text-xl font-bold tracking-tight"><Star className="inline h-5 w-5 text-primary mr-2" />
+              Popular Tools</h2>
         </CardHeader>
         <CardContent>
           <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3">
