@@ -137,6 +137,18 @@ export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
           </ol>
         </CardContent>
       </Card>
+      {/* Technical & Security Specifications */}
+      <Card className="card-hover">
+        <CardHeader>
+          <CardTitle className="text-xl">
+            <h2>Technical &amp; Security Specifications</h2>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <TechnicalSpecs toolName={content.name} />
+        </CardContent>
+      </Card>
+
 
       {/* Use Cases */}
       {content.useCases && content.useCases.length > 0 && (
