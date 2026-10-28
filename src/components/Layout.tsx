@@ -166,6 +166,8 @@ export const Layout = ({ children }: LayoutProps) => {
         </div>
       </main>
 
+      <AdsterraBanner />
+
       <footer className="w-full border-t border-border bg-muted/30 mt-auto">
         <div className="mx-auto max-w-7xl px-4 py-8">
           <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
