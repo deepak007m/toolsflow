@@ -6,6 +6,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { MegaMenu } from "@/components/MegaMenu";
 import { CommandPalette, useCommandPalette } from "@/components/CommandPalette";
 import { AdsterraBanner } from "@/components/AdsterraBanner";
+import { AdsterraTopBanner } from "@/components/AdsterraTopBanner";
 import { useTheme } from "@/hooks/use-theme";
 import { useFavorites } from "@/hooks/use-favorites";
 import { registryTools, toolCategories } from "@/data/toolRegistry";
@@ -157,6 +158,8 @@ export const Layout = ({ children }: LayoutProps) => {
           </div>
         )}
       </header>
+
+      <AdsterraTopBanner />
 
       <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
 
