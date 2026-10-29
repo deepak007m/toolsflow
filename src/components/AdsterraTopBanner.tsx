@@ -1,10 +1,11 @@
 import { useEffect, useRef } from "react";
 
-// Adsterra fixed-size banner (728x90 leaderboard). This unit self-injects its
-// iframe, so it only needs the script — no container div. Injected dynamically
-// after the window `load` event so it never blocks rendering or hurts Core
-// Web Vitals. One instance per page (Layout.tsx).
-const SCRIPT_SRC = "https://abscloud.org/1/aafc8e6bc986dfde1fefa537ba7a1436";
+// Adsterra 728x90 leaderboard. This unit uses the classic `atOptions` format:
+// an inline script sets window.atOptions, then the delivery script renders the
+// ad iframe. Injected dynamically after the window `load` event so it never
+// blocks rendering or hurts Core Web Vitals. One instance per page (Layout.tsx).
+const KEY = "db2e142810815e4269adcf847b472edb";
+const SRC = `https://bauval.org/22/${KEY}`;
 
 export const AdsterraTopBanner = () => {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -16,11 +17,18 @@ export const AdsterraTopBanner = () => {
 
     const inject = () => {
       if (host.querySelector("script[data-adsterra-top]")) return;
+
+      const config = document.createElement("script");
+      config.dataset.adsterraTop = "true";
+      config.textContent = `window.atOptions = { 'key': '${KEY}', 'format': 'iframe', 'height': 90, 'width': 728, 'params': {} };`;
+
       const script = document.createElement("script");
+      script.dataset.adsterraTop = "true";
       script.async = true;
       script.dataset.cfasync = "false";
-      script.dataset.adsterraTop = "true";
-      script.src = SCRIPT_SRC;
+      script.src = SRC;
+
+      host.appendChild(config);
       host.appendChild(script);
     };
 
