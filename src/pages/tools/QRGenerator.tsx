@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Download, Upload } from "lucide-react";
+import { DownloadGate } from "@/components/DownloadGate";
 import { toast } from "sonner";
 import { AdPlaceholder } from "@/components/AdPlaceholder";
 import { ToolPageSections } from "@/components/ToolPageSections";
