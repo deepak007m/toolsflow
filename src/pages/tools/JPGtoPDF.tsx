@@ -21,6 +21,16 @@ const JPGtoPDF = () => {
   const [progress, setProgress] = useState(0);
   const [showComplete, setShowComplete] = useState(false);
   const [showError, setShowError] = useState(false);
+  const [pendingPdfUrl, setPendingPdfUrl] = useState<string | null>(null);
+  const [gateAction, setGateAction] = useState<(() => void) | null>(null);
+  const openGate = (action: () => void) => setGateAction(() => action);
+
+  const downloadPdf = () => {
+    if (!pendingPdfUrl) return;
+    const link = document.createElement("a");
+    link.href = pendingPdfUrl; link.download = "converted-images.pdf"; link.click();
+    toast.success("Download started!");
+  };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
@@ -52,10 +62,13 @@ const JPGtoPDF = () => {
         pdf.addImage(image.url, "JPEG", x, y, scaledWidth, scaledHeight);
         setProgress(Math.round(((i + 1) / images.length) * 100));
       }
-      pdf.save("converted-images.pdf");
+      const blob = pdf.output("blob");
+      const url = URL.createObjectURL(blob);
+      setPendingPdfUrl(url);
       setLoading(false); setShowComplete(true);
       setTimeout(() => setShowComplete(false), 1500);
-      toast.success("PDF created and downloaded!");
+      openGate(downloadPdf);
+      toast.success("PDF created! Your download is ready.");
     } catch (error) {
       console.error("PDF conversion error:", error);
       setLoading(false); setShowError(true);
@@ -122,6 +135,13 @@ const JPGtoPDF = () => {
         )}
 
         <ToolPageSections content={content} />
+
+        <DownloadGate
+          open={!!gateAction}
+          onClose={() => setGateAction(null)}
+          onConfirm={() => { gateAction?.(); setGateAction(null); }}
+          fileName="converted-images.pdf"
+        />
       </div>
     </>
   );
