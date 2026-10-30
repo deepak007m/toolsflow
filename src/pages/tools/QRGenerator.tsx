@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Download, Upload } from "lucide-react";
+import { DownloadGate } from "@/components/DownloadGate";
 import { toast } from "sonner";
 import { AdPlaceholder } from "@/components/AdPlaceholder";
 import { ToolPageSections } from "@/components/ToolPageSections";
@@ -81,6 +82,10 @@ const QRGenerator = () => {
     }
   };
 
+  const [gateAction, setGateAction] = useState<(() => void) | null>(null);
+  const openGate = (action: () => void) => setGateAction(() => action);
+
+
   return (
     <>
       <Helmet>
@@ -145,10 +150,10 @@ const QRGenerator = () => {
             <CardContent className="flex flex-col items-center space-y-4">
               <div className="p-4 rounded-lg" style={{ backgroundColor: bgColor }}><canvas ref={canvasRef} /></div>
               <div className="flex gap-2 w-full">
-                <Button onClick={() => downloadQR("png")} disabled={!qrDataURL} className="flex-1">
+                <Button onClick={() => openGate(() => downloadQR("png"))} disabled={!qrDataURL} className="flex-1">
                   <Download className="h-4 w-4 mr-2" />Download PNG
                 </Button>
-                <Button onClick={() => downloadQR("svg")} variant="secondary" className="flex-1">
+                <Button onClick={() => openGate(() => downloadQR("svg"))} variant="secondary" className="flex-1">
                   <Download className="h-4 w-4 mr-2" />Download SVG
                 </Button>
               </div>
@@ -157,6 +162,13 @@ const QRGenerator = () => {
         )}
 
         <ToolPageSections content={content} />
+
+        <DownloadGate
+          open={!!gateAction}
+          onClose={() => setGateAction(null)}
+          onConfirm={() => { gateAction?.(); setGateAction(null); }}
+          fileName="QR code"
+        />
       </div>
     </>
   );

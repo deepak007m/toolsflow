@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Upload, Download, ImageIcon, Zap } from "lucide-react";
+import { DownloadGate } from "@/components/DownloadGate";
 import { toast } from "sonner";
 import { AdPlaceholder } from "@/components/AdPlaceholder";
 import { ToolPageSections } from "@/components/ToolPageSections";
@@ -129,6 +130,10 @@ const AIImageEnhancer = () => {
     toast.success("Download started!");
   };
 
+  const [gateAction, setGateAction] = useState<(() => void) | null>(null);
+  const openGate = (action: () => void) => setGateAction(() => action);
+
+
   return (
     <>
       <Helmet>
@@ -205,7 +210,7 @@ const AIImageEnhancer = () => {
                   <div className="rounded-lg overflow-hidden border border-primary/30 bg-muted/20"><img src={enhancedPreview} alt="Enhanced" className="w-full h-auto max-h-64 object-contain" /></div>
                 </div>
               </div>
-              <Button onClick={download} className="w-full mt-4" size="lg">
+              <Button onClick={() => openGate(download)} className="w-full mt-4" size="lg">
                 <Download className="h-4 w-4 mr-2" />Download Enhanced Image
               </Button>
             </CardContent>
@@ -213,6 +218,13 @@ const AIImageEnhancer = () => {
         )}
 
         <ToolPageSections content={content} />
+
+        <DownloadGate
+          open={!!gateAction}
+          onClose={() => setGateAction(null)}
+          onConfirm={() => { gateAction?.(); setGateAction(null); }}
+          fileName={originalFile ? `enhanced_${scale}x_${originalFile.name}` : "Enhanced image"}
+        />
       </div>
     </>
   );

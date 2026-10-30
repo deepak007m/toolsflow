@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Upload, Download, ImageIcon, Zap, Settings2, Target, ArrowRight, RefreshCw } from "lucide-react";
+import { DownloadGate } from "@/components/DownloadGate";
 import { toast } from "sonner";
 import { Progress } from "@/components/ui/progress";
 import { AdPlaceholder } from "@/components/AdPlaceholder";
@@ -148,6 +149,9 @@ const ImageCompressor = () => {
     URL.revokeObjectURL(url); toast.success("Download started!");
   };
 
+  const [gateAction, setGateAction] = useState<(() => void) | null>(null);
+  const openGate = (action: () => void) => setGateAction(() => action);
+
   const savingsPercent = originalSize && compressedSize ? Math.round(((originalSize - compressedSize) / originalSize) * 100) : 0;
 
   const popularTools = [
@@ -269,7 +273,7 @@ const ImageCompressor = () => {
               </div>
               <div className="space-y-3">
                 <div><Label className="text-xs text-muted-foreground">File name</Label><Input value={downloadName} onChange={(e) => setDownloadName(e.target.value)} /></div>
-                <Button onClick={downloadCompressed} className="w-full animate-scale-in" size="lg"><Download className="h-4 w-4 mr-2" />Download Compressed Image</Button>
+                <Button onClick={() => openGate(downloadCompressed)} className="w-full animate-scale-in" size="lg"><Download className="h-4 w-4 mr-2" />Download Compressed Image</Button>
               </div>
             </CardContent>
           </Card>
@@ -302,6 +306,13 @@ const ImageCompressor = () => {
         </Card>
 
         <ToolPageSections content={content} />
+
+        <DownloadGate
+          open={!!gateAction}
+          onClose={() => setGateAction(null)}
+          onConfirm={() => { gateAction?.(); setGateAction(null); }}
+          fileName={downloadName ? `${downloadName}` : "Compressed image"}
+        />
       </div>
     </>
   );

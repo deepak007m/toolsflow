@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Upload, Download, ImageIcon } from "lucide-react";
+import { DownloadGate } from "@/components/DownloadGate";
 import { toast } from "sonner";
 import { AdPlaceholder } from "@/components/AdPlaceholder";
 import { ToolPageSections } from "@/components/ToolPageSections";
@@ -163,6 +164,10 @@ const BackgroundRemover = () => {
     toast.success("Download started!");
   };
 
+  const [gateAction, setGateAction] = useState<(() => void) | null>(null);
+  const openGate = (action: () => void) => setGateAction(() => action);
+
+
   return (
     <>
       <Helmet>
@@ -249,7 +254,7 @@ const BackgroundRemover = () => {
                   <div className="bg-[repeating-conic-gradient(#e0e0e0_0%_25%,#fff_0%_50%)] dark:bg-[repeating-conic-gradient(#333_0%_25%,#222_0%_50%)] bg-[length:20px_20px] rounded-lg p-4">
                     <img src={processedImage} alt="Image with background removed" className="w-full h-auto" />
                   </div>
-                  <Button onClick={downloadImage} className="w-full animate-scale-in" size="lg">
+                  <Button onClick={() => openGate(downloadImage)} className="w-full animate-scale-in" size="lg">
                     <Download className="h-4 w-4 mr-2" />
                     Download PNG
                   </Button>
@@ -264,6 +269,13 @@ const BackgroundRemover = () => {
         </p>
 
         <ToolPageSections content={content} />
+
+        <DownloadGate
+          open={!!gateAction}
+          onClose={() => setGateAction(null)}
+          onConfirm={() => { gateAction?.(); setGateAction(null); }}
+          fileName={fileName ? `no-bg_${fileName.replace(/\.[^.]+$/, "")}.png` : "Transparent PNG"}
+        />
       </div>
     </>
   );
