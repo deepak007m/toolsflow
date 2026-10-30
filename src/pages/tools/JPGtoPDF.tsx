@@ -7,6 +7,7 @@ import { Upload, Download, X } from "lucide-react";
 import { toast } from "sonner";
 import { AdPlaceholder } from "@/components/AdPlaceholder";
 import { ToolPageSections } from "@/components/ToolPageSections";
+import { DownloadGate } from "@/components/DownloadGate";
 import { toolsContent } from "@/data/toolsData";
 import { ProcessingOverlay } from "@/components/ProcessingOverlay";
 

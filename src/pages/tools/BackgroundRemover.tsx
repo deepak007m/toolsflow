@@ -269,6 +269,13 @@ const BackgroundRemover = () => {
         </p>
 
         <ToolPageSections content={content} />
+
+        <DownloadGate
+          open={!!gateAction}
+          onClose={() => setGateAction(null)}
+          onConfirm={() => { gateAction?.(); setGateAction(null); }}
+          fileName={fileName ? `no-bg_${fileName.replace(/\.[^.]+$/, "")}.png` : "Transparent PNG"}
+        />
       </div>
     </>
   );
