@@ -87,6 +87,10 @@ const ImageResizer = () => {
     }, "image/png");
   };
 
+  const [gateAction, setGateAction] = useState<(() => void) | null>(null);
+  const openGate = (action: () => void) => setGateAction(() => action);
+
+
   return (
     <>
       <Helmet>
@@ -154,7 +158,7 @@ const ImageResizer = () => {
                   <canvas ref={canvasRef} className="max-w-full h-auto border border-border" />
                 </div>
                 {resized && (
-                  <Button onClick={downloadResized} className="w-full animate-scale-in" size="lg"><Download className="h-4 w-4 mr-2" />Download Resized Image</Button>
+                  <Button onClick={() => openGate(downloadResized)} className="w-full animate-scale-in" size="lg"><Download className="h-4 w-4 mr-2" />Download Resized Image</Button>
                 )}
               </CardContent>
             </Card>
@@ -162,6 +166,13 @@ const ImageResizer = () => {
         )}
 
         <ToolPageSections content={content} />
+
+        <DownloadGate
+          open={!!gateAction}
+          onClose={() => setGateAction(null)}
+          onConfirm={() => { gateAction?.(); setGateAction(null); }}
+          fileName={fileName ? `resized_${fileName}` : "Resized image"}
+        />
       </div>
     </>
   );

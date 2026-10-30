@@ -306,6 +306,13 @@ const ImageCompressor = () => {
         </Card>
 
         <ToolPageSections content={content} />
+
+        <DownloadGate
+          open={!!gateAction}
+          onClose={() => setGateAction(null)}
+          onConfirm={() => { gateAction?.(); setGateAction(null); }}
+          fileName={downloadName ? `${downloadName}` : "Compressed image"}
+        />
       </div>
     </>
   );
