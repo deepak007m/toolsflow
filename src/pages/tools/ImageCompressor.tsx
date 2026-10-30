@@ -149,6 +149,9 @@ const ImageCompressor = () => {
     URL.revokeObjectURL(url); toast.success("Download started!");
   };
 
+  const [gateAction, setGateAction] = useState<(() => void) | null>(null);
+  const openGate = (action: () => void) => setGateAction(() => action);
+
   const savingsPercent = originalSize && compressedSize ? Math.round(((originalSize - compressedSize) / originalSize) * 100) : 0;
 
   const popularTools = [
