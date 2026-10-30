@@ -273,7 +273,7 @@ const ImageCompressor = () => {
               </div>
               <div className="space-y-3">
                 <div><Label className="text-xs text-muted-foreground">File name</Label><Input value={downloadName} onChange={(e) => setDownloadName(e.target.value)} /></div>
-                <Button onClick={downloadCompressed} className="w-full animate-scale-in" size="lg"><Download className="h-4 w-4 mr-2" />Download Compressed Image</Button>
+                <Button onClick={() => openGate(downloadCompressed)} className="w-full animate-scale-in" size="lg"><Download className="h-4 w-4 mr-2" />Download Compressed Image</Button>
               </div>
             </CardContent>
           </Card>
