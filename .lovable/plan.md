@@ -1,33 +1,32 @@
-## Honest scope note
+# ToolsFlow AdSense and Search Quality Pass
 
-This request is roughly 110 new tools plus a full PDF editor, a navigation rebuild, theming, SEO sections, and sitemap work. That is not one build pass — a single pass that tried it would produce broken, half-wired tools. Below is a plan split into 4 passes. Each pass ends with a working, deployable site.
+## Confirmed starting point
 
-## Pass 1 — Foundation (do this first)
+- The site has 15 registered tools. Their current text records range from about 326 to 525 words, below the requested 600–800 words per tool.
+- There are 3 guide articles, currently about 350–392 words each; the request calls for 8–10 original articles of at least 800 words each.
+- The current prerender script writes route titles and short introductions, not the full rendered page content. The sitemap has 42 URLs but no `lastmod` values.
+- `robots.txt` has a sitemap line but not the requested AI-crawler rules; there is no `llms.txt` yet.
+- Adsterra code is present in the header, footer, and download dialog. The Google AdSense script and account tag are also present and must remain.
+- The contact page shows the correct email, but its form currently reports success without sending a message. The privacy page uses an outdated support address and makes broad local-processing claims despite API-powered tools.
 
-1. **Tool registry**: one `src/data/toolRegistry.ts` describing every tool (slug, name, category, icon, meta title, description, 3-step how-to, security copy, related slugs). All navigation, search, sitemap, prerender and SEO sections read from it — so later tool batches are cheap.
-2. **Navigation overhaul**: remove the left sidebar, full-width canvas, sticky top header with category mega-menu dropdowns (Image, PDF, Text, Encryption, Web, Social), built on Radix navigation-menu with `bg-popover`/`hover:bg-accent` tokens.
-3. **Power features**: Cmd+K command palette over the registry, Favorites pinning in localStorage, breadcrumbs on every tool page.
-4. **Theming**: working dark/light toggle (localStorage + `.dark` on `documentElement`), audit and replace hardcoded colors with semantic tokens, theme-aware ambient hero glows.
-5. **Shared `ToolPageLayout`**: renders tool UI + auto "How to Use", "Technical & Security Specifications" (~150 words, unique per tool from registry data), "Related Tools", and per-route Helmet title/description.
-6. **Sitemap + prerender** regenerated from the registry so they stay 100% complete automatically.
+## Work to complete
 
-## Pass 2 — Text, encryption, web utilities (~50 tools)
+1. **Remove the other ad network while preserving AdSense.** Remove Adsterra scripts and placements from the site and download dialog. Keep the existing download flow otherwise intact. Preserve the AdSense script and account tag, as well as existing search-verification tags. Keep the new Google source controls visually separate from ad placements.
 
-Pure-JS, no dependencies: case converters, character/word counters, repeat/reverse/randomize list, numbers to words, ASCII/binary/IP converters, bionic reading, Krutidev↔Unicode, base64, MD5/SHA1/SHA256/384/512, AES/DES, RIPEMD160, URL/HTML encode-decode, CSS/HTML/JS beautify, JSON minify/beautify/viewer/to-XML, HEX↔RGB, random IP, terms/privacy generators, webcam tester, file corrupter.
+2. **Add useful, accurate page content.** Expand each of the 15 tool pages to 600–800 words of distinct, practical guidance, including a direct answer, steps, use cases, tips, privacy details, and 5–6 FAQs. Expand the 3 existing guides and add 5 original articles for a total of 8, each at least 800 words. Improve About, Contact, Privacy, Terms, and Disclaimer pages with truthful, current details; use `pawanmahto1038@gmail.com`, correct the contact form so it does not claim an unsent message was delivered, and distinguish browser-only processing from tools that use external services. Ensure the homepage lists every tool with a useful short description.
 
-## Pass 3 — Image + social tools (~20 tools)
+3. **Complete page-level search details.** Give every indexable route a unique title under 60 characters, description under 160 characters, self-referencing canonical, Open Graph and Twitter tags, one H1, clear heading structure, and internal links. Keep the existing valid tool FAQ and WebApplication data; add the requested Article, Organization, WebSite, and BreadcrumbList data where appropriate.
 
-Canvas-based: WEBP/PNG/JPG conversions, image→SVG trace, cropper, image↔base64, invert, black & white, watermark remover (inpaint-style brush), plus YouTube thumbnail grabber, tags extractor, tweet/Instagram post generators, X image slicer.
+4. **Make static pages contain their real content.** Replace the current title-and-intro-only prerender output with route-specific static HTML containing each page’s actual text and links. Keep interactive tool actions available through the existing JavaScript app. Audit internal navigation to ensure it renders ordinary links with real destinations.
 
-## Pass 4 — PDF suite + full PDF editor
+5. **Keep discovery files complete.** Generate a de-duplicated sitemap from every indexable tool, guide, comparison, information, and legal route, including `lastmod`. Update `robots.txt` with the requested crawler rules and add `/llms.txt`. Keep the existing 404 page out of the sitemap, since it is not an indexable content page.
 
-pdf-lib + pdf.js: merge, split, protect, unlock, metadata viewer, MHTML→PDF, and the editor (text, shapes, annotations, signature, whiteout/redact, page reorder/delete) built on a canvas overlay.
+6. **Add Google’s Preferred Sources control.** Load Google’s publisher script once in the document head and add a reusable React control with an optional dark theme. Place it in the footer, below the homepage hero, and at the end of every guide article in a separate card. Make it work after client-side navigation and show the requested plain-link fallback if the script is blocked. Use `https://toolsflow.lovable.app` in the fallback URL. Google says the button is useful only when a site appears in its source-preferences tool; adding it does not establish eligibility or guarantee visibility. See [Google’s publisher guide](https://developers.google.com/search/docs/appearance/preferred-sources).
+
+7. **Verify the result.** Check rendered content and metadata for every route, validate sitemap XML and uniqueness, confirm crawler files and the 404 page, verify no Adsterra requests remain while AdSense stays present, test the Google button’s normal/fallback states and React Router navigation, and check for broken links and console errors. Finish with a list of the site’s indexable pages and URLs.
 
 ## Technical notes
 
-- New deps needed across passes: `crypto-js`, `pdf-lib`, `js-beautify`, `imagetracerjs`, `react-hotkeys-hook` (or a small custom Cmd+K).
-- Existing tools stay untouched functionally; they get re-registered and gain the SEO sections.
-- Footer keeps `© 2026 Pawankumar Loknath Matho`; contact stays `pawanmahto1038@gmail.com`.
-- Every new route is registered in the router, mega menu, sitemap and prerender script in the same pass it is built.
-
-Approve and I'll start with Pass 1.
+- The primary domain is `https://toolsflow.lovable.app`; use it consistently for canonicals, sitemap entries, and the preferred-source fallback.
+- Static HTML will make page text and links available before JavaScript runs; tool controls that process files still require JavaScript.
+- Keep the footer copyright as `© 2026 Pawankumar Loknath Matho`.
