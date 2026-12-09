@@ -219,7 +219,7 @@ export const seoPages: Record<string, SeoPage> = {
       { question: "Is the conversion free?", answer: "Yes, completely free with no limits or signup required." },
       { question: "Will the quality be affected?", answer: "The PDF quality depends on the input image. For best results, start with a reasonably sized image." },
       { question: "How do I verify the PDF size after conversion?", answer: "Download the PDF and check its file details. Compression can help, but the result depends on the source image and must be checked against the portal's limit." },
-      { question: "Can I submit the converted PDF as an official document?", answer: "Check the form's file and document rules first. This tool places images in a PDF; it does not verify signatures, text, or official acceptance." }
+      { question: "Can I submit the converted PDF as an official document?", answer: "Check the form's file and document rules first. This tool places images in a PDF; it does not verify signatures, text, or official acceptance." }, { question: "How do I convert JPG to PDF under 1000 KB online for free?", answer: "Upload your JPG to ToolsFlow's JPG to PDF converter, which is free with no sign-up, and first compress or resize the image if needed so the resulting PDF stays under 1000 KB. Your files are processed in your browser, so the conversion is free and private, and you can repeat it with a smaller or more compressed image if the first PDF is still over 1000 KB." }
     ],
     relatedTools: [
       { name: "JPG to PDF", path: "/jpg-to-pdf" },
