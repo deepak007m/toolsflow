@@ -235,7 +235,7 @@ function guideBody(g: any): string {
   let out = "";
   const sections = g.sections || [];
   for (const s of sections) { out += sectionHtml(s.heading, s.paragraphs); }
-  if (g.relatedToolSlug) { out += '<p><a href="/tools/' + esc(g.relatedToolSlug) + '">Open the free tool</a></p>'; }
+  if (g.relatedToolSlug) { out += '<p><a href="/' + esc(g.relatedToolSlug) + '">Open the free tool</a></p>'; }
   out += "<p>By Deepak Mahto. Last updated: December 2026.</p>";
   return out;
 }
@@ -285,7 +285,7 @@ for (const m of routes) {
   if (m.path === "/tools") { m.body = "<h2>All tools</h2><p>" + Object.values(toolsContent).map(function (t: any) { return esc(t.name || t.title); }).join(", ") + "</p>"; continue; }
   if (m.path === "/solutions") { m.body = "<h2>Solutions</h2><p>" + Object.keys(seoPages).map(function (k: string) { return esc(seoPages[k].title); }).join(", ") + "</p>"; continue; }
   if (m.path.startsWith("/guides/")) { const g = editorialGuides.find(function (x: any) { return m.path === "/guides/" + x.slug; }); if (g) { m.body = guideBody(g); } continue; }
-  if (m.path.startsWith("/tools/")) { const t = Object.values(toolsContent).find(function (x: any) { return x.slug === m.path.slice(7); }); if (t) { m.body = toolBody(t); } continue; }
+  if (Object.values(toolsContent).some(function (x: any) { return x.slug === m.path.slice(1); })) { const t = Object.values(toolsContent).find(function (x: any) { return x.slug === m.path.slice(1) || x.slug === m.path.slice(7); }); if (t) { m.body = toolBody(t); } continue; }
   if (m.path.startsWith("/compare/")) { const c = comparisonsData.find(function (x: any) { return m.path === "/compare/" + x.slug; }); if (c) { m.body = comparisonBody(c); } continue; }
   const seo = seoPages[m.path.slice(1)];
   if (seo) { m.body = seoBody(seo); }

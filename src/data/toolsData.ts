@@ -1179,6 +1179,295 @@ export interface EditorialGuide {
 
 export const editorialGuides: EditorialGuide[] = [
   {
+    slug: "how-to-create-a-qr-code-for-upi-payments",
+    title: "How to Create a QR Code for UPI Payments — Get Paid on PhonePe, GPay and Paytm",
+    metaDescription: "Learn how to create a QR code for UPI payments in 2026. Make a free UPI QR code for your shop, stall or personal payments, print it, and get paid on PhonePe, Google Pay and Paytm, with FAQs.",
+    relatedToolSlug: "qr-generator",
+    sections: [
+      {
+        heading: "Why a UPI QR code helps a small shop",
+        paragraphs: [
+          "A UPI QR code lets a customer pay you by pointing their phone camera at a printed square, instead of typing your mobile number or UPI ID. For a small shop, a street stall, a tutor or a freelancer, that is the difference between a sale and a lost customer. The customer does not need to ask for your number, you do not need to read out a long UPI ID, and the money reaches your bank account in seconds. A printed QR code also works when your phone is busy or switched off, because the customer scans the paper, not your screen. That is why almost every kirana shop, tea stall and vegetable vendor in India now keeps a QR code on the counter.",
+          "Creating a UPI QR code is free and takes only a few minutes. You need a UPI ID, which is the address linked to your bank account in an app like Google Pay, PhonePe or Paytm, and a free QR code generator. The generator turns your UPI ID into a square image that you can print, stick on a counter, or share on WhatsApp. This guide shows you how to make a UPI QR code that works with every UPI app, how to print it clearly, and how to avoid the mistakes that stop customers from paying.",
+        ],
+      },
+      {
+        heading: "What you need before you create a UPI QR code",
+        paragraphs: [
+          "Before you start, find your UPI ID. Open your UPI app, go to your profile or settings, and look for the ID, which usually looks like yourname@okhdfcbank, yourmobilenumber@paytm, or a similar address ending in the name of a bank or app. Write it down exactly, because one wrong letter will send the payment to someone else or fail completely. You also need to know the name that is linked to the UPI ID, because the customer will see that name on their screen before they confirm the payment, and it should match your shop or your own name.",
+          "Decide whether you want a fixed amount in the QR code or an open one. Most shop QR codes are open, which means the customer types the amount after scanning. A fixed-amount QR code is useful for a product with one price, for example a 50 rupee ticket or a 100 rupee class fee, because the customer only has to confirm the payment. For a general shop counter, use an open QR code, so the same print works for every bill. You should also have a printer or a nearby print shop, because a QR code printed on paper is much easier for customers to scan than one shown on a small phone screen.",
+        ],
+      },
+      {
+        heading: "How to create a QR code for UPI payments, step by step",
+        paragraphs: [
+          "Step 1: Open a free QR code generator in your browser. You do not need to install an app, and a good generator works on a phone. Choose the option for a UPI payment or a plain text QR code, depending on what the tool offers, and make sure the download is free and without a watermark.",
+          "Step 2: Enter your UPI ID. Type the full ID exactly as it appears in your UPI app, for example yourname@okhdfcbank, and double-check every letter. Do not add spaces before or after the ID, and do not type your mobile number instead of the UPI ID, because the code will not work.",
+          "Step 3: Add your name and, if you want, a fixed amount. Type the name that should appear on the payment screen, which is usually your shop name or your own name. If the generator allows it, you can add a fixed amount for a single-price product, or leave the amount blank so the customer can type it.",
+          "Step 4: Generate the QR code and check it on screen. Tap the generate button and look at the square image. It should be sharp, with clear black squares on a white background. If the image looks blurry or the corners are cut off, generate it again at a higher size.",
+          "Step 5: Test the QR code with your own phone before you print it. Open any UPI app, scan the code, and confirm that it shows your name and UPI ID correctly. Do not enter your PIN or complete the payment: just check the name on the screen, then cancel. Testing with a second phone is even better, because it proves the code works for other people too.",
+          "Step 6: Download the QR code and print it. Save the image as a PNG, which stays sharp when printed, and print it at least 5 cm by 5 cm so that a phone camera can read it easily. Use a plain white background and black ink, and avoid printing on glossy paper, which can reflect light and make the code hard to scan.",
+          "Step 7: Display the QR code where customers can see it. Stick it on the counter, on the wall behind the till, or on a standee near the entrance. Keep it clean and dry, and check it every week, because a torn, faded or dirty QR code will not scan. If you change your UPI ID or bank account, print a new code at once and remove the old one.",
+        ],
+      },
+      {
+        heading: "How to print and display your UPI QR code",
+        paragraphs: [
+          "A QR code that is too small, too faint or printed on the wrong surface will not scan, and the customer will give up and pay in cash or go elsewhere. Print the code at least 5 cm by 5 cm, on matte paper if you can, and keep it out of direct sunlight, which can wash out the black squares. If you laminate the print, use a matte laminate, not a glossy one, because glare from a glossy surface is the most common reason a printed QR code fails in a shop. Place the code at counter height, where a customer can hold their phone over it without bending, and keep a second copy as a backup in case the first one is damaged.",
+          "You can also share the QR code on WhatsApp or print it on a visiting card, a bill or a menu. A digital copy works well for online orders, because the customer can scan it from a computer screen or a second phone. For a shop, though, a printed code is better, because it is always visible and does not depend on your phone battery. If you run a stall without a fixed counter, a small standee or a laminated card that you keep in your pocket works just as well.",
+        ],
+      },
+      {
+        heading: "Examples: QR codes for three kinds of sellers",
+        paragraphs: [
+          "Example one: a kirana shop owner prints an open UPI QR code and sticks it on the counter. Customers scan it, type the bill amount, and pay in seconds. The owner checks the payment on the UPI app and does not need to handle cash or give change. At the end of the day, the payments are all in the bank account, and the owner can see each one in the app history.",
+          "Example two: a tutor charges 500 rupees per month for online classes and creates a fixed-amount QR code for 500 rupees. Parents scan the code, confirm the payment, and the tutor receives the fee without sending account details every month. Example three: a vegetable vendor at a weekly market prints a QR code on a laminated card and keeps it on the cart. Customers pay by scanning the card, and the vendor does not need to carry change for small notes.",
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        paragraphs: [
+          "Q: Is it free to create a UPI QR code? A: Yes, creating a basic UPI QR code with a free generator is free, and you do not need to pay the bank or the app for receiving payments. Some generators charge for extra features like a logo or a custom colour, but a plain black and white code works with every UPI app and costs nothing.",
+          "Q: Which apps can scan my UPI QR code? A: Any UPI app can scan it, including Google Pay, PhonePe, Paytm, BHIM, Amazon Pay and your bank app. The QR code only contains your UPI ID, so the customer can use whichever UPI app they already have. That is why a UPI QR code is better than a code that only works in one app.",
+          "Q: Is a UPI QR code safe? A: Yes, if you only share the QR code and never share your UPI PIN, OTP or bank password. A QR code only tells the customer where to send money; it cannot take money from your account. Never share a QR code that asks the customer to enter their own UPI PIN to receive money, because that is a common scam.",
+          "Q: Can I put a fixed amount in my UPI QR code? A: Yes, most generators let you add a fixed amount, so the customer only has to confirm the payment. This is useful for a ticket, a class fee or a product with one price. For a shop with different prices, leave the amount blank so the customer can type the bill amount after scanning.",
+          "Q: My QR code does not scan. What should I do? A: Print it larger, at least 5 cm by 5 cm, on matte paper with black ink on a white background. Check that the code is not torn, faded or covered in glare, and test it with a different phone and a different UPI app. If it still does not scan, generate a new code and double-check that the UPI ID is typed correctly.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "how-to-remove-background-for-passport-photo",
+    title: "How to Remove Background for a Passport Photo — Clean White Background in Minutes",
+    metaDescription: "Learn how to remove the background from a passport photo in 2026. Get a clean white background for Aadhaar, PAN, visa and exam forms, with step-by-step instructions and FAQs.",
+    relatedToolSlug: "background-remover",
+    sections: [
+      {
+        heading: "Why the background matters for a passport photo",
+        paragraphs: [
+          "A passport photograph is judged by the background as much as by the face. Indian portals for Aadhaar, PAN, passports and exam forms ask for a plain white or very light background, with no patterns, objects, shadows or other people in the frame. A photo taken in a busy room, against a coloured wall, or with a curtain behind you will be rejected, even if your face is perfectly clear. The background must be uniform, because the officer or the software that checks the form needs to see the outline of your head and shoulders without any distraction. Removing the background and replacing it with plain white is the fastest way to fix a photo that was taken in the wrong place.",
+          "You do not need a photo studio or editing skills to do this. A free online background remover can detect the person in a photograph, cut out the background, and replace it with white in a few seconds. It works on a phone, and the result is a clean passport photo that meets the rules for most Indian forms. This guide shows you how to remove a background correctly, how to check the result, and what to do when the edges of your hair or shoulders do not come out cleanly.",
+        ],
+      },
+      {
+        heading: "What a good passport photo background looks like",
+        paragraphs: [
+          "A good passport photo background is plain white, or a very light grey that is almost white. There should be no shadow on the wall behind you, no picture frames, no plants and no other people. Your head and shoulders should be in the centre of the frame, with space above your head and below your shoulders. The light should be even, so that one side of your face is not darker than the other. If the original photo has a busy background, removing it and adding white is better than trying to blur the background, because a blur still leaves shapes and colours that a portal can reject.",
+          "The face itself must follow the same rules. Look straight at the camera with a neutral expression, keep both eyes open, and do not wear sunglasses, a hat or a scarf that covers your face. A head covering worn for religious reasons is allowed, but it must not hide your face. Earrings and a simple hairstyle are fine, as long as your ears and forehead are visible. A photo that follows these rules, with a white background, is accepted by Aadhaar centres, passport offices and exam portals across India.",
+        ],
+      },
+      {
+        heading: "How to remove the background, step by step",
+        paragraphs: [
+          "Step 1: Choose a clear photograph of yourself. Use a recent photo taken in daylight, with your face in the centre and your shoulders visible. The photo should be sharp, and the background should be as plain as possible, even if it is not white yet. A blurry photo will not become sharp after the background is removed.",
+          "Step 2: Open a free online background remover in your browser. You do not need to install an app, and a good remover works on a phone. Check that the tool lets you download the result without a watermark, because a watermark on a passport photo will cause it to be rejected.",
+          "Step 3: Upload your photograph. Tap the upload button and choose the photo from your phone or computer. The tool will detect the person in the photo and remove the background automatically, which usually takes a few seconds. Do not close the tab while it is processing.",
+          "Step 4: Check the edges of the cut-out. Zoom in on your hair, ears and shoulders, and look for parts of the background that are still attached, or parts of your hair that have been cut away. If the edges look rough, use the erase or restore brush in the tool to clean them up by hand.",
+          "Step 5: Set the background to plain white. Choose white as the new background colour, not a transparent one, because most Indian portals ask for a white background and will reject a transparent file. If the tool offers a passport photo size, choose 35 mm by 45 mm or the size the form asks for.",
+          "Step 6: Download the photo and check the file size and format. Most portals accept a JPG under 100 KB, so save the result as a JPG and check the size. If the file is too large, compress it slightly, but do not lower the quality so much that the face becomes blurry.",
+          "Step 7: Upload the passport photo to the form. Attach the new photo, not the original, and check the preview on the portal. Make sure your face is in the centre, the background is white, and the photo is the right way up. Keep the file saved with a clear name, such as passport-photo-white.jpg, so you can use it for other forms.",
+        ],
+      },
+      {
+        heading: "How to check the photo before you upload it",
+        paragraphs: [
+          "Before you upload the photo, check it at full size on your phone. Zoom in to 100 percent and look at the outline of your hair and shoulders: a good cut-out follows the edge of your hair closely, with no white halo and no leftover pieces of the old background. Check that your ears, forehead and chin are fully visible, and that the photo has not been cropped too tightly. If the top of your head is cut off, go back and use the original photo with more space around your head.",
+          "Also check the colour of the background. It should be pure white, not grey or blue, and it should be the same across the whole image. If the background has patches of different shades, the remover did not finish cleanly, and you should run it again or clean the edges by hand. A photo that passes these checks is ready for Aadhaar, PAN, a passport application or an exam form, and you can reuse the same file for several forms if the sizes match.",
+        ],
+      },
+      {
+        heading: "Examples: passport photos for three common uses",
+        paragraphs: [
+          "Example one: a passport application needs a photograph of 35 mm by 45 mm with a white background. You take a photo against a light wall, remove the background, set it to white, resize it to the passport size, and upload a JPG under 100 KB. The photo is accepted at the passport office.",
+          "Example two: an exam form asks for a photograph of 20 to 50 KB with a white background. You remove the background from a phone photo, set the size to 40 KB, and upload it. Example three: a visa application asks for a photograph with a plain white background and no shadows. You remove the background, check the edges of your hair carefully, and print the photo at the studio size the visa centre asks for. In each case, the same steps work, and the only thing that changes is the final size.",
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        paragraphs: [
+          "Q: Can I remove the background from a passport photo for free? A: Yes, free online background removers can remove the background from a photo and replace it with white in a few seconds. Check that the tool does not add a watermark and lets you download the result as a JPG, because a watermark will cause the photo to be rejected.",
+          "Q: What background colour should a passport photo have? A: Plain white is the safest choice for Indian forms, including Aadhaar, PAN, passports and exam forms. Some forms accept a very light grey, but white is never rejected for the background colour. Avoid blue, red or patterned backgrounds.",
+          "Q: My hair looks cut off after removing the background. What should I do? A: Use the restore brush in the background remover to bring back the missing hair, or start from a photo with more light on your hair. Long or curly hair is the hardest part to cut out cleanly, so take the photo against a plain background with good daylight, which helps the tool find the edges.",
+          "Q: Can I use a selfie as a passport photo? A: A selfie can work if it is sharp, straight and taken against a plain background, with your face in the centre. Avoid a selfie taken from below or at an angle, because it distorts your face. A photo taken by someone else, at eye level and from about one metre away, is usually better.",
+          "Q: What size should a passport photo be? A: The standard passport size in India is 35 mm by 45 mm, and most portals accept a JPG under 100 KB. Exam forms often ask for 20 to 50 KB. Always check the form instructions, because the size changes with the form, and resize the photo to match it.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "how-to-convert-jpg-to-pdf-for-exam-forms",
+    title: "How to Convert JPG to PDF for Exam Forms and College Admission — Free and Fast",
+    metaDescription: "Learn how to convert JPG to PDF for exam forms and college admission in 2026. Turn photos of mark sheets and certificates into a single PDF that portals accept, with step-by-step instructions and FAQs.",
+    relatedToolSlug: "jpg-to-pdf",
+    sections: [
+      {
+        heading: "Why exam portals ask for PDF, not JPG",
+        paragraphs: [
+          "Most Indian exam and admission portals ask you to upload your documents as a PDF, not as a JPG photograph. A PDF keeps every page in one file, in the right order, and it looks the same on every computer and phone. A JPG, by contrast, is a single picture: if your mark sheet has two sides, you would need two separate JPG files, and the portal may not accept either of them. A PDF also prints cleanly, which matters when an officer checks your documents on paper. That is why the first step in almost every online application is to turn your JPG photographs of certificates into a proper PDF.",
+          "The conversion itself is simple, and you do not need a computer or paid software to do it. A free online JPG to PDF tool takes your photographs, puts them into a PDF in the order you choose, and gives you a single file to upload. The trick is to prepare the photographs well: a clear, straight photo of each page, with good light and no shadows, will produce a PDF that any portal accepts. This guide shows you how to do it on a phone, how to keep the file under the size limit, and what to do when a portal rejects your PDF.",
+        ],
+      },
+      {
+        heading: "What you need before you convert",
+        paragraphs: [
+          "Before you start, gather the documents you need to convert. For most forms, that means your Class 10 and Class 12 mark sheets, your degree or diploma certificate, and your photograph and signature. Photograph each page separately on a plain surface, with the page filling the frame and the text easy to read. Make sure the photo is not tilted, and that no part of the page is cut off at the edges. If a page is creased or the light is poor, take the photo again: a bad photograph makes a bad PDF, and no converter can fix blurry text.",
+          "Check the file size and format the portal asks for. Many portals accept a PDF up to 200 KB or 500 KB, and they often state the maximum size for each document. JPG photographs from a modern phone are usually 2 MB to 5 MB each, so a PDF made from three photos can easily be 10 MB. That is far too large for a form. The solution is to compress the photographs first, or to choose a lower quality setting when you convert, as explained in the section on file size below. Keep the original JPGs safe, so you can make a new PDF if the first one is rejected.",
+        ],
+      },
+      {
+        heading: "How to convert JPG to PDF, step by step",
+        paragraphs: [
+          "Step 1: Open a free online JPG to PDF tool in your browser. You do not need to install an app, and a good tool works on a phone. Check that the tool lets you add more than one JPG and arrange them in order, because most documents have more than one page.",
+          "Step 2: Upload your JPG photographs in the right order. Start with the first page of the document, then the second, and so on. If you upload them in the wrong order, use the move buttons to rearrange them before you convert, because the PDF will keep the order you set.",
+          "Step 3: Choose the page size and orientation. A4 portrait is the best choice for mark sheets and certificates in India, because that is the size most portals expect. If a page is a landscape photograph, rotate it before you convert so that the text reads the right way up in the PDF.",
+          "Step 4: Set the margins and image fit. Choose the option that fits each photograph to the page without stretching it, and leave a small margin around the edges so that nothing is cut off when the PDF is printed. A photograph that touches the edge of the page can lose text at the border.",
+          "Step 5: Convert the JPGs to PDF and download the file. The tool will join your photographs into a single PDF and show you the file size. Download it to your phone or computer, and check the size against the limit on the form. If the PDF is too large, convert it again with a lower quality setting.",
+          "Step 6: Open the PDF and check every page. Scroll through the document and confirm that every page is present, in the right order, and the right way up. Zoom in on the text, the photograph and the signature, and make sure nothing is blurred or cut off. If a page is wrong, fix the JPG and convert again.",
+          "Step 7: Upload the PDF to the exam or admission portal. Attach the new PDF, not the original JPGs, and wait for the portal to accept it. If the portal shows a preview, check that all pages are visible. Keep the PDF saved with a clear name, such as marksheet-class12.pdf, so you can upload it again for other forms.",
+        ],
+      },
+      {
+        heading: "How to keep the PDF small enough to upload",
+        paragraphs: [
+          "A PDF made from phone photographs is often too large for a portal, and the fix is to reduce the quality of the photographs before or during conversion. Most JPG to PDF tools have a quality or compression setting: choosing medium quality usually cuts the file size by more than half while keeping the text readable. You can also compress the JPGs first with an image compressor, and then convert the smaller JPGs to PDF. A single-page PDF for a mark sheet should usually be under 200 KB, and a three-page PDF under 500 KB, which is within the limit for most Indian portals.",
+          "Do not scan at a very high resolution if the portal limit is small. A photograph taken at 300 DPI is much larger than one taken at 150 DPI, and for a form the lower resolution is usually enough. If your PDF is still too large after compression, split it into two PDFs and upload them separately, if the portal allows that. Never try to cheat the size limit by renaming the file or changing its extension, because the portal checks the real file type.",
+        ],
+      },
+      {
+        heading: "Examples: converting documents for three common forms",
+        paragraphs: [
+          "Example one: a CUET applicant needs to upload a Class 12 mark sheet as a PDF under 200 KB. The mark sheet has one page, so the applicant photographs it, converts the single JPG to a PDF at medium quality, and the result is 180 KB. It uploads at once.",
+          "Example two: an SSC candidate needs a degree certificate of three pages as a single PDF under 500 KB. The candidate photographs all three pages, uploads them in order, chooses A4 portrait, and converts them at medium quality. The PDF is 420 KB and is accepted. Example three: a college admission form asks for a photograph and a signature as a PDF, not as images. The applicant converts the two JPGs into a two-page PDF, checks that the photo is on page one and the signature on page two, and uploads the file.",
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        paragraphs: [
+          "Q: Is it free to convert JPG to PDF online? A: Yes, most online JPG to PDF tools are free for everyday use. You upload your JPG photographs, arrange them in order, and download a single PDF without paying. Some sites limit the number of files per day, so check that before you start a large set of documents.",
+          "Q: Will the PDF be accepted by exam portals? A: Yes, if the PDF is clear, in the right order and under the size limit. Portals usually accept a standard PDF in A4 portrait with readable text. If your PDF is rejected, check the size, open it to confirm every page is present, and make sure you uploaded the PDF and not the original JPG files.",
+          "Q: How do I convert several JPGs into one PDF? A: Upload all the JPGs to the converter in the order you want the pages to appear, then convert them together. The tool joins them into a single PDF with one page per JPG. Use the move buttons to change the order before you convert if you uploaded them in the wrong sequence.",
+          "Q: My PDF is too large to upload. What should I do? A: Convert the JPGs again at a lower quality setting, or compress the JPGs before converting them. A medium quality setting usually brings a three-page PDF under 500 KB. You can also split a long document into two smaller PDFs and upload them separately if the portal allows it.",
+          "Q: Should I use a photo or a scan for the PDF? A: A scan is best, because it is flat, straight and evenly lit. A photograph works well if you place the page on a plain surface, hold the phone straight above it, and use good daylight. Avoid shadows, glare and tilted angles, because they make the text harder to read in the PDF.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "how-to-resize-photo-for-aadhaar-pan-and-exam-forms",
+    title: "How to Resize a Photo for Aadhaar, PAN and Exam Forms — Exact Sizes for 2026",
+    metaDescription: "Learn how to resize a photo for Aadhaar, PAN and exam forms in 2026. Get the exact photo and signature sizes for UPSC, SSC, banking and college forms, with step-by-step instructions and FAQs.",
+    relatedToolSlug: "image-resizer",
+    sections: [
+      {
+        heading: "Why form photos get rejected",
+        paragraphs: [
+          "A photograph is rejected from an Indian form for one of three reasons: it is too large, it has the wrong dimensions, or the face is not clear. Most portals check the file the moment you upload it, and a photo that is 200 KB when the limit is 50 KB is refused at once. A photo with the wrong aspect ratio is stretched or cropped by the portal, which can cut off your forehead or chin and make the picture unusable. A blurry photo, taken in poor light or saved at a very low quality, can also be rejected by the officer who checks the form later. Knowing the exact size before you start saves you from filling the whole form again.",
+          "The good news is that resizing a photo takes less than a minute once you know the target size. You do not need photo editing software, and you do not need to visit a studio for a simple resize. A free online image resizer can change the dimensions and the file size of your photo in a few taps, and you can check the result on your phone before you upload it. This guide gives you the sizes that Indian forms commonly ask for, the steps to resize a photo correctly, and the mistakes to avoid so that your form is accepted the first time.",
+        ],
+      },
+      {
+        heading: "Exact photo and signature sizes for Indian forms",
+        paragraphs: [
+          "Photo sizes differ from form to form, so always read the instructions on the form itself before you resize anything. As a starting point, most Indian exam and admission portals ask for a passport photograph between 20 KB and 50 KB, with dimensions around 200 by 230 pixels or 3.5 cm by 4.5 cm. A signature is usually smaller, between 10 KB and 20 KB, with dimensions around 140 by 60 pixels. Aadhaar enrolment centres accept a photograph taken at the centre, but when you update details online you may need to upload a photo under 100 KB in JPG format. PAN card applications ask for a recent colour photograph with a plain background, and the file must be clear enough for the card to be printed.",
+          "Exam forms are the strictest. SSC and banking exam notifications usually list the exact pixel size and file size for the photograph and the signature, and the portal will not accept anything outside those limits. UPSC forms ask for a photograph and signature in JPG format within a stated size range, and the instructions warn that a photo with a dark background or a covered face will be rejected. College admission portals are more flexible, but they still set a maximum file size, often 200 KB. If the form does not state a size, use a passport photo of about 35 mm by 45 mm saved as a JPG under 100 KB, which is accepted by most portals in India.",
+        ],
+      },
+      {
+        heading: "How to resize a photo for a form, step by step",
+        paragraphs: [
+          "Step 1: Check the size the form asks for. Open the form instructions and note the required dimensions in pixels or centimetres, the maximum file size in KB, and the accepted format, which is usually JPG. Write these three numbers down before you touch the photo.",
+          "Step 2: Choose a clear, recent photograph. Use a photo taken against a plain light background, with your face in the centre and both ears visible. Do not use a selfie taken from below, a photo with sunglasses, or an old photo where you look different from today.",
+          "Step 3: Open a free online image resizer in your browser. You do not need to install an app, and a good resizer works on a phone. Make sure the tool lets you set both the dimensions and the file size, not just one of them.",
+          "Step 4: Upload your photograph and enter the target dimensions. Type in the width and height the form asks for, for example 200 by 230 pixels, and keep the aspect ratio locked so the photo is not stretched. If the form gives the size in centimetres, convert it to pixels first: 3.5 cm by 4.5 cm is about 132 by 170 pixels at 96 DPI, and most resizers accept either unit.",
+          "Step 5: Set the file size limit and compress the photo. If the tool has a target size option, enter the maximum KB from the form, for example 50 KB. The resizer will lower the quality just enough to reach that size. Do not go below 60 percent quality, or the photo will look blocky when it is printed.",
+          "Step 6: Download the resized photo and check it. Open the file and confirm the dimensions, the file size and the format. Zoom in on your face and make sure the eyes, nose and mouth are sharp, and that the background is still plain. If the photo looks stretched, resize it again with the aspect ratio locked.",
+          "Step 7: Upload the resized photo to the form. Attach the new file, not the original, and wait for the portal to accept it. If the portal shows a preview, check that the photo is the right way up and fully visible. Keep the resized file saved with a clear name, such as photo-aadhaar-50kb.jpg, so you can find it again.",
+        ],
+      },
+      {
+        heading: "How to keep your photo clear after resizing",
+        paragraphs: [
+          "A photo loses quality every time it is resized, so start from the best original you have. A photo taken on a modern phone at full resolution will survive a resize to passport size without any visible loss. A photo that is already small, for example a 100 by 100 pixel profile picture, cannot be enlarged to 200 by 230 pixels without becoming blurry, so use a larger original. Save the resized photo as a JPG, because that is the format most Indian portals accept, and avoid PNG for photographs, because PNG files are much larger and are sometimes rejected.",
+          "Do not add filters, borders or text to a form photograph. The background should be plain white or light blue, and there should be no other person, object or shadow in the frame. If your photo has a busy background, take a new one against a white wall in daylight. A clean, simple photograph is accepted far more often than a stylish one, and it is also easier to resize without losing the face.",
+        ],
+      },
+      {
+        heading: "Examples: resizing for three common forms",
+        paragraphs: [
+          "Example one: an Aadhaar update needs a photograph under 100 KB in JPG format. You take a fresh photo on your phone, resize it to 200 by 230 pixels, set the target size to 80 KB, and upload it. The whole job takes two minutes, and the photo is sharp enough for the card.",
+          "Example two: an SSC exam form asks for a photograph of 20 to 50 KB and a signature of 10 to 20 KB. You resize the photograph to 200 by 230 pixels at 40 KB, then sign on white paper, photograph the signature, crop it to 140 by 60 pixels and compress it to 15 KB. Both files are uploaded separately, and the portal accepts them at once. Example three: a college admission form asks for a passport photo under 200 KB. You resize a studio photograph to 3.5 cm by 4.5 cm, set the size to 150 KB, and upload it with your mark sheet.",
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        paragraphs: [
+          "Q: What is the correct photo size for Aadhaar? A: Aadhaar enrolment centres take your photograph at the centre, so you do not need to upload one for a new card. For online updates, a JPG photograph under 100 KB with a plain background is usually accepted. Always check the current instructions on the UIDAI website, because the limits can change.",
+          "Q: What size should a photo be for SSC exams? A: SSC notifications usually ask for a photograph of 20 to 50 KB and a signature of 10 to 20 KB, in JPG format, with dimensions stated in the notification. The exact numbers change with each exam, so read the notification for your exam rather than reusing the size from a previous year.",
+          "Q: Can I resize a photo on my phone? A: Yes, a free online image resizer works in the browser on Android and iPhone, and you do not need to install an app. Upload the photo, enter the dimensions and the target file size, download the result and check it before you upload it to the form.",
+          "Q: Why does my photo look stretched after resizing? A: The photo was resized without locking the aspect ratio, so the width and height were changed by different amounts. Resize it again with the aspect ratio locked, or crop the photo to the correct ratio first and then resize it. A stretched face is a common reason for rejection.",
+          "Q: JPG or PNG for a form photograph? A: Use JPG for photographs, because it gives a much smaller file at the same quality and is accepted by almost every Indian portal. PNG is better for logos and graphics with sharp edges, but for a face photograph it only makes the file larger for no benefit.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "how-to-compress-pdf-online-for-free",
+    title: "How to Compress PDF Online for Free — Reduce PDF Size Without Losing Quality",
+    metaDescription: "Learn how to compress a PDF online for free in 2026. Reduce PDF file size for college forms, job applications and exam portals without losing readable quality, with step-by-step instructions and FAQs.",
+    sections: [
+      {
+        heading: "Why PDF file size matters",
+        paragraphs: [
+          "Most college admission portals, job application forms and government exam websites in India set a strict file size limit for PDF uploads. The limit is often 100 KB, 200 KB or 500 KB, and a scanned mark sheet or certificate can easily be 2 MB or more. When your file is too large, the form simply rejects it, and you cannot submit your application until the PDF is smaller. Compressing a PDF solves this without changing the document itself: the pages, text and layout stay the same, but the file takes up less space. That is why students applying to colleges, candidates filling exam forms and job seekers uploading a CV all need a quick, free way to shrink a PDF.",
+          "A PDF is usually large because it contains scanned images, embedded fonts or high resolution photographs. Compression works by lowering the resolution of images inside the PDF, removing data that is not visible on the page and applying more efficient encoding to the file. A well compressed PDF still looks clean when printed and remains readable on a phone screen, which is all that an admission officer or an exam portal needs. The key is to choose the right balance: too little compression leaves the file above the limit, while too much can blur stamps, signatures and small text. The steps below show how to reach that balance with a free online compressor, and how to check the result before you upload it.",
+        ],
+      },
+      {
+        heading: "How much can you compress a PDF?",
+        paragraphs: [
+          "Most PDFs with scanned pages compress to between a quarter and a tenth of their original size. A 2 MB scanned mark sheet often becomes 200 to 400 KB, and a 5 MB multi-page certificate can drop below 1 MB. Text-only PDFs, such as a CV made in Word and saved as PDF, are already small and may only shrink by 10 to 20 percent, because there are no large images to reduce. The amount also depends on the quality setting you choose. A medium or recommended quality setting is the best starting point for forms: it keeps text sharp while cutting the file size enough for most portals. If the portal limit is very tight, for example 100 KB, you may need a stronger setting and then check that your signature and stamp are still clear.",
+          "One more factor is the number of pages. A single-page document is easy to bring under any limit, but a 20-page scanned document needs stronger compression or a split into smaller parts. If you only need to upload one or two pages, for example the first page of a mark sheet, consider extracting those pages first and compressing only them. That keeps the file small without damaging the rest of the document.",
+        ],
+      },
+      {
+        heading: "How to compress a PDF online, step by step",
+        paragraphs: [
+          "Step 1: Open a free online PDF compressor in your browser. You do not need to install any software, and a good compressor works on a phone as well as on a computer. Make sure the site uses a secure connection and does not ask you to create an account before you start.",
+          "Step 2: Upload the PDF you want to shrink. Tap the upload button and choose the file from your phone or computer, or drag the file onto the page. If your PDF is very large, upload it over Wi-Fi so the transfer does not use up your mobile data.",
+          "Step 3: Choose a compression level. Start with the recommended or medium setting, which balances size and quality. A low quality setting gives the smallest file but can blur text, while a high quality setting keeps the document sharp but may not reach a 100 KB limit.",
+          "Step 4: Start the compression and wait for it to finish. Most files take a few seconds, and a large scanned document can take up to a minute. Do not close the tab while the file is being processed, or you will have to start again.",
+          "Step 5: Download the compressed PDF and check its size. The download page usually shows the old size and the new size side by side. If the new size is below your portal limit, you are ready for the next step. If it is still too large, run the compression again at a stronger setting.",
+          "Step 6: Open the downloaded PDF and check every page. Zoom in on your photograph, signature, stamp and any small print, and make sure nothing is blurred or cut off. Check that all pages are present and in the right order before you trust the file.",
+          "Step 7: Upload the compressed PDF to the form. Go back to the admission or exam portal, attach the new file and submit. Keep a copy of the compressed PDF on your phone so you can re-upload it if the portal asks for the same document again later.",
+        ],
+      },
+      {
+        heading: "What to do when the compressed PDF is still too large",
+        paragraphs: [
+          "If one round of compression is not enough, try a stronger quality setting first. Compressing the same file twice can help, but each round removes more detail, so check the text after every attempt. Another option is to reduce the number of pages: many portals only need the first page of a document, so removing blank or extra pages can cut the size in half. You can also scan the document again at a lower resolution, for example 150 DPI instead of 300 DPI, which makes the original file much smaller before you even compress it. As a last resort, split a long document into two smaller PDFs and upload them as separate files if the portal allows it.",
+          "Avoid converting a PDF to a JPG and back again just to make it smaller, because that often makes the text harder to read and can change the page size. Keep the original PDF safe in a separate folder, and only work on a copy, so you can always start again if a compressed version turns out unreadable.",
+        ],
+      },
+      {
+        heading: "Compressing PDFs for Indian college and exam forms",
+        paragraphs: [
+          "Indian admission and exam portals are strict about file size, and the limits are easy to miss. The CUET and many university admission forms ask for documents below 200 KB, SSC and banking exam forms often set a 100 KB limit for a photograph and signature, and UPSC forms have their own size rules for each document. Before you compress anything, read the form instructions and note the exact limit for each file, because a photograph, a signature and a certificate may each have a different limit. Compress each document to just below its own limit, and keep the original scan so you can make a different version if a second form asks for a different size. Save the compressed files with clear names, such as marksheet-200kb.pdf, so you do not upload the wrong version by mistake.",
+          "For example, a student applying to a Delhi University college might need a Class 12 mark sheet under 200 KB, a passport photograph under 100 KB and a signature under 50 KB. The mark sheet is compressed as a PDF, while the photograph and signature are resized as images. Doing all three in one sitting, and checking each file before uploading, saves a lot of stress on the last day of the application window, when portal servers are slow and deadlines are close.",
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        paragraphs: [
+          "Q: Is it free to compress a PDF online? A: Yes, most online PDF compressors are free for everyday files. You upload the PDF, choose a quality setting and download the smaller file without paying. Some sites limit the number of files per hour or the size of a single upload, so check those limits before you start a large document.",
+          "Q: Will compressing a PDF change its text or layout? A: No, compression does not change the text, pages or layout of a PDF. It only reduces the resolution of images inside the file and removes hidden data. Your document will look the same, although very strong compression can make photographs and stamps look softer.",
+          "Q: Is it safe to upload my mark sheet or certificate to an online compressor? A: Use a compressor that deletes your file after processing and does not ask you to sign up. Avoid uploading documents with bank details or passwords. For sensitive certificates, a tool that processes the file in your browser is the safest choice, because the file never leaves your device.",
+          "Q: What is the best quality setting for exam forms? A: Start with the recommended or medium setting. It usually brings a scanned document under 200 KB while keeping text readable. If the file is still too large, move to a stronger setting and zoom in to check that your signature and small print are still clear before uploading.",
+          "Q: The compressed PDF is still above 100 KB. What should I do? A: Try a stronger compression setting, remove any blank or extra pages, or scan the document again at 150 DPI instead of 300 DPI. If the portal accepts it, you can also split a long document into two smaller PDFs and upload them separately.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "how-to-optimize-images-for-web",
     title: "How to Optimize Images for Web — A Complete 2026 Guide",
     metaDescription:
