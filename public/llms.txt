@@ -6,34 +6,39 @@
 
 - [Image Compressor](https://toolsflow.deepakmahto.me/image-compressor): Compress JPG, PNG and WebP images in the browser and download smaller files.
 - [Image Resizer](https://toolsflow.deepakmahto.me/image-resizer): Resize images to exact dimensions.
-- [Background Remover](https://toolsflow.deepakmahto.me/remove-background): Remove the background from images automatically.
+- [Background Remover](https://toolsflow.deepakmahto.me/background-remover): Remove the background from images automatically.
 - [AI Image Enhancer](https://toolsflow.deepakmahto.me/ai-image-enhancer): Enhance and upscale images.
 - [JPG to PDF](https://toolsflow.deepakmahto.me/jpg-to-pdf): Convert JPG images to PDF documents.
 - [PDF to JPG](https://toolsflow.deepakmahto.me/pdf-to-jpg): Convert PDF pages to JPG images.
 - [Word Counter](https://toolsflow.deepakmahto.me/word-counter): Count words, characters, sentences and reading time.
 - [Text to Speech](https://toolsflow.deepakmahto.me/text-to-speech): Convert text to spoken audio.
 - [Caption Generator](https://toolsflow.deepakmahto.me/caption-generator): Generate captions for social media posts.
-- [QR Code Generator](https://toolsflow.deepakmahto.me/qr-code-generator): Create QR codes for links and text.
+- [QR Code Generator](https://toolsflow.deepakmahto.me/qr-generator): Create QR codes for links and text.
 - [URL Shortener](https://toolsflow.deepakmahto.me/url-shortener): Shorten long links.
 - [Password Generator](https://toolsflow.deepakmahto.me/password-generator): Generate strong random passwords.
 - [Color Picker](https://toolsflow.deepakmahto.me/color-picker): Pick colours and copy HEX, RGB and HSL values.
 - [JSON Formatter](https://toolsflow.deepakmahto.me/json-formatter): Format, validate and beautify JSON.
-- [Base64 Encoder](https://toolsflow.deepakmahto.me/base64-encoder): Encode and decode Base64 text.
+- [Base64 Encoder](https://toolsflow.deepakmahto.me/base64-tool): Encode and decode Base64 text.
 
 ## Guides
 
-- [Image compression guide](https://toolsflow.deepakmahto.me/guides/how-to-compress-images)
-- [JPG to PDF guide](https://toolsflow.deepakmahto.me/guides/jpg-to-pdf)
-- [Background removal guide](https://toolsflow.deepakmahto.me/guides/remove-background)
+- [How to optimise images for the web](https://toolsflow.deepakmahto.me/guides/how-to-optimize-images-for-web)
+- [Importance of secure password generation](https://toolsflow.deepakmahto.me/guides/importance-of-secure-password-generation)
+- [Why PDF to JPG conversion is essential for students](https://toolsflow.deepakmahto.me/guides/why-pdf-to-jpg-conversion-is-essential-for-students)
 
 ## Compare
 
-- [ToolsFlow vs TinyPNG](https://toolsflow.deepakmahto.me/compare/toolsflow-vs-tinypng)
-- [ToolsFlow vs ILovePDF](https://toolsflow.deepakmahto.me/compare/toolsflow-vs-ilovepdf)
+- [PNG vs JPG](https://toolsflow.deepakmahto.me/compare/png-vs-jpg)
+- [Image Compressor vs Image Resizer](https://toolsflow.deepakmahto.me/compare/image-compressor-vs-image-resizer)
+- [Best free image converter tools](https://toolsflow.deepakmahto.me/compare/best-free-image-converter-tools)
+- [Background Remover vs Image Compressor](https://toolsflow.deepakmahto.me/compare/background-remover-vs-image-compressor)
+- [Text to Speech vs Word Counter](https://toolsflow.deepakmahto.me/compare/text-to-speech-vs-word-counter)
+- [QR Code Generator vs URL Shortener](https://toolsflow.deepakmahto.me/compare/qr-code-generator-vs-url-shortener)
 
 ## About
 
-- [About ToolsFlow](https://toolsflow.deepakmahto.me/about)
-- [Contact](https://toolsflow.deepakmahto.me/contact)
+- [About ToolsFlow](https://toolsflow.deepakmahto.me/about-us)
+- [Contact](https://toolsflow.deepakmahto.me/contact-us)
+- [Support ToolsFlow](https://toolsflow.deepakmahto.me/support-us)
 - [Privacy Policy](https://toolsflow.deepakmahto.me/privacy-policy)
 - [Terms of Service](https://toolsflow.deepakmahto.me/terms-of-service)
