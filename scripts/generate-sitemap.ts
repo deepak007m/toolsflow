@@ -1,7 +1,7 @@
 // Auto sitemap generator - runs at build time
 // Collects all routes and generates public/sitemap.xml
 
-const DOMAIN = "https://toolsflow.lovable.app";
+const DOMAIN = "https://toolsflow.deepakmahto.me";
 
 // Tool pages come straight from the single source of truth so any tool added to
 // the registry is automatically indexed.

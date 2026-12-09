@@ -3,7 +3,7 @@ import { Helmet } from "react-helmet";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { AdPlaceholder } from "@/components/AdPlaceholder";
+
 import { childSeoPages } from "@/data/childSeoPages";
 import { ArrowRight, Lightbulb, CheckCircle, Play } from "lucide-react";
 
@@ -27,9 +27,9 @@ const ChildSeoPage = () => {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://toolsflow.lovable.app/" },
-      { "@type": "ListItem", position: 2, name: page.parentName, item: `https://toolsflow.lovable.app${page.parentPath}` },
-      { "@type": "ListItem", position: 3, name: page.title, item: `https://toolsflow.lovable.app/seo/${page.slug}` },
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://toolsflow.deepakmahto.me/" },
+      { "@type": "ListItem", position: 2, name: page.parentName, item: `https://toolsflow.deepakmahto.me${page.parentPath}` },
+      { "@type": "ListItem", position: 3, name: page.title, item: `https://toolsflow.deepakmahto.me/seo/${page.slug}` },
     ],
   };
 
@@ -38,7 +38,7 @@ const ChildSeoPage = () => {
       <Helmet>
         <title>{page.metaTitle}</title>
         <meta name="description" content={page.metaDescription} />
-        <link rel="canonical" href={`https://toolsflow.lovable.app/seo/${page.slug}`} />
+        <link rel="canonical" href={`https://toolsflow.deepakmahto.me/seo/${page.slug}`} />
         <meta name="robots" content="index, follow" />
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
@@ -59,7 +59,7 @@ const ChildSeoPage = () => {
           <p className="text-muted-foreground">Free online tool — no login, no download, works instantly in your browser.</p>
         </div>
 
-        <AdPlaceholder slot="header" />
+        
 
         {/* Quick Answer */}
         <Card className="border-primary/30 bg-primary/5">
@@ -94,7 +94,7 @@ const ChildSeoPage = () => {
           </CardContent>
         </Card>
 
-        <AdPlaceholder slot="content" />
+        
 
         {/* Pro Tips */}
         <Card className="card-hover">
@@ -140,7 +140,7 @@ const ChildSeoPage = () => {
           </CardContent>
         </Card>
 
-        <AdPlaceholder slot="content" />
+        
 
         {/* Related Child Pages */}
         <Card className="card-hover">
@@ -184,7 +184,7 @@ const ChildSeoPage = () => {
           </Button>
         </div>
 
-        <AdPlaceholder slot="footer" />
+        
       </div>
     </>
   );

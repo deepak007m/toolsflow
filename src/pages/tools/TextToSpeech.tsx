@@ -10,7 +10,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Play, Pause, Square, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
-import { AdPlaceholder } from "@/components/AdPlaceholder";
+
 import { ToolPageSections } from "@/components/ToolPageSections";
 import { toolsContent } from "@/data/toolsData";
 import { ProcessingOverlay } from "@/components/ProcessingOverlay";
@@ -84,7 +84,7 @@ const TextToSpeech = () => {
           <h1 className="text-3xl font-bold mb-2">{content.name}</h1>
           <p className="text-muted-foreground">{content.shortDescription}</p>
         </div>
-        <AdPlaceholder slot="header" />
+        
 
         <Card>
           <CardHeader><CardTitle>Enter Text</CardTitle><CardDescription>Type or paste the text you want to hear</CardDescription></CardHeader>

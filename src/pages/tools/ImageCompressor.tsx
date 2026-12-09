@@ -9,7 +9,7 @@ import { Upload, Download, ImageIcon, Zap, Settings2, Target, ArrowRight, Refres
 import { DownloadGate } from "@/components/DownloadGate";
 import { toast } from "sonner";
 import { Progress } from "@/components/ui/progress";
-import { AdPlaceholder } from "@/components/AdPlaceholder";
+
 import { ToolPageSections } from "@/components/ToolPageSections";
 import { toolsContent } from "@/data/toolsData";
 import { ProcessingOverlay } from "@/components/ProcessingOverlay";
@@ -174,7 +174,7 @@ const ImageCompressor = () => {
           <h1 className="text-3xl font-bold mb-2">{content.name}</h1>
           <p className="text-muted-foreground">{content.shortDescription}</p>
         </div>
-        <AdPlaceholder slot="header" />
+        
 
         {/* Upload */}
         <Card>

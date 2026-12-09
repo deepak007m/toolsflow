@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { AdPlaceholder } from "@/components/AdPlaceholder";
+
 import { BeforeAfterSlider } from "@/components/BeforeAfterSlider";
 import { VideoPlaceholder } from "@/components/VideoPlaceholder";
 import { StructuredData } from "@/components/StructuredData";
@@ -80,7 +80,7 @@ export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
   return (
     <>
       {/* Ad after tool */}
-      <AdPlaceholder slot="content" />
+      
 
       {/* Features */}
       <Card className="card-hover">
@@ -163,7 +163,7 @@ export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
       )}
 
       {/* Ad placement */}
-      <AdPlaceholder slot="content" />
+      
 
       {/* Before/After Comparison */}
       {ba && (
@@ -276,7 +276,7 @@ export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
       />
 
       {/* Footer Ad */}
-      <AdPlaceholder slot="footer" />
+      
     </>
   );
 };

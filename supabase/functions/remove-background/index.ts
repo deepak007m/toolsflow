@@ -1,5 +1,5 @@
 const ALLOWED_ORIGINS = [
-  'https://toolsflow.lovable.app',
+  'https://toolsflow.deepakmahto.me',
   'https://id-preview--7937ca8f-bebe-4306-92cd-88e720699a4d.lovable.app',
 ];
 

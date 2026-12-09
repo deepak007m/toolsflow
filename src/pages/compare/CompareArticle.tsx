@@ -5,7 +5,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle } from "lucide-react";
 import { comparisonsData, toolsContent } from "@/data/toolsData";
-import { AdPlaceholder } from "@/components/AdPlaceholder";
+
 import NotFound from "@/pages/NotFound";
 
 const comparisonContent: Record<string, {
@@ -164,7 +164,7 @@ const CompareArticle = () => {
       <Helmet>
         <title>{comparison.title} | ToolsFlow</title>
         <meta name="description" content={comparison.metaDescription} />
-        <link rel="canonical" href={`https://toolsflow.lovable.app/compare/${comparison.slug}`} />
+        <link rel="canonical" href={`https://toolsflow.deepakmahto.me/compare/${comparison.slug}`} />
       </Helmet>
 
       <div className="max-w-4xl mx-auto space-y-6 animate-in">
@@ -174,7 +174,7 @@ const CompareArticle = () => {
           <p className="text-muted-foreground">{comparison.metaDescription}</p>
         </div>
 
-        <AdPlaceholder slot="header" />
+        
 
         {/* Introduction */}
         <Card>
@@ -194,7 +194,7 @@ const CompareArticle = () => {
           <CardContent className="text-muted-foreground"><p>{articleContent.overviewB}</p></CardContent>
         </Card>
 
-        <AdPlaceholder slot="content" />
+        
 
         {/* Comparison Table */}
         <Card>
@@ -247,7 +247,7 @@ const CompareArticle = () => {
           </Card>
         </div>
 
-        <AdPlaceholder slot="content" />
+        
 
         {/* Conclusion */}
         <Card>
@@ -280,7 +280,7 @@ const CompareArticle = () => {
           </CardContent>
         </Card>
 
-        <AdPlaceholder slot="footer" />
+        
       </div>
     </>
   );

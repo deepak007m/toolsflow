@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Copy } from "lucide-react";
 import { toast } from "sonner";
-import { AdPlaceholder } from "@/components/AdPlaceholder";
+
 import { ToolPageSections } from "@/components/ToolPageSections";
 import { toolsContent } from "@/data/toolsData";
 
@@ -59,7 +59,7 @@ const ColorPicker = () => {
           <p className="text-muted-foreground">{content.shortDescription}</p>
         </div>
 
-        <AdPlaceholder slot="header" />
+        
 
         <Card>
           <CardHeader><CardTitle>Pick a Color</CardTitle></CardHeader>

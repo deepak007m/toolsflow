@@ -84,7 +84,7 @@ const PrivacyPolicy = () => {
             <CardTitle>Your Rights</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 text-muted-foreground">
-            <p>Because ToolsFlow does not store personal data, there is no user data to access, modify, or delete. If you have questions about your privacy, please contact us at <a href="mailto:support@toolsflow.lovable.app" className="text-primary underline">support@toolsflow.lovable.app</a>.</p>
+            <p>Because ToolsFlow does not store personal data, there is no user data to access, modify, or delete. If you have questions about your privacy, please contact us at <a href="mailto:support@toolsflow.deepakmahto.me" className="text-primary underline">support@toolsflow.deepakmahto.me</a>.</p>
           </CardContent>
         </Card>
 

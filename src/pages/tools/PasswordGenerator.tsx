@@ -9,7 +9,7 @@ import { Slider } from "@/components/ui/slider";
 import { Progress } from "@/components/ui/progress";
 import { Copy, RefreshCw, CheckCircle, Shield } from "lucide-react";
 import { toast } from "sonner";
-import { AdPlaceholder } from "@/components/AdPlaceholder";
+
 import { ToolPageSections } from "@/components/ToolPageSections";
 import { toolsContent } from "@/data/toolsData";
 
@@ -80,7 +80,7 @@ const PasswordGenerator = () => {
           <h1 className="text-3xl font-bold mb-2">{content.name}</h1>
           <p className="text-muted-foreground">{content.shortDescription}</p>
         </div>
-        <AdPlaceholder slot="header" />
+        
 
         <Card>
           <CardHeader><CardTitle>Generated Password</CardTitle></CardHeader>

@@ -6,7 +6,7 @@ import { toolsContent } from "../src/data/toolsData";
 import { seoPages } from "../src/data/seoPages";
 import { comparisonsData, editorialGuides } from "../src/data/toolsData";
 
-const DOMAIN = "https://toolsflow.lovable.app";
+const DOMAIN = "https://toolsflow.deepakmahto.me";
 
 interface RouteMeta {
   path: string;

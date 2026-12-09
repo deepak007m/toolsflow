@@ -19,7 +19,7 @@ const GuideArticle = () => {
         <Helmet>
           <title>{editorial.title} | ToolsFlow</title>
           <meta name="description" content={editorial.metaDescription} />
-          <link rel="canonical" href={`https://toolsflow.lovable.app/guides/${editorial.slug}`} />
+          <link rel="canonical" href={`https://toolsflow.deepakmahto.me/guides/${editorial.slug}`} />
         </Helmet>
         <article className="max-w-4xl mx-auto space-y-6 animate-in">
           <div>

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Helmet } from "react-helmet";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { AdPlaceholder } from "@/components/AdPlaceholder";
+
 import { ToolPageSections } from "@/components/ToolPageSections";
 import { toolsContent } from "@/data/toolsData";
 
@@ -30,7 +30,7 @@ const WordCounter = () => {
           <p className="text-muted-foreground">{content.shortDescription}</p>
         </div>
 
-        <AdPlaceholder slot="header" />
+        
 
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
           <Card>

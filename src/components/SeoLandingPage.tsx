@@ -2,7 +2,7 @@ import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { AdPlaceholder } from "@/components/AdPlaceholder";
+
 import { CheckCircle, ArrowRight, Lightbulb } from "lucide-react";
 import type { SeoPage } from "@/data/seoPages";
 
@@ -17,7 +17,7 @@ export const SeoLandingPage = ({ page, children }: SeoLandingPageProps) => {
       <Helmet>
         <title>{page.metaTitle}</title>
         <meta name="description" content={page.metaDescription} />
-        <link rel="canonical" href={`https://toolsflow.lovable.app/${page.slug}`} />
+        <link rel="canonical" href={`https://toolsflow.deepakmahto.me/${page.slug}`} />
       </Helmet>
 
       <div className="max-w-3xl mx-auto space-y-6 animate-in">
@@ -27,7 +27,7 @@ export const SeoLandingPage = ({ page, children }: SeoLandingPageProps) => {
         </div>
 
         {/* Top Ad */}
-        <AdPlaceholder slot="header" />
+        
 
         {/* Introduction */}
         <Card className="card-hover">
@@ -47,7 +47,7 @@ export const SeoLandingPage = ({ page, children }: SeoLandingPageProps) => {
         </Card>
 
         {/* Mid-content Ad */}
-        <AdPlaceholder slot="content" />
+        
 
         {/* How to Use */}
         <Card className="card-hover">
@@ -106,7 +106,7 @@ export const SeoLandingPage = ({ page, children }: SeoLandingPageProps) => {
         </Card>
 
         {/* Ad */}
-        <AdPlaceholder slot="content" />
+        
 
         {/* Related Tools */}
         <Card className="card-hover">
@@ -151,7 +151,7 @@ export const SeoLandingPage = ({ page, children }: SeoLandingPageProps) => {
         </Card>
 
         {/* Footer Ad */}
-        <AdPlaceholder slot="footer" />
+        
       </div>
     </>
   );

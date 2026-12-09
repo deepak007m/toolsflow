@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Download, Upload } from "lucide-react";
 import { DownloadGate } from "@/components/DownloadGate";
 import { toast } from "sonner";
-import { AdPlaceholder } from "@/components/AdPlaceholder";
+
 import { ToolPageSections } from "@/components/ToolPageSections";
 import { toolsContent } from "@/data/toolsData";
 
@@ -97,7 +97,7 @@ const QRGenerator = () => {
           <h1 className="text-3xl font-bold mb-2">{content.name}</h1>
           <p className="text-muted-foreground">{content.shortDescription}</p>
         </div>
-        <AdPlaceholder slot="header" />
+        
 
         <Card>
           <CardHeader>

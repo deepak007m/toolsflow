@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Upload, Download, ImageIcon } from "lucide-react";
 import { DownloadGate } from "@/components/DownloadGate";
 import { toast } from "sonner";
-import { AdPlaceholder } from "@/components/AdPlaceholder";
+
 import { ToolPageSections } from "@/components/ToolPageSections";
 import { toolsContent } from "@/data/toolsData";
 import { ProcessingOverlay } from "@/components/ProcessingOverlay";
@@ -195,7 +195,7 @@ const BackgroundRemover = () => {
           </p>
         </div>
 
-        <AdPlaceholder slot="header" />
+        
 
         {limitReached ? (
           <UsageLimitReached toolName="Background Remover" />

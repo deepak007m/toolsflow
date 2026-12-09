@@ -38,12 +38,12 @@ export const Breadcrumbs = () => {
   });
 
   const itemListElement = [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://toolsflow.lovable.app/" },
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://toolsflow.deepakmahto.me/" },
     ...crumbs.map((c, i) => ({
       "@type": "ListItem",
       position: i + 2,
       name: c.label,
-      item: `https://toolsflow.lovable.app${c.path}`,
+      item: `https://toolsflow.deepakmahto.me${c.path}`,
     })),
   ];
 

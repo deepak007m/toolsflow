@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Upload, Download, X } from "lucide-react";
 import { toast } from "sonner";
-import { AdPlaceholder } from "@/components/AdPlaceholder";
+
 import { ToolPageSections } from "@/components/ToolPageSections";
 import { DownloadGate } from "@/components/DownloadGate";
 import { toolsContent } from "@/data/toolsData";
@@ -92,7 +92,7 @@ const JPGtoPDF = () => {
           <p className="text-muted-foreground">{content.shortDescription}</p>
         </div>
 
-        <AdPlaceholder slot="header" />
+        
 
         <Card>
           <CardHeader><CardTitle>Upload Images</CardTitle><CardDescription>Select one or more images to convert</CardDescription></CardHeader>

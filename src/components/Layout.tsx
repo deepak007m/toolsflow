@@ -5,8 +5,6 @@ import { NavLink } from "@/components/NavLink";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { MegaMenu } from "@/components/MegaMenu";
 import { CommandPalette, useCommandPalette } from "@/components/CommandPalette";
-import { AdsterraBanner } from "@/components/AdsterraBanner";
-import { AdsterraTopBanner } from "@/components/AdsterraTopBanner";
 import { useTheme } from "@/hooks/use-theme";
 import { useFavorites } from "@/hooks/use-favorites";
 import { registryTools, toolCategories } from "@/data/toolRegistry";
@@ -159,7 +157,6 @@ export const Layout = ({ children }: LayoutProps) => {
         )}
       </header>
 
-      <AdsterraTopBanner />
 
       <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
 
@@ -170,7 +167,6 @@ export const Layout = ({ children }: LayoutProps) => {
         </div>
       </main>
 
-      <AdsterraBanner />
 
       <footer className="w-full border-t border-border bg-muted/30 mt-auto">
         <div className="mx-auto max-w-7xl px-4 py-8">

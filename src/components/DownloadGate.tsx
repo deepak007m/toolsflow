@@ -10,68 +10,8 @@ import {
 import { Button } from "@/components/ui/button";
 import flowtoolLogo from "@/assets/flowtool-logo.png";
 
-// Reuses the publisher's existing 728x90 Adsterra leaderboard unit inside the
-// gate. Same classic `atOptions` format as AdsterraTopBanner; injected shortly
-// after the dialog opens so it never competes with the page-load banner slot.
-const BANNER_WIDTH = 728;
-const BANNER_HEIGHT = 90;
-const KEY = "db2e142810815e4269adcf847b472edb";
-const SRC = `https://bauval.org/22/${KEY}`;
 const COUNTDOWN_SECONDS = 5;
 
-const GateBanner = () => {
-  const hostRef = useRef<HTMLDivElement>(null);
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(1);
-
-  // Scale the fixed 728x90 creative down to the dialog width (mobile included)
-  // so it never overflows or causes horizontal scrolling.
-  useEffect(() => {
-    const el = wrapRef.current;
-    if (!el) return;
-    const update = () => setScale(Math.min(1, el.clientWidth / BANNER_WIDTH));
-    update();
-    const observer = new ResizeObserver(update);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const host = hostRef.current;
-    if (!host) return;
-    const timer = window.setTimeout(() => {
-      if (host.childElementCount > 0) return;
-      const config = document.createElement("script");
-      config.textContent = `window.atOptions = { 'key': '${KEY}', 'format': 'iframe', 'height': ${BANNER_HEIGHT}, 'width': ${BANNER_WIDTH}, 'params': {} };`;
-      const script = document.createElement("script");
-      script.async = true;
-      script.dataset.cfasync = "false";
-      script.src = SRC;
-      host.appendChild(config);
-      host.appendChild(script);
-    }, 400);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  return (
-    <div ref={wrapRef} className="w-full overflow-hidden rounded-lg border border-border bg-muted/40">
-      <div
-        className="mx-auto overflow-hidden"
-        style={{ width: BANNER_WIDTH * scale, height: BANNER_HEIGHT * scale }}
-      >
-        <div
-          ref={hostRef}
-          style={{
-            width: BANNER_WIDTH,
-            height: BANNER_HEIGHT,
-            transform: `scale(${scale})`,
-            transformOrigin: "top left",
-          }}
-        />
-      </div>
-    </div>
-  );
-};
 
 interface DownloadGateProps {
   open: boolean;
@@ -86,7 +26,7 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 /**
  * Reusable "Download Gate" shown before every file download: a branded modal
- * with a clear 5-second countdown, the sponsor banner, and the real download
+ * with a clear 5-second countdown,  the real download
  * button enabled once the countdown finishes. Honest and non-blocking — the
  * user always keeps full control and can close at any time.
  */
@@ -152,7 +92,6 @@ export const DownloadGate = ({ open, onClose, onConfirm, fileName }: DownloadGat
             </span>
           </div>
 
-          <GateBanner />
 
           <Button onClick={onConfirm} disabled={!ready} size="lg" className="w-full">
             {ready ? (

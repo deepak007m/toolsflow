@@ -12,7 +12,7 @@ export const StructuredData = ({ toolName, toolSlug, description, faqs }: Struct
     "@context": "https://schema.org",
     "@type": "WebApplication",
     name: `${toolName} - ToolsFlow`,
-    url: `https://toolsflow.lovable.app/${toolSlug}`,
+    url: `https://toolsflow.deepakmahto.me/${toolSlug}`,
     description,
     applicationCategory: "UtilityApplication",
     operatingSystem: "All",
@@ -24,8 +24,8 @@ export const StructuredData = ({ toolName, toolSlug, description, faqs }: Struct
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://toolsflow.lovable.app/" },
-      { "@type": "ListItem", position: 2, name: toolName, item: `https://toolsflow.lovable.app/${toolSlug}` },
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://toolsflow.deepakmahto.me/" },
+      { "@type": "ListItem", position: 2, name: toolName, item: `https://toolsflow.deepakmahto.me/${toolSlug}` },
     ],
   };
 
@@ -44,10 +44,10 @@ export const StructuredData = ({ toolName, toolSlug, description, faqs }: Struct
     "@type": "VideoObject",
     name: `How to Use ${toolName} - Tutorial`,
     description: `Learn how to use ${toolName} online for free. Step-by-step video guide.`,
-    thumbnailUrl: "https://toolsflow.lovable.app/placeholder.svg",
+    thumbnailUrl: "https://toolsflow.deepakmahto.me/placeholder.svg",
     uploadDate: new Date().toISOString(),
-    contentUrl: `https://toolsflow.lovable.app/${toolSlug}`,
-    embedUrl: `https://toolsflow.lovable.app/${toolSlug}`,
+    contentUrl: `https://toolsflow.deepakmahto.me/${toolSlug}`,
+    embedUrl: `https://toolsflow.deepakmahto.me/${toolSlug}`,
   };
 
   return (

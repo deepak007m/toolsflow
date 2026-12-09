@@ -21,12 +21,12 @@
 
 5. **Keep discovery files complete.** Generate a de-duplicated sitemap from every indexable tool, guide, comparison, information, and legal route, including `lastmod`. Update `robots.txt` with the requested crawler rules and add `/llms.txt`. Keep the existing 404 page out of the sitemap, since it is not an indexable content page.
 
-6. **Add Google’s Preferred Sources control.** Load Google’s publisher script once in the document head and add a reusable React control with an optional dark theme. Place it in the footer, below the homepage hero, and at the end of every guide article in a separate card. Make it work after client-side navigation and show the requested plain-link fallback if the script is blocked. Use `https://toolsflow.lovable.app` in the fallback URL. Google says the button is useful only when a site appears in its source-preferences tool; adding it does not establish eligibility or guarantee visibility. See [Google’s publisher guide](https://developers.google.com/search/docs/appearance/preferred-sources).
+6. **Add Google’s Preferred Sources control.** Load Google’s publisher script once in the document head and add a reusable React control with an optional dark theme. Place it in the footer, below the homepage hero, and at the end of every guide article in a separate card. Make it work after client-side navigation and show the requested plain-link fallback if the script is blocked. Use `https://toolsflow.deepakmahto.me` in the fallback URL. Google says the button is useful only when a site appears in its source-preferences tool; adding it does not establish eligibility or guarantee visibility. See [Google’s publisher guide](https://developers.google.com/search/docs/appearance/preferred-sources).
 
 7. **Verify the result.** Check rendered content and metadata for every route, validate sitemap XML and uniqueness, confirm crawler files and the 404 page, verify no Adsterra requests remain while AdSense stays present, test the Google button’s normal/fallback states and React Router navigation, and check for broken links and console errors. Finish with a list of the site’s indexable pages and URLs.
 
 ## Technical notes
 
-- The primary domain is `https://toolsflow.lovable.app`; use it consistently for canonicals, sitemap entries, and the preferred-source fallback.
+- The primary domain is `https://toolsflow.deepakmahto.me`; use it consistently for canonicals, sitemap entries, and the preferred-source fallback.
 - Static HTML will make page text and links available before JavaScript runs; tool controls that process files still require JavaScript.
 - Keep the footer copyright as `© 2026 Pawankumar Loknath Matho`.

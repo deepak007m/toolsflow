@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Upload, Download } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
-import { AdPlaceholder } from "@/components/AdPlaceholder";
+
 import { ToolPageSections } from "@/components/ToolPageSections";
 import { DownloadGate } from "@/components/DownloadGate";
 import { toolsContent } from "@/data/toolsData";
@@ -104,7 +104,7 @@ const PDFtoJPG = () => {
           <p className="text-muted-foreground">{content.shortDescription}</p>
         </div>
 
-        <AdPlaceholder slot="header" />
+        
 
         <Card>
           <CardHeader><CardTitle>Upload PDF</CardTitle><CardDescription>Select a PDF file to convert (max 10MB)</CardDescription></CardHeader>
