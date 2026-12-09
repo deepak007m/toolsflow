@@ -12,12 +12,36 @@ interface SeoLandingPageProps {
 }
 
 export const SeoLandingPage = ({ page, children }: SeoLandingPageProps) => {
+  const faqSchema = page.whenToUse ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: page.faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  } : null;
+
+  const howToSchema = page.whenToUse ? {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: `How to Use ${page.title}`,
+    step: page.howToUse.map((step, index) => ({
+      "@type": "HowToStep",
+      name: step.step,
+      text: step.detail,
+      position: index + 1,
+    })),
+  } : null;
+
   return (
     <>
       <Helmet>
         <title>{page.metaTitle}</title>
         <meta name="description" content={page.metaDescription} />
         <link rel="canonical" href={`https://toolsflow.deepakmahto.me/${page.slug}`} />
+        {faqSchema && <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>}
+        {howToSchema && <script type="application/ld+json">{JSON.stringify(howToSchema)}</script>}
       </Helmet>
 
       <div className="max-w-3xl mx-auto space-y-6 animate-in">
@@ -35,6 +59,17 @@ export const SeoLandingPage = ({ page, children }: SeoLandingPageProps) => {
             <p className="text-muted-foreground leading-relaxed">{page.introduction}</p>
           </CardContent>
         </Card>
+
+        {page.whenToUse && (
+          <Card className="card-hover">
+            <CardHeader>
+              <CardTitle className="text-xl"><h2>When to Use This Tool</h2></CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-muted-foreground leading-relaxed">{page.whenToUse}</p>
+            </CardContent>
+          </Card>
+        )}
 
         {/* Embedded Tool */}
         <Card>
