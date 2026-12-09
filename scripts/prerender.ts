@@ -16,8 +16,8 @@ interface RouteMeta {
   intro: string; body?: string;
 }
 
-function esc(s: string): string {
-  return s
+function esc(s: unknown): string {
+  return String(s ?? "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
@@ -272,10 +272,10 @@ function seoBody(s: any): string {
 }
 function comparisonBody(c: any): string {
   let out = "";
-  if (c.intro) { out += "<p>" + esc(c.intro) + "</p>"; }
+  const intro = c.intro || []; if (Array.isArray(intro)) { for (const p of intro) { out += "<p>" + esc(p) + "</p>"; } } else if (intro) { out += "<p>" + esc(intro) + "</p>"; }
   const sections = c.sections || [];
   for (const s of sections) { out += sectionHtml(s.heading, s.paragraphs); }
-  if (c.verdict) { out += "<h2>Verdict</h2><p>" + esc(c.verdict) + "</p>"; }
+  const table = c.comparisonTable || []; if (table.length) { out += "<h2>Comparison</h2><ul>"; for (const r of table) { out += "<li><strong>" + esc(r.feature) + "</strong> " + esc(r.a || "") + " " + esc(r.b || "") + "</li>"; } out += "</ul>"; } if (c.whenToUseA) { out += "<h2>When to use</h2><p>" + esc(c.whenToUseA) + "</p>"; } if (c.whenToUseB) { out += "<p>" + esc(c.whenToUseB) + "</p>"; } if (c.verdict) { out += "<h2>Verdict</h2><p>" + esc(c.verdict) + "</p>"; } if (c.faqs && c.faqs.length) { out += faqsHtml(c.faqs); }
   return out;
 }
 for (const m of routes) {
