@@ -3,7 +3,7 @@ import { Helmet } from "react-helmet";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, CheckCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { comparisonsData, toolsContent } from "@/data/toolsData";
 
 import NotFound from "@/pages/NotFound";
@@ -165,6 +165,15 @@ const CompareArticle = () => {
         <title>{comparison.title} | ToolsFlow</title>
         <meta name="description" content={comparison.metaDescription} />
         <link rel="canonical" href={`https://toolsflow.deepakmahto.me/compare/${comparison.slug}`} />
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: comparison.faqs.map(faq => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: { "@type": "Answer", text: faq.answer },
+          })),
+        })}</script>
       </Helmet>
 
       <div className="max-w-4xl mx-auto space-y-6 animate-in">
@@ -179,22 +188,26 @@ const CompareArticle = () => {
         {/* Introduction */}
         <Card>
           <CardHeader><CardTitle><h2>Introduction</h2></CardTitle></CardHeader>
-          <CardContent className="text-muted-foreground"><p>{articleContent.intro}</p></CardContent>
+          <CardContent className="space-y-4 text-muted-foreground leading-relaxed">
+            {comparison.intro.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+          </CardContent>
         </Card>
 
-        {/* Overview A */}
+        {/* Tool cards */}
         <Card>
-          <CardHeader><CardTitle><h2>{comparison.toolA.name}</h2></CardTitle></CardHeader>
-          <CardContent className="text-muted-foreground"><p>{articleContent.overviewA}</p></CardContent>
+          <CardHeader><CardTitle><h2>When to Use {comparison.toolA.name}</h2></CardTitle></CardHeader>
+          <CardContent className="text-muted-foreground leading-relaxed"><p>{comparison.whenToUseA}</p></CardContent>
         </Card>
-
-        {/* Overview B */}
         <Card>
-          <CardHeader><CardTitle><h2>{comparison.toolB.name}</h2></CardTitle></CardHeader>
-          <CardContent className="text-muted-foreground"><p>{articleContent.overviewB}</p></CardContent>
+          <CardHeader><CardTitle><h2>When to Use {comparison.toolB.name}</h2></CardTitle></CardHeader>
+          <CardContent className="text-muted-foreground leading-relaxed"><p>{comparison.whenToUseB}</p></CardContent>
         </Card>
-
-        
+        {comparison.toolC && comparison.whenToUseC && (
+          <Card>
+            <CardHeader><CardTitle><h2>When to Use {comparison.toolC.name}</h2></CardTitle></CardHeader>
+            <CardContent className="text-muted-foreground leading-relaxed"><p>{comparison.whenToUseC}</p></CardContent>
+          </Card>
+        )}
 
         {/* Comparison Table */}
         <Card>
@@ -207,14 +220,16 @@ const CompareArticle = () => {
                     <th className="text-left p-3 font-semibold">Feature</th>
                     <th className="text-left p-3 font-semibold text-primary">{comparison.toolA.name}</th>
                     <th className="text-left p-3 font-semibold text-secondary">{comparison.toolB.name}</th>
+                    {comparison.toolC && <th className="text-left p-3 font-semibold">{comparison.toolC.name}</th>}
                   </tr>
                 </thead>
                 <tbody>
-                  {articleContent.comparison.map((row, i) => (
+                  {comparison.comparisonTable.map((row, i) => (
                     <tr key={i} className="border-b border-border/50">
                       <td className="p-3 font-medium">{row.feature}</td>
                       <td className="p-3 text-muted-foreground">{row.a}</td>
                       <td className="p-3 text-muted-foreground">{row.b}</td>
+                      {comparison.toolC && <td className="p-3 text-muted-foreground">{row.c}</td>}
                     </tr>
                   ))}
                 </tbody>
@@ -223,37 +238,11 @@ const CompareArticle = () => {
           </CardContent>
         </Card>
 
-        {/* Advantages */}
-        <div className="grid md:grid-cols-2 gap-6">
-          <Card>
-            <CardHeader><CardTitle className="text-primary"><h2>Advantages of {comparison.toolA.name}</h2></CardTitle></CardHeader>
-            <CardContent>
-              <ul className="space-y-2">
-                {articleContent.advantagesA.map((a, i) => (
-                  <li key={i} className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" /><span className="text-sm text-muted-foreground">{a}</span></li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader><CardTitle className="text-secondary"><h2>Advantages of {comparison.toolB.name}</h2></CardTitle></CardHeader>
-            <CardContent>
-              <ul className="space-y-2">
-                {articleContent.advantagesB.map((a, i) => (
-                  <li key={i} className="flex items-start gap-2"><CheckCircle className="h-4 w-4 text-secondary mt-0.5 flex-shrink-0" /><span className="text-sm text-muted-foreground">{a}</span></li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-        </div>
-
-        
-
         {/* Conclusion */}
         <Card>
           <CardHeader><CardTitle><h2>Which Should You Choose?</h2></CardTitle></CardHeader>
           <CardContent className="space-y-4">
-            <p className="text-muted-foreground">{articleContent.conclusion}</p>
+            <p className="text-muted-foreground leading-relaxed">{comparison.verdict}</p>
             <div className="flex flex-wrap gap-3">
               <Link to={`/${comparison.toolA.slug}`}>
                 <Button variant="outline">Try {comparison.toolA.name} <ArrowRight className="h-4 w-4 ml-2" /></Button>
@@ -261,6 +250,11 @@ const CompareArticle = () => {
               <Link to={`/${comparison.toolB.slug}`}>
                 <Button variant="outline">Try {comparison.toolB.name} <ArrowRight className="h-4 w-4 ml-2" /></Button>
               </Link>
+              {comparison.toolC && (
+                <Link to={`/${comparison.toolC.slug}`}>
+                  <Button variant="outline">Try {comparison.toolC.name} <ArrowRight className="h-4 w-4 ml-2" /></Button>
+                </Link>
+              )}
             </div>
           </CardContent>
         </Card>
@@ -270,10 +264,10 @@ const CompareArticle = () => {
           <CardHeader><CardTitle><h2>Frequently Asked Questions</h2></CardTitle></CardHeader>
           <CardContent>
             <Accordion type="single" collapsible className="w-full">
-              {articleContent.faqs.map((faq, i) => (
+              {comparison.faqs.map((faq, i) => (
                 <AccordionItem key={i} value={`faq-${i}`}>
-                  <AccordionTrigger>{faq.q}</AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground">{faq.a}</AccordionContent>
+                  <AccordionTrigger>{faq.question}</AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground">{faq.answer}</AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>

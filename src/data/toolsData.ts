@@ -875,13 +875,52 @@ export const guidesData = [
   }
 ];
 
-export const comparisonsData = [
+export interface ComparisonData {
+  slug: string;
+  title: string;
+  metaDescription: string;
+  toolA: { name: string; slug: string };
+  toolB: { name: string; slug: string };
+  toolC?: { name: string; slug: string };
+  intro: string[];
+  comparisonTable: { feature: string; a: string; b: string; c?: string }[];
+  whenToUseA: string;
+  whenToUseB: string;
+  whenToUseC?: string;
+  verdict: string;
+  faqs: { question: string; answer: string }[];
+}
+
+export const comparisonsData: ComparisonData[] = [
   {
     slug: "png-vs-jpg",
     title: "PNG vs JPG – Which Image Format Should You Use?",
     metaDescription: "Compare PNG and JPG image formats. Learn when to use each, differences in quality, file size, and transparency support.",
     toolA: { name: "PNG Format", slug: "image-compressor" },
     toolB: { name: "JPG Format", slug: "image-compressor" },
+    intro: [
+      "PNG and JPG are common image formats, but they make different trade-offs. PNG keeps image data losslessly and supports transparent areas. JPG uses lossy compression, which can make photographs smaller, but repeated editing and saving may reduce detail.",
+      "Choose based on what the image contains and where it will be used. A passport photo upload, a WhatsApp DP, a website banner and a logo do not always have the same requirements. Check the destination's accepted formats and dimensions before converting or compressing anything.",
+      "It also helps to separate format from image size. A PNG is not automatically sharper for every use, and a JPG is not automatically too blurry for every use. The original, the export settings and the way the image is viewed all affect the result. Compare a copy at the size people will actually see.",
+    ],
+    comparisonTable: [
+      { feature: "Compression", a: "Lossless; image data is retained when saved as PNG.", b: "Lossy; compression discards some image detail." },
+      { feature: "Typical strengths", a: "Logos, diagrams, screenshots and crisp edges.", b: "Photographs and detailed scenes with many colours." },
+      { feature: "Transparency", a: "Supports transparent pixels.", b: "Does not support transparency." },
+      { feature: "File size", a: "Can be larger for photographs; efficient for some flat graphics.", b: "Often smaller for photographs at an appropriate quality." },
+      { feature: "Text and sharp lines", a: "Usually keeps these edges crisp.", b: "Can show softness or blocks around fine edges when heavily compressed." },
+      { feature: "Repeated saving", a: "Does not lose image detail from lossy re-encoding.", b: "Repeated lossy saves can add visible artefacts." },
+      { feature: "Common use", a: "Transparent artwork, interface graphics and screenshots.", b: "Camera images, profile photos and general sharing." },
+    ],
+    whenToUseA: "Use PNG when transparency matters, or when your image contains text, icons, diagrams or sharp colour boundaries that should stay clear. For example, a small logo with a transparent background can sit on different website colours without a white box around it. A screenshot of an exam form may also be easier to read as PNG if the text is fine. PNG is not automatically the best choice for every graphic: a large photograph saved as PNG may take more space than necessary. If a form accepts only JPG, keep an original copy and convert a separate copy to the required format. For a diagram with fine labels, check the exported image at the size it will be printed or viewed on a phone. If the lines appear jagged after changing formats, return to the source rather than repeatedly converting the already-exported copy.",
+    whenToUseB: "Use JPG for photographs when the receiving service accepts it and smaller transfer size is useful. A phone portrait for a WhatsApp DP or a photograph on a web page is usually a natural fit, provided the quality remains acceptable. JPG has no transparent background, so transparent areas will be filled rather than preserved. Avoid repeated editing and exporting as JPG; keep a high-quality original and create a final JPG copy once you have chosen the crop and dimensions. For a passport photo or exam application, follow the portal's stated file type, size and background requirements rather than assuming a format alone guarantees acceptance. If the image contains a gradient or skin tones, inspect the face and smooth areas for visible blocks after compression. A smaller file is useful only if the result still meets the purpose.",
+    verdict: "Neither format is universally better. Start with PNG for transparency, text and clean-edged artwork; start with JPG for ordinary photographs where a compact file is useful. Compare the output at its actual display size, and do not compress a file beyond what the destination requires. If the destination specifies one format, that instruction takes priority. Keep an unmodified source so that you can make a new export if the first result looks soft, has a solid background, or fails an upload check. When unsure, export one copy in each format and choose by appearance and compatibility rather than by extension alone. For files you plan to edit later, keep the source separately and treat the converted image as a delivery copy. That small habit prevents a compressed photo or flattened transparent logo from becoming the only version you have.",
+    faqs: [
+      { question: "Can I convert a PNG image to JPG?", answer: "Yes. A converter can save a PNG as JPG, but JPG cannot keep transparency. Transparent areas need a solid background in the resulting image, so check the preview before using it." },
+      { question: "Which is better for a photograph on a website?", answer: "JPG is often a practical choice for photographs because it can produce a smaller file. Compare the result at the size visitors will see, and follow any format requirements from your website or upload form." },
+      { question: "Should I use PNG for a passport photo?", answer: "Use the format requested by the passport or application portal. Also check its dimensions, file-size limit, background and photo rules; PNG or JPG alone does not determine whether a photo is accepted." },
+      { question: "Does converting JPG to PNG restore lost detail?", answer: "No. Saving a JPG as PNG does not restore image information that lossy compression already removed. It only changes the file format used for the current pixels." },
+    ],
   },
   {
     slug: "image-compressor-vs-image-resizer",
@@ -889,6 +928,29 @@ export const comparisonsData = [
     metaDescription: "Compare Image Compressor and Image Resizer tools. Learn which one to use for reducing file size vs changing dimensions.",
     toolA: { name: "Image Compressor", slug: "image-compressor" },
     toolB: { name: "Image Resizer", slug: "image-resizer" },
+    intro: [
+      "An image that is too large for a form or slow to send can often be fixed by compressing it, resizing it, or doing both. These actions are related but not interchangeable: compression changes how image data is stored, while resizing changes the pixel dimensions.",
+      "Choosing the right first step depends on the requirement. A portal may set a maximum file size, a banner may need a particular width, and a WhatsApp DP may look better with a suitable square crop. Check the actual requirement before changing the image.",
+      "A common mistake is to treat kilobytes and pixels as the same measurement. File size describes how much storage the image uses; dimensions describe its width and height in pixels. A form can set a rule for either or both, so read its instructions before opening a tool.",
+    ],
+    comparisonTable: [
+      { feature: "Main purpose", a: "Reduce the amount of data in an image file.", b: "Change the image's pixel width and height." },
+      { feature: "Pixel dimensions", a: "Usually remain the same.", b: "Are changed to the selected dimensions." },
+      { feature: "Typical result", a: "A smaller file with broadly the same framing.", b: "A different-sized image that may also use less storage." },
+      { feature: "Useful for", a: "Upload size limits, email and page loading.", b: "Profile pictures, thumbnails and fixed-size layouts." },
+      { feature: "Detail trade-off", a: "Strong compression can make edges or textures look worse.", b: "Reducing dimensions removes pixels; enlarging can look soft." },
+      { feature: "Best input check", a: "Confirm the current dimensions are already suitable.", b: "Confirm the required output width and height." },
+      { feature: "Can they be combined?", a: "Yes; compress after choosing the required dimensions.", b: "Yes; resize first when the original is larger than needed." },
+    ],
+    whenToUseA: "Use Image Compressor when the dimensions already fit the intended use but the file is over a size limit or takes too long to send. For example, if an online exam form accepts a photo at its current pixel dimensions but rejects the upload because the file is too large, compression is the relevant adjustment. Reduce quality gradually and inspect text, hair, clothing edges and small details. If the image is already tiny or the form asks for exact dimensions, compression alone will not solve that separate requirement. Keep the same crop and compare the compressed copy with the original, so you can tell whether the smaller file has lost useful detail. If the upload still fails, recheck the portal's other rules rather than compressing without limit.",
+    whenToUseB: "Use Image Resizer when a site, document or design needs specific pixel dimensions, or when a very large camera image is being displayed in a much smaller space. A 4000-pixel-wide photo used in a 600-pixel-wide card can usually be resized closer to its actual display dimensions first. For a WhatsApp DP, prepare an appropriately square image if that is the composition you want; resizing does not automatically choose a useful crop. Avoid enlarging a small original to meet a larger number, because extra pixels cannot recreate missing detail. If the aspect ratio must change, decide how to crop the subject before exporting; otherwise the face or object may be stretched or cut off. Save a separate version for each destination if their dimensions differ.",
+    verdict: "If you need to change dimensions, resize first; if the dimensions are already right and the file is still too large, compress. For both goals, make a copy, resize to the required dimensions, then compress only as much as needed. Check the final file's pixel dimensions and size against the destination's instructions, and open it once to confirm that the important content is still readable. This workflow is more reliable than applying aggressive compression to an unnecessarily large original. Keep track of which copy you prepared for each upload, particularly when an exam form requests both a photograph and a signature with different dimensions. Do not rely on the image's filename or a thumbnail to confirm its size: check the exported file properties. If the image will appear in several places, keep a suitable version for each target rather than enlarging a small thumbnail for a larger layout. When a submission is rejected, compare the export with the written requirements one item at a time: format, dimensions, file size and any required crop.",
+    faqs: [
+      { question: "Should I resize or compress first?", answer: "If both changes are needed, resize to the required dimensions first, then compress the resized image. Check the final dimensions and file size before uploading." },
+      { question: "Will compression change the width and height?", answer: "Compression generally changes file size rather than pixel dimensions. Use a resizer when you need different width or height values." },
+      { question: "Will resizing always make a file smaller?", answer: "Reducing pixel dimensions often lowers the amount of image data, but the final file size also depends on format and compression. Check the exported file rather than assuming." },
+      { question: "How do I prepare a photo for an Indian exam form?", answer: "Follow that exam portal's current instructions for dimensions, file type, file-size range, background and framing. Resize for the stated dimensions and compress only if the resulting file exceeds its limit." },
+    ],
   },
   {
     slug: "best-free-image-converter-tools",
@@ -896,6 +958,31 @@ export const comparisonsData = [
     metaDescription: "Compare the best free online image converter tools. PDF to JPG, JPG to PDF, Image Compressor, and more.",
     toolA: { name: "PDF to JPG", slug: "pdf-to-jpg" },
     toolB: { name: "JPG to PDF", slug: "jpg-to-pdf" },
+    toolC: { name: "PNG to JPG", slug: "convert-png-to-jpg-online" },
+    intro: [
+      "The right conversion depends on whether you are starting with a document or with pictures. PDF to JPG turns pages into image files; JPG to PDF places pictures into a document. PNG to JPG changes a standalone image's format. These are three different jobs, not competing ways to do the same thing.",
+      "This comparison covers those three ToolsFlow converters and explains when each direction is useful. Before converting, check whether the person or website receiving the file needs editable document pages, a single image, or a collection of images in one file.",
+      "Think of the source file as the deciding factor: begin with a PDF when you need page images, begin with pictures when you need one PDF, and begin with a PNG when the destination specifically needs JPG. These conversions do not replace one another, and none should be chosen just because it sounds like a general-purpose image converter.",
+    ],
+    comparisonTable: [
+      { feature: "Conversion direction", a: "PDF pages become JPG images.", b: "JPG images become one PDF.", c: "A PNG image becomes a JPG image." },
+      { feature: "Best starting file", a: "A PDF with pages you want as separate images.", b: "One or more pictures you want in a document.", c: "A PNG that must be saved in JPG format." },
+      { feature: "Typical output", a: "A JPG image for each converted page.", b: "A PDF containing the selected pictures.", c: "A JPG copy of the source image." },
+      { feature: "Good fit", a: "Sharing a page as an image or placing it in slides.", b: "Submitting or sharing several pictures as one document.", c: "Meeting a JPG-only upload requirement." },
+      { feature: "Transparency", a: "Page image output has no document transparency.", b: "Images are placed in a PDF page.", c: "JPG cannot retain transparent areas; choose a background." },
+      { feature: "What it does not do", a: "Does not make page text editable.", b: "Does not extract individual PDF pages as images.", c: "Does not combine several pictures into one PDF." },
+      { feature: "Check before use", a: "Text remains legible at the chosen image size.", b: "Images are in the intended order and orientation.", c: "The result looks right against its solid background." },
+    ],
+    whenToUseA: "Choose PDF to JPG when you need a page as an image: for example, to insert a chart from a PDF into a presentation, share one revision-note page in a WhatsApp group, or attach a visual where an upload field accepts images rather than PDF. Each page becomes a separate image, so a long document can produce many files. Check that text remains readable at the rendered size, especially for small print on exam instructions or scanned notes. This conversion is for viewing and sharing page images; it does not make the words in the image editable text. It can also be useful when you only need one visual from a larger document, rather than asking classmates to download the whole PDF. If the source is a scan, zoom in on the output and make sure the page has not become difficult to read.",
+    whenToUseB: "Choose JPG to PDF when you have pictures that belong together and need to send or submit them as one document. A student might combine photographs of handwritten assignment pages, or put several reference images into a single file for a class submission. Arrange the source images in the intended order before converting and inspect the resulting pages for orientation and fit. The converter works from image files towards a PDF; it is not the appropriate choice when your original is already a PDF and you need separate page images. For handwritten work, take each picture in good light and check that the writing is sharp before combining them. A single PDF can be easier to attach and read in order, but use it only if the teacher or portal accepts PDF submissions.",
+    whenToUseC: "Choose PNG to JPG when you have a standalone PNG image and the destination needs JPG, or when a photo-like image is easier to share in that format. It is not a PDF converter: one image goes in and one JPG copy comes out. The key limitation is transparency. If the PNG is a logo or cut-out with transparent pixels, JPG cannot carry those pixels through, so choose a suitable solid background and inspect the result before using it. Keep the PNG source if you may later need its transparent version. This conversion can be relevant for an online form that requests a JPG photograph, but check the portal's actual size and dimension rules as well.",
+    verdict: "Pick the conversion based on the source and required destination: PDF to JPG for PDF pages becoming images, JPG to PDF for images becoming one document, and PNG to JPG when an image itself must be saved in JPG format. For a PNG logo with transparency, remember that JPG cannot retain transparent areas; choose a background before conversion if needed. No converter can guarantee that an upload will be accepted: follow the destination's file type, dimensions, size limit and document rules, and keep the original file in case you need to try another output. The three tools are complementary rather than ranked from best to worst; the correct one is the one whose input and output match the task.",
+    faqs: [
+      { question: "Which converter should I use to send a PDF page on WhatsApp?", answer: "Use PDF to JPG if you want to share a page as an image in a chat. Use JPG to PDF instead if you need to combine picture files into one document." },
+      { question: "How do I combine several photos into one document?", answer: "Use JPG to PDF with the image files you want included. Put them in the intended order and review the resulting PDF before sharing or submitting it." },
+      { question: "Should I convert a PNG logo to JPG?", answer: "Only if the destination requires JPG or you specifically need that format. JPG does not preserve transparency, so choose a suitable solid background before converting a transparent logo." },
+      { question: "Does PDF to JPG make document text editable?", answer: "No. It creates page images. The text appears as pixels in the image and is not converted into editable document text." },
+    ],
   },
   {
     slug: "background-remover-vs-image-compressor",
@@ -903,6 +990,29 @@ export const comparisonsData = [
     metaDescription: "Compare Background Remover and Image Compressor tools. Learn which tool to use for product photos and web optimization.",
     toolA: { name: "Background Remover", slug: "background-remover" },
     toolB: { name: "Image Compressor", slug: "image-compressor" },
+    intro: [
+      "A background remover and an image compressor solve separate problems. Removing a background changes the visible composition; compression aims to reduce file size while keeping the composition. Applying one does not automatically do the work of the other.",
+      "A seller preparing a product photo may need both steps, while someone uploading an unchanged family photograph may only need compression. Start by deciding what is wrong with the current image: the scene, the dimensions, or the file size.",
+      "The output format matters too. A cut-out with a transparent background may need PNG, while a photo used in a message may be more convenient as JPG. Check where the result will go before choosing an order, because a later conversion can remove transparency.",
+    ],
+    comparisonTable: [
+      { feature: "Main job", a: "Separate the subject from its background.", b: "Reduce the file's storage or transfer size." },
+      { feature: "Changes the scene", a: "Yes; it attempts to remove the background.", b: "No; framing and visible content are retained." },
+      { feature: "Typical use", a: "Product cut-outs, portraits and simple composites.", b: "Web uploads, email and file-size limits." },
+      { feature: "Transparency", a: "May produce a transparent result, commonly saved as PNG.", b: "Does not create transparency by itself." },
+      { feature: "Quality check", a: "Inspect edges around hair, glass and similar details.", b: "Inspect for softness, blocks and loss of detail." },
+      { feature: "Sensitive images", a: "Check how the specific tool processes the image before use.", b: "Can be suitable for local processing when the tool runs in-browser." },
+      { feature: "Use both?", a: "Remove the background first if the composition needs it.", b: "Compress the finished image if it is still too large." },
+    ],
+    whenToUseA: "Use Background Remover when the original scene distracts from the subject or the subject needs to sit on a different background. A product image for a catalogue, a portrait for a simple design, or a cut-out for a class poster are possible examples. Results can vary with busy backgrounds, fine hair, transparent objects and shadows, so zoom in and inspect the edges rather than assuming every pixel will be perfect. Be cautious with private photographs and review the tool's processing information before uploading them. The output may be larger than expected if it retains transparency. If the result is for a product listing, place the cut-out on the intended background and check that its edges do not have a visible fringe. Keep a copy before replacing the original scene.",
+    whenToUseB: "Use Image Compressor when the image already looks as intended but is too large to upload, send or load efficiently. Compression does not erase the wall behind a product, crop a portrait or meet a pixel-dimension requirement. Compare the image before and after at the size it will be used. If a form in India specifies both a maximum size and precise pixel dimensions for an exam photo or signature, check each condition separately: compression addresses file size, while resizing addresses dimensions. Keep a copy of the original in case stronger compression makes small details unclear. If the picture contains small writing or delicate edges, test the compressed copy at full view before sending it. A photo that meets a kilobyte limit but is hard to recognise is not a useful result.",
+    verdict: "Choose the tool that matches the actual problem: Background Remover changes the image's surroundings; Image Compressor reduces file weight. If you need both, remove the background first, inspect the cut-out, then compress the exported image only if its size needs to come down. Confirm whether the destination accepts transparent PNG files before using one; some forms require a plain background or a particular JPG format. Avoid processing sensitive images with a service unless you are comfortable with its documented handling of files. If the required dimensions also differ, resizing is a separate step, so check that rule instead of expecting either of these tools to meet it. For a profile image or product listing, also preview the result against the actual background where it will appear. A cut-out can look clean on a checkerboard preview but show an uneven edge against a plain white page. Keep the unedited source as a fallback in case the subject boundary needs a different treatment. For a small thumbnail, zoom in before approval; for a large product image, also inspect at its full display size.",
+    faqs: [
+      { question: "Will an image compressor remove a background?", answer: "No. Compression affects image encoding and file size; it does not remove objects or change the background." },
+      { question: "Why might background removal produce a PNG?", answer: "PNG can preserve transparent pixels, which lets a cut-out subject be placed over another background. JPG cannot preserve transparency." },
+      { question: "Which tool should I use when a form says the photo file is too large?", answer: "Use Image Compressor to reduce file size, and check whether the form also sets pixel dimensions, file type or background requirements." },
+      { question: "Should I compress before or after removing the background?", answer: "If both tasks are needed, remove the background first and inspect the result, then compress the final image if its file size is still too large." },
+    ],
   },
   {
     slug: "text-to-speech-vs-word-counter",
@@ -910,6 +1020,29 @@ export const comparisonsData = [
     metaDescription: "Compare Text to Speech and Word Counter tools. Learn how combining both improves your writing workflow.",
     toolA: { name: "Text to Speech", slug: "text-to-speech" },
     toolB: { name: "Word Counter", slug: "word-counter" },
+    intro: [
+      "Text to Speech and Word Counter help with different checks. A counter measures text length and related totals; speech playback lets you hear how a draft sounds. Neither edits the writing for you, but each can make a different kind of review easier.",
+      "For students, writers and people preparing forms or messages, the useful order is often to meet the required length first and then listen for awkward phrasing. Use a copy of the final text, particularly when it contains personal details or information that should not be read aloud in a shared space.",
+      "These checks answer different questions: the counter asks how much text there is, while spoken playback lets you listen to how the words flow. A draft can fit a limit and still be difficult to follow, or sound natural while being too long for a form. Reviewing both avoids treating one measure as a substitute for the other.",
+    ],
+    comparisonTable: [
+      { feature: "Main purpose", a: "Read text aloud using available browser voices.", b: "Count words, characters and other text measures." },
+      { feature: "Primary result", a: "Audio playback.", b: "Numerical statistics." },
+      { feature: "Useful for", a: "Listening for flow, repetition and missed words.", b: "Meeting word or character limits." },
+      { feature: "Can it judge meaning?", a: "No; spoken playback is not a judgement of accuracy.", b: "No; counts do not assess meaning or quality." },
+      { feature: "Device differences", a: "Voice options and playback depend on browser and device.", b: "Counts are shown on the page as text is checked." },
+      { feature: "Best drafting stage", a: "A review pass after a draft exists.", b: "During drafting and before submission." },
+      { feature: "Useful together", a: "Listen after editing to catch phrasing that feels unnatural.", b: "Check the revised draft still meets the required length." },
+    ],
+    whenToUseA: "Use Text to Speech when you want to hear a paragraph or longer draft read aloud. Listening can make repeated words, missing small words and overly long sentences more noticeable than silent reading. It can also help someone who prefers auditory review, though pronunciation and voice quality vary with the browser and device. It is not a substitute for checking names, facts, citations or meaning. If you are in a classroom, library or shared office, lower the volume or use headphones; do not play private application or account information where other people can hear it. Listen to one section at a time if a long document is tiring, and pause to make your own notes rather than trying to edit every sentence while it plays.",
+    whenToUseB: "Use Word Counter when an assignment, application, post or form gives a word or character limit. A student can paste an essay draft to check its length before uploading it, or measure a short statement against a portal's stated maximum. Check what the requirement counts: a platform may count characters differently from a general word counter, and some portals impose a file limit rather than a text limit. A count does not tell you whether the writing is clear or whether it answers the question, so reserve time to review the content as well. If a form has a lower and upper limit, leave yourself room rather than drafting exactly at the boundary, as the receiving system may count punctuation or line breaks differently.",
+    verdict: "They are complementary rather than competing tools. Draft and revise the text, use Word Counter to check length, then use Text to Speech for a listening pass and make any edits that improve clarity. Run the count again after editing, because adding or removing phrases changes the total. For official submissions, compare the tool's result with the receiving portal's own counter if it provides one. The final responsibility for accuracy, tone and meeting the instructions remains with the writer. If a draft includes sensitive details, consider whether you are comfortable entering or playing it on the device and in the setting you are using. A useful review is to listen once without editing, note the places that sound unclear, and then revise those passages. Listening to the updated version can confirm whether the changes improved the flow, while the counter confirms that the final length still fits. Read the final draft yourself as well; automated speech may pronounce an abbreviation or a person's name in an unexpected way. Use both checks on the final version, not an earlier draft.",
+    faqs: [
+      { question: "Which tool should I use to check an essay word limit?", answer: "Use Word Counter to check the draft's word total, then confirm the institution's instructions about what is included in its limit." },
+      { question: "Can Text to Speech proofread my writing?", answer: "It can help you hear awkward or repeated phrasing, but it does not verify facts, spelling in every context or whether the writing answers the question." },
+      { question: "Do the available voices work the same on every phone?", answer: "No. Voice options and playback depend on the browser, operating system and device settings." },
+      { question: "Should I count words again after listening and editing?", answer: "Yes. Any revisions can change the total, so check the final version against the stated word or character limit." },
+    ],
   },
   {
     slug: "qr-code-generator-vs-url-shortener",
@@ -917,6 +1050,29 @@ export const comparisonsData = [
     metaDescription: "Compare QR Code Generator and URL Shortener tools. Learn the best use cases for each and when to combine them.",
     toolA: { name: "QR Code Generator", slug: "qr-generator" },
     toolB: { name: "URL Shortener", slug: "url-shortener" },
+    intro: [
+      "A QR code and a short URL both help people reach online content, but they work in different situations. A QR code is scanned from a printed page or another screen. A short URL is read, tapped, copied or typed as text.",
+      "Think about where the audience will see the destination and what device they have available. A poster at a college event may benefit from a QR code and a printed fallback link, while a WhatsApp message is already on a screen where a tappable link is convenient.",
+      "The goal is not to make every address shorter or turn every link into a code. It is to reduce friction without making the destination confusing or difficult to trust. Choose a method that still works for someone with limited data, an older phone or no convenient way to scan.",
+    ],
+    comparisonTable: [
+      { feature: "How it is used", a: "Scan the image with a camera or QR reader.", b: "Tap, copy or type the text link." },
+      { feature: "Best setting", a: "Posters, menus, notices, packaging and slides.", b: "Messages, email, documents and social posts." },
+      { feature: "Output", a: "A code image representing entered content.", b: "A shorter text address pointing to a destination." },
+      { feature: "Readable without a device", a: "No; it needs scanning and decoding.", b: "The link can be read, though opening it needs a device." },
+      { feature: "Print use", a: "Convenient to scan, but needs enough size and contrast.", b: "Can be printed as a fallback users may type." },
+      { feature: "Potential issue", a: "A damaged, tiny or low-contrast code may not scan.", b: "A redirect may stop working or the destination may change." },
+      { feature: "Can be combined?", a: "Yes; a QR can encode a short URL.", b: "Yes; print the short URL below a QR code." },
+    ],
+    whenToUseA: "Use a QR Code Generator when people encounter the destination visually but cannot click it, such as on a classroom notice, event poster, printed menu or presentation slide. Make the code large and clear enough to scan from a normal distance, leave space around it, and test the printed or displayed version with a phone before distribution. A QR code does not explain where it leads, so add a short label such as the event name or destination. Do not rely on scanning alone for important information; some people may not have a camera or may prefer to type a link. If the code leads to a registration page, make sure that page works on mobile data and does not require more steps than necessary. Reprint a test at the final size rather than relying only on a screen preview.",
+    whenToUseB: "Use a URL Shortener when sharing a link in text, particularly where a long address is awkward to paste or takes up space. A compact link can be easier to include in a WhatsApp message, email, classroom handout or social post. Before sharing it, open the shortened link yourself and make sure it reaches the intended page. Be aware that the short address depends on the redirect service continuing to work, and recipients may be cautious about links whose destination is not obvious. When trust matters, add a clear description and use a recognisable destination. A short URL is still a link, so think about where it points before printing it on material that may stay in use for months. Keep the destination page available for as long as people are expected to use the link.",
+    verdict: "Use QR codes for printed or visual contexts and short URLs for channels where people can tap or copy text. For a poster, the two can work together: show a tested QR code and print the short URL beneath it as an alternative. A QR code containing a shorter address can also be simpler to scan, but the destination still depends on the link working. Check the final destination, scan or open the link on a phone, and consider how someone will proceed if scanning is not convenient. For an audience likely to have slow mobile data, keep the destination page light and make the purpose clear before asking people to open it. Include a short instruction beside the code, such as what the person will see after scanning. If the link is for an event or application, review it again before distributing printed copies so that a changed or expired destination does not leave people without the information they need.",
+    faqs: [
+      { question: "Can I put a short URL inside a QR code?", answer: "Yes. A QR code can represent a short URL. Test the code and the link before printing or sharing it." },
+      { question: "What should I put on a printed college poster?", answer: "A clear QR code can be convenient, with a readable short URL printed below it for people who cannot or do not want to scan." },
+      { question: "Does a static QR code expire?", answer: "The code image itself does not expire, but the website or redirect address it contains may stop working or change." },
+      { question: "Is a short URL always safer to share?", answer: "No. A shortened link can hide its destination. Share it with context and verify it goes to the intended page before distributing it." },
+    ],
   },
 ];
 
@@ -941,22 +1097,56 @@ export const editorialGuides: EditorialGuide[] = [
       {
         heading: "Why Image Optimization Matters",
         paragraphs: [
-          "Images typically account for more than half of the total weight of a modern web page, which makes them the single biggest factor in how fast your site feels to real visitors. A page that takes more than three seconds to render loses a large share of its audience before they ever see your content, and Google now uses Core Web Vitals — including Largest Contentful Paint — as a direct ranking signal. Optimizing images is therefore not just a performance task; it is an SEO, conversion, and accessibility task all at once.",
-          "Beyond speed, well-optimized images reduce bandwidth costs for both you and your visitors, which matters especially on mobile networks in regions where data is expensive. Smaller files also cache more efficiently and deploy faster through CDNs, so every visitor after the first benefits from a near-instant experience.",
+          "Large image files can make a page slower to load, use more mobile data and take longer to send. The effect is easy to notice when a page has several full-resolution phone photos or when someone is browsing on a slow connection. Optimising an image means choosing suitable dimensions, format and compression for its actual use, not simply making every picture as small as possible.",
+          "A careful process protects important detail while avoiding unnecessary pixels and bytes. It can also make an image easier to upload to a form or share with a class group. There is no single setting that suits every photo, so check the final result on a typical phone as well as a large screen.",
         ],
       },
       {
         heading: "Choose the Right Format",
         paragraphs: [
-          "Use JPG for photographs and complex scenes where minor compression artifacts are invisible to the eye. Use PNG only when you genuinely need lossless detail or transparency, such as logos and product cut-outs. For modern browsers, WebP and AVIF can deliver the same visual quality at 25–50% smaller file sizes, and they are now supported almost universally.",
-          "A practical rule of thumb is to start with the lowest-cost format that still looks acceptable in a side-by-side comparison, then test on a real device rather than only on your design machine.",
+          "JPG is a practical choice for photographs, while PNG is useful for transparency, screenshots, logos and graphics with crisp edges. Some websites also support newer formats such as WebP, but confirm that the people and systems receiving the image can open the format before converting. If a portal specifically requests JPG or PNG, follow its instruction.",
+          "Compare the formats at the size the image will actually appear. A photograph may look good as a moderately compressed JPG, while text in a screenshot can become harder to read if it is compressed too heavily. Keep an untouched source file so you can export a different copy if needed.",
         ],
       },
       {
         heading: "Resize Before You Compress",
         paragraphs: [
-          "Serving a 4000-pixel-wide photo into a 600-pixel container wastes both bandwidth and CPU. Resize images to the largest dimension they will ever be displayed at — typically 1600px for hero images and 800px for inline content — before applying compression. Combining a sensible resize with a quality setting between 70 and 85 usually delivers a file that is 80% smaller than the original with no perceptible loss in quality.",
-          "Once your images are sized correctly, run them through a free, browser-based tool like the ToolsFlow Image Compressor or Image Resizer. Both run entirely on your device, so your photos never leave your computer, and you can batch-process an entire folder in seconds without paying for desktop software.",
+          "If an image is thousands of pixels wide but will only be shown in a small space, resize a copy to the largest dimensions needed for that layout. For example, a 3000 by 2000 pixel phone photo intended for a 900 by 600 pixel article slot can be reduced to fit that slot while keeping the same proportions. Do not enlarge a small original just to reach a larger target; that cannot recreate missing detail.",
+          "After resizing, compress only if the file is still larger than the destination needs. Reduce quality in small steps and inspect fine details, faces and text. A browser-based image compressor or resizer can help with these tasks; follow the tool's own instructions and retain your original file until the final image has been checked.",
+        ],
+      },
+      {
+        heading: "A Step-by-Step Image Optimisation Workflow",
+        paragraphs: [
+          "Step 1: Check the destination. Note its accepted file formats, maximum file size, required pixel dimensions and any crop or background rules before editing.",
+          "Step 2: Make a working copy of the original image. This lets you start again if a format conversion or compression setting produces an unwanted result.",
+          "Step 3: Choose the framing and dimensions. Crop only what is not needed, preserve the subject, and resize to the largest size the image will be displayed at.",
+          "Step 4: Select a suitable format. Use JPG for many photographs, and PNG when transparency or crisp graphic edges matter; follow the destination's instructions if it specifies a format.",
+          "Step 5: Compress gradually if required. Compare each result with the original and stop when the file meets the requirement without making important detail difficult to see.",
+          "Step 6: Open the exported file on a phone and check its dimensions and file size. Confirm that it is readable, correctly oriented and accepted by the intended upload or page.",
+        ],
+      },
+      {
+        heading: "Worked Example: Preparing a Form Photo",
+        paragraphs: [
+          "Suppose an Indian exam application asks for a recent JPG photo within a stated pixel range and file-size limit. First read the current instructions carefully; requirements differ between portals and can change. If the phone image is much larger than the requested dimensions, resize a copy while keeping the face and shoulders correctly framed. Convert to JPG only if the source is a different format, then compress in small steps until the file fits the limit.",
+          "Before submitting, open the copy and check that the face is not blurred, the photo is upright, and the background and framing meet the portal's rules. Check the file extension, actual file size and pixel dimensions rather than relying on its name. Keep the original unchanged in case the form rejects the first export.",
+        ],
+      },
+      {
+        heading: "Check the Result and Keep an Original",
+        paragraphs: [
+          "Image optimisation is a balance: a smaller image may transfer more easily, but excessive compression can make text and facial detail unclear. View the exported file at its expected display size and, when possible, on the type of mobile device your audience uses. Check that colours, transparency and orientation still look right.",
+          "Avoid repeatedly opening and saving a JPG during edits. Make changes from the original or a high-quality working copy, then export a final version for the web, message or form. This keeps your options open if you need a different crop, dimension or format later.",
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        paragraphs: [
+          "Q: Should I resize or compress first? A: If both are needed, resize to the required dimensions first, then compress the resized copy and check the final file size.",
+          "Q: Which format should I use for a WhatsApp DP? A: Use a format accepted by the app and check the crop in its preview. JPG is common for photographs, while PNG can preserve transparency in graphics.",
+          "Q: Will compressing an image always make it look worse? A: Compression can reduce visible detail, especially at strong settings. Compare the output with the original and choose a setting that remains clear at its intended size.",
+          "Q: Can I use the same image settings for every website? A: No. Sites and forms can set different format, size, dimension and background requirements, so check the destination each time.",
         ],
       },
     ],
@@ -971,21 +1161,56 @@ export const editorialGuides: EditorialGuide[] = [
       {
         heading: "Why Weak Passwords Still Cause Most Breaches",
         paragraphs: [
-          "Despite years of warnings, weak and reused passwords are still the leading cause of personal account breaches. Attackers no longer guess passwords by hand — they run automated tools that test billions of leaked credentials per second against login forms across the internet. If you reuse the same password on a small forum and on your email account, a single breach of that forum can hand an attacker the keys to your entire digital life.",
-          "Modern attacks also rely on dictionary patterns, common substitutions, and predictable structures like a name followed by a year. Anything that a human can remember without effort is, by definition, something a computer can guess in seconds.",
+          "A password that is short, predictable or reused is easier to exploit than a long, unique one. When a service is breached, exposed credentials may be tried on other services. Reusing the same password for email, shopping and social accounts can therefore let one compromised account put others at risk.",
+          "People also tend to choose familiar patterns, such as a name with a year or a common word with a symbol at the end. Those choices can feel memorable, but they are not a reliable way to make each account's password unpredictable. A safer approach is to create a different password for every account and store it securely.",
         ],
       },
       {
         heading: "What Makes a Password Truly Strong",
         paragraphs: [
-          "A strong password has three properties: length, randomness, and uniqueness. Length matters more than complexity — a 16-character random string is dramatically harder to crack than an 8-character string full of symbols. Randomness means the password should be generated by a cryptographically secure source, not by a human pattern. Uniqueness means each account gets its own password, so a breach in one place cannot cascade.",
-          "The simplest way to satisfy all three properties at once is to use a generator. The ToolsFlow Password Generator uses your browser's built-in cryptographic API to produce truly random passwords of any length, with full control over character classes, and it never sends the result anywhere — not even to our own servers.",
+          "Length, unpredictability and uniqueness all matter. A longer password made from a random combination is generally harder to guess than a short one built from a familiar phrase. A unique password limits the effect of a breach elsewhere, because the exposed password cannot simply be tried on your other accounts.",
+          "A password generator can avoid personal patterns, but check that its controls match the account's rules. Some services reject particular symbols or set minimum and maximum lengths. Never use a generated password if you are unsure whether the page or device is trustworthy, and do not send passwords in chat or email.",
         ],
       },
       {
         heading: "Pair Generation with a Password Manager",
         paragraphs: [
-          "Generating a strong password is only useful if you can actually use it. Pair your generator with a reputable password manager so you only ever have to remember one strong master password while every other account gets its own random, unguessable secret. Enable two-factor authentication on every account that supports it as an additional layer, and treat your email account as the crown jewel — protect it with the longest, strongest password you have.",
+          "A password manager helps you use unique passwords without memorising each one. Choose a manager you trust, protect it with a strong master password, and learn how its recovery process works before you rely on it. If you use two-factor authentication, keep recovery codes somewhere safe and private.",
+          "Email deserves particular care because it is often used to reset access to other accounts. Protect it with a unique password and available account-security options. Do not share verification codes with anyone who contacts you unexpectedly, even if they claim to be helping with an account.",
+        ],
+      },
+      {
+        heading: "A Step-by-Step Password Setup",
+        paragraphs: [
+          "Step 1: Start with the account's password rules. Check its minimum and maximum length and whether it accepts spaces or symbols.",
+          "Step 2: Generate a unique password for this account. Do not reuse a password from another website, even if you have changed a few characters.",
+          "Step 3: Save the password in a trusted password manager. Check that the entry is attached to the correct website or app before signing out.",
+          "Step 4: Sign in with the saved password and confirm that it works. If it does not, use the account's official recovery page rather than repeatedly guessing.",
+          "Step 5: Turn on an additional sign-in check if the account offers one, then store its recovery codes securely and separately from the account password.",
+          "Step 6: If you suspect a password has been exposed, change it on that service and on any other account where you reused it.",
+        ],
+      },
+      {
+        heading: "Worked Example: Securing an Email Account",
+        paragraphs: [
+          "Imagine you have used one familiar password for email and an online shopping account. Start by changing the email password to a newly generated, unique one that meets the service's rules. Save it in your password manager and sign in again to check it. Next, change the shopping account password to a different unique password; changing only one account leaves the other exposed to reuse.",
+          "Then review the email account's recovery address and phone number to make sure they are yours, and enable its available second sign-in factor. Store recovery codes somewhere private. This does not guarantee that an account can never be compromised, but it reduces reliance on a reused password and gives you a recovery route to review.",
+        ],
+      },
+      {
+        heading: "Use Passwords Carefully Day to Day",
+        paragraphs: [
+          "Type passwords only on the real service's sign-in page, reached through a saved bookmark or by checking the address carefully. Be wary of unexpected messages asking you to sign in or share a one-time code. On a shared computer, do not save credentials in a browser profile that other people can access, and sign out when you finish.",
+          "A generator is one part of account security, not a complete security plan. Keep devices and browsers updated, use unique passwords, turn on extra verification where available and act promptly if a service tells you that your account may have been affected.",
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        paragraphs: [
+          "Q: How long should a password be? A: Use a long password that fits the service's rules; a password manager can store one that is difficult to memorise.",
+          "Q: Should I change every password regularly? A: Change a password when it may have been exposed, when you reused it on an affected service, or when the service advises you to do so. Use a unique password for each account.",
+          "Q: Is a password generator safe to use? A: Use a generator only on a device and page you trust, check its settings, and store the result in a trusted password manager rather than sharing it.",
+          "Q: What should I do if I reused a password? A: Change it to a different unique password on each affected account, starting with important accounts such as email, and review their recovery and extra sign-in settings.",
         ],
       },
     ],
@@ -1000,22 +1225,56 @@ export const editorialGuides: EditorialGuide[] = [
       {
         heading: "PDFs Are Everywhere in Student Life",
         paragraphs: [
-          "From lecture notes and research papers to exam admit cards and assignment briefs, almost every document a student touches today is a PDF. The format is excellent for preserving layout across devices, but it is surprisingly inflexible the moment you need to do anything other than read it. Try uploading a single page of a PDF as a profile picture, attaching a diagram to a WhatsApp study group, or inserting a chart into a slideshow — and you quickly hit a wall.",
-          "Converting PDF pages to JPG images solves all of these everyday problems in seconds. JPG is universally supported, easy to crop, easy to annotate, and it works inside every chat app, messaging board, and online form.",
+          "Students receive lecture notes, assignment briefs, exam instructions and admit cards in PDF format because a PDF can preserve page layout across devices. That makes it useful for reading and printing, but other tasks may need an image instead. A chat may show a JPG preview more readily, and a presentation slide can be easier to arrange when a diagram is a separate image.",
+          "Converting a PDF page to JPG creates an image of that page. It can be convenient for sharing or placing on a slide, but the text in the JPG is not automatically editable. Keep the PDF as the source if you may need to search, copy or print the original document later.",
         ],
       },
       {
         heading: "Real Use Cases Students Face Every Week",
         paragraphs: [
-          "When applying for online exams, scholarships, or government IDs, almost every portal asks you to upload your documents as JPG or PNG with a strict file-size limit, never as a PDF. Project work often requires inserting individual pages of a research paper into a slide deck or a poster. Group study sessions move faster when you can drop a single high-quality page image into a chat instead of asking everyone to download a 10 MB PDF and scroll to page 47.",
-          "Even your own revision benefits — converting a textbook chapter into images lets you build flashcards, mark up the page on a tablet, or print just the diagrams you actually need.",
+          "A form may ask for an image upload, but requirements vary. Some Indian exam and scholarship portals specify a photo or signature as JPG, along with exact dimensions and a file-size range; others accept PDF documents. Read the current portal instructions instead of assuming every document should be converted. For class work, a selected page image can make it simpler to place a chart in a presentation or show a diagram in a WhatsApp study group.",
+          "You can also turn a single page into a visual reference for revision or annotate it with a suitable image app. For multi-page study notes, however, keeping the PDF may be easier than managing many separate images. Consider how the file will be searched, shared and viewed before converting a whole document.",
         ],
       },
       {
         heading: "Convert Safely and for Free",
         paragraphs: [
-          "The biggest concern with online converters is privacy: many sites upload your documents to their own servers, where they may be stored, indexed, or even sold. The ToolsFlow PDF to JPG tool runs entirely inside your browser using PDF.js, so your file never leaves your device. There is no signup, no watermark, and no daily limit, which makes it ideal for students who need a reliable converter on a deadline.",
-          "Once you have your JPGs, you can pair the workflow with the Image Compressor or Image Resizer to meet any portal's size requirement in just one extra click.",
+          "Before using any online converter, consider whether the document contains personal information such as an application number, address, phone number or exam details. Check how the tool handles files and avoid uploading confidential material to a service unless you are comfortable with its stated processing. Use a private device and network where possible, and remove downloaded copies from shared devices when you finish.",
+          "A converted page may be larger than a portal allows or may have dimensions that do not fit its instructions. A separate image resizer can change dimensions, and compression can reduce file size, but neither can make a document acceptable if the portal prohibits image uploads. Always check the final file before submitting it.",
+        ],
+      },
+      {
+        heading: "A Step-by-Step Student Workflow",
+        paragraphs: [
+          "Step 1: Read the assignment, application or sharing instructions. Confirm whether it accepts PDF or requires an image, and note the allowed format, dimensions and file-size limit.",
+          "Step 2: Keep the original PDF unchanged. If it contains private information, decide whether it is appropriate to process with the converter you plan to use.",
+          "Step 3: Convert only the page or pages you need to JPG. Avoid converting every page when one diagram or instruction page is enough.",
+          "Step 4: Open the resulting image and check that the text and diagrams are legible, correctly oriented and not cropped at the edges.",
+          "Step 5: If the destination has an image-size or dimension rule, make a separate adjustment and inspect the result again without making small print unreadable.",
+          "Step 6: Upload or share the image, then keep or remove local copies according to whether you still need them and whether the device is shared.",
+        ],
+      },
+      {
+        heading: "Worked Example: Sharing One Page of Notes",
+        paragraphs: [
+          "Suppose a lecturer has sent a PDF of notes and your study group wants to discuss one labelled diagram. First check that sharing the material with the group is allowed. Convert just that page to JPG, open the output and make sure every label is readable on a phone. Share the page image with a short message explaining which topic it covers, while keeping the PDF available for anyone who needs the full notes.",
+          "If the image appears too large to send, reduce its dimensions or compress a copy, then check the labels again. Do not keep lowering quality if the diagram becomes difficult to read; it may be better to share the original PDF or use a different approved sharing method.",
+        ],
+      },
+      {
+        heading: "Limits and Good Habits",
+        paragraphs: [
+          "A JPG is a flat picture of a page. You cannot select its printed words as text unless you use a separate text-recognition process, and even text recognition can make mistakes that need checking. Fine print may become harder to read after resizing, so inspect the image at the size people will view it.",
+          "Keep originals, convert only what you need and take care with personal documents. If a college, exam authority or government portal specifies a file type, its current instructions take priority over a general workflow. A conversion tool changes file format; it does not verify the document or guarantee that a submission will be accepted.",
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        paragraphs: [
+          "Q: Does converting PDF to JPG make the text editable? A: No. It creates an image of the page, so the text is part of the picture rather than editable document text.",
+          "Q: Should I convert an entire textbook PDF to images? A: Usually convert only the pages you need. A multi-page PDF may be easier to store, search and read than many separate image files.",
+          "Q: Can I submit a JPG to every Indian exam portal? A: No. Requirements vary by exam and application. Check the current portal instructions for accepted file type, dimensions, size and content.",
+          "Q: What if my converted page is too large to upload? A: Check the portal's stated limits, then resize or compress a copy if appropriate. Review the text and diagrams before submitting the result.",
         ],
       },
     ],
