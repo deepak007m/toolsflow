@@ -35,6 +35,9 @@ const CompareTools = () => {
                     <CardDescription className="mt-1">
                       {comparison.metaDescription}
                     </CardDescription>
+                    <p className="mt-2 text-sm text-muted-foreground">
+                      {comparison.intro[0]}
+                    </p>
                   </div>
                 </CardHeader>
               </Card>

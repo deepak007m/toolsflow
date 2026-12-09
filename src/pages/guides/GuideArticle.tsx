@@ -14,12 +14,44 @@ const GuideArticle = () => {
   if (editorial) {
     const relatedTool = editorial.relatedToolSlug ? toolsContent[editorial.relatedToolSlug] : undefined;
     const otherEditorials = editorialGuides.filter(a => a.slug !== slug);
+    const faqSection = editorial.sections.find(section => section.heading === "Frequently asked questions");
+    const faqEntries = faqSection?.paragraphs.map((paragraph) => {
+      const match = paragraph.match(/^Q: (.+?) A: (.+)$/);
+      return match ? { question: match[1], answer: match[2] } : null;
+    }).filter((faq): faq is { question: string; answer: string } => faq !== null) ?? [];
+    const howToSteps = editorial.sections
+      .flatMap(section => section.paragraphs)
+      .filter(paragraph => /^Step \d+: /.test(paragraph));
+
     return (
       <>
         <Helmet>
           <title>{editorial.title} | ToolsFlow</title>
           <meta name="description" content={editorial.metaDescription} />
           <link rel="canonical" href={`https://toolsflow.deepakmahto.me/guides/${editorial.slug}`} />
+          {faqEntries.length > 0 && (
+            <script type="application/ld+json">{JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: faqEntries.map(faq => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: { "@type": "Answer", text: faq.answer },
+              })),
+            })}</script>
+          )}
+          {howToSteps.length > 0 && (
+            <script type="application/ld+json">{JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "HowTo",
+              name: editorial.title,
+              step: howToSteps.map((text, index) => ({
+                "@type": "HowToStep",
+                name: `Step ${index + 1}`,
+                text,
+              })),
+            })}</script>
+          )}
         </Helmet>
         <article className="max-w-4xl mx-auto space-y-6 animate-in">
           <div>

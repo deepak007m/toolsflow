@@ -229,6 +229,7 @@ export const Layout = ({ children }: LayoutProps) => {
           </div>
 
           <div className="border-t border-border mt-8 pt-6 text-center text-sm text-muted-foreground">
+            <div google-add-preferred-source-btn></div>
             <p>&copy; 2026 Pawankumar Loknath Matho. All rights reserved.</p>
             <p className="mt-2">
               Contact: <a href="mailto:pawanmahto1038@gmail.com" className="text-primary hover:underline">pawanmahto1038@gmail.com</a>
