@@ -111,6 +111,18 @@ export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
         </CardContent>
       </Card>
 
+      {/* Practical guidance */}
+      <Card className="card-hover">
+        <CardHeader>
+          <h2 className="text-xl font-bold tracking-tight">When to Use {content.name}</h2>
+        </CardHeader>
+        <CardContent className="space-y-4 text-muted-foreground">
+          {content.practicalGuide.split("\n\n").map((paragraph, i) => (
+            <p key={i}>{paragraph.trim()}</p>
+          ))}
+        </CardContent>
+      </Card>
+
       {/* How to Use */}
       <Card className="card-hover">
         <CardHeader>
@@ -273,6 +285,7 @@ export const ToolPageSections = ({ content }: ToolPageSectionsProps) => {
         toolSlug={content.slug}
         description={content.metaDescription}
         faqs={content.faqs}
+        howToSteps={content.howToUse}
       />
 
       {/* Footer Ad */}

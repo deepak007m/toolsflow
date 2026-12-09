@@ -6,6 +6,7 @@ export interface ToolContent {
   shortDescription: string;
   features: string[];
   description: string;
+  practicalGuide: string;
   howToUse: { step: string; detail: string }[];
   useCases: string[];
   faqs: { question: string; answer: string }[];
@@ -33,6 +34,9 @@ export const toolsContent: Record<string, ToolContent> = {
 Unlike desktop software that requires installation, our Word Counter works entirely in your browser. Simply paste or type your content, and the tool instantly displays the number of words, characters (with and without spaces), sentences, and paragraphs. This makes it ideal for meeting academic requirements, optimizing SEO content, or staying within social media character limits.
 
 The tool processes all text locally in your browser, meaning your content is never uploaded to any server. This ensures complete privacy and security for sensitive documents. It's lightweight, fast, and accessible from any device with a modern web browser.`,
+    practicalGuide: `Use the Word Counter when a task has a measurable text limit: a university assignment, application response, article brief, product description, or social post. Paste the final draft rather than an early outline, because headings and notes count too if they remain in the text area. Check the word total against the rules supplied by your school, publisher, or platform; counting conventions can differ for hyphenated terms, contractions, and references. The displayed character figures are useful when a form sets a separate character cap.
+
+For a careful check, remove any text that will not be submitted, then review the paragraph and sentence totals to spot an accidental blank section or an unusually long sentence. If you are editing, keep your document open in another tab and paste a fresh copy after each revision. On a phone, select and copy from your writing app, then tap the text box to paste. The counter reports measurements; it does not judge whether the writing is clear, complete, or suitable for its audience, so read the finished text yourself before sending it.`,
     howToUse: [
       { step: "Open the tool", detail: "Navigate to the Word Counter page on our website." },
       { step: "Enter your text", detail: "Type directly into the text area or paste text from another source using Ctrl+V (Cmd+V on Mac)." },
@@ -51,7 +55,10 @@ The tool processes all text locally in your browser, meaning your content is nev
       { question: "What's the difference between characters and characters without spaces?", answer: "'Characters' counts every character including spaces, punctuation, and line breaks. 'No Spaces' counts only letters, numbers, and punctuation without spaces." },
       { question: "How are sentences counted?", answer: "Sentences are counted by detecting periods, exclamation marks, and question marks. Empty sentences are not counted." },
       { question: "Is my text saved or stored?", answer: "No. All counting happens entirely in your browser. Your content remains completely private and secure." },
-      { question: "Can I use this on my phone?", answer: "Yes! The Word Counter is fully responsive and works perfectly on smartphones and tablets." }
+      { question: "Can I use this on my phone?", answer: "Yes! The Word Counter is fully responsive and works perfectly on smartphones and tablets." },
+      { question: "Does the tool check whether my writing is correct?", answer: "No. It reports text measurements only, so review spelling, facts, tone, and any submission rules separately." },
+      { question: "Should I count headings and references?", answer: "Include only the material covered by your assignment or form rules. Remove excluded sections before checking the final count." },
+      { question: "Why does my word count differ from a document editor?", answer: "Different applications can treat hyphens, contractions, and punctuation differently. Use the counting method specified by the institution or publisher." }
     ],
     tips: [
       "Use Ctrl+A to select all text quickly before pasting new content.",
@@ -86,6 +93,9 @@ The tool processes all text locally in your browser, meaning your content is nev
 You can customize every aspect of your password: choose the length from 8 to 64 characters, and toggle uppercase letters, lowercase letters, numbers, and special symbols. The tool uses your browser's built-in crypto API (crypto.getRandomValues) to ensure truly random output that cannot be predicted.
 
 Whether you need a password for your email, banking, social media, or any other account, this generator provides a fast and reliable solution. All passwords are generated locally in your browser – nothing is sent to any server, keeping your credentials completely private.`,
+    practicalGuide: `Use this generator when creating a new password for an account, rather than trying to adapt a password you already use elsewhere. First check the service's rules: some sites reject particular symbols or impose a maximum length. Set the longest length the service accepts, keep several character types enabled when allowed, and generate a fresh result if it does not meet those rules. A longer password is generally more resistant to guessing, but it still needs to be stored safely.
+
+Copy the result directly into the account's password field and save it in a trusted password manager before leaving the page. Avoid putting it in a message, shared document, screenshot, or clipboard history that other people can access. Do not send a generated password to someone else as a convenient temporary login; use the service's own invitation or account recovery process instead. This tool creates a string, but it cannot check whether a site has been breached or protect an account on its own. Use a unique password for every account and enable multi-factor authentication where available, especially for email, banking, and payment services.`,
     howToUse: [
       { step: "Set password length", detail: "Use the slider to choose your desired password length between 8 and 64 characters." },
       { step: "Select character types", detail: "Check or uncheck uppercase, lowercase, numbers, and symbols based on the site's requirements." },
@@ -105,7 +115,10 @@ Whether you need a password for your email, banking, social media, or any other 
       { question: "Is it safe to generate passwords online?", answer: "Absolutely. The password is generated entirely in your browser and never transmitted to any server." },
       { question: "What is the ideal password length?", answer: "Security experts recommend at least 12–16 characters. Longer passwords are exponentially harder to crack." },
       { question: "Should I include special characters?", answer: "Yes, including symbols makes passwords significantly stronger. However, some websites restrict which symbols are allowed." },
-      { question: "Can I use this on mobile?", answer: "Yes, the tool is fully responsive and works on all smartphones and tablets." }
+      { question: "Can I use this on mobile?", answer: "Yes, the tool is fully responsive and works on all smartphones and tablets." },
+      { question: "Should I reuse a generated password on another account?", answer: "No. Use a different password for each account so a compromised login does not put your other accounts at risk." },
+      { question: "What if a website rejects a generated password?", answer: "Check its length and character rules, adjust the selected character types, and generate a new password that fits those requirements." },
+      { question: "Where should I keep a password after copying it?", answer: "Save it in a trusted password manager. Avoid leaving credentials in messages, screenshots, or shared documents." }
     ],
     tips: [
       "Use at least 16 characters for important accounts like email and banking.",
@@ -140,6 +153,9 @@ Whether you need a password for your email, banking, social media, or any other 
 Simply type or paste your content – whether it's a website URL, plain text, email address, or phone number – and the QR code is generated in real time. You can then download it as a high-quality PNG image ready for printing or digital use.
 
 The tool works entirely in your browser, ensuring your data stays private. No account or subscription is needed. Whether you're a business owner wanting to link customers to your website, or a student creating an interactive poster, this QR Code Generator has you covered.`,
+    practicalGuide: `A QR code is useful when someone needs to open a link or read a short piece of text without typing it. For an Indian shop, class, event, or community notice, it can point visitors to a menu, registration page, map, or WhatsApp contact link. Enter the complete destination carefully, including the https:// prefix for a website, then scan the downloaded PNG with a phone before sharing it. That test catches missing characters and confirms the destination opens on a mobile connection.
+
+Keep the encoded content concise. A long address or paragraph produces a denser pattern that can be harder to scan when printed small. Leave a clear margin around the code, use a dark code on a light background, and avoid stretching the image after download. If printing a flyer, test a paper copy at the actual size and from the distance a visitor will stand. Remember that a static QR code contains the content you entered: if a URL changes, the printed code will still lead to the old address. Do not encode private information that should not be visible to anyone who scans it.`,
     howToUse: [
       { step: "Enter your content", detail: "Type or paste a URL, text, or any data you want to encode into the input field." },
       { step: "Preview the QR code", detail: "The QR code generates automatically as you type." },
@@ -158,7 +174,10 @@ The tool works entirely in your browser, ensuring your data stays private. No ac
       { question: "Do QR codes expire?", answer: "No. Static QR codes like the ones generated here never expire. They'll work as long as the encoded content is valid." },
       { question: "What size should I print QR codes?", answer: "For reliable scanning, QR codes should be at least 2cm × 2cm (about 0.8 inches). Larger codes scan better from a distance." },
       { question: "Can I customize the QR code colors?", answer: "Currently the tool generates standard black-and-white QR codes for maximum compatibility with all scanners." },
-      { question: "Is there a character limit?", answer: "QR codes can hold up to about 4,000 characters, but shorter content produces simpler, more reliable codes." }
+      { question: "Is there a character limit?", answer: "QR codes can hold up to about 4,000 characters, but shorter content produces simpler, more reliable codes." },
+      { question: "Can I change the destination after downloading a QR code?", answer: "No. A static code keeps the content entered when it was made. Generate and test a new code if the destination changes." },
+      { question: "Why might a printed QR code fail to scan?", answer: "It may be too small, blurred, crowded, or low in contrast. Test a print sample at the actual size before distributing it." },
+      { question: "What should I verify before sharing a payment QR code?", answer: "Scan it yourself and check the recipient and payment details shown by your payment app before confirming any transaction." }
     ],
     tips: [
       "Keep URLs short for simpler QR codes that scan faster.",
@@ -193,6 +212,9 @@ The tool works entirely in your browser, ensuring your data stays private. No ac
 Use the interactive color picker to visually select your desired hue, or enter a HEX code directly to see its RGB and HSL equivalents. Each format can be copied to your clipboard with a single click, making it easy to use in CSS, design software, or any application.
 
 The tool runs entirely in your browser with no need for installation. It's perfect for front-end developers writing CSS, designers working with brand guidelines, or anyone who needs to work with colors in different formats.`,
+    practicalGuide: `Use the Color Picker when a design value needs to be recorded or moved between applications. Choose a colour visually, or enter a known HEX value if you are matching an existing brand palette; then copy the format expected by your destination. HEX is common in stylesheets, RGB is useful when an application asks for channel values, and HSL makes it easier to reason about hue and lightness. Keep a small reference list of approved colours for a project so that later screens do not drift into similar but inconsistent shades.
+
+When selecting colours for a web interface, check text and background together rather than judging a swatch alone. A colour that looks clear on a bright laptop may be difficult to read on a phone outdoors or for someone with reduced contrast sensitivity. This picker gives you values and a preview, but it does not test accessibility or guarantee that two colours work well together. Check the actual interface at its intended size, and use an accessibility contrast checker when text readability matters. Copy only the needed value into your CSS or design file, then verify the rendered result in context.`,
     howToUse: [
       { step: "Pick a color", detail: "Use the interactive color picker to select any color from the full spectrum." },
       { step: "View color values", detail: "See the HEX, RGB, and HSL values update in real time as you pick." },
@@ -210,7 +232,10 @@ The tool runs entirely in your browser with no need for installation. It's perfe
       { question: "What's the difference between HEX, RGB, and HSL?", answer: "HEX is a 6-digit code used in web design (#3B82F6). RGB uses red, green, blue values (0-255). HSL uses hue, saturation, and lightness percentages." },
       { question: "Which format should I use for CSS?", answer: "All three work in CSS. HEX is most common, but HSL is easiest for creating color variations." },
       { question: "Can I enter a specific HEX code?", answer: "Yes! You can use the native color input to enter any specific color." },
-      { question: "Does this work on mobile?", answer: "Yes, the color picker is fully responsive and works on all devices." }
+      { question: "Does this work on mobile?", answer: "Yes, the color picker is fully responsive and works on all devices." },
+      { question: "Which colour format should I copy into CSS?", answer: "HEX, RGB, and HSL are all usable in CSS. Choose the notation that matches your stylesheet or project convention." },
+      { question: "Does the colour picker check text contrast?", answer: "No. Compare foreground and background colours with an accessibility contrast checker when text readability is important." },
+      { question: "Can I use a sampled value as an exact brand match?", answer: "Use the official brand value where available. A visual selection may be close, but display settings can affect how colours appear." }
     ],
     tips: [
       "Use HSL format when you need to create lighter or darker variations of a color.",
@@ -244,6 +269,9 @@ The tool runs entirely in your browser with no need for installation. It's perfe
 Using advanced compression algorithms, the tool intelligently removes unnecessary data from your images while preserving the details that matter. You can control the compression level with a simple quality slider – set it to 80% for a great balance between size and quality, or lower for maximum compression.
 
 All processing happens directly in your browser using Web Workers for fast performance. Your images are never uploaded to any server, ensuring complete privacy. Whether you're optimizing images for a website, preparing photos for email, or freeing up storage space, this tool delivers excellent results in seconds.`,
+    practicalGuide: `Use the compressor when an image is too large to upload, attach, or load comfortably, especially when an Indian exam or government form specifies a maximum file size. Read the portal's requirements first: it may also require a particular format, pixel dimensions, or a plain background. Compression changes file size, not the subject or framing, so resize separately if the image dimensions are also outside the stated limit.
+
+Start with a copy of the original and a moderate quality setting. Compare the preview and the resulting size, then lower quality in small steps only if the file is still too large. Fine edges, small printed text, and skin detail can show compression artefacts before a photograph looks obviously damaged at normal size. Reopen the downloaded file to confirm that it is readable and that its format is accepted by the destination. If there is a strict upper limit, leave a small margin rather than targeting the exact byte count. Keep the original until the form accepts the compressed version; different portals may calculate file size or validate image dimensions differently.`,
     howToUse: [
       { step: "Upload your image", detail: "Click the upload area or drag and drop an image file (JPG, PNG, or WEBP)." },
       { step: "Adjust quality", detail: "Use the quality slider to set your desired compression level (default is 80%)." },
@@ -263,7 +291,10 @@ All processing happens directly in your browser using Web Workers for fast perfo
       { question: "Will compressing reduce image quality?", answer: "Some quality loss is inevitable, but at 80% quality most users won't notice any difference. Adjust the slider to find your ideal balance." },
       { question: "What image formats are supported?", answer: "Our compressor supports JPG, PNG, and WEBP formats – the most common web image formats." },
       { question: "Is there a file size limit?", answer: "You can compress images up to 20MB in size." },
-      { question: "Are my images stored on your server?", answer: "No. All compression happens in your browser. Your images never leave your device." }
+      { question: "Are my images stored on your server?", answer: "No. All compression happens in your browser. Your images never leave your device." },
+      { question: "Can I target an exact file size such as 20KB?", answer: "The slider lets you adjust compression, but the result depends on the image. Check the output size and adjust until it meets the portal's limit." },
+      { question: "What if the compressed image is still too large?", answer: "Try a lower quality setting or resize the image dimensions separately, then inspect the final file before uploading it." },
+      { question: "Should I delete the original after compression?", answer: "Keep the original until you have checked the compressed copy and confirmed that the receiving website accepts it." }
     ],
     tips: [
       "For web images, 70–80% quality usually provides the best size-to-quality ratio.",
@@ -298,6 +329,9 @@ All processing happens directly in your browser using Web Workers for fast perfo
 Upload any image, and the tool displays its original dimensions. You can then enter custom width and height values. With the aspect ratio lock enabled, changing one dimension automatically adjusts the other to prevent distortion. Unlock it for custom cropping ratios.
 
 All resizing is done client-side using HTML5 Canvas, so your images stay private and processing is instant. The resized image is available for download as a high-quality PNG file. No watermarks, no signup, no limits.`,
+    practicalGuide: `Choose the Image Resizer when a site, profile, document, or design asks for a particular pixel width and height. For Indian passport or exam forms, confirm the current instructions on the official portal before using a preset found elsewhere: requirements can vary by application and may include a file-size cap as well as dimensions. For a WhatsApp display picture, a square canvas is a practical starting point, but keep the face or main subject towards the centre because the app displays a circular crop.
+
+Upload a copy, note the original dimensions, and enter the requested pixel values. Leave the aspect-ratio lock on when you want to preserve the shape; turning it off can stretch faces, logos, and lettering. If you need a different crop, crop the image before resizing instead of distorting it. Download the result and inspect it at normal viewing size. Enlarging a small source cannot restore detail that was never captured, while reducing dimensions can make fine text harder to read. Keep the original file and check whether the receiving service asks for JPG, PNG, or another format, because resizing alone does not ensure every submission requirement is met.`,
     howToUse: [
       { step: "Upload an image", detail: "Click the upload area or drag and drop any image file." },
       { step: "Set dimensions", detail: "Enter the desired width and height in pixels." },
@@ -317,7 +351,10 @@ All resizing is done client-side using HTML5 Canvas, so your images stay private
       { question: "What output format is used?", answer: "Resized images are saved as PNG files to preserve quality." },
       { question: "Is there a size limit?", answer: "No strict limit, but very large images may take longer. We recommend files under 10MB for best performance." },
       { question: "Does resizing affect quality?", answer: "Downscaling generally preserves quality well. Upscaling can cause blurriness." },
-      { question: "Can I resize multiple images?", answer: "Currently you can resize one image at a time. Process each image individually for best control." }
+      { question: "Can I resize multiple images?", answer: "Currently you can resize one image at a time. Process each image individually for best control." },
+      { question: "How do I keep a photo from looking stretched?", answer: "Keep the aspect-ratio lock on when changing dimensions. Crop the source image first if you need a different shape." },
+      { question: "Does resizing make a file smaller?", answer: "It may, especially when reducing dimensions, but output size also depends on format and compression. Check the saved file." },
+      { question: "Will enlarging a small image restore detail?", answer: "No. Upscaling increases pixel dimensions but cannot recover detail that was not present in the original image." }
     ],
     tips: [
       "For social media profile pictures, use square dimensions (e.g., 400×400 px).",
@@ -352,6 +389,9 @@ All resizing is done client-side using HTML5 Canvas, so your images stay private
 Choose from multiple voices and languages available on your device, then customize the speed and pitch to your preference. The playback controls let you play, pause, resume, and stop at any time. This makes it easy to listen to long documents at your own pace.
 
 Since the tool uses the Web Speech API built into modern browsers, no data is sent to external servers. Your text remains completely private. It works on Chrome, Firefox, Safari, Edge, and most modern mobile browsers.`,
+    practicalGuide: `Text to Speech is useful for listening to a draft, revising study notes, or hearing unfamiliar language aloud. Paste a short passage first and choose an available voice that matches the text's language; voice choices come from the browser and device, so the list can differ between a phone and a computer. Adjust the speed until each word is easy to follow, then use the playback controls to pause while taking notes or to restart after editing.
+
+Listening is a helpful second pass, not a substitute for proofreading. A spoken version can make repeated words, awkward rhythm, and missing punctuation easier to notice, but pronunciation and pauses depend on the selected system voice. Use ordinary punctuation and split very long material into manageable sections if playback is difficult to follow. On mobile, keep the page open while speaking and check that your device is not muted. If you are preparing content for someone else, confirm that you have permission to use the text and consider whether audio is appropriate for the setting. The tool plays speech through the browser; it does not create a downloadable audio file.`,
     howToUse: [
       { step: "Enter your text", detail: "Type or paste the text you want to hear into the text area (up to 5,000 characters)." },
       { step: "Choose a voice", detail: "Select from the available voices and languages in the dropdown menu." },
@@ -370,7 +410,10 @@ Since the tool uses the Web Speech API built into modern browsers, no data is se
       { question: "Can I download the audio?", answer: "The Web Speech API doesn't support direct audio download. For downloadable audio, dedicated TTS services are needed." },
       { question: "Is there a character limit?", answer: "Yes, the tool supports up to 5,000 characters per session for optimal performance." },
       { question: "Does it work offline?", answer: "Some voices work offline (system voices), while others require an internet connection (cloud voices)." },
-      { question: "What languages are supported?", answer: "The tool supports all languages available in your browser's speech synthesis, including English, Spanish, French, German, and many more." }
+      { question: "What languages are supported?", answer: "The tool supports all languages available in your browser's speech synthesis, including English, Spanish, French, German, and many more." },
+      { question: "Why does the same text sound different on my phone?", answer: "Voices and pronunciation come from your browser and device, so the available voice list and sound can differ." },
+      { question: "Can I save the spoken result as an audio file?", answer: "This page uses browser speech playback and does not provide direct audio downloads. Check a dedicated audio tool if you need a file." },
+      { question: "How can I make a long passage easier to listen to?", answer: "Split it into shorter sections, choose a comfortable speed, and use pause or stop controls between sections." }
     ],
     tips: [
       "Use slower speeds (0.7x–0.8x) for proofreading to catch errors.",
@@ -405,6 +448,9 @@ Since the tool uses the Web Speech API built into modern browsers, no data is se
 Simply paste your long URL, click 'Shorten URL', and get a short link instantly. All your shortened URLs are stored locally in your browser's storage, so they persist between sessions without requiring an account.
 
 This is a client-side URL shortener, meaning it works entirely in your browser. It's ideal for personal use, organizing links, and quick sharing. For production-level short links with analytics and custom domains, consider pairing it with a backend service.`,
+    practicalGuide: `Use this page to tidy a long address for your own notes or to prepare a link that is easier to paste into a message. Before shortening, open the original address and make sure it reaches the intended page without requiring your account to be signed in. After creating the result, copy it and test it in a new tab. If you plan to send it through WhatsApp, email, or a printed QR code, explain where the link leads so recipients can make an informed choice before opening it.
+
+This tool keeps its entries in the current browser's local storage; it does not create a hosted redirect service. A shortened entry from your browser is therefore not a public short link that another person can open on a different device. Clearing browser data can also remove the saved list. Use a hosted link service when you need links that work for customers, track clicks, use a custom domain, or remain available across devices. Do not use a local entry for a public campaign or treat an unfamiliar shortened address as proof that a destination is safe. Check the full destination before sharing.`,
     howToUse: [
       { step: "Paste your URL", detail: "Enter the long URL you want to shorten into the input field." },
       { step: "Click Shorten", detail: "Press the 'Shorten URL' button to generate a short link." },
@@ -422,7 +468,10 @@ This is a client-side URL shortener, meaning it works entirely in your browser. 
       { question: "Do shortened URLs expire?", answer: "Since URLs are stored locally in your browser, they persist as long as you don't clear your browser data." },
       { question: "Can others use my short links?", answer: "This is a local tool, so short links work only on your device. For shareable short links, a server-based solution is needed." },
       { question: "Is there a limit on URLs?", answer: "There's no hard limit, but browser local storage typically supports several megabytes of data." },
-      { question: "Are shortened URLs secure?", answer: "The tool validates that only HTTP and HTTPS URLs can be shortened for security." }
+      { question: "Are shortened URLs secure?", answer: "The tool validates that only HTTP and HTTPS URLs can be shortened for security." },
+      { question: "Can I send a locally shortened link to someone on WhatsApp?", answer: "No. This page stores entries in your browser and does not create a public redirect. Use a hosted short-link service for sharing across devices." },
+      { question: "Will my saved links remain after clearing browser data?", answer: "Clearing site data can remove locally stored entries. Keep the original address if you need to use it again." },
+      { question: "Should I open a shortened link without checking it?", answer: "No. Verify the destination before sharing or opening a shortened address, since the visible link may not show where it leads." }
     ],
     tips: [
       "Use short URLs in social media posts for a cleaner look.",
@@ -456,6 +505,9 @@ This is a client-side URL shortener, meaning it works entirely in your browser. 
 Using PDF.js technology, the tool renders each page of your PDF at 2x scale for crisp, clear results. Each page is converted to a separate JPG image with 95% quality, suitable for both web use and printing. You can download pages individually or all at once.
 
 The entire conversion process happens in your browser. No files are uploaded to any server, ensuring complete privacy and fast processing. The tool supports PDFs up to 10MB and works on all modern browsers.`,
+    practicalGuide: `Convert a PDF to JPG when a portal, messaging app, or slide deck accepts images but not PDF pages. This can be useful for sharing a single page from a school notice or viewing a page in a gallery, but it is not ideal when recipients need searchable text or selectable links. Upload the PDF and wait for each page preview to appear. For a long document, download only the pages you need rather than creating unnecessary image files.
+
+After conversion, inspect small print and diagrams at full size; a page rendered as an image may be harder to read when reduced in a chat. JPG is a raster format, so text is no longer selectable and repeated resaving may reduce quality. Keep the original PDF as the source of truth, especially for invoices, certificates, and official records. If a form needs a single page image, verify its accepted dimensions and file limit before uploading. On a phone with limited storage or slow mobile data, convert only the relevant pages and use Wi-Fi for large documents where practical.`,
     howToUse: [
       { step: "Upload your PDF", detail: "Click the upload area or drag and drop a PDF file (up to 10MB)." },
       { step: "Wait for conversion", detail: "The tool processes each page automatically. Progress is shown in real time." },
@@ -474,7 +526,10 @@ The entire conversion process happens in your browser. No files are uploaded to 
       { question: "Is my PDF secure?", answer: "Absolutely. All conversion happens in your browser. Files are never uploaded to any server." },
       { question: "What is the maximum file size?", answer: "10MB per PDF. For larger files, consider splitting them first." },
       { question: "Can I convert multi-page PDFs?", answer: "Yes! Each page becomes a separate JPG image that you can download individually or all at once." },
-      { question: "What quality are the output images?", answer: "Images are rendered at 2x scale with 95% JPEG quality for crisp, clear results." }
+      { question: "What quality are the output images?", answer: "Images are rendered at 2x scale with 95% JPEG quality for crisp, clear results." },
+      { question: "Can I turn the JPG output back into editable text?", answer: "No. Each output is a page image. Text in that image is not selectable or editable as document text." },
+      { question: "Do I need to convert every PDF page?", answer: "No. Download only the page images you need, then keep the original PDF if you need the full document." },
+      { question: "What should I inspect after conversion?", answer: "Open the downloaded page and check small print, diagrams, and page orientation at full size before sharing." }
     ],
     tips: [
       "For best quality, use PDFs with vector graphics rather than scanned documents.",
@@ -509,6 +564,9 @@ The entire conversion process happens in your browser. No files are uploaded to 
 Upload multiple images in any order – the tool supports JPG, PNG, and WEBP formats. Each image is automatically scaled and centered on an A4-sized page for professional-looking results. You can remove unwanted images before converting.
 
 The entire process runs in your browser using jsPDF. No images are uploaded to any server. The resulting PDF maintains good image quality and is ready for printing, emailing, or archiving.`,
+    practicalGuide: `Use JPG to PDF when several photos or scans need to travel together as one document, for example receipts, a class assignment, or pages requested by an application portal. Before uploading, put the files in the order you want them to appear; the PDF follows the upload order. Review each thumbnail and remove a duplicate or an accidental photo before conversion. If the source images are from a phone, rotate them correctly before adding them so the pages are easy to read.
+
+The output uses A4 pages and centres each image, which is convenient for standard documents but may leave blank space around a photo with a different shape. For a submission with a strict file-size cap, compress the images first and check the finished PDF afterwards; conversion does not guarantee a particular byte size. Open the downloaded PDF and review every page before sending it. Keep an unmodified copy of the scans, especially where a signed form or receipt is involved. If the recipient needs editable text, a photo-based PDF may not be sufficient because the image text is not automatically searchable.`,
     howToUse: [
       { step: "Upload images", detail: "Click the upload area to select one or more image files (JPG, PNG, WEBP)." },
       { step: "Review images", detail: "See all uploaded images with page numbers. Remove any you don't want." },
@@ -527,7 +585,10 @@ The entire process runs in your browser using jsPDF. No images are uploaded to a
       { question: "What page size is used?", answer: "The output PDF uses standard A4 page size (210mm × 297mm) with images centered on each page." },
       { question: "Can I reorder the images?", answer: "Images appear in the order they are uploaded. Upload them in the sequence you want." },
       { question: "Are my images stored on a server?", answer: "No. Everything is processed in your browser. Your images remain completely private." },
-      { question: "What quality are the images in the PDF?", answer: "Images are embedded at their original quality, automatically scaled to fit A4 pages." }
+      { question: "What quality are the images in the PDF?", answer: "Images are embedded at their original quality, automatically scaled to fit A4 pages." },
+      { question: "How can I control the order of pages?", answer: "Upload the images in the order you want them to appear, then review the thumbnails before converting." },
+      { question: "Does the PDF use A4 pages?", answer: "Yes. The output uses A4 pages and centres each uploaded image, which can leave margins around images with a different shape." },
+      { question: "Will the PDF always be under a form's size limit?", answer: "No. File size depends on the source images. Download the PDF and check its actual size against the portal's limit." }
     ],
     tips: [
       "Upload images in the order you want them to appear in the PDF.",
@@ -562,6 +623,9 @@ The entire process runs in your browser using jsPDF. No images are uploaded to a
 Choose between 2x and 4x upscaling, enable sharpening to bring out details, and use noise reduction to smooth out grainy images. The before-and-after preview lets you compare results before downloading. All processing happens in your browser — your images are never uploaded to any server.
 
 Perfect for photographers, content creators, social media managers, and anyone who needs higher-quality images without expensive software.`,
+    practicalGuide: `Try the enhancer when an otherwise useful image looks slightly soft, noisy, or too small for a layout. Start with the original file rather than a screenshot of a screenshot, and choose 2x enlargement before trying 4x; a larger output can consume more memory without recovering missing detail. Toggle sharpening and noise reduction separately where possible, then compare the preview with the source at the size you will actually use.
+
+Enhancement can make edges appear clearer, but it cannot reliably restore a face, number, or document detail that was never captured. Be cautious with identity documents and official applications: do not rely on an enhanced image to meet a portal's photo rules, and do not alter a person's appearance in a way that misrepresents them. If a result has halos, waxy skin, or invented-looking texture, return to the original or use a lighter setting. Keep the source alongside the output and check the file dimensions and format before uploading or printing. For critical evidence or records, preserve the unedited original and label any processed copy clearly.`,
     howToUse: [
       { step: "Upload an image", detail: "Click upload or drag & drop an image file (max 10MB)." },
       { step: "Choose upscale level", detail: "Select 2x or 4x upscaling based on your needs." },
@@ -581,7 +645,10 @@ Perfect for photographers, content creators, social media managers, and anyone w
       { question: "Will it improve blurry images?", answer: "Sharpening can improve slightly soft images, but heavily blurred photos may not see dramatic improvement." },
       { question: "What formats are supported?", answer: "All common image formats including JPG, PNG, and WEBP." },
       { question: "Is there a file size limit?", answer: "Maximum 10MB per image for optimal performance." },
-      { question: "Are my images stored?", answer: "No. All processing happens locally in your browser." }
+      { question: "Are my images stored?", answer: "No. All processing happens locally in your browser." },
+      { question: "Does upscaling recover detail from a tiny source image?", answer: "No. Upscaling makes the image larger, but it cannot recreate details that were not captured in the source." },
+      { question: "Should I choose 2x or 4x enlargement?", answer: "Try 2x first and inspect the preview. Use 4x only if the larger dimensions are needed and the result remains natural." },
+      { question: "Can sharpening fix a heavily blurred photo?", answer: "Sharpening may help a slightly soft image, but it cannot reliably restore information lost through strong blur." }
     ],
     tips: [
       "Use 2x upscale for most cases — 4x works best for very small images.",
@@ -615,6 +682,9 @@ Perfect for photographers, content creators, social media managers, and anyone w
 Simply enter a topic or keyword, select your desired tone, and get a unique caption along with relevant hashtags. Copy everything with one click and paste directly into your social media platform. It's perfect for content creators, social media managers, and anyone who wants to save time on content creation.
 
 All generation happens locally — no data is sent to external servers.`,
+    practicalGuide: `Use the caption tool as a starting point when you know the subject of a social post but want a few phrasing ideas. Enter a concrete topic rather than a broad word; for a small Indian business, “new mango lassi at our Pune café” gives a clearer direction than “food”. Choose a tone that suits the audience, then read the result aloud and edit it to include details only you can confirm, such as opening hours, price, location, or availability.
+
+Treat generated hashtags as suggestions, not a promise of reach. Remove tags that do not accurately describe the post, and check the platform's current rules before publishing. Avoid pasting customer names, phone numbers, order details, or other private information into prompts. Keep captions accessible by using plain language, adding meaningful image descriptions where the platform supports them, and not relying on hashtags alone to explain an offer. The tool can help with a first draft, but it cannot verify product claims or match your brand voice without your review. Check spelling and links before you publish or forward the text to a team member.`,
     howToUse: [
       { step: "Enter a topic", detail: "Type a keyword or subject for your caption (e.g., fitness, photography, startup)." },
       { step: "Choose a tone", detail: "Select Professional, Funny, or Motivational." },
@@ -632,7 +702,10 @@ All generation happens locally — no data is sent to external servers.`,
       { question: "Can I edit the generated captions?", answer: "The captions are displayed in editable text areas, so you can modify them before copying." },
       { question: "How many hashtags are generated?", answer: "Each generation produces around 10 relevant hashtags tailored to your topic and tone." },
       { question: "Is there a limit on generations?", answer: "No, you can generate unlimited captions and hashtags." },
-      { question: "Does it work for all social media platforms?", answer: "Yes! The captions work for Instagram, Twitter, LinkedIn, Facebook, and more." }
+      { question: "Does it work for all social media platforms?", answer: "Yes! The captions work for Instagram, Twitter, LinkedIn, Facebook, and more." },
+      { question: "Can I edit a generated caption before posting?", answer: "Yes. Review and edit the suggested text to match your own voice and include details that are accurate for your post." },
+      { question: "Are generated hashtags guaranteed to increase engagement?", answer: "No. Hashtags are suggestions, not a guarantee of reach. Keep only the ones that accurately describe your content." },
+      { question: "Should I include private customer details in a topic?", answer: "No. Avoid entering names, phone numbers, order details, or other personal information when generating a caption." }
     ],
     tips: [
       "Use specific topics for more relevant captions.",
@@ -666,6 +739,9 @@ All generation happens locally — no data is sent to external servers.`,
 Paste your JSON data, click Format to beautify it with proper indentation, or Minify to compress it. Invalid JSON is caught with clear error messages showing exactly what went wrong. Copy the result with one click for use in your code or tools.
 
 All processing happens in your browser — your data is never sent to any server.`,
+    practicalGuide: `Use the JSON Formatter when a response, configuration file, or data sample is difficult to inspect because it is compressed onto one line. Paste the complete JSON, choose the formatting action, and read any validation error before copying the result. A parser error often points near the problem rather than explaining the intended correction, so check the surrounding quotes, commas, brackets, and braces instead of deleting characters at random. JSON requires double-quoted property names and does not allow trailing commas or comments.
+
+Use minified output only when compactness is useful for transfer or storage; formatted output is usually easier for a person to review. After editing a value, validate the result again and compare it with the original if the data is important. Formatting changes whitespace, not the meaning of valid JSON, but it does not verify that required fields have the right values or types for an API. Avoid placing live credentials or sensitive records into any browser tool unless your organisation permits it. For work debugging an API, remove secrets first and use a local trusted environment for confidential payloads.`,
     howToUse: [
       { step: "Paste JSON", detail: "Enter or paste your JSON data into the input area." },
       { step: "Format or Minify", detail: "Click 'Format / Beautify' for readable output or 'Minify' for compact output." },
@@ -683,7 +759,10 @@ All processing happens in your browser — your data is never sent to any server
       { question: "Does it validate JSON?", answer: "Yes, invalid JSON shows a clear error message with the issue." },
       { question: "Is there a size limit?", answer: "No strict limit, but very large JSON may take a moment to process." },
       { question: "Is my data secure?", answer: "Yes, all processing happens in your browser. Nothing is sent to any server." },
-      { question: "Can I minify JSON?", answer: "Yes, click the 'Minify' button to compress JSON to a single line." }
+      { question: "Can I minify JSON?", answer: "Yes, click the 'Minify' button to compress JSON to a single line." },
+      { question: "Does valid JSON mean an API will accept the data?", answer: "No. The formatter checks JSON syntax, not whether required fields or values match a particular API's rules." },
+      { question: "Why does the formatter report a syntax error?", answer: "Check double quotes around property names and text, matching brackets, and commas. JSON does not allow comments or trailing commas." },
+      { question: "Should I minify JSON before debugging it?", answer: "Usually not. Formatted output is easier to inspect; use minified output only when compactness is useful." }
     ],
     tips: [
       "Use Format to make nested JSON readable before debugging.",
@@ -717,6 +796,9 @@ All processing happens in your browser — your data is never sent to any server
 Simply paste your text and click Encode to convert it to Base64, or paste a Base64 string and click Decode to reveal the original text. The tool supports full Unicode characters, including special characters and emojis.
 
 All processing happens in your browser — your data stays completely private.`,
+    practicalGuide: `Use the Base64 tool when a developer workflow specifically expects text encoded with Base64, or when you need to inspect a Base64 string supplied in a configuration or example. Select Encode for ordinary text and Decode for a Base64 value, then compare the output with the expected format before using it. Base64 represents bytes as printable characters; it does not hide the content, prove who created it, or protect it from tampering.
+
+Do not encode passwords, API keys, or personal data as a security measure. Anyone who receives the encoded string can decode it. The encoding also makes data longer, so it is usually unsuitable for large files or messages. If a decoded result looks garbled, the input may represent binary data rather than readable text, or it may use a different character encoding. Keep the original value and avoid changing whitespace unless you know the target system allows it. When sharing a sample for troubleshooting, remove real credentials first. Use encryption and access controls when confidentiality is required; Base64 is only a representation conversion.`,
     howToUse: [
       { step: "Enter text", detail: "Type or paste text to encode, or a Base64 string to decode." },
       { step: "Encode or Decode", detail: "Click 'Encode' to convert to Base64, or 'Decode' to convert from Base64." },
@@ -733,7 +815,10 @@ All processing happens in your browser — your data stays completely private.`,
       { question: "What is Base64?", answer: "Base64 is an encoding scheme that converts binary data to ASCII text using 64 characters. It's commonly used for data transfer." },
       { question: "Does it support Unicode?", answer: "Yes, the tool handles Unicode characters including non-Latin scripts and emojis." },
       { question: "Is Base64 encryption?", answer: "No, Base64 is encoding, not encryption. Anyone can decode it. Don't use it for security." },
-      { question: "Is my data secure?", answer: "Yes, all processing happens locally in your browser." }
+      { question: "Is my data secure?", answer: "Yes, all processing happens locally in your browser." },
+      { question: "Does Base64 make a password or API key secret?", answer: "No. Base64 is reversible encoding, not encryption. Do not use it to protect credentials or confidential information." },
+      { question: "Why does encoded content look longer?", answer: "Base64 represents bytes with printable characters, so the encoded form is typically longer than the original data." },
+      { question: "Why is decoded output not readable text?", answer: "The value may represent binary data or use a different character encoding. Base64 decoding does not guarantee ordinary text." }
     ],
     tips: [
       "Don't confuse Base64 encoding with encryption — it's not secure.",
@@ -769,6 +854,9 @@ All processing happens in your browser — your data stays completely private.`,
 Simply upload your image in JPG, PNG, or WEBP format, and our AI analyzes the foreground subject, separating it from the background with precision. The result is a transparent PNG file ready for immediate use in presentations, e-commerce listings, graphic design projects, and more.
 
 Our tool automatically compresses large images before processing to ensure fast results without sacrificing quality. You get 3 free background removals per day — no account or signup required. The before-and-after comparison view lets you verify the quality before downloading. For best results, use images with clear contrast between the subject and background.`,
+    practicalGuide: `Use background removal when you need a subject isolated for a product listing, a presentation, or a graphic with a different backdrop. It is most helpful when the main subject is distinct from its surroundings. Upload a well-lit image with the entire subject visible, wait for processing, and inspect the outline before downloading the transparent PNG. Fine hair, glass, shadows, and objects that share a colour with the background can be difficult to separate cleanly, so check those edges at normal and close viewing sizes.
+
+For an Indian passport, visa, or exam application, check the issuing authority's photo requirements before using a cut-out image; many applications specify an unaltered photograph or a particular background. Do not assume a transparent result will meet an official rule. If the cut-out will sit on a coloured design, place it over that intended background and review for leftover pixels or missing details. The processing service handles the uploaded image, so avoid submitting confidential or sensitive photographs unless you are comfortable doing so. Keep the original file in case you need to make a different version later.`,
     howToUse: [
       { step: "Upload an image", detail: "Click the upload area or drag & drop an image file (JPG, PNG, or WEBP, up to 12MB)." },
       { step: "AI processes your image", detail: "Our AI automatically detects and removes the background. A progress bar shows the status." },
@@ -788,7 +876,10 @@ Our tool automatically compresses large images before processing to ensure fast 
       { question: "What format is the output?", answer: "The output is always a PNG file with full transparency support." },
       { question: "How many images can I process per day?", answer: "You get 3 free background removals per day. The limit resets every 24 hours." },
       { question: "Are my images stored on your servers?", answer: "Images are sent to our secure backend for AI processing, then the result is returned immediately. We do not store your images." },
-      { question: "Can I process multiple images?", answer: "Yes, one at a time. Upload a new image after downloading your result." }
+      { question: "Can I process multiple images?", answer: "Yes, one at a time. Upload a new image after downloading your result." },
+      { question: "Why are fine hair or transparent objects difficult to cut out?", answer: "Fine edges and objects with colours close to the background can be hard to distinguish. Use a clear source and inspect the outline." },
+      { question: "Does a transparent PNG automatically meet passport photo rules?", answer: "No. Check the relevant authority's photo requirements; some applications specify a particular background or an unaltered photograph." },
+      { question: "Can I check the cut-out on a different background?", answer: "Yes. Review the downloaded transparent PNG over the background where you plan to use it and look for missing or leftover pixels." }
     ],
     tips: [
       "Use images with clear contrast between the subject and background for best results.",

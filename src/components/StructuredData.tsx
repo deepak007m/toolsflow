@@ -5,9 +5,10 @@ interface StructuredDataProps {
   toolSlug: string;
   description: string;
   faqs?: { question: string; answer: string }[];
+  howToSteps?: { step: string; detail: string }[];
 }
 
-export const StructuredData = ({ toolName, toolSlug, description, faqs }: StructuredDataProps) => {
+export const StructuredData = ({ toolName, toolSlug, description, faqs, howToSteps }: StructuredDataProps) => {
   const webAppSchema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
@@ -39,6 +40,18 @@ export const StructuredData = ({ toolName, toolSlug, description, faqs }: Struct
     })),
   } : null;
 
+  const howToSchema = howToSteps?.length ? {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: `How to Use ${toolName}`,
+    step: howToSteps.map((step, index) => ({
+      "@type": "HowToStep",
+      name: step.step,
+      text: step.detail,
+      position: index + 1,
+    })),
+  } : null;
+
   const videoSchema = {
     "@context": "https://schema.org",
     "@type": "VideoObject",
@@ -55,6 +68,7 @@ export const StructuredData = ({ toolName, toolSlug, description, faqs }: Struct
       <script type="application/ld+json">{JSON.stringify(webAppSchema)}</script>
       <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
       {faqSchema && <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>}
+      {howToSchema && <script type="application/ld+json">{JSON.stringify(howToSchema)}</script>}
       <script type="application/ld+json">{JSON.stringify(videoSchema)}</script>
     </Helmet>
   );

@@ -7,6 +7,7 @@ export interface SeoPage {
   toolPath: string;
   toolComponent: string;
   introduction: string;
+  whenToUse?: string;
   howToUse: { step: string; detail: string }[];
   features: string[];
   faqs: { question: string; answer: string }[];
@@ -108,6 +109,7 @@ export const seoPages: Record<string, SeoPage> = {
     toolPath: "/image-resizer",
     toolComponent: "image-resizer",
     introduction: `Need a passport-size photo for an Indian visa, Aadhaar card, PAN card, or government form? Our free online passport size photo maker lets you resize any image to the standard Indian passport photo dimensions (3.5 cm × 4.5 cm or 413 × 531 pixels) in seconds. No need to visit a photo studio or install software — simply upload your photo, set the dimensions, and download the result. The tool supports JPG, PNG, and WEBP formats. It works on all devices including smartphones, making it perfect for last-minute applications. All processing is done in your browser, ensuring your photos remain completely private.`,
+    whenToUse: `Use this workflow when an application asks for a photograph in specific pixel dimensions and you already have a clear, correctly framed source image. Check the current instructions from the relevant passport, visa, exam, or government portal before resizing: required dimensions, background, face position, file format, and file-size limits can differ. Resizing changes the pixel dimensions but does not crop, retouch, or certify that a photo meets official rules. If the source framing is unsuitable, prepare a better crop first and review the downloaded image before submitting it.`,
     howToUse: [
       { step: "Upload your photo", detail: "Click the upload area and select a clear, front-facing photo." },
       { step: "Set dimensions", detail: "Enter width as 413 pixels and height as 531 pixels (standard Indian passport size)." },
@@ -127,7 +129,9 @@ export const seoPages: Record<string, SeoPage> = {
       { question: "Can I use this for Aadhaar or PAN card photos?", answer: "Yes! The passport size is commonly accepted for Aadhaar, PAN, voter ID, and most Indian government documents." },
       { question: "Do I need to crop the photo first?", answer: "It's recommended to crop your photo to a head-and-shoulders view before resizing for best results." },
       { question: "Is this tool free?", answer: "Yes, completely free with no limits or watermarks." },
-      { question: "Can I make multiple photos at once?", answer: "Currently the tool processes one image at a time. Upload each photo individually for best results." }
+      { question: "Can I make multiple photos at once?", answer: "Currently the tool processes one image at a time. Upload each photo individually for best results." },
+      { question: "Will resizing change the background or crop my face?", answer: "No. Resizing changes pixel dimensions, but it does not change the background or choose a new crop. Frame the photo beforehand and check the portal's rules." },
+      { question: "Are 413 × 531 pixels accepted by every Indian application?", answer: "No single size is guaranteed for every service. Confirm the current image dimensions and other photo requirements with the specific application portal." }
     ],
     relatedTools: [
       { name: "Image Resizer", path: "/image-resizer" },
@@ -150,6 +154,7 @@ export const seoPages: Record<string, SeoPage> = {
     toolPath: "/image-resizer",
     toolComponent: "image-resizer",
     introduction: `Need to resize your signature for an online application or government form? Many official portals require signature images in specific dimensions (like 140×60 pixels) and under a certain file size. Our free online signature resize tool makes this easy — upload your signature image, set the required dimensions, and download the resized version instantly. The tool supports JPG, PNG, and WEBP formats and works on all devices. Whether you're applying for a government exam, filling out an online form, or submitting documents digitally, this tool ensures your signature meets the exact specifications required. All processing is done in your browser for complete privacy.`,
+    whenToUse: `Use the resizer after scanning or photographing your signature when an exam, recruitment, or other application portal specifies exact pixel dimensions. Read that portal's instructions first and record its width, height, file type, and maximum size. A common size shown in examples is not a universal standard. Use a dark, legible signature on a clean background, preserve its proportions where possible, and inspect the output at full size. If the form also sets a byte limit, use a separate compression step and check the final file before upload.`,
     howToUse: [
       { step: "Upload your signature", detail: "Click the upload area and select your scanned signature image." },
       { step: "Enter required dimensions", detail: "Set width and height as required by the form (e.g., 140×60 pixels)." },
@@ -168,7 +173,9 @@ export const seoPages: Record<string, SeoPage> = {
       { question: "What size should my signature be?", answer: "Common sizes are 140×60 pixels for many Indian government forms. Check the specific requirements of the portal you're applying to." },
       { question: "Can I also compress the signature?", answer: "Yes! After resizing, use our Image Compressor to reduce the file size if needed." },
       { question: "What format should my signature be in?", answer: "Most portals accept JPG or PNG. PNG is preferred if your signature has a transparent background." },
-      { question: "Is this free to use?", answer: "Yes, completely free with no limits." }
+      { question: "Is this free to use?", answer: "Yes, completely free with no limits." },
+      { question: "Will resizing also reduce the signature file size?", answer: "Not necessarily. Resizing changes dimensions. If the portal has a file-size limit, compress the result separately and check the downloaded size." },
+      { question: "How do I avoid a stretched signature?", answer: "Keep the aspect ratio when possible and use a clean, well-lit scan. Inspect the downloaded image at full size before uploading it." }
     ],
     relatedTools: [
       { name: "Image Resizer", path: "/image-resizer" },
@@ -191,6 +198,7 @@ export const seoPages: Record<string, SeoPage> = {
     toolPath: "/jpg-to-pdf",
     toolComponent: "jpg-to-pdf",
     introduction: `Many online forms and portals require PDF files under 100KB. Converting a JPG image to a small PDF can be tricky without the right tool. Our free JPG to PDF converter creates optimized PDFs that stay under 100KB — perfect for exam applications, government forms, and document submissions. Simply upload your JPG image, and the tool converts it into a compact PDF file. For best results, compress your image first using our Image Compressor, then convert the smaller image to PDF. The entire process happens in your browser, keeping your files private and secure. No signup, no watermarks, unlimited conversions.`,
+    whenToUse: `Use this process when a form specifically asks for a PDF and sets a maximum size, such as 100KB. First confirm whether the limit applies to the whole PDF or to each document, and whether the portal accepts image-only PDFs. Compressing the source JPG before conversion may help, but the result is not guaranteed to fall below the limit; check the downloaded PDF's actual size and readability. Keep the original scan, and avoid lowering quality so far that names, dates, or signatures become hard to read.`,
     howToUse: [
       { step: "Compress first (optional)", detail: "Use our Image Compressor to reduce the JPG size before converting." },
       { step: "Upload your JPG", detail: "Click the upload area and select your JPG image." },
@@ -209,7 +217,9 @@ export const seoPages: Record<string, SeoPage> = {
       { question: "How can I make sure the PDF is under 100KB?", answer: "First compress your JPG using our Image Compressor with low quality settings, then convert the compressed image to PDF." },
       { question: "Can I convert multiple images to one PDF?", answer: "Yes! Our JPG to PDF tool supports multiple images in a single PDF." },
       { question: "Is the conversion free?", answer: "Yes, completely free with no limits or signup required." },
-      { question: "Will the quality be affected?", answer: "The PDF quality depends on the input image. For best results, start with a reasonably sized image." }
+      { question: "Will the quality be affected?", answer: "The PDF quality depends on the input image. For best results, start with a reasonably sized image." },
+      { question: "How do I verify the PDF size after conversion?", answer: "Download the PDF and check its file details. Compression can help, but the result depends on the source image and must be checked against the portal's limit." },
+      { question: "Can I submit the converted PDF as an official document?", answer: "Check the form's file and document rules first. This tool places images in a PDF; it does not verify signatures, text, or official acceptance." }
     ],
     relatedTools: [
       { name: "JPG to PDF", path: "/jpg-to-pdf" },
@@ -232,6 +242,7 @@ export const seoPages: Record<string, SeoPage> = {
     toolPath: "/image-compressor",
     toolComponent: "image-compressor",
     introduction: `Uploading images to online forms often comes with strict file size limits — 20KB, 50KB, 100KB, or 200KB. Our free image compressor is designed specifically for this use case. Whether you're filling out a government form, registering for an exam, or submitting a job application, this tool helps you compress your photos and signature images to meet exact size requirements. The adjustable quality slider gives you precise control over the final file size. All compression happens in your browser, so your personal photos and documents never leave your device. It's fast, free, and works on any device including smartphones.`,
+    whenToUse: `Use the compressor when a form rejects an otherwise suitable photograph or signature because its file is above the stated limit. Before processing, note the portal's permitted formats, pixel dimensions, and maximum size; a smaller file alone may still be rejected if another requirement is missed. Start from the original image, reduce quality gradually, and inspect text or facial detail after each attempt. Keep the output just below the maximum rather than relying on an exact boundary, then reopen the downloaded file and confirm it is the one you intend to upload.`,
     howToUse: [
       { step: "Upload your photo", detail: "Click the upload area and select the image you need to compress." },
       { step: "Set the quality", detail: "Use the quality slider — lower values create smaller files. Try 20–40% for forms requiring under 50KB." },
@@ -251,7 +262,9 @@ export const seoPages: Record<string, SeoPage> = {
       { question: "How do I compress to a specific size like 20KB?", answer: "Use the quality slider and set it low (10–30%). Check the result and adjust until the file is under your target size." },
       { question: "Is this safe for personal documents?", answer: "Yes. All processing happens in your browser. No files are uploaded to any server." },
       { question: "Can I compress passport photos?", answer: "Yes! This tool works great for passport photos, signature images, and any other photos needed for forms." },
-      { question: "Is there a limit on how many images I can compress?", answer: "No limits at all. Compress as many images as you need." }
+      { question: "Is there a limit on how many images I can compress?", answer: "No limits at all. Compress as many images as you need." },
+      { question: "Does compression change image dimensions?", answer: "Compression usually changes file size rather than pixel width or height. Use the Image Resizer as well if your form specifies dimensions." },
+      { question: "What should I check before uploading a compressed photo?", answer: "Confirm the portal's permitted format, dimensions, background, and file-size range, then open the downloaded image to review its detail." }
     ],
     relatedTools: [
       { name: "Image Compressor", path: "/image-compressor" },
@@ -274,6 +287,7 @@ export const seoPages: Record<string, SeoPage> = {
     toolPath: "/image-resizer",
     toolComponent: "image-resizer",
     introduction: `Want the perfect WhatsApp profile picture? WhatsApp displays profile photos as circular images, and the ideal size is 500×500 pixels for the best clarity. Our free online image resizer lets you crop and resize any photo to the perfect WhatsApp DP dimensions in seconds. No app download needed — just upload your photo, set the dimensions to 500×500, and download the resized image. The tool works on all devices including Android and iPhone browsers. Your photos are processed entirely in your browser, so they remain completely private. Get a crisp, high-quality WhatsApp DP without any hassle.`,
+    whenToUse: `Use a square resize when you want to prepare a photograph for a WhatsApp display picture or another profile slot that crops to a circle. Choose a clear source, place the face or main subject near the centre, and leave some space around it so the circular crop does not cut off hair or shoulders. WhatsApp may display profile images at different sizes on different screens, so preview the result in the app before keeping it. Resizing does not perform a custom crop; adjust the source framing first if the subject is off-centre.`,
     howToUse: [
       { step: "Upload your photo", detail: "Click the upload area and select the photo you want to use as your WhatsApp DP." },
       { step: "Set dimensions to 500×500", detail: "Enter 500 for both width and height to create a square image." },
@@ -292,7 +306,9 @@ export const seoPages: Record<string, SeoPage> = {
       { question: "What is the ideal size for a WhatsApp DP?", answer: "The recommended size is 500×500 pixels. WhatsApp crops profile pictures into a circle, so a square image works best." },
       { question: "Can I resize multiple photos?", answer: "Yes! Resize as many images as you want — there are no limits." },
       { question: "Will resizing reduce my image quality?", answer: "If you're making the image smaller, quality is preserved. If enlarging significantly, some blurriness may occur." },
-      { question: "Do I need to install an app?", answer: "No. The tool works entirely in your web browser on any device." }
+      { question: "Do I need to install an app?", answer: "No. The tool works entirely in your web browser on any device." },
+      { question: "Why is part of my photo outside the WhatsApp profile circle?", answer: "WhatsApp displays profile pictures in a circular frame. Leave space around the subject and preview the final crop in the app." },
+      { question: "Does the resizer move my face to the centre?", answer: "No. It changes image dimensions but does not reposition the subject. Crop or frame the image before resizing if needed." }
     ],
     relatedTools: [
       { name: "Image Resizer", path: "/image-resizer" },
@@ -315,6 +331,7 @@ export const seoPages: Record<string, SeoPage> = {
     toolPath: "/image-compressor",
     toolComponent: "image-compressor",
     introduction: `PNG files are great for images with transparency, but they're often much larger than JPG files. If you need to convert a PNG to JPG to reduce file size or meet format requirements, our free online tool makes it simple. Upload your PNG image and our compressor will process it into a smaller, optimized file. JPG format is widely accepted across websites, social media, email attachments, and online forms. Converting from PNG to JPG can reduce file sizes by 50–80% while maintaining good visual quality. The conversion happens entirely in your browser — no software installation needed, no files uploaded to any server. It's fast, free, and works on all devices.`,
+    whenToUse: `Choose JPG output when the receiving service requires it or when a photograph must be shared at a smaller size. Before converting, check whether the PNG contains transparent areas: JPG has no transparency, so those areas become a solid background in the output. This makes conversion suitable for ordinary photos but not for logos or graphics that need a transparent edge. Keep the PNG as your source, choose a quality setting that preserves important detail, and open the downloaded file to verify its appearance and extension before uploading or sending it.`,
     howToUse: [
       { step: "Upload your PNG image", detail: "Click the upload area and select your PNG file." },
       { step: "Set quality level", detail: "Use the quality slider to balance between file size and image quality." },
@@ -333,7 +350,9 @@ export const seoPages: Record<string, SeoPage> = {
       { question: "Why should I convert PNG to JPG?", answer: "JPG files are significantly smaller than PNGs. Converting saves storage space and makes files easier to upload and share." },
       { question: "Will I lose transparency?", answer: "Yes. JPG format does not support transparency. Transparent areas will be converted to white." },
       { question: "Is the quality loss noticeable?", answer: "At 80% quality, most people cannot see a difference. Lower quality settings will show some artifacts." },
-      { question: "Is this tool free?", answer: "Yes, completely free with unlimited usage and no signup required." }
+      { question: "Is this tool free?", answer: "Yes, completely free with unlimited usage and no signup required." },
+      { question: "Will a JPG always be smaller than the PNG?", answer: "Not always. File size depends on image content and quality settings. Compare the output before choosing which file to use." },
+      { question: "Should I keep the original PNG?", answer: "Yes. Keep it as your source, especially if you may need transparency or want to create a different quality version later." }
     ],
     relatedTools: [
       { name: "Image Compressor", path: "/image-compressor" },
@@ -356,6 +375,7 @@ export const seoPages: Record<string, SeoPage> = {
     toolPath: "/image-compressor",
     toolComponent: "image-compressor",
     introduction: `Want to reduce your image file size without sacrificing visual quality? Our smart image compressor uses advanced algorithms to remove unnecessary data from your images while preserving the details that matter. The result: files that are 30–70% smaller but look virtually identical to the original. This is perfect for website optimization, email attachments, social media posts, and storage management. The key is finding the right balance — our adjustable quality slider lets you experiment until you get the perfect combination of small file size and high visual quality. Set quality to 70–85% for optimal results. Everything runs in your browser, so your images stay completely private.`,
+    whenToUse: `Use compression when an image is slow to upload, takes too much storage, or exceeds a sharing limit, and you want to retain an acceptable appearance. Work from a copy of the largest original available, then compare the output at the size people will actually view it. Text, fine lines, and gradients can reveal quality loss sooner than a busy photograph. There is no setting that guarantees zero visible or data loss for every file, so adjust the slider to suit the image and keep the original for future edits.`,
     howToUse: [
       { step: "Upload your image", detail: "Click the upload area and select a JPG, PNG, or WEBP image." },
       { step: "Set quality to 75–85%", detail: "This range gives the best balance between size reduction and quality preservation." },
@@ -375,7 +395,9 @@ export const seoPages: Record<string, SeoPage> = {
       { question: "What quality setting preserves the most quality?", answer: "Setting quality to 75–85% typically gives excellent results with 30–50% file size reduction and no visible quality loss." },
       { question: "Can I really reduce size without any quality loss?", answer: "At higher quality settings (80–100%), the quality loss is imperceptible to the human eye, even though the file is significantly smaller." },
       { question: "Which format compresses best?", answer: "JPG typically achieves the highest compression ratios. WEBP offers the best quality-to-size ratio among modern formats." },
-      { question: "Is there a file size limit?", answer: "You can compress images up to 20MB in size." }
+      { question: "Is there a file size limit?", answer: "You can compress images up to 20MB in size." },
+      { question: "How do I tell whether compression has gone too far?", answer: "Look closely at text, edges, gradients, and fine detail. If artefacts are visible at the intended size, increase quality and try again." },
+      { question: "Does compression guarantee no visible quality change?", answer: "No setting can guarantee that for every image. Compare the output at its intended size and keep the original if detail matters." }
     ],
     relatedTools: [
       { name: "Image Compressor", path: "/image-compressor" },
@@ -398,6 +420,7 @@ export const seoPages: Record<string, SeoPage> = {
     toolPath: "/qr-generator",
     toolComponent: "qr-generator",
     introduction: `Looking for a completely free QR code generator? Our tool lets you create high-quality QR codes for any purpose — website URLs, plain text, contact information, Wi-Fi networks, and more. QR codes are everywhere: on business cards, product packaging, restaurant menus, event tickets, and marketing materials. With our free generator, creating one takes just seconds. Enter your content, and the QR code is generated instantly in real-time. Download it as a high-quality PNG image ready for printing or digital use. No signup, no watermarks, no hidden charges. The tool works entirely in your browser, so your data remains private and secure.`,
+    whenToUse: `Use a QR code when people need a quick way to open a web address or read short information from a printed notice, poster, menu, or screen. For an Indian business or event, it can make a UPI payment link, WhatsApp contact, map location, or registration page easier to reach, provided the destination is correct and suitable to share. Test the downloaded code with a phone camera and, for payment links, verify the displayed recipient and amount before completing any transaction. Keep the code legible at its printed size and explain what scanning it will do.`,
     howToUse: [
       { step: "Enter your content", detail: "Type or paste a URL, text, or any data you want to encode." },
       { step: "QR code generates automatically", detail: "Watch the QR code appear in real-time as you type." },
@@ -417,7 +440,9 @@ export const seoPages: Record<string, SeoPage> = {
       { question: "Do the QR codes expire?", answer: "No. Static QR codes never expire. They work as long as the encoded content (like a URL) is valid." },
       { question: "Can I use these QR codes commercially?", answer: "Absolutely. QR codes generated here can be used for any purpose — personal or commercial." },
       { question: "What's the best size for printing?", answer: "Print QR codes at least 2cm × 2cm for reliable scanning. Larger sizes scan better from a distance." },
-      { question: "Is my data safe?", answer: "Yes. All QR codes are generated in your browser. No data is sent to any server." }
+      { question: "Is my data safe?", answer: "Yes. All QR codes are generated in your browser. No data is sent to any server." },
+      { question: "Can I use the QR code for a UPI or WhatsApp link?", answer: "Enter the link or text you want to share, then scan the result yourself to confirm it opens the intended destination before printing." },
+      { question: "Will a static QR code stop working?", answer: "The image itself does not expire, but the website or redirect address encoded in it can change or become unavailable." }
     ],
     relatedTools: [
       { name: "QR Code Generator", path: "/qr-generator" },
