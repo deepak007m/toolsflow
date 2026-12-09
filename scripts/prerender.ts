@@ -13,7 +13,7 @@ interface RouteMeta {
   title: string;
   description: string;
   h1: string;
-  intro: string;
+  intro: string; body?: string;
 }
 
 function esc(s: string): string {
@@ -223,6 +223,73 @@ if (!existsSync(templatePath)) {
 
 const template = readFileSync(templatePath, "utf-8");
 
+// Full page text for crawlers: render every section, step and FAQ into the
+// prerendered HTML, not only the title and first paragraph.
+function sectionHtml(heading: string, paragraphs: string[]): string {
+  let out = "<h2>" + esc(heading) + "</h2>";
+  const list = paragraphs || [];
+  for (const p of list) { out += "<p>" + esc(p) + "</p>"; }
+  return out;
+}
+function guideBody(g: any): string {
+  let out = "";
+  const sections = g.sections || [];
+  for (const s of sections) { out += sectionHtml(s.heading, s.paragraphs); }
+  if (g.relatedToolSlug) { out += '<p><a href="/tools/' + esc(g.relatedToolSlug) + '">Open the free tool</a></p>'; }
+  out += "<p>By Deepak Mahto. Last updated: December 2026.</p>";
+  return out;
+}
+function stepsHtml(steps: any[]): string {
+  let out = "<h2>How to use</h2><ol>";
+  for (const s of steps) { out += "<li><strong>" + esc(s.step || "") + "</strong> " + esc(s.detail || "") + "</li>"; }
+  return out + "</ol>";
+}
+function faqsHtml(faqs: any[]): string {
+  let out = "<h2>Frequently asked questions</h2>";
+  for (const f of faqs) { out += "<h3>" + esc(f.question || "") + "</h3><p>" + esc(f.answer || "") + "</p>"; }
+  return out;
+}
+function toolBody(t: any): string {
+  let out = "";
+  if (t.description) { out += "<p>" + esc(t.description) + "</p>"; }
+  if (t.practicalGuide) { out += "<p>" + esc(t.practicalGuide) + "</p>"; }
+  if (t.howToUse && t.howToUse.length) { out += stepsHtml(t.howToUse); }
+  if (t.faqs && t.faqs.length) { out += faqsHtml(t.faqs); }
+  const tips = t.tips || [];
+  if (tips.length) { out += "<h2>Tips</h2><ul>"; for (const tip of tips) { out += "<li>" + esc(tip) + "</li>"; } out += "</ul>"; }
+  const related = t.relatedTools || [];
+  if (related.length) { out += "<h2>Related tools</h2><ul>"; for (const r of related) { out += '<li><a href="' + esc(r.path || "") + '">' + esc(r.name || "") + "</a></li>"; } out += "</ul>"; }
+  return out;
+}
+function seoBody(s: any): string {
+  let out = "";
+  if (s.introduction) { out += "<p>" + esc(s.introduction) + "</p>"; }
+  if (s.howToUse && s.howToUse.length) { out += stepsHtml(s.howToUse); }
+  const features = s.features || [];
+  if (features.length) { out += "<h2>Features</h2><ul>"; for (const f of features) { out += "<li>" + esc(f) + "</li>"; } out += "</ul>"; }
+  if (s.faqs && s.faqs.length) { out += faqsHtml(s.faqs); }
+  return out;
+}
+function comparisonBody(c: any): string {
+  let out = "";
+  if (c.intro) { out += "<p>" + esc(c.intro) + "</p>"; }
+  const sections = c.sections || [];
+  for (const s of sections) { out += sectionHtml(s.heading, s.paragraphs); }
+  if (c.verdict) { out += "<h2>Verdict</h2><p>" + esc(c.verdict) + "</p>"; }
+  return out;
+}
+for (const m of routes) {
+  if (m.path === "/") { m.body = "<h2>All free tools</h2><p>" + Object.values(toolsContent).map(function (t: any) { return esc(t.name || t.title); }).join(", ") + "</p>"; continue; }
+  if (m.path === "/guides") { m.body = "<h2>Guides</h2><p>" + editorialGuides.map(function (g: any) { return esc(g.title); }).join(", ") + "</p>"; continue; }
+  if (m.path === "/compare") { m.body = "<h2>Comparisons</h2><p>" + comparisonsData.map(function (c: any) { return esc(c.title); }).join(", ") + "</p>"; continue; }
+  if (m.path === "/tools") { m.body = "<h2>All tools</h2><p>" + Object.values(toolsContent).map(function (t: any) { return esc(t.name || t.title); }).join(", ") + "</p>"; continue; }
+  if (m.path === "/solutions") { m.body = "<h2>Solutions</h2><p>" + Object.keys(seoPages).map(function (k: string) { return esc(seoPages[k].title); }).join(", ") + "</p>"; continue; }
+  if (m.path.startsWith("/guides/")) { const g = editorialGuides.find(function (x: any) { return m.path === "/guides/" + x.slug; }); if (g) { m.body = guideBody(g); } continue; }
+  if (m.path.startsWith("/tools/")) { const t = Object.values(toolsContent).find(function (x: any) { return x.slug === m.path.slice(7); }); if (t) { m.body = toolBody(t); } continue; }
+  if (m.path.startsWith("/compare/")) { const c = comparisonsData.find(function (x: any) { return m.path === "/compare/" + x.slug; }); if (c) { m.body = comparisonBody(c); } continue; }
+  const seo = seoPages[m.path.slice(1)];
+  if (seo) { m.body = seoBody(seo); }
+}
 function patch(html: string, m: RouteMeta): string {
   // Use extensionless, no-trailing-slash canonicals because this is the exact
   // URL format crawlers receive from the sitemap and fetch on Lovable hosting.
@@ -281,13 +348,13 @@ function patch(html: string, m: RouteMeta): string {
   // into <head> in production, so this must not depend on a script tag
   // appearing after #root.
   const rootBlock = `<div id="root"><div style="max-width:1200px;margin:0 auto;padding:64px 16px 32px;text-align:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><h1 style="font-size:2.25rem;font-weight:800;line-height:1.15;margin:0 0 16px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent">${h1}</h1><p style="font-size:1.125rem;color:#94a3b8;max-width:48rem;margin:0 auto">${intro}</p></div></div>`;
-  const rootWithFallbackPattern = /<div\s+id=["']root["'][^>]*>\s*<div\s+style=["'][^"']*["']>\s*<h1\s+style=["'][^"']*["']>[\s\S]*?<\/h1>\s*<p\s+style=["'][^"']*["']>[\s\S]*?<\/p>\s*<\/div>\s*<\/div>/i;
+  const rootBlockFull = rootBlock.replace("</p></div></div>", "</p>" + (m.body || "") + "</div></div>"); const rootWithFallbackPattern = /<div\s+id=["']root["'][^>]*>\s*<div\s+style=["'][^"']*["']>\s*<h1\s+style=["'][^"']*["']>[\s\S]*?<\/h1>\s*<p\s+style=["'][^"']*["']>[\s\S]*?<\/p>\s*<\/div>\s*<\/div>/i;
   const emptyRootPattern = /<div\s+id=["']root["'][^>]*>\s*<\/div>/i;
 
   if (rootWithFallbackPattern.test(out)) {
-    out = out.replace(rootWithFallbackPattern, rootBlock);
+    out = out.replace(rootWithFallbackPattern, rootBlockFull);
   } else if (emptyRootPattern.test(out)) {
-    out = out.replace(emptyRootPattern, rootBlock);
+    out = out.replace(emptyRootPattern, rootBlockFull);
   } else {
     throw new Error(`Unable to replace #root prerender fallback for ${m.path}`);
   }
