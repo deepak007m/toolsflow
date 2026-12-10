@@ -31,10 +31,26 @@ const COMPRESSION_LEVELS = {
 
 type CompressionLevel = keyof typeof COMPRESSION_LEVELS;
 
-declare global {
-  interface Window {
-    pdfjsLib: any;
-  }
+interface PdfJsViewport {
+  width: number;
+  height: number;
+}
+
+interface PdfJsPage {
+  getViewport: (options: { scale: number }) => PdfJsViewport;
+  render: (options: { canvasContext: CanvasRenderingContext2D; viewport: PdfJsViewport }) => { promise: Promise<void> };
+  cleanup: () => void;
+}
+
+interface PdfJsDocument {
+  numPages: number;
+  getPage: (pageNumber: number) => Promise<PdfJsPage>;
+  destroy: () => Promise<void>;
+}
+
+interface PdfJsLibrary {
+  GlobalWorkerOptions: { workerSrc: string };
+  getDocument: (options: { data: ArrayBuffer }) => { promise: Promise<PdfJsDocument> };
 }
 
 const formatBytes = (bytes: number) => {
@@ -43,17 +59,20 @@ const formatBytes = (bytes: number) => {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 };
 
+const getPdfJs = () => (window as unknown as { pdfjsLib?: PdfJsLibrary }).pdfjsLib;
+
 const loadPdfJs = async () => {
-  if (window.pdfjsLib) return;
+  if (getPdfJs()) return;
   await new Promise<void>((resolve, reject) => {
     const script = document.createElement("script");
     script.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
     script.onload = () => {
-      if (!window.pdfjsLib) {
+      const pdfjsLib = getPdfJs();
+      if (!pdfjsLib) {
         reject(new Error("PDF rendering library could not be loaded."));
         return;
       }
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
         "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
       resolve();
     };
@@ -77,7 +96,9 @@ const renderCompressedPdf = async (
   onProgress: (progress: number) => void,
 ) => {
   await loadPdfJs();
-  const source = await window.pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+  const pdfjsLib = getPdfJs();
+  if (!pdfjsLib) throw new Error("PDF rendering library could not be loaded.");
+  const source = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
   const settings = COMPRESSION_LEVELS[level];
   let output: jsPDF | null = null;
 
