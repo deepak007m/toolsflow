@@ -50,6 +50,7 @@ const toolSlugToPath: Record<string, string> = {
   "url-shortener": "/url-shortener",
   "jpg-to-pdf": "/jpg-to-pdf",
   "pdf-to-jpg": "/pdf-to-jpg",
+  "pdf-compressor": "/pdf-compressor",
   "background-remover": "/background-remover",
   "ai-image-enhancer": "/ai-image-enhancer",
   "caption-generator": "/caption-generator",

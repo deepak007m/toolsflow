@@ -10,6 +10,7 @@
 - [AI Image Enhancer](https://toolsflow.deepakmahto.me/ai-image-enhancer): Enhance and upscale images.
 - [JPG to PDF](https://toolsflow.deepakmahto.me/jpg-to-pdf): Convert JPG images to PDF documents.
 - [PDF to JPG](https://toolsflow.deepakmahto.me/pdf-to-jpg): Convert PDF pages to JPG images.
+- [PDF Compressor](https://toolsflow.deepakmahto.me/pdf-compressor): Reduce PDF file size privately in your browser.
 - [Word Counter](https://toolsflow.deepakmahto.me/word-counter): Count words, characters, sentences and reading time.
 - [Text to Speech](https://toolsflow.deepakmahto.me/text-to-speech): Convert text to spoken audio.
 - [Caption Generator](https://toolsflow.deepakmahto.me/caption-generator): Generate captions for social media posts.

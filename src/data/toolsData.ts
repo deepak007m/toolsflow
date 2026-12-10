@@ -545,6 +545,51 @@ After conversion, inspect small print and diagrams at full size; a page rendered
       { name: "Background Remover", path: "/background-remover" }
     ]
   },
+  "pdf-compressor": {
+    slug: "pdf-compressor",
+    name: "PDF Compressor",
+    title: "PDF Compressor – Free Online Tool | ToolsFlow",
+    metaDescription: "Compress PDF files online for free in your browser. Choose low, medium, or high compression, compare file sizes, and download privately with no signup.",
+    shortDescription: "Reduce PDF file size with adjustable quality levels. Files are processed locally in your browser and never uploaded.",
+    features: [
+      "Low, medium, and high compression levels",
+      "Compare original and compressed file sizes",
+      "PDF files up to 10 MB",
+      "Files remain in your browser",
+      "No account, signup, or server upload",
+      "Download the original-size file when compression cannot reduce it"
+    ],
+    description: `PDF Compressor reduces document file sizes directly in your browser. It first removes document metadata and saves with PDF object streams, then renders pages as JPEG images at the selected resolution and quality. The tool compares the available outputs and keeps the smallest result that does not exceed the original file size.\n\nThis browser-only workflow is useful when an email attachment, application form, or learning portal has a file-size limit. The result remains a PDF and preserves the page order and dimensions, but page rendering turns selectable text into images. Keep the original file when you need searchable text, accessibility features, links, or editable form fields.`,
+    practicalGuide: `Start with Medium for routine documents such as a scanned certificate, a class handout, or a form that needs to be emailed. It renders at 120 DPI with JPEG quality 0.7, a practical compromise for reading on screen. Low uses 150 DPI and 0.8 JPEG quality when signatures, stamps, or small print need more detail. High uses 100 DPI and 0.55 quality to prioritize a smaller output; inspect it carefully before submitting official paperwork. The chosen level controls the page-image attempt, while metadata removal and PDF object-stream saving are also compared as a separate output.\n\nAfter compression, compare the original and new sizes and check the savings percentage. Open the downloaded file and inspect every page at normal reading size and at a closer zoom. Look at fine text, barcodes, seals, handwritten marks, and page orientation. Since the page-rendered version is made from images, text may no longer be selectable or searchable, and form fields, links, bookmarks, and accessibility structure may not carry over. Use the original when those features matter.\n\nCompression depends on what the PDF contains. Image-heavy scans often shrink because their page images are re-encoded, while a text-heavy or already-optimized PDF may shrink very little. This tool will not claim savings where none occurred: if neither optimized output is smaller, it preserves the original size and reports 0%. The maximum upload size is 10 MB; split or re-export a larger document before using this tool. Processing happens on your device, the file is never uploaded, and there is no account or sign-up step. For a step-by-step workflow and checks before submitting a document, read our PDF compression guide.`,
+    howToUse: [
+      { step: "Choose a PDF", detail: "Select a PDF up to 10 MB or drag it into the upload area. The file stays in your browser." },
+      { step: "Select a level", detail: "Choose Low for more detail, Medium for a balance, or High for a smaller page-image output." },
+      { step: "Compress and review", detail: "Start compression, then compare the original and output sizes and check the savings percentage." },
+      { step: "Download the result", detail: "Inspect the pages for readable text, signatures, and stamps, then download the PDF." }
+    ],
+    useCases: [
+      "Reducing scanned documents for an application portal",
+      "Making PDF attachments easier to email",
+      "Shrinking class notes or handouts for sharing",
+      "Preparing a PDF for storage on a mobile device"
+    ],
+    faqs: [
+      { question: "Are my PDF files uploaded to a server?", answer: "No. PDF processing runs in your browser. The file is not sent to or stored on a ToolsFlow server." },
+      { question: "Why did my PDF not get smaller?", answer: "Text-heavy or already-optimized PDFs may have little redundant data to remove. The tool preserves the original size and reports 0% savings rather than returning a larger file." },
+      { question: "Will the compressed PDF keep selectable text and form fields?", answer: "The page-rendered output is made from JPEG images, so text may not be searchable and interactive fields, links, and accessibility structure may not be retained. Keep the original when those features are needed." }
+    ],
+    tips: [
+      "Try Medium first, then compare Low or High if you need a different balance.",
+      "Zoom in to review signatures, stamps, barcodes, and fine print before submitting.",
+      "Keep a copy of the original if you need searchable text, links, or form fields.",
+      "For a file larger than 10 MB, split it or export a smaller scan before uploading.",
+      "Read the PDF compression guide for a careful review checklist."
+    ],
+    relatedTools: [
+      { name: "PDF to JPG", path: "/pdf-to-jpg" },
+      { name: "JPG to PDF", path: "/jpg-to-pdf" }
+    ]
+  },
   "jpg-to-pdf": {
     slug: "jpg-to-pdf",
     name: "JPG to PDF",
@@ -1414,6 +1459,7 @@ export const editorialGuides: EditorialGuide[] = [
     slug: "how-to-compress-pdf-online-for-free",
     title: "How to Compress PDF Online for Free — Reduce PDF Size Without Losing Quality",
     metaDescription: "Learn how to compress a PDF online for free in 2026. Reduce PDF file size for college forms, job applications and exam portals without losing readable quality, with step-by-step instructions and FAQs.",
+    relatedToolSlug: "pdf-compressor",
     sections: [
       {
         heading: "Why PDF file size matters",

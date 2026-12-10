@@ -1,28 +1,29 @@
 import { Helmet } from "react-helmet";
-import { FileImage, FileText, Image, Scissors, Volume2, Type, QrCode, Link2, Lock, Palette, Trash2, Search, Zap, Shield, Smartphone, Download, CheckCircle, ArrowRight, BookOpen, BarChart3, Target, Sparkles, Code, Hash } from "lucide-react";
+import { FileText, Image, Type, Search, Zap, Shield, Smartphone, Download, CheckCircle, ArrowRight, BookOpen, BarChart3, Target, Code } from "lucide-react";
 import { ToolCard } from "@/components/ToolCard";
 import { Input } from "@/components/ui/input";
 import { NavLink } from "@/components/NavLink";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { registryTools } from "@/data/toolRegistry";
 
-const allTools = [
-  { title: "PDF to JPG", description: "Convert PDF pages to high-quality JPG images", icon: FileImage, path: "/pdf-to-jpg", category: "PDF Tools" },
-  { title: "JPG to PDF", description: "Convert multiple JPG images into a single PDF", icon: FileText, path: "/jpg-to-pdf", category: "PDF Tools" },
-  { title: "Image Compressor", description: "Reduce image file size without losing quality", icon: Image, path: "/image-compressor", category: "Image Tools" },
-  { title: "Image Resizer", description: "Resize images to specific dimensions", icon: Scissors, path: "/image-resizer", category: "Image Tools" },
-  { title: "Background Remover", description: "Remove background from images automatically", icon: Trash2, path: "/background-remover", category: "Image Tools" },
-  { title: "AI Image Enhancer", description: "Upscale and sharpen images with AI", icon: Sparkles, path: "/ai-image-enhancer", category: "Image Tools" },
-  { title: "Text to Speech", description: "Convert text to natural-sounding speech", icon: Volume2, path: "/text-to-speech", category: "Text Tools" },
-  { title: "Word Counter", description: "Count words, characters, and sentences", icon: Type, path: "/word-counter", category: "Text Tools" },
-  { title: "Caption Generator", description: "Generate captions & hashtags for social media", icon: Hash, path: "/caption-generator", category: "Text Tools" },
-  { title: "QR Code Generator", description: "Create QR codes for URLs, text, and more", icon: QrCode, path: "/qr-generator", category: "Utility Tools" },
-  { title: "URL Shortener", description: "Create short, shareable links", icon: Link2, path: "/url-shortener", category: "Utility Tools" },
-  { title: "Password Generator", description: "Generate secure random passwords", icon: Lock, path: "/password-generator", category: "Utility Tools" },
-  { title: "Color Picker", description: "Pick and convert colors between formats", icon: Palette, path: "/color-picker", category: "Utility Tools" },
-  { title: "JSON Formatter", description: "Format, validate, and minify JSON", icon: Code, path: "/json-formatter", category: "Developer Tools" },
-  { title: "Base64 Tool", description: "Encode & decode Base64 strings", icon: Lock, path: "/base64-tool", category: "Developer Tools" },
-];
+const homepageCategories: Record<string, string> = {
+  image: "Image Tools",
+  pdf: "PDF Tools",
+  text: "Text Tools",
+  social: "Utility Tools",
+  web: "Utility Tools",
+  "json-formatter": "Developer Tools",
+  "base64-tool": "Developer Tools",
+};
+
+const allTools = registryTools.map((tool) => ({
+  title: tool.name,
+  description: tool.blurb,
+  icon: tool.icon,
+  path: tool.path,
+  category: homepageCategories[tool.slug] ?? homepageCategories[tool.category],
+}));
 
 const categories = [
   { name: "Image Tools", icon: Image, tools: allTools.filter(t => t.category === "Image Tools"), color: "from-emerald-500/20 to-emerald-600/10 border-emerald-500/30" },
@@ -81,6 +82,16 @@ const Home = () => {
         <title>Free Online Tools for Image, PDF & Text – Fast & Secure</title>
         <meta name="description" content="Use free online tools to compress images, convert PDF, generate QR codes, and more. Fast, secure, and easy-to-use tools for everyday needs." />
         <link rel="canonical" href="https://toolsflow.deepakmahto.me/" />
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          itemListElement: allTools.map((tool, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: tool.title,
+            url: `https://toolsflow.deepakmahto.me${tool.path}`,
+          })),
+        })}</script>
       </Helmet>
 
       <div className="space-y-16 animate-slide-up">
