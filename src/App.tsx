@@ -47,6 +47,7 @@ const TextToSpeech = lazyWithRetry(() => import("./pages/tools/TextToSpeech"), "
 const URLShortener = lazyWithRetry(() => import("./pages/tools/URLShortener"), "URLShortener");
 const JPGtoPDF = lazyWithRetry(() => import("./pages/tools/JPGtoPDF"), "JPGtoPDF");
 const PDFtoJPG = lazyWithRetry(() => import("./pages/tools/PDFtoJPG"), "PDFtoJPG");
+const PDFCompressor = lazyWithRetry(() => import("./pages/tools/PDFCompressor"), "PDFCompressor");
 const BackgroundRemover = lazyWithRetry(() => import("./pages/tools/BackgroundRemover"), "BackgroundRemover");
 const AIImageEnhancer = lazyWithRetry(() => import("./pages/tools/AIImageEnhancer"), "AIImageEnhancer");
 const CaptionGenerator = lazyWithRetry(() => import("./pages/tools/CaptionGenerator"), "CaptionGenerator");
@@ -108,6 +109,7 @@ const App = () => {
                 <Route path="/url-shortener" element={<URLShortener />} />
                 <Route path="/jpg-to-pdf" element={<JPGtoPDF />} />
                 <Route path="/pdf-to-jpg" element={<PDFtoJPG />} />
+                <Route path="/pdf-compressor" element={<PDFCompressor />} />
                 <Route path="/background-remover" element={<BackgroundRemover />} />
                 <Route path="/ai-image-enhancer" element={<AIImageEnhancer />} />
                 <Route path="/caption-generator" element={<CaptionGenerator />} />

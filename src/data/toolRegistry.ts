@@ -103,6 +103,16 @@ export const registryTools: RegistryTool[] = [
     clientSide: true,
   },
   {
+    slug: "pdf-compressor",
+    name: "PDF Compressor",
+    path: "/pdf-compressor",
+    category: "pdf",
+    icon: FileText,
+    blurb: "Reduce PDF file size privately in your browser",
+    keywords: ["shrink", "optimize", "compress", "document"],
+    clientSide: true,
+  },
+  {
     slug: "word-counter",
     name: "Word Counter",
     path: "/word-counter",
