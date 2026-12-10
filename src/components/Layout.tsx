@@ -39,12 +39,12 @@ export const Layout = ({ children }: LayoutProps) => {
           <NavLink to="/" className="flex items-center gap-2 font-bold text-xl shrink-0">
             <img
               src={flowtoolMark}
-              alt="FlowTool logo"
+              alt="ToolsFlow logo"
               width={40}
               height={40}
               className="h-9 w-9 md:h-10 md:w-10 object-contain shrink-0"
             />
-            <span className="bg-gradient-primary bg-clip-text text-transparent">FlowTool</span>
+            <span className="bg-gradient-primary bg-clip-text text-transparent">ToolsFlow</span>
           </NavLink>
 
           <div className="flex-1 flex justify-center">
@@ -230,7 +230,7 @@ export const Layout = ({ children }: LayoutProps) => {
 
           <div className="border-t border-border mt-8 pt-6 text-center text-sm text-muted-foreground">
             <div google-add-preferred-source-btn></div>
-            <p>&copy; 2026 Pawankumar Loknath Matho. All rights reserved.</p>
+            <p>&copy; 2026 Deepak Mahto. All rights reserved.</p>
             <p className="mt-2">
               Contact: <a href="mailto:pawanmahto1038@gmail.com" className="text-primary hover:underline">pawanmahto1038@gmail.com</a>
             </p>

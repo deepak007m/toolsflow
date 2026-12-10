@@ -29,4 +29,4 @@
 
 - The primary domain is `https://toolsflow.deepakmahto.me`; use it consistently for canonicals, sitemap entries, and the preferred-source fallback.
 - Static HTML will make page text and links available before JavaScript runs; tool controls that process files still require JavaScript.
-- Keep the footer copyright as `© 2026 Pawankumar Loknath Matho`.
+- Keep the footer copyright as `© 2026 Deepak Mahto`.

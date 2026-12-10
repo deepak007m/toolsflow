@@ -107,7 +107,7 @@ export const BrandedLoader = ({
           {/* Logo */}
           <motion.img
             src={flowtoolLogo}
-            alt="FlowTool"
+            alt="ToolsFlow"
             width={112}
             height={112}
             className="relative h-28 w-28 select-none object-contain drop-shadow-lg"
