@@ -232,7 +232,7 @@ export const Layout = ({ children }: LayoutProps) => {
             <div google-add-preferred-source-btn></div>
             <p>&copy; 2026 Deepak Mahto. All rights reserved.</p>
             <p className="mt-2">
-              Contact: <a href="mailto:pawanmahto1038@gmail.com" className="text-primary hover:underline">pawanmahto1038@gmail.com</a>
+              Contact: <a href="mailto:deepakmahto1038@gmail.com" className="text-primary hover:underline">deepakmahto1038@gmail.com</a>
             </p>
           </div>
         </div>
