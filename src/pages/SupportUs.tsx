@@ -1,16 +1,8 @@
-import { useState } from "react";
 import { Helmet } from "react-helmet";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-} from "@/components/ui/dialog";
-import { Heart, ArrowLeft, Shield, Zap, Server, Code2, Sparkles } from "lucide-react";
+import { ArrowLeft, Shield, Zap, Server, Code2, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const tiers = [
@@ -18,16 +10,12 @@ const tiers = [
     title: "Supporter 💙",
     amount: "₹100",
     description: "Help us keep tools free for everyone.",
-    button: "Become a Supporter",
-    link: "https://rzp.io/rzp/ahbTWxtJ",
     style: "supporter" as const,
   },
   {
     title: "Pro Supporter 🚀",
     amount: "₹200",
     description: "Support development of new powerful tools.",
-    button: "Upgrade Support",
-    link: "https://rzp.io/rzp/imQuUsIj",
     badge: "Most Popular",
     style: "pro" as const,
   },
@@ -35,8 +23,6 @@ const tiers = [
     title: "Elite Supporter 👑",
     amount: "₹500",
     description: "You are helping us build the future of this platform.",
-    button: "Become Elite",
-    link: "https://rzp.io/rzp/0GHYGfxR",
     style: "elite" as const,
   },
 ];
@@ -49,12 +35,6 @@ const cardStyles = {
     "border-amber-500/40 bg-gradient-to-br from-card via-amber-900/10 to-purple-900/15 hover:shadow-[0_0_50px_hsl(45_90%_50%/0.2)] hover:border-amber-500/60",
 };
 
-const buttonStyles = {
-  supporter: "bg-primary hover:bg-primary/90 text-primary-foreground",
-  pro: "bg-gradient-to-r from-secondary to-primary hover:opacity-90 text-primary-foreground",
-  elite:
-    "bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-500 hover:opacity-90 text-primary-foreground",
-};
 
 const reasons = [
   { icon: Server, text: "We pay for APIs to run AI-powered tools" },
@@ -64,19 +44,6 @@ const reasons = [
 ];
 
 const SupportUs = () => {
-  const [confirmOpen, setConfirmOpen] = useState(false);
-  const [selectedLink, setSelectedLink] = useState("");
-
-  const handleSupport = (link: string) => {
-    setSelectedLink(link);
-    setConfirmOpen(true);
-  };
-
-  const handleContinue = () => {
-    setConfirmOpen(false);
-    window.open(selectedLink, "_blank");
-  };
-
   return (
     <>
       <Helmet>
@@ -124,18 +91,17 @@ const SupportUs = () => {
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   {tier.description}
                 </p>
-                <Button
-                  className={`w-full mt-2 transition-all duration-200 ${buttonStyles[tier.style]}`}
-                  size="lg"
-                  onClick={() => handleSupport(tier.link)}
-                >
-                  <Heart className="h-4 w-4 mr-2" />
-                  {tier.button}
-                </Button>
               </CardContent>
             </Card>
           ))}
         </section>
+
+        <p className="text-center text-muted-foreground">
+          Support options are coming soon. For now, reach us at{" "}
+          <a href="mailto:deepakmahto1038@gmail.com" className="text-primary hover:underline font-medium">
+            deepakmahto1038@gmail.com
+          </a>
+        </p>
 
         {/* ── Why It Matters ── */}
         <section className="text-center space-y-6">
@@ -177,29 +143,6 @@ const SupportUs = () => {
         </div>
       </div>
 
-      {/* ── Confirmation Dialog ── */}
-      <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
-        <DialogContent className="sm:max-w-md text-center">
-          <DialogHeader>
-            <DialogTitle className="text-xl">
-              You're about to support something meaningful 👑
-            </DialogTitle>
-            <DialogDescription className="pt-2 leading-relaxed">
-              Your support helps thousands of users access free tools. Thank you
-              for being awesome.
-            </DialogDescription>
-          </DialogHeader>
-          <div className="flex flex-col sm:flex-row gap-2 justify-center pt-2">
-            <Button onClick={handleContinue}>
-              <Heart className="h-4 w-4 mr-2" />
-              Continue
-            </Button>
-            <Button variant="outline" onClick={() => setConfirmOpen(false)}>
-              Cancel
-            </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
     </>
   );
 };
