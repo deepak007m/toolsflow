@@ -1,0 +1,18 @@
+{
+  "redirects": [
+    {
+      "source": "/tools/:slug",
+      "destination": "/:slug",
+      "permanent": true
+    }
+  ]
+}
+
+
+
+
+
+
+
+
+
