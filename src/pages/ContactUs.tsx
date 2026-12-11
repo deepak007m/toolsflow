@@ -34,7 +34,7 @@ const ContactUs = () => {
     <>
       <Helmet>
         <title>Contact Us | ToolsFlow</title>
-        <meta name="description" content="Get in touch with ToolsFlow. Reach us at pawanmahto1038@gmail.com for questions, feedback, or suggestions." />
+        <meta name="description" content="Get in touch with ToolsFlow. Reach us at deepakmahto1038@gmail.com for questions, feedback, or suggestions." />
       </Helmet>
 
       <div className="max-w-4xl mx-auto space-y-6 animate-fade-in">
@@ -53,8 +53,8 @@ const ContactUs = () => {
               </div>
               <CardTitle>Email Us</CardTitle>
               <CardDescription>
-                <a href="mailto:pawanmahto1038@gmail.com" className="text-primary underline">
-                  pawanmahto1038@gmail.com
+                <a href="mailto:deepakmahto1038@gmail.com" className="text-primary underline">
+                  deepakmahto1038@gmail.com
                 </a>
               </CardDescription>
             </CardHeader>
@@ -128,7 +128,7 @@ const ContactUs = () => {
             </div>
             <div>
               <h3 className="font-semibold text-foreground mb-2">Can I suggest a new tool?</h3>
-              <p>Absolutely! Use the form above or email us at pawanmahto1038@gmail.com with your ideas.</p>
+              <p>Absolutely! Use the form above or email us at deepakmahto1038@gmail.com with your ideas.</p>
             </div>
           </CardContent>
         </Card>
