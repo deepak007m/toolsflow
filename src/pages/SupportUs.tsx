@@ -160,8 +160,8 @@ const SupportUs = () => {
         <section className="text-center space-y-2">
           <p className="text-sm text-muted-foreground">
             Questions or want to get in touch? Email us at{" "}
-            <a href="mailto:pawanmahto1038@gmail.com" className="text-primary hover:underline font-medium">
-              pawanmahto1038@gmail.com
+            <a href="mailto:deepakmahto1038@gmail.com" className="text-primary hover:underline font-medium">
+              deepakmahto1038@gmail.com
             </a>
           </p>
         </section>
