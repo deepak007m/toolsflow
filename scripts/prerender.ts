@@ -5,6 +5,7 @@ import { resolve, join } from "path";
 import { toolsContent } from "../src/data/toolsData";
 import { seoPages } from "../src/data/seoPages";
 import { comparisonsData, editorialGuides } from "../src/data/toolsData";
+import { textUtilityTools } from "../src/data/utilityTools.text";
 
 const DOMAIN = "https://toolsflow.deepakmahto.me";
 
@@ -84,6 +85,24 @@ for (const [key, path] of Object.entries(toolSlugToPath)) {
   }
 }
 
+
+// Utility tool pages — derive from utility tool definitions
+for (const tool of textUtilityTools) {
+  routes.push({
+    path: tool.path,
+    title: tool.seo.title,
+    description: tool.seo.metaDescription,
+    h1: tool.name,
+    intro: tool.seo.shortDescription,
+    body:
+      tool.seo.description.split("\n\n").map((para) => "<p>" + esc(para) + "</p>").join("") +
+      (tool.slug === "fake-credit-card-generator"
+        ? "<p><strong>Test data only:</strong> randomly generated test numbers, not real cards, for software testing only.</p>"
+        : "") +
+      stepsHtml(tool.seo.howToUse) +
+      faqsHtml(tool.seo.faqs),
+  });
+}
 
 // SEO landing pages
 for (const p of Object.values(seoPages)) {

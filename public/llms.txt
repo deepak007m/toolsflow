@@ -21,6 +21,26 @@
 - [JSON Formatter](https://toolsflow.deepakmahto.me/json-formatter): Format, validate and beautify JSON.
 - [Base64 Encoder](https://toolsflow.deepakmahto.me/base64-tool): Encode and decode Base64 text.
 
+- [Character Counter](https://toolsflow.deepakmahto.me/character-counter): Count characters, letters, digits and message parts.
+- [Uppercase Text Converter](https://toolsflow.deepakmahto.me/uppercase-text): Convert any text to capital letters instantly.
+- [Lowercase Text Converter](https://toolsflow.deepakmahto.me/lowercase-text): Convert shouting capitals into clean lowercase.
+- [Capitalize Words Tool](https://toolsflow.deepakmahto.me/capitalize-words): Capitalise each word or apply smart title case.
+- [Reverse Text Generator](https://toolsflow.deepakmahto.me/reverse-text): Flip text backwards character by character.
+- [Reverse List Tool](https://toolsflow.deepakmahto.me/reverse-list): Flip the order of lines in any list.
+- [Randomize List Tool](https://toolsflow.deepakmahto.me/randomize-list): Shuffle list items into a fair random order.
+- [Repeat Text Generator](https://toolsflow.deepakmahto.me/repeat-text): Duplicate a word or phrase any number of times.
+- [Text to Binary Converter](https://toolsflow.deepakmahto.me/text-to-binary): Convert text to binary and binary back to text.
+- [Text to ASCII Converter](https://toolsflow.deepakmahto.me/text-to-ascii): Show the character code for every character.
+- [ASCII to Text Converter](https://toolsflow.deepakmahto.me/ascii-to-text): Rebuild readable text from character codes.
+- [Numbers to Words Converter](https://toolsflow.deepakmahto.me/numbers-to-words): Spell out numbers in English words.
+- [Bionic Reading Converter](https://toolsflow.deepakmahto.me/bionic-reading-converter): Bold word beginnings to guide faster reading.
+- [IP to Binary Converter](https://toolsflow.deepakmahto.me/ip-to-binary): Convert IPv4 addresses into binary octets.
+- [Random Object Generator](https://toolsflow.deepakmahto.me/random-object-generator): Pick random everyday objects for games and prompts.
+- [Unicode to Krutidev Converter](https://toolsflow.deepakmahto.me/unicode-to-krutidev): Convert Unicode Hindi into legacy Kruti Dev text.
+- [Krutidev to Unicode Converter](https://toolsflow.deepakmahto.me/krutidev-to-unicode): Turn legacy Kruti Dev text into modern Unicode Hindi.
+- [Fake Credit Card Generator](https://toolsflow.deepakmahto.me/fake-credit-card-generator): Luhn-valid test card numbers for development.
+- [Random IP Generator](https://toolsflow.deepakmahto.me/random-ip-generator): Generate random IPv4 or IPv6 addresses for testing.
+
 ## Guides
 
 - [How to optimise images for the web](https://toolsflow.deepakmahto.me/guides/how-to-optimize-images-for-web)

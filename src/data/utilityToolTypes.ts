@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import type { ToolCategory } from "@/data/toolRegistry";
+import type { ToolCategory } from "./toolRegistry";
 
 export interface UtilityField {
   name: string;

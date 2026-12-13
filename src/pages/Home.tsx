@@ -105,7 +105,7 @@ const Home = () => {
             Free Online Tools for Images, PDFs, and Text
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-            Fast, free, secure, and easy-to-use tools for everyday tasks. <strong className="text-foreground">Compress images online</strong>, <strong className="text-foreground">convert JPG to PDF</strong>, <strong className="text-foreground">resize images online</strong>, generate QR codes, and more — no sign-up required, everything runs in your browser.
+            Fast, free, secure, and easy-to-use tools for everyday tasks. <strong className="text-foreground">35 free tools</strong> — <strong className="text-foreground">compress images online</strong>, <strong className="text-foreground">convert JPG to PDF</strong>, <strong className="text-foreground">resize images online</strong>, generate QR codes, and more — no sign-up required, everything runs in your browser.
           </p>
           <div className="max-w-lg mx-auto relative">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />

@@ -15,7 +15,7 @@ import {
   CreditCard,
   Network,
 } from "lucide-react";
-import type { UtilityToolDef } from "@/data/utilityToolTypes";
+import type { UtilityToolDef } from "./utilityToolTypes";
 import {
   asciiToText,
   bionicReading,
@@ -39,7 +39,7 @@ import {
   toLower,
   toUpper,
   unicodeToKrutidev,
-} from "@/lib/utilityTransforms";
+} from "../lib/utilityTransforms";
 
 const characterStats = (s: string) => {
   const chars = Array.from(s);
@@ -1329,4 +1329,4 @@ function randomIpsWrapper(count: number, version: "ipv4" | "ipv6") {
   return randomIpsImpl(count, version);
 }
 
-import { randomIps as randomIpsImpl } from "@/lib/utilityTransforms";
+import { randomIps as randomIpsImpl } from "../lib/utilityTransforms";

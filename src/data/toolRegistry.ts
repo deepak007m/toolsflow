@@ -17,6 +17,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import { textUtilityTools } from "./utilityTools.text";
+
 export type ToolCategory = "image" | "pdf" | "text" | "web" | "social";
 
 export interface RegistryTool {
@@ -41,7 +43,7 @@ export const toolCategories: { id: ToolCategory; label: string; description: str
   { id: "social", label: "Social & Sharing", description: "Links, codes and captions for sharing" },
 ];
 
-export const registryTools: RegistryTool[] = [
+const coreTools: RegistryTool[] = [
   {
     slug: "image-compressor",
     name: "Image Compressor",
@@ -202,6 +204,20 @@ export const registryTools: RegistryTool[] = [
     keywords: ["encode", "decode", "base64"],
     clientSide: true,
   },
+];
+
+export const registryTools: RegistryTool[] = [
+  ...coreTools,
+  ...textUtilityTools.map((tool) => ({
+    slug: tool.slug,
+    name: tool.name,
+    path: tool.path,
+    category: tool.category,
+    icon: tool.icon,
+    blurb: tool.blurb,
+    keywords: tool.keywords,
+    clientSide: true,
+  })),
 ];
 
 export const toolsByCategory = (category: ToolCategory) =>

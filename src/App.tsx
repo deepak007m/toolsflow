@@ -7,6 +7,7 @@ import { Layout } from "@/components/Layout";
 import { lazy, Suspense, type ComponentType } from "react";
 import { Loader2 } from "lucide-react";
 import { LegacyRedirect } from "@/components/LegacyRedirect";
+import { textUtilityTools } from "@/data/utilityTools.text";
 
 const lazyWithRetry = <T extends ComponentType<unknown>>(
   importer: () => Promise<{ default: T }>,
@@ -53,6 +54,7 @@ const AIImageEnhancer = lazyWithRetry(() => import("./pages/tools/AIImageEnhance
 const CaptionGenerator = lazyWithRetry(() => import("./pages/tools/CaptionGenerator"), "CaptionGenerator");
 const JSONFormatter = lazyWithRetry(() => import("./pages/tools/JSONFormatter"), "JSONFormatter");
 const Base64Tool = lazyWithRetry(() => import("./pages/tools/Base64Tool"), "Base64Tool");
+const UtilityToolPage = lazyWithRetry(() => import("./pages/tools/UtilityToolPage"), "UtilityToolPage");
 
 // Lazy load content pages
 const NotFound = lazyWithRetry(() => import("./pages/NotFound"), "NotFound");
@@ -115,6 +117,9 @@ const App = () => {
                 <Route path="/caption-generator" element={<CaptionGenerator />} />
                 <Route path="/json-formatter" element={<JSONFormatter />} />
                 <Route path="/base64-tool" element={<Base64Tool />} />
+                {textUtilityTools.map((tool) => (
+                  <Route key={tool.slug} path={tool.path} element={<UtilityToolPage def={tool} />} />
+                ))}
                 {/* SEO Landing Pages */}
                 <Route path="/compress-image-to-20kb" element={<LegacyRedirect to="/image-compressor-for-online-forms" />} />
                 <Route path="/compress-image-to-50kb" element={<LegacyRedirect to="/image-compressor-for-online-forms" />} />

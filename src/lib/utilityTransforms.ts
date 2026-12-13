@@ -3,7 +3,9 @@
  * Everything here runs in the browser — no network calls, no server round trips.
  */
 import CryptoJS from "crypto-js";
-import { js as beautifyJs, css as beautifyCss, html as beautifyHtml } from "js-beautify";
+import beautify from "js-beautify";
+
+const { js: beautifyJs, css: beautifyCss, html: beautifyHtml } = beautify;
 
 /* ---------------------------------- text --------------------------------- */
 
