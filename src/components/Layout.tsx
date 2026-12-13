@@ -8,6 +8,8 @@ import { TfSearchCommandIcon, TfCoffeeIcon } from "@/components/icons/icons";
 import { NavLink } from "@/components/NavLink";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { openFeedback, FEEDBACK_EVENT } from "@/lib/feedbackBus";
+import { useInstallPrompt } from "@/components/InstallApp";
+import { Download } from "lucide-react";
 
 // Palette + feedback (with Supabase client) load after first paint / on demand.
 const CommandPalette = lazy(() => import("@/components/CommandPalette"));
@@ -28,6 +30,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
   const navRef = useRef<HTMLDivElement>(null);
   const { theme, toggleTheme } = useTheme();
   const { t } = useLanguage();
+  const { showButton: showInstall, install: installApp } = useInstallPrompt();
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [paletteLoaded, setPaletteLoaded] = useState(false);
   const [feedbackLoaded, setFeedbackLoaded] = useState(false);
@@ -176,6 +179,11 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
           <nav className="tf-container space-y-6 pb-10 pt-2" aria-label="Mobile">
             <div className="grid gap-2">
               <NavLink to="/passport-photo" onClick={closeAll} className="tf-btn-primary w-full">{t("nav.makePassport")}</NavLink>
+              {showInstall && (
+                <button type="button" onClick={() => { closeAll(); installApp(); }} className="tf-btn-primary h-12 w-full rounded-[12px] text-base">
+                  <Download className="h-5 w-5" /> Download app — works offline
+                </button>
+              )}
               <NavLink to="/support-us" onClick={closeAll} className="tf-btn-coffee-outline h-12 w-full rounded-[12px] text-base">
                 <TfCoffeeIcon className="h-5 w-5" /> {t("nav.coffee")}
               </NavLink>

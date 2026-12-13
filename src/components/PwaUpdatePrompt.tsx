@@ -1,0 +1,56 @@
+import { useEffect, useState } from "react";
+
+/** Registers the offline service worker and shows an update prompt when a new version is ready. */
+export function PwaUpdatePrompt() {
+  const [waiting, setWaiting] = useState<ServiceWorker | null>(null);
+
+  useEffect(() => {
+    if (!("serviceWorker" in navigator) || import.meta.env.DEV) return;
+    let reloading = false;
+    const onControllerChange = () => {
+      if (reloading) return;
+      reloading = true;
+      window.location.reload();
+    };
+    navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);
+
+    navigator.serviceWorker
+      .register("/sw.js")
+      .then((reg) => {
+        if (reg.waiting && navigator.serviceWorker.controller) setWaiting(reg.waiting);
+        reg.addEventListener("updatefound", () => {
+          const sw = reg.installing;
+          if (!sw) return;
+          sw.addEventListener("statechange", () => {
+            if (sw.state === "installed" && navigator.serviceWorker.controller) setWaiting(sw);
+          });
+        });
+        // Check for a new version hourly while the app stays open.
+        const t = setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
+        return () => clearInterval(t);
+      })
+      .catch(() => {});
+
+    return () => navigator.serviceWorker.removeEventListener("controllerchange", onControllerChange);
+  }, []);
+
+  if (!waiting) return null;
+  return (
+    <div
+      role="alert"
+      className="fixed bottom-4 left-1/2 z-[100] flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 shadow-xl"
+    >
+      <img src="/logo-72.png" alt="" className="h-9 w-9 shrink-0 object-contain" />
+      <p className="flex-1 text-sm font-medium">New ToolsFlow version ready</p>
+      <button
+        onClick={() => waiting.postMessage({ type: "SKIP_WAITING" })}
+        className="shrink-0 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
+      >
+        Refresh
+      </button>
+      <button onClick={() => setWaiting(null)} aria-label="Dismiss" className="shrink-0 px-1 text-muted-foreground">
+        ✕
+      </button>
+    </div>
+  );
+}

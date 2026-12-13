@@ -1,0 +1,110 @@
+import { useEffect, useState } from "react";
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+}
+
+let deferred: BeforeInstallPromptEvent | null = null;
+const listeners = new Set<() => void>();
+const notify = () => listeners.forEach((l) => l());
+
+if (typeof window !== "undefined") {
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferred = e as BeforeInstallPromptEvent;
+    notify();
+  });
+  window.addEventListener("appinstalled", () => {
+    deferred = null;
+    try { localStorage.setItem("tf-app-installed", "1"); } catch { /* ignore */ }
+    notify();
+  });
+}
+
+export const isStandalone = () =>
+  typeof window !== "undefined" &&
+  (window.matchMedia("(display-mode: standalone)").matches ||
+    (navigator as unknown as { standalone?: boolean }).standalone === true);
+
+export const isIos = () =>
+  typeof navigator !== "undefined" && /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+export function useInstallPrompt() {
+  const [, force] = useState(0);
+  const [iosHelp, setIosHelp] = useState(false);
+  useEffect(() => {
+    const l = () => force((n) => n + 1);
+    listeners.add(l);
+    return () => { listeners.delete(l); };
+  }, []);
+
+  const installed = isStandalone() || (() => { try { return localStorage.getItem("tf-app-installed") === "1"; } catch { return false; } })();
+  const canPrompt = !!deferred;
+
+  const install = async () => {
+    if (deferred) {
+      await deferred.prompt();
+      const choice = await deferred.userChoice.catch(() => null);
+      if (choice?.outcome === "accepted") deferred = null;
+      notify();
+    } else if (isIos()) {
+      setIosHelp(true);
+      window.dispatchEvent(new Event("tf-ios-install-help"));
+    }
+  };
+
+  return { installed, canPrompt, showButton: !installed && (canPrompt || isIos()), install, iosHelp, setIosHelp };
+}
+
+/** Mobile install banner (dismissible, snoozed 7 days) + iOS instructions sheet. */
+export function InstallAppBanner() {
+  const { installed, canPrompt, install, iosHelp, setIosHelp } = useInstallPrompt();
+  const [dismissed, setDismissed] = useState(() => {
+    try { return Date.now() < Number(localStorage.getItem("tf-install-snooze") || 0); } catch { return false; }
+  });
+  const [ready, setReady] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setReady(true), 2500); return () => clearTimeout(t); }, []);
+  useEffect(() => {
+    const open = () => setIosHelp(true);
+    window.addEventListener("tf-ios-install-help", open);
+    return () => window.removeEventListener("tf-ios-install-help", open);
+  }, [setIosHelp]);
+
+  const dismiss = () => {
+    setDismissed(true);
+    try { localStorage.setItem("tf-install-snooze", String(Date.now() + 7 * 24 * 3600 * 1000)); } catch { /* ignore */ }
+  };
+
+  return (
+    <>
+      {ready && !installed && !dismissed && (canPrompt || isIos()) && (
+        <div role="dialog" aria-label="Install ToolsFlow app" className="fixed inset-x-3 bottom-3 z-[90] flex items-center gap-3 rounded-2xl border border-border bg-card p-3 shadow-xl sm:hidden">
+          <img src="/logo-72.png" alt="" className="h-11 w-11 shrink-0 object-contain" />
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-semibold">Install ToolsFlow</p>
+            <p className="text-xs text-muted-foreground">Works offline, straight from your home screen.</p>
+          </div>
+          <button onClick={install} className="shrink-0 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Install</button>
+          <button onClick={dismiss} aria-label="Dismiss install prompt" className="shrink-0 px-1 text-muted-foreground">✕</button>
+        </div>
+      )}
+      {iosHelp && (
+        <div role="dialog" aria-label="Install on iPhone" className="fixed inset-0 z-[110] grid place-items-end bg-black/50 p-3" onClick={() => setIosHelp(false)}>
+          <div className="w-full max-w-md rounded-2xl bg-card p-5" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center gap-3">
+              <img src="/logo-72.png" alt="" className="h-11 w-11 object-contain" />
+              <h2 className="text-lg font-semibold">Add ToolsFlow to Home Screen</h2>
+            </div>
+            <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm text-muted-foreground">
+              <li>Tap the <strong className="text-foreground">Share</strong> button in Safari (square with arrow up).</li>
+              <li>Scroll and tap <strong className="text-foreground">Add to Home Screen</strong>.</li>
+              <li>Tap <strong className="text-foreground">Add</strong> — ToolsFlow then opens like an app and works offline.</li>
+            </ol>
+            <button onClick={() => setIosHelp(false)} className="mt-5 w-full rounded-full bg-primary py-2.5 text-sm font-semibold text-primary-foreground">Got it</button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

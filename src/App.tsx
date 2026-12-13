@@ -8,6 +8,8 @@ import { lazy, Suspense, type ComponentType } from "react";
 
 import { LegacyRedirect } from "@/components/LegacyRedirect";
 import { ScrollToTop } from "@/components/ScrollToTop";
+import { PwaUpdatePrompt } from "@/components/PwaUpdatePrompt";
+import { InstallAppBanner } from "@/components/InstallApp";
 import { textUtilityRoutes } from "@/data/utilityRoutes";
 import { targetPresetIndex } from "@/data/targetPresetIndex";
 
@@ -118,6 +120,8 @@ const App = () => {
         <Suspense fallback={null}><Toaster /><Sonner /></Suspense>
         <BrowserRouter>
           <PageviewTracker />
+          <PwaUpdatePrompt />
+          <InstallAppBanner />
           <ScrollToTop />
           <Layout>
             <Suspense fallback={<PageLoader />}>
