@@ -45,12 +45,16 @@
 
 ## Compress to an exact size (free, no upload)
 
+- [Compress Image to 10KB](https://toolsflow.deepakmahto.me/compress-image-to-10kb): Signature/photo under 10KB for strict exam portals.
 - [Compress Image to 20KB](https://toolsflow.deepakmahto.me/compress-image-to-20kb): Photo/signature under 20KB for exam and recruitment forms.
 - [Compress Image to 50KB](https://toolsflow.deepakmahto.me/compress-image-to-50kb): ID and job-application photos under 50KB.
 - [Compress Image to 100KB](https://toolsflow.deepakmahto.me/compress-image-to-100kb): Document scans and admission uploads under 100KB.
 - [Compress Image to 200KB](https://toolsflow.deepakmahto.me/compress-image-to-200kb): Product, blog and assignment images under 200KB.
+- [Compress Image to 300KB](https://toolsflow.deepakmahto.me/compress-image-to-300kb): Image under 300KB for application and marketplace uploads.
 - [Compress Image to 500KB](https://toolsflow.deepakmahto.me/compress-image-to-500kb): Website, presentation and email photos under 500KB.
 - [Compress Image to 1MB](https://toolsflow.deepakmahto.me/compress-image-to-1mb): Camera photos under 1MB for upload limits.
+- [Compress PDF to 100KB](https://toolsflow.deepakmahto.me/compress-pdf-to-100kb): PDF under 100KB for strict government/exam portals.
+- [Compress PDF to 500KB](https://toolsflow.deepakmahto.me/compress-pdf-to-500kb): Resume/application PDF under 500KB.
 - [Compress PDF to 1MB](https://toolsflow.deepakmahto.me/compress-pdf-to-1mb): Resume and application PDFs under 1MB; lossless pass first, honest result.
 - [Compress PDF to 2MB](https://toolsflow.deepakmahto.me/compress-pdf-to-2mb): Scanned assignments and reports under 2MB.
 - [Compress PDF to 5MB](https://toolsflow.deepakmahto.me/compress-pdf-to-5mb): Portfolios, ebooks and large scans under 5MB.

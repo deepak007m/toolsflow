@@ -24,6 +24,15 @@ export interface TargetPresetIndexEntry {
 
 export const targetPresetIndex: TargetPresetIndexEntry[] = [
   {
+    slug: "compress-image-to-10kb",
+    path: "/compress-image-to-10kb",
+    kind: "image",
+    label: "10KB",
+    targetBytes: 10_000,
+    name: "Compress Image to 10KB",
+    keywords: ["10kb", "signature 10kb", "exam signature"],
+  },
+  {
     slug: "compress-image-to-20kb",
     path: "/compress-image-to-20kb",
     kind: "image",
@@ -60,6 +69,15 @@ export const targetPresetIndex: TargetPresetIndexEntry[] = [
     keywords: ["200kb", "200 kb", "product photo", "blog image"],
   },
   {
+    slug: "compress-image-to-300kb",
+    path: "/compress-image-to-300kb",
+    kind: "image",
+    label: "300KB",
+    targetBytes: 300_000,
+    name: "Compress Image to 300KB",
+    keywords: ["300kb", "300 kb", "upload limit"],
+  },
+  {
     slug: "compress-image-to-500kb",
     path: "/compress-image-to-500kb",
     kind: "image",
@@ -76,6 +94,24 @@ export const targetPresetIndex: TargetPresetIndexEntry[] = [
     targetBytes: 1_000_000,
     name: "Compress Image to 1MB",
     keywords: ["1mb", "1 mb", "camera photo", "upload limit"],
+  },
+  {
+    slug: "compress-pdf-to-100kb",
+    path: "/compress-pdf-to-100kb",
+    kind: "pdf",
+    label: "100KB",
+    targetBytes: 100_000,
+    name: "Compress PDF to 100KB",
+    keywords: ["pdf 100kb", "pdf under 100kb", "form pdf"],
+  },
+  {
+    slug: "compress-pdf-to-500kb",
+    path: "/compress-pdf-to-500kb",
+    kind: "pdf",
+    label: "500KB",
+    targetBytes: 500_000,
+    name: "Compress PDF to 500KB",
+    keywords: ["pdf 500kb", "pdf under 500kb", "resume pdf"],
   },
   {
     slug: "compress-pdf-to-1mb",

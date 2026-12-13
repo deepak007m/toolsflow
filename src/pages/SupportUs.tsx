@@ -122,6 +122,16 @@ const SupportUs = () => {
           </p>
         </section>
 
+{/* ── Sponsor slot (placeholder, no sponsor yet) ── */}
+        <section className="rounded-[22px] border border-dashed border-border bg-card p-6 text-center space-y-2">
+          <h2 className="text-xl font-bold">Sponsor ToolsFlow</h2>
+          <p className="text-sm text-muted-foreground max-w-xl mx-auto">
+            One sponsor slot will open here once ToolsFlow reaches steady traffic.
+            No fake logos, no paid placement yet. Interested early? Email{" "}
+            <a href="mailto:deepakmahto1038@gmail.com?subject=ToolsFlow%20sponsorship" className="text-primary hover:underline font-medium">deepakmahto1038@gmail.com</a>.
+          </p>
+        </section>
+
         {/* ── Contact ── */}
         <section className="text-center space-y-2">
           <p className="text-sm text-muted-foreground">
