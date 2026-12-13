@@ -128,7 +128,7 @@ export const passportSpecs: PassportSpec[] = [
     fileRule: "Digital uploads are typically JPEG 350×350 to 1000×1000px, 20–100 KB — shrink the download with our Image Compressor if the portal caps size. Inside India, Passport Seva Kendra usually captures your photo live.",
     sourceUrl: "https://hcigeorgetown.gov.in/pages/Njg3",
     sourceName: "High Commission of India — passport photograph specifications",
-    notes: "Indian passport, visa and OCI applications at missions abroad use the square 2×2 inch white-background photo. Wear dark clothing so you contrast with the white background, and keep ears visible.",
+    notes: "Indian passport, visa and OCI applications at missions abroad use the square 2×2 inch white-background photo. Inside India, Passport Seva Kendra captures your photo live, and where a printed photo is asked for on paper forms it is 35×45 mm — use our Schengen/UK size for that. Wear dark clothing so you contrast with the white background, and keep ears visible.",
   },
   {
     slug: "schengen-visa", country: "Schengen", document: "Visa",
@@ -146,7 +146,7 @@ export const passportSpecs: PassportSpec[] = [
     mmW: 33, mmH: 48, sizeLabel: "33 × 48 mm", pxW: 390, pxH: 567,
     pixelLabel: "33×48 mm at 300 DPI",
     background: "White or close to white, no border", bgHex: "#ffffff",
-    headRule: "Head height chin to crown 28–33 mm, head width 15–22 mm, with 3–5 mm of space above the head.",
+    headRule: "Full face, bare head, centred with a small space above the head — frame head and shoulders with the guide and confirm exact head measurements on the official photo sheet.",
     headTopPct: 8, headHeightPct: 64, headWidthPct: 56,
     fileRule: "Online COVA upload: JPEG 354×472 to 420×560px, 40–120 KB. Use our Image Resizer/Compressor on the download if the form rejects its size.",
     sourceUrl: "https://www.visaforchina.cn/SGP4_EN/qianzhengyewu/jichuzhishi/changjianwenti/p2.html",
@@ -223,14 +223,14 @@ export const passportSpecs: PassportSpec[] = [
   },
   {
     slug: "italy", country: "Italy", document: "Passport",
-    mmW: 35, mmH: 40, sizeLabel: "35 × 40 mm, excluding border", pxW: 826, pxH: 945,
-    pixelLabel: "print-quality export of the 35×40 mm size",
+    mmW: 35, mmH: 45, sizeLabel: "35 × 45 mm", pxW: 826, pxH: 1063,
+    pixelLabel: "print-quality export of the 35×45 mm ICAO size",
     background: "White (light grey or light blue if your hair is white/fair, for contrast)", bgHex: "#ffffff",
-    headRule: "Head including hair, neck and shoulders should occupy about 65–70% of the photo, no more than two-thirds.",
+    headRule: "Face from base of chin to forehead must occupy 70–80% of the photo.",
     headTopPct: 10, headHeightPct: 68, headWidthPct: 62,
-    sourceUrl: "https://ambwellington.esteri.it/wp-content/uploads/2023/11/71254_f_amb61biometricpassportphotoscharacteristics.pdf",
-    sourceName: "Embassy of Italy — ICAO specifications for passport photographs",
-    notes: "Italy uses 35×40 mm (foto formato tessera), not the 35×45 mm common elsewhere in Europe — check your Questura or consulate, as some consulates abroad ask for 35×45 mm instead. Recent photo, under 6 months old.",
+    sourceUrl: "https://www.esteri.it/it/servizi-opportunita/italiani-all-estero/documenti_di_viaggio/linee-guida-foto-icao/",
+    sourceName: "Italian Ministry of Foreign Affairs (esteri.it) — ICAO photo guidelines",
+    notes: "Italy follows the ICAO 35×45 mm standard for electronic passports. Some Questura/consulate pages still quote the older 35×40 mm formato tessera — confirm with your issuing office before printing. Recent photo, under 6 months old, on high-quality photo paper.",
   },
 
 ];
