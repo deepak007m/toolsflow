@@ -21,7 +21,7 @@ const precache = files.filter(
     /^\/assets\/[^/]+\.(js|css)$/.test(f) ||
     /^\/[^/]+\.html$/.test(f) ||
     /^\/passport-photo\/[^/]+\.html$/.test(f) ||
-    /^\/(favicon|apple-touch-icon|logo-)[^/]*\.(png|webp)$/.test(f),
+    /^\/(favicon|apple-touch-icon|logo-|icon-maskable-)[^/]*\.(png|webp)$/.test(f),
 );
 const routes = precache
   .filter((f) => f.endsWith(".html") && f !== "/index.html" && f !== "/offline.html")
