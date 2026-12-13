@@ -104,11 +104,9 @@ const PassportHub = () => {
         <section className="rounded-[22px] border border-border bg-card p-6 md:p-8 text-center space-y-3">
           <h2 className="text-xl md:text-2xl font-bold">{t("hub.missingTitle")}</h2>
           <p className="text-muted-foreground max-w-xl mx-auto">{t("hub.missingBody")}</p>
-          <Button asChild size="lg">
-            <a href="mailto:deepakmahto1038@gmail.com?subject=Passport%20photo%20request%3A%20my%20country&body=Country%3A%0ADocument%20(passport%20%2F%20visa%20%2F%20ID)%3A%0A">
+          <Button size="lg" onClick={() => openFeedback({ type: "country" })}>
               <Mail className="mr-2 h-4 w-4" /> {t("hub.request")}
-            </a>
-          </Button>
+            </Button>
         </section>
 
         <section className="text-muted-foreground space-y-4 max-w-3xl mx-auto pb-4">

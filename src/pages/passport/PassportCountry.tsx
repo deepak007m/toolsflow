@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { openFeedback } from "@/components/Feedback";
 import { Helmet } from "react-helmet";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -157,12 +158,10 @@ const PassportCountry = () => {
           </div>
           <p className="text-sm text-muted-foreground">
             Country missing?{" "}
-            <a
-              href="mailto:deepakmahto1038@gmail.com?subject=Passport%20photo%20request%3A%20my%20country&body=Country%3A%0ADocument%20(passport%20%2F%20visa%20%2F%20ID)%3A%0A"
-              className="text-primary hover:underline inline-flex items-center gap-1"
-            >
+            <button type="button" onClick={() => openFeedback({ type: "country" })}
+              className="text-primary hover:underline inline-flex items-center gap-1">
               <Mail className="h-3 w-3" /> Request your country
-            </a>
+            </button>
           </p>
         </section>
       </div>

@@ -8,6 +8,7 @@ import { useLanguage } from "@/i18n/LanguageContext";
 import { languages } from "@/i18n/translations";
 import { registryTools } from "@/data/toolRegistry";
 import { TfCoffeeIcon } from "@/components/icons/icons";
+import { openFeedback } from "@/components/Feedback";
 import {
   LS, applyReducedMotion, clearRecentFiles, clearRecentTools, eraseAllLocalData,
   readFlag, readRecentFiles, readRecentTools, readReducedMotion, storedKB, writeFlag,
@@ -200,6 +201,13 @@ const Settings = () => {
           <Link to="/privacy-policy" className="-mt-2 inline-block text-sm font-semibold underline hover:text-secondary">
             {t("settings.howData")}
           </Link>
+
+          <Section title={t("feedback.button")} sub={t("feedback.sub")}>
+            <button type="button" onClick={() => openFeedback()}
+              className="inline-flex h-11 items-center rounded-[12px] border border-border bg-card px-5 font-semibold transition-colors hover:border-secondary/60">
+              {t("feedback.footer")}
+            </button>
+          </Section>
 
           <Section title={t("settings.support")} sub={t("settings.supportSub")}>
             <Link to="/support-us" className="tf-btn-coffee h-11 rounded-[12px] px-5">

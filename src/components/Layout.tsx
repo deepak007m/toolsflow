@@ -7,6 +7,7 @@ import { TfSearchCommandIcon, TfCoffeeIcon } from "@/components/icons/icons";
 import { NavLink } from "@/components/NavLink";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CommandPalette, useCommandPalette } from "@/components/CommandPalette";
+import { FeedbackWidget, openFeedback } from "@/components/Feedback";
 import { useTheme } from "@/hooks/use-theme";
 import { tfCategories, catChipStyle } from "@/data/categories";
 import flowtoolMark from "@/assets/flowtool-mark.png";
@@ -199,6 +200,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
       )}
 
       <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
+      <FeedbackWidget />
 
       <main className="w-full flex-1 animate-fade-in">
         <div className="tf-container py-6 md:py-8">
@@ -235,6 +237,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
                 <NavLink to="/about-us" className="hover:text-foreground">{t("footer.about")}</NavLink>
                 <NavLink to="/contact-us" className="hover:text-foreground">{t("footer.contact")}</NavLink>
                 <NavLink to="/settings" className="hover:text-foreground">{t("nav.settings")}</NavLink>
+                <button type="button" onClick={() => openFeedback()} className="text-left hover:text-foreground">{t("feedback.footer")}</button>
               </div>
             </div>
             <div className="space-y-3">
