@@ -16,6 +16,7 @@ import {
 import type { PassportSpec } from "@/data/passportSpecs";
 import { useLanguage } from "@/i18n/LanguageContext";
 import type { TranslationKey } from "@/i18n/translations";
+import { recordFile } from "@/lib/localData";
 
 export const CategoryChip = ({
   icon: Icon, label, count, active, onClick,
@@ -140,14 +141,14 @@ export const DropZoneWidget = ({
   <label
     onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
     onDragLeave={() => setDragOver(false)}
-    onDrop={(e) => { e.preventDefault(); setDragOver(false); const f = e.dataTransfer.files?.[0]; if (f) onFile(f); }}
+    onDrop={(e) => { e.preventDefault(); setDragOver(false); const f = e.dataTransfer.files?.[0]; if (f) { recordFile(f); onFile(f); } }}
     className={`block rounded-[22px] border-2 border-dashed p-8 text-center cursor-pointer transition-colors ${dragOver ? "border-secondary bg-secondary/5" : "border-border hover:border-secondary/60"}`}
   >
     <TfDropUploadIcon className="mx-auto h-9 w-9 text-secondary mb-2" />
     <span className="block font-semibold">{title ?? t("hub.dropTitle")}</span>
     <span className="block text-sm text-muted-foreground mt-1">{hint ?? t("hub.dropHint")}</span>
     <input type="file" accept="image/*" className="hidden"
-      onChange={(e) => e.target.files?.[0] && onFile(e.target.files[0])} />
+      onChange={(e) => { const f = e.target.files?.[0]; if (f) { recordFile(f); onFile(f); } }} />
   </label>
   );
 };

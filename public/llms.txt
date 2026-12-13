@@ -88,5 +88,6 @@
 - [About ToolsFlow](https://toolsflow.deepakmahto.me/about-us)
 - [Contact](https://toolsflow.deepakmahto.me/contact-us)
 - [Support ToolsFlow](https://toolsflow.deepakmahto.me/support-us)
+- [Settings](https://toolsflow.deepakmahto.me/settings) — theme, language, favorites, recent tools; stored in browser only
 - [Privacy Policy](https://toolsflow.deepakmahto.me/privacy-policy)
 - [Terms of Service](https://toolsflow.deepakmahto.me/terms-of-service)

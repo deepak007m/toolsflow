@@ -1,45 +1,63 @@
 import { useCallback, useEffect, useState } from "react";
 
 const STORAGE_KEY = "theme";
-
 export type Theme = "light" | "dark";
+export type ThemePref = Theme | "system";
 
-export const readStoredTheme = (): Theme => {
+export const readThemePref = (): ThemePref => {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored === "light" || stored === "dark") return stored;
-  } catch {
-    /* storage unavailable */
-  }
-  if (typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches) {
-    return "dark";
-  }
-  return "light";
+    if (stored === "light" || stored === "dark" || stored === "system") return stored;
+  } catch { /* storage unavailable */ }
+  return "system";
 };
+
+export const resolveTheme = (pref: ThemePref): Theme =>
+  pref === "system"
+    ? (typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+    : pref;
+
+export const readStoredTheme = (): Theme => resolveTheme(readThemePref());
 
 export const applyTheme = (theme: Theme) => {
   document.documentElement.classList.toggle("dark", theme === "dark");
   document.documentElement.style.colorScheme = theme;
 };
+export const applyThemePref = (pref: ThemePref) => applyTheme(resolveTheme(pref));
 
 export const useTheme = () => {
-  const [theme, setThemeState] = useState<Theme>(() =>
-    typeof window === "undefined" ? "light" : readStoredTheme(),
-  );
+  const [pref, setPrefState] = useState<ThemePref>(() =>
+    typeof window === "undefined" ? "system" : readThemePref());
+  const theme = resolveTheme(pref);
+
+  useEffect(() => { applyThemePref(pref); }, [pref]);
 
   useEffect(() => {
-    applyTheme(theme);
-    try {
-      localStorage.setItem(STORAGE_KEY, theme);
-    } catch {
-      /* storage unavailable */
-    }
-  }, [theme]);
+    const mq = window.matchMedia?.("(prefers-color-scheme: dark)");
+    const onOs = () => { if (readThemePref() === "system") applyThemePref("system"); };
+    const sync = () => setPrefState(readThemePref());
+    mq?.addEventListener?.("change", onOs);
+    window.addEventListener("storage", sync);
+    window.addEventListener("toolsflow:theme-changed", sync);
+    return () => {
+      mq?.removeEventListener?.("change", onOs);
+      window.removeEventListener("storage", sync);
+      window.removeEventListener("toolsflow:theme-changed", sync);
+    };
+  }, []);
 
+  const setPref = useCallback((next: ThemePref) => {
+    setPrefState(next);
+    try { localStorage.setItem(STORAGE_KEY, next); } catch { /* ignore */ }
+    applyThemePref(next);
+    window.dispatchEvent(new Event("toolsflow:theme-changed"));
+  }, []);
+
+  const setTheme = useCallback((next: Theme) => setPref(next), [setPref]);
   const toggleTheme = useCallback(
-    () => setThemeState((prev) => (prev === "dark" ? "light" : "dark")),
-    [],
+    () => setPref(resolveTheme(readThemePref()) === "dark" ? "light" : "dark"),
+    [setPref],
   );
 
-  return { theme, setTheme: setThemeState, toggleTheme };
+  return { theme, pref, setPref, setTheme, toggleTheme };
 };

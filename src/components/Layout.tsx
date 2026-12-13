@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { Menu, X, Search, Moon, Sun, ChevronDown } from "lucide-react";
+import { Menu, X, Search, Moon, Sun, ChevronDown, Settings as SettingsIcon } from "lucide-react";
+import { useLocation } from "react-router-dom";
+import { registryTools } from "@/data/toolRegistry";
+import { recordToolVisit } from "@/lib/localData";
 import { TfSearchCommandIcon, TfCoffeeIcon } from "@/components/icons/icons";
 import { NavLink } from "@/components/NavLink";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -21,6 +24,14 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
   const { theme, toggleTheme } = useTheme();
   const { t } = useLanguage();
   const { open: paletteOpen, setOpen: setPaletteOpen } = useCommandPalette();
+  const location = useLocation();
+
+  // Recently used tools: record slug only (toggleable in Settings).
+  useEffect(() => {
+    const tool = registryTools.find((x) => x.path === location.pathname);
+    if (tool) recordToolVisit(tool.slug);
+    else if (location.pathname.startsWith("/passport-photo")) recordToolVisit("passport-photo");
+  }, [location.pathname]);
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -113,6 +124,10 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
             <NavLink to="/support-us" className="tf-btn-coffee hidden sm:inline-flex">
               <TfCoffeeIcon className="h-4 w-4" /> {t("nav.coffee")}
             </NavLink>
+            <NavLink to="/settings" aria-label={t("nav.settings")} title={t("nav.settings")}
+              className="hidden h-10 w-10 items-center justify-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground sm:inline-flex">
+              <SettingsIcon className="h-5 w-5" />
+            </NavLink>
             <button type="button" onClick={() => setMobileOpen(!mobileOpen)}
               aria-label={mobileOpen ? t("nav.closeMenu") : t("nav.openMenu")}
               className="inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-accent lg:hidden">
@@ -163,6 +178,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
                 {[
                   { to: "/guides", label: t("nav.guides") }, { to: "/compare", label: t("nav.compare") },
                   { to: "/about-us", label: t("nav.about") }, { to: "/contact-us", label: t("nav.contact") },
+                  { to: "/settings", label: t("nav.settings") },
                 ].map((i) => (
                   <NavLink key={i.to} to={i.to} onClick={closeAll}
                     className="flex h-12 items-center rounded-[12px] border border-border bg-card px-4 font-semibold">{i.label}</NavLink>
@@ -218,6 +234,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
                 <NavLink to="/compare" className="hover:text-foreground">{t("footer.compareTools")}</NavLink>
                 <NavLink to="/about-us" className="hover:text-foreground">{t("footer.about")}</NavLink>
                 <NavLink to="/contact-us" className="hover:text-foreground">{t("footer.contact")}</NavLink>
+                <NavLink to="/settings" className="hover:text-foreground">{t("nav.settings")}</NavLink>
               </div>
             </div>
             <div className="space-y-3">

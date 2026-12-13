@@ -14,6 +14,8 @@ import {
 import { passportSpecs } from "@/data/passportSpecs";
 import { useLanguage } from "@/i18n/LanguageContext";
 import type { TranslationKey } from "@/i18n/translations";
+import { useFavorites } from "@/hooks/use-favorites";
+import { readRecentTools, recordFile } from "@/lib/localData";
 
 const popularSlugs = [
   "image-compressor", "background-remover", "jpg-to-pdf", "pdf-compressor",
@@ -95,6 +97,17 @@ const SectionHead = ({ label, title, sub }: { label: string; title: string; sub?
 
 const Home = () => {
   const { t } = useLanguage();
+  const { favorites } = useFavorites();
+  const [, setLocalTick] = useState(0);
+  useEffect(() => {
+    const sync = () => setLocalTick((x) => x + 1);
+    window.addEventListener("toolsflow:local-changed", sync);
+    return () => window.removeEventListener("toolsflow:local-changed", sync);
+  }, []);
+  const yourSlugs = [...new Set([...favorites, ...readRecentTools()])].slice(0, 8);
+  const yourTools = yourSlugs
+    .map((slug) => registryTools.find((x) => x.slug === slug))
+    .filter(Boolean) as typeof registryTools;
   const [searchParams] = useSearchParams();
   const location = useLocation();
   const [search, setSearch] = useState(searchParams.get("q") ?? "");
@@ -131,7 +144,7 @@ const Home = () => {
     requestAnimationFrame(() => allToolsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   };
 
-  const onFile = (f: File | undefined) => { if (f) setDropped(f); };
+  const onFile = (f: File | undefined) => { if (f) { setDropped(f); recordFile(f); } };
 
   return (
     <>
@@ -251,6 +264,20 @@ const Home = () => {
           </div>
           <p className="tf-small mt-3 text-muted-foreground">{t("strip.note")}</p>
         </section>
+
+        {/* Your tools: favorites + recent, only when non-empty */}
+        {yourTools.length > 0 && (
+          <section aria-label={t("settings.yourTools")} className="pt-12 md:pt-16">
+            <SectionHead label={t("settings.recent")} title={t("settings.yourTools")} />
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {yourTools.map((tool) => (
+                <ToolCard key={tool.path} title={tool.name} description={tool.blurb}
+                  icon={toolIconBySlug[tool.slug] ?? tool.icon} path={tool.path}
+                  colorVar={colorVarForTool(tool)} />
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* 3. Popular tools 8 tiles 4x2 */}
         <section aria-label="Popular tools" className="py-12 md:py-16">

@@ -19,7 +19,7 @@ const seoPages = [
 
 // Content pages
 const contentPages = [
-  "/guides", "/compare", "/about-us", "/contact-us", "/support-us",
+  "/guides", "/compare", "/about-us", "/contact-us", "/support-us", "/settings",
 ];
 
 // Legal pages

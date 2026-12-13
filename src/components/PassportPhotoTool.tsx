@@ -8,6 +8,7 @@ import { TfDropUploadIcon, TfDownloadIcon, TfPrintSheetIcon } from "@/components
 import { CoffeeCard } from "@/components/widgets";
 import { toast } from "sonner";
 import type { PassportSpec } from "@/data/passportSpecs";
+import { recordFile } from "@/lib/localData";
 
 const COFFEE_KEY = "toolsflow:coffee-ask-shown";
 
@@ -187,7 +188,7 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
           type="file"
           accept="image/*"
           className="hidden"
-          onChange={(e) => e.target.files?.[0] && loadFile(e.target.files[0])}
+          onChange={(e) => { const f = e.target.files?.[0]; if (f) { recordFile(f); loadFile(f); } }}
         />
         {!img ? (
           <button
@@ -195,7 +196,7 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
             onClick={() => fileRef.current?.click()}
             onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
             onDragLeave={() => setDragOver(false)}
-            onDrop={(e) => { e.preventDefault(); setDragOver(false); const f = e.dataTransfer.files?.[0]; if (f) loadFile(f); }}
+            onDrop={(e) => { e.preventDefault(); setDragOver(false); const f = e.dataTransfer.files?.[0]; if (f) { recordFile(f); loadFile(f); } }}
             className={`w-full rounded-[22px] border-2 border-dashed p-10 text-center transition-colors ${dragOver ? "border-secondary bg-secondary/5" : "border-border hover:border-secondary/60"}`}
           >
             <TfDropUploadIcon className="mx-auto h-10 w-10 text-secondary mb-3" />

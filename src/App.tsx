@@ -72,6 +72,7 @@ const GuideArticle = lazyWithRetry(() => import("./pages/guides/GuideArticle"), 
 const CompareTools = lazyWithRetry(() => import("./pages/CompareTools"), "CompareTools");
 const CompareArticle = lazyWithRetry(() => import("./pages/compare/CompareArticle"), "CompareArticle");
 const SupportUs = lazyWithRetry(() => import("./pages/SupportUs"), "SupportUs");
+const Settings = lazyWithRetry(() => import("./pages/Settings"), "Settings");
 
 // Lazy load SEO pages
 const PassportSizePhotoMakerIndia = lazyWithRetry(() => import("./pages/seo/PassportSizePhotoMakerIndia"), "PassportSizePhotoMakerIndia");
@@ -153,6 +154,7 @@ const App = () => {
                 <Route path="/about-us" element={<AboutUs />} />
                 <Route path="/contact-us" element={<ContactUs />} />
                 <Route path="/support-us" element={<SupportUs />} />
+                <Route path="/settings" element={<Settings />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>

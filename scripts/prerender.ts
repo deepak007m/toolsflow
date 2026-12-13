@@ -232,6 +232,15 @@ const staticPages: RouteMeta[] = [
       "ToolsFlow stays free thanks to ads and the kindness of supporters. If our tools save you time, consider a small one-time contribution.",
   },
   {
+    path: "/settings",
+    title: "Settings – ToolsFlow",
+    description:
+      "ToolsFlow settings: theme, language, recently used tools, favorites and local data. Everything is stored in your browser only, nothing is synced or sent anywhere.",
+    h1: "Settings",
+    intro:
+      "Theme, language, recently used tools, favorites, recent file names and local data controls — stored in this browser only.",
+  },
+  {
     path: "/privacy-policy",
     title: "Privacy Policy – ToolsFlow",
     description:
