@@ -116,8 +116,7 @@ export const FeedbackWidget = () => {
     <>
       {!open && (
         <button type="button" onClick={() => openFeedback()}
-          className="fixed bottom-4 right-4 z-40 inline-flex h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-semibold shadow-lg transition-colors hover:border-secondary/60"
-          style={{ marginBottom: "env(safe-area-inset-bottom)" }}>
+          className="fixed bottom-[calc(10.25rem+env(safe-area-inset-bottom))] right-4 z-40 sm:bottom-[calc(5.75rem+env(safe-area-inset-bottom))] lg:bottom-4 inline-flex h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-semibold shadow-lg transition-colors hover:border-secondary/60">
           <MessageSquarePlus className="h-4 w-4 text-secondary" />
           {t("feedback.button")}
         </button>

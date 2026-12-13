@@ -1,7 +1,7 @@
 import type { TranslationKey } from "./translations";
 
 const fr: Record<TranslationKey, string> = {
-  "nav.tools": "Outils", "nav.passport": "Photos de passeport", "nav.guides": "Guides",
+  "nav.tabHome": "Accueil", "nav.tabPassport": "Passeport", "nav.tabTools": "Outils", "nav.tools": "Outils", "nav.passport": "Photos de passeport", "nav.guides": "Guides",
   "nav.compare": "Comparer", "nav.guidesSub": "Tutoriels étape par étape",
   "nav.compareSub": "Quel outil ou format l'emporte", "nav.browseAll": "Voir les 37 outils →",
   "nav.search": "Rechercher", "nav.searchTools": "Rechercher des outils", "nav.coffee": "Offrez-moi un café",

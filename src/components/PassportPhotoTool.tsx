@@ -11,6 +11,7 @@ import { assertCutoutKeepsSubject, extractCutoutImage, floodFillRemoveBackground
 import { recordFile } from "@/lib/localData";
 import { track } from "@/lib/analytics";
 import { ErrorActions } from "@/components/ErrorActions";
+import { ActionButton, CopyButton } from "@/components/ActionFeedback";
 
 const COFFEE_KEY = "toolsflow:coffee-ask-shown";
 // Shared with the standalone Background Remover page: same edge function,
@@ -613,16 +614,17 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
               </div>
 
               <div className="flex flex-wrap gap-3">
-                <Button size="lg" className="rounded-full" disabled={!!processing} onClick={handleDownload}>
+                <ActionButton size="lg" className="rounded-full" disabled={!!processing} disabledReason="Wait for background processing to finish" onAction={handleDownload} doneLabel="Downloaded" workingLabel="Preparing…">
                   <TfDownloadIcon className="mr-2 h-5 w-5" /> Download JPG ({spec.pxW}×{spec.pxH})
-                </Button>
-                <Button size="lg" variant="outline" className="rounded-full" disabled={!!processing} onClick={handlePrintSheet}>
+                </ActionButton>
+                <ActionButton size="lg" variant="outline" className="rounded-full" disabled={!!processing} disabledReason="Wait for background processing to finish" onAction={handlePrintSheet} doneLabel="Downloaded" workingLabel="Preparing…">
                   <TfPrintSheetIcon className="mr-2 h-5 w-5" /> 4×6 print sheet
-                </Button>
-                <Button size="lg" variant="ghost" className="rounded-full" disabled={!!processing} onClick={() => fileRef.current?.click()}>
+                </ActionButton>
+                <Button size="lg" variant="ghost" className="rounded-full" disabled={!!processing} title={processing ? "Wait for background processing to finish" : undefined} onClick={() => fileRef.current?.click()}>
                   Change photo
                 </Button>
               </div>
+              {processing && <p className="text-sm text-muted-foreground" role="status">Background processing is running — download unlocks when it finishes.</p>}
               {downloaded && (
                 <div className="flex flex-wrap items-center gap-2 text-sm">
                   <span className="text-muted-foreground">Saved you money? Share it:</span>
@@ -636,25 +638,24 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
                      href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`Free ${spec.country} passport photo in your browser — no upload, no watermark`)}&url=${encodeURIComponent(`https://toolsflow.deepakmahto.me/passport-photo/${spec.slug}`)}`}>
                     Share on X
                   </a>
-                  <button type="button" className="tf-btn-coffee-outline"
-                    onClick={() => { void navigator.clipboard?.writeText(`https://toolsflow.deepakmahto.me/passport-photo/${spec.slug}`); track("share_click", { country: spec.slug }); toast.success("Link copied."); }}>
-                    Copy link
-                  </button>
+                  <CopyButton className="tf-btn-coffee-outline"
+                    text={`https://toolsflow.deepakmahto.me/passport-photo/${spec.slug}`}
+                    onCopied={() => track("share_click", { country: spec.slug })} />
                 </div>
               )}
               {showCoffee && <CoffeeCard onDismiss={() => setShowCoffee(false)} />}
               {/* Sticky mobile download bar: crop controls scroll, download stays reachable */}
-              <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
+              <div className="fixed inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-40 border-t border-border bg-background/95 px-4 py-3 backdrop-blur md:hidden">
                 <div className="flex gap-2">
-                  <Button className="h-12 flex-1 rounded-full" disabled={!!processing} onClick={handleDownload}>
+                  <ActionButton className="h-12 flex-1 rounded-full" disabled={!!processing} disabledReason="Wait for background processing to finish" onAction={handleDownload} doneLabel="Downloaded" workingLabel="Preparing…">
                     <TfDownloadIcon className="mr-2 h-5 w-5" /> Download JPG
-                  </Button>
-                  <Button variant="outline" className="h-12 flex-1 rounded-full" disabled={!!processing} onClick={handlePrintSheet}>
+                  </ActionButton>
+                  <ActionButton variant="outline" className="h-12 flex-1 rounded-full" disabled={!!processing} disabledReason="Wait for background processing to finish" onAction={handlePrintSheet} doneLabel="Downloaded" workingLabel="Preparing…">
                     <TfPrintSheetIcon className="mr-2 h-5 w-5" /> Print sheet
-                  </Button>
+                  </ActionButton>
                 </div>
               </div>
-              <div className="h-20 md:hidden" aria-hidden />
+              <div className="h-40 md:hidden" aria-hidden />
             </div>
           </div>
         )}

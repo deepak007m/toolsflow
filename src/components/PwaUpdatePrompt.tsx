@@ -38,7 +38,7 @@ export function PwaUpdatePrompt() {
   return (
     <div
       role="alert"
-      className="fixed bottom-4 left-1/2 z-[100] flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 shadow-xl"
+      className="fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] left-1/2 z-[100] lg:bottom-4 flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 shadow-xl"
     >
       <img src="/logo-72.png" alt="" className="h-9 w-9 shrink-0 object-contain" />
       <p className="flex-1 text-sm font-medium">New ToolsFlow version ready</p>

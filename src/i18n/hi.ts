@@ -1,7 +1,7 @@
 import type { TranslationKey } from "./translations";
 
 const hi: Record<TranslationKey, string> = {
-  "nav.tools": "टूल्स", "nav.passport": "पासपोर्ट फ़ोटो", "nav.guides": "गाइड",
+  "nav.tabHome": "होम", "nav.tabPassport": "पासपोर्ट", "nav.tabTools": "टूल्स", "nav.tools": "टूल्स", "nav.passport": "पासपोर्ट फ़ोटो", "nav.guides": "गाइड",
   "nav.compare": "तुलना", "nav.guidesSub": "चरण-दर-चरण ट्यूटोरियल",
   "nav.compareSub": "कौन सा टूल या फ़ॉर्मेट बेहतर है", "nav.browseAll": "सभी 37 टूल्स देखें →",
   "nav.search": "खोजें", "nav.searchTools": "टूल्स खोजें", "nav.coffee": "मुझे कॉफ़ी पिलाएँ",

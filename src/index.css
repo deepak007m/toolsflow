@@ -158,6 +158,10 @@
   .card-hover:hover { border-color: hsl(var(--secondary) / 0.5); }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
   @keyframes slideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  .tf-pop { animation: tfPop 0.35s cubic-bezier(0.34, 1.8, 0.64, 1); }
+  @keyframes tfPop { 0% { transform: scale(0.4); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
+  .tf-toggle-thumb { transition: left 0.35s cubic-bezier(0.34, 1.8, 0.64, 1), transform 0.15s ease; }
+  .tf-toggle:active .tf-toggle-thumb { transform: scale(0.85); }
 }
 
 /* Reduced motion: Settings toggle + OS preference */

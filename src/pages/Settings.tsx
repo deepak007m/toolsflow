@@ -34,8 +34,8 @@ const Toggle = ({ on, onChange, label, onText, offText }: {
     <span className="text-sm font-medium text-muted-foreground">{on ? onText : offText}</span>
     <button type="button" role="switch" aria-checked={on} aria-label={label}
       onClick={() => onChange(!on)}
-      className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${on ? "bg-secondary" : "bg-muted"}`}>
-      <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all ${on ? "left-6" : "left-1"}`} />
+      className={`tf-toggle relative h-7 w-12 shrink-0 rounded-full transition-colors ${on ? "bg-secondary" : "bg-muted"}`}>
+      <span className={`tf-toggle-thumb absolute top-1 h-5 w-5 rounded-full bg-white shadow ${on ? "left-6" : "left-1"}`} />
     </button>
   </span>
 );

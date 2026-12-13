@@ -82,7 +82,7 @@ export function InstallAppBanner() {
   return (
     <>
       {ready && !installed && !dismissed && (
-        <div role="dialog" aria-label="Install ToolsFlow app" className="fixed inset-x-3 bottom-3 z-[90] flex items-center gap-3 rounded-2xl border border-border bg-card p-3 shadow-xl sm:hidden">
+        <div role="dialog" aria-label="Install ToolsFlow app" className="fixed inset-x-3 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-[90] flex items-center gap-3 rounded-2xl border border-border bg-card p-3 shadow-xl sm:hidden">
           <img src="/logo-72.png" alt="" className="h-11 w-11 shrink-0 object-contain" />
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold">Install ToolsFlow</p>

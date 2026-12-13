@@ -12,7 +12,7 @@ export const languages: { code: Lang; native: string; label: string }[] = [
 ];
 
 const en = {
-  "nav.tools": "Tools", "nav.passport": "Passport photos", "nav.guides": "Guides",
+  "nav.tabHome": "Home", "nav.tabPassport": "Passport", "nav.tabTools": "Tools", "nav.tools": "Tools", "nav.passport": "Passport photos", "nav.guides": "Guides",
   "nav.compare": "Compare", "nav.guidesSub": "Step-by-step tutorials",
   "nav.compareSub": "Which tool or format wins", "nav.browseAll": "Browse all 37 tools →",
   "nav.search": "Search", "nav.searchTools": "Search tools", "nav.coffee": "Buy me a coffee",
