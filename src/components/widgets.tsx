@@ -9,6 +9,8 @@ import {
   TfCoffeeIcon,
   TfDropUploadIcon,
   TfCheckShieldIcon,
+  TfPrintSheetIcon,
+  TfSparkleEnhanceIcon,
   type TfIconComponent,
 } from "./icons/icons";
 import type { PassportSpec } from "@/data/passportSpecs";
@@ -26,20 +28,122 @@ export const CategoryChip = ({
   </button>
 );
 
-export const CountryCard = ({ spec }: { spec: PassportSpec }) => (
-  <Card className="h-full rounded-[18px] border-border shadow-card hover:shadow-hover hover:border-secondary/50 transition-all">
-    <CardContent className="p-5 flex items-center gap-4 h-full">
-      <TfFlag slug={spec.slug} className="w-[63px] h-[42px]" />
-      <div className="min-w-0">
-        <h2 className="font-semibold text-lg leading-snug">{spec.country} {spec.document} Photo</h2>
-        <p className="text-sm text-muted-foreground">{spec.sizeLabel} · {spec.pxW}×{spec.pxH}px · {spec.background}</p>
-      </div>
-      <Button asChild size="sm" className="ml-auto shrink-0">
-        <Link to={`/passport-photo/${spec.slug}`}>Make my photo</Link>
-      </Button>
-    </CardContent>
-  </Card>
-);
+// Country card — Claude layout: flag + title top row, spec rows, full-width CTA.
+// Short display values derived from the official spec data (full text lives on
+// the country page's spec table).
+const cardSubtitle: Record<string, string> = {
+  "united-states": "Passport · Visa · Green card",
+  india: "Passport · Visa · OCI",
+  france: "Passport · Visa · ID card",
+  germany: "Passport · Visa",
+  netherlands: "Passport · ID · Driving licence",
+  spain: "Passport · DNI",
+  "schengen-visa": "Visa · 29 Schengen states",
+  "china-visa": "Visa",
+};
+const cardBackground: Record<string, string> = {
+  "united-states": "White",
+  "united-kingdom": "Cream / light grey",
+  canada: "White / light",
+  australia: "White / light grey",
+  germany: "Neutral grey",
+  france: "Light blue / grey — not white",
+  "new-zealand": "Light — not white",
+  singapore: "White",
+  india: "White",
+  "schengen-visa": "Light grey / blue",
+  "china-visa": "White",
+  japan: "White / pale blue",
+  "south-korea": "White",
+  brazil: "White",
+  "south-africa": "White",
+  netherlands: "Light grey / blue / white",
+  spain: "White",
+  italy: "White",
+};
+const popularSlugs = new Set(["united-states", "united-kingdom", "india", "schengen-visa"]);
+const shortCountry: Record<string, string> = {
+  "united-states": "US",
+  "united-kingdom": "UK",
+  "new-zealand": "NZ",
+  "south-korea": "South Korea",
+  "south-africa": "South Africa",
+  "schengen-visa": "Schengen",
+  "china-visa": "China",
+};
+
+/** "2 × 2 inches (51 × 51 mm)" -> main "2 × 2 in", small "51 × 51 mm". */
+const cardSize = (spec: PassportSpec): { main: string; small?: string } => {
+  const label = spec.sizeLabel.replace(/, no border$/, "");
+  const paren = label.match(/^(.*?)\s*\(([^)]*)\)$/);
+  if (!paren) return { main: label };
+  const [, main, inside] = paren;
+  if (main.includes("inches")) return { main: main.replace("inches", "in"), small: inside };
+  if (inside.includes("inches")) return { main, small: inside.replace("inches", "in") };
+  return { main }; // e.g. Australia official-range note, Spain height-first note
+};
+
+/** Copies per 4×6 sheet — same tiling as renderPrintSheet (1800×1200 @300dpi). */
+const printCopies = (spec: PassportSpec) =>
+  Math.max(1, Math.floor(1800 / ((spec.mmW / 25.4) * 300))) *
+  Math.max(1, Math.floor(1200 / ((spec.mmH / 25.4) * 300)));
+
+export const CountryCard = ({ spec }: { spec: PassportSpec }) => {
+  const size = cardSize(spec);
+  const rows: { label: string; value: ReactNode }[] = [
+    {
+      label: "Photo size",
+      value: (
+        <>
+          {size.main}
+          {size.small && <span className="ml-1.5 text-[13px] font-medium text-muted-foreground">{size.small}</span>}
+        </>
+      ),
+    },
+    { label: "Background", value: cardBackground[spec.slug] ?? spec.background },
+    {
+      label: "Print sheet",
+      value: (
+        <span className="inline-flex items-center gap-1.5">
+          <TfPrintSheetIcon className="h-4 w-4" /> {printCopies(spec)} on 4 × 6 in
+        </span>
+      ),
+    },
+  ];
+  return (
+    <Card className="h-full rounded-[22px] border-border shadow-none transition-colors hover:border-secondary/50">
+      <CardContent className="flex h-full flex-col p-[18px]">
+        <div className="flex items-center gap-3.5">
+          <TfFlag slug={spec.slug} className="h-10 w-[60px]" />
+          <div className="min-w-0">
+            <h2 className="whitespace-nowrap text-[17px] font-bold leading-tight">{spec.country}</h2>
+            <p className="mt-0.5 truncate text-[13px] text-muted-foreground">
+              {cardSubtitle[spec.slug] ?? spec.document}
+            </p>
+          </div>
+          {popularSlugs.has(spec.slug) && (
+            <span className="ml-auto inline-flex shrink-0 items-center gap-1 self-start rounded-full bg-secondary/10 px-2.5 py-1 text-xs font-semibold text-secondary">
+              <TfSparkleEnhanceIcon className="h-3.5 w-3.5" /> Popular
+            </span>
+          )}
+        </div>
+        <dl className="mb-4 mt-4">
+          {rows.map((r) => (
+            <div key={r.label} className="flex items-center justify-between gap-3 border-t border-border py-2.5 text-sm">
+              <dt className="shrink-0 text-muted-foreground">{r.label}</dt>
+              <dd className="whitespace-nowrap text-right font-semibold">{r.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <Button asChild className="mt-auto h-[46px] w-full rounded-[14px] bg-secondary text-[15px] font-bold text-secondary-foreground hover:bg-secondary/90">
+          <Link to={`/passport-photo/${spec.slug}`}>
+            Make {shortCountry[spec.slug] ?? spec.country} photo →
+          </Link>
+        </Button>
+      </CardContent>
+    </Card>
+  );
+};
 
 export const DropZoneWidget = ({
   onFile, title = "Drop your photo here",
