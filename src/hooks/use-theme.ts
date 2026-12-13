@@ -19,9 +19,19 @@ export const resolveTheme = (pref: ThemePref): Theme =>
 
 export const readStoredTheme = (): Theme => resolveTheme(readThemePref());
 
+export const THEME_BAR_COLORS: Record<Theme, string> = {
+  dark: "#131118",
+  light: "#FAF7F2",
+};
+
 export const applyTheme = (theme: Theme) => {
   document.documentElement.classList.toggle("dark", theme === "dark");
   document.documentElement.style.colorScheme = theme;
+  // PWA/browser bars follow the in-app theme, not just the OS scheme:
+  // override both media-query theme-color metas with the resolved color.
+  document
+    .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
+    .forEach((meta) => { meta.content = THEME_BAR_COLORS[theme]; });
 };
 export const applyThemePref = (pref: ThemePref) => applyTheme(resolveTheme(pref));
 
