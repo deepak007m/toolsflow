@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { MessageSquarePlus, X, CheckCircle2, Copy } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { feedbackSupabase, type FeedbackRow } from "@/integrations/supabase/feedbackClient";
 import { useLanguage } from "@/i18n/LanguageContext";
 import type { TranslationKey } from "@/i18n/translations";
 
@@ -78,7 +78,7 @@ export const FeedbackWidget = () => {
     if (type === "country" && !country.trim() && message.trim().length < 3) { setStatus("required"); return; }
     if (recentSends().length >= MAX_PER_HOUR) { setStatus("rate"); return; }
     setStatus("sending");
-    const row = {
+    const row: FeedbackRow = {
       type,
       country: type === "country" ? country.trim().slice(0, 120) || null : null,
       message: (message.trim() || `Request: ${country.trim()}`).slice(0, 2000),
@@ -88,12 +88,11 @@ export const FeedbackWidget = () => {
       user_agent: navigator.userAgent.slice(0, 300),
     };
     try {
-      // `feedback` table is created by Deepak's one-time SQL (anon INSERT-only RLS).
-      // Until then this insert honestly errors and we show the copy fallback.
-      const client = supabase as unknown as {
-        from: (table: string) => { insert: (r: typeof row) => Promise<{ error: unknown }> };
-      };
-      const { error } = await client.from("feedback").insert(row);
+      // Dedicated feedback project (see feedbackClient.ts) — `feedback`
+      // table has anon INSERT-only RLS. Success UI shows only when this
+      // insert really succeeds; any error falls through to the honest
+      // copy-your-message fallback below.
+      const { error } = await feedbackSupabase.from("feedback").insert(row);
       if (error) throw error;
       try {
         window.localStorage.setItem(RATE_KEY, JSON.stringify([...recentSends(), Date.now()]));
