@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet";
 import { Link, Navigate, useParams } from "react-router-dom";
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ExternalLink, Mail, ShieldCheck } from "lucide-react";
 import { PassportPhotoTool } from "@/components/PassportPhotoTool";
+import { TfFlag } from "@/components/icons/flags";
+import { SpecTableWidget } from "@/components/widgets";
 import {
   passportSpecs,
   specBySlug,
@@ -80,6 +81,7 @@ const PassportCountry = () => {
             <Link to="/passport-photo" className="text-primary hover:underline">Passport &amp; Visa Photos</Link>
             {" / "}{spec.country}
           </p>
+          <div className="flex justify-center"><TfFlag slug={spec.slug} className="w-[72px] h-12" /></div>
           <h1 className="text-3xl md:text-5xl font-extrabold leading-tight">
             {spec.country} {spec.document} Photo Maker
           </h1>
@@ -94,27 +96,7 @@ const PassportCountry = () => {
         {/* Official spec table */}
         <section>
           <h2 className="text-2xl font-bold mb-4">Official {spec.country} {spec.document.toLowerCase()} photo requirements</h2>
-          <Card className="border-border/50 shadow-card">
-            <CardContent className="p-0 overflow-x-auto">
-              <table className="w-full text-sm">
-                <tbody>
-                  {[
-                    ["Photo size", spec.sizeLabel],
-                    ["Download size", `${spec.pxW} × ${spec.pxH} pixels (${spec.pixelLabel})`],
-                    ["Background", spec.background],
-                    ["Head size", spec.headRule],
-                    ...(spec.fileRule ? [["Digital file", spec.fileRule]] : []),
-                    ["Print sheet", "4×6 inch sheet with copies at exact physical size — print at 100% scale"],
-                  ].map(([k, v]) => (
-                    <tr key={k} className="border-b border-border/50 last:border-0">
-                      <th className="text-left font-semibold p-4 w-40 align-top">{k}</th>
-                      <td className="p-4 text-muted-foreground">{v}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </CardContent>
-          </Card>
+          <SpecTableWidget spec={spec} />
           <p className="text-sm text-muted-foreground mt-3 flex items-start gap-2">
             <ShieldCheck className="h-4 w-4 text-emerald-500 mt-0.5 shrink-0" />
             <span>
@@ -161,12 +143,12 @@ const PassportCountry = () => {
           </Accordion>
         </section>
 
-        <section className="rounded-2xl border border-border/50 bg-card p-6 text-center space-y-3">
+        <section className="rounded-[22px] border border-border bg-card p-6 text-center space-y-3">
           <h2 className="text-xl font-bold">Applying somewhere else too?</h2>
           <div className="flex flex-wrap justify-center gap-2">
             {others.map((s) => (
-              <Button key={s.slug} asChild variant="outline" size="sm">
-                <Link to={`/passport-photo/${s.slug}`}>{s.country} {s.document}</Link>
+              <Button key={s.slug} asChild variant="outline" size="sm" className="rounded-full">
+                <Link to={`/passport-photo/${s.slug}`}><TfFlag slug={s.slug} className="w-6 h-4 mr-1.5" />{s.country} {s.document}</Link>
               </Button>
             ))}
             <Button asChild variant="ghost" size="sm">

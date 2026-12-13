@@ -3,7 +3,9 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
-import { Upload, Download, Printer, X, Coffee, Move, ZoomIn } from "lucide-react";
+import { X, Move, ZoomIn } from "lucide-react";
+import { TfDropUploadIcon, TfDownloadIcon, TfPrintSheetIcon } from "@/components/icons/icons";
+import { CoffeeCard } from "@/components/widgets";
 import { toast } from "sonner";
 import type { PassportSpec } from "@/data/passportSpecs";
 
@@ -194,9 +196,9 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
             onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
             onDragLeave={() => setDragOver(false)}
             onDrop={(e) => { e.preventDefault(); setDragOver(false); const f = e.dataTransfer.files?.[0]; if (f) loadFile(f); }}
-            className={`w-full rounded-2xl border-2 border-dashed p-10 text-center transition-colors ${dragOver ? "border-primary bg-primary/5" : "border-border hover:border-primary/60"}`}
+            className={`w-full rounded-[22px] border-2 border-dashed p-10 text-center transition-colors ${dragOver ? "border-secondary bg-secondary/5" : "border-border hover:border-secondary/60"}`}
           >
-            <Upload className="mx-auto h-10 w-10 text-primary mb-3" />
+            <TfDropUploadIcon className="mx-auto h-10 w-10 text-secondary mb-3" />
             <span className="block font-semibold">Drop your photo here, or tap to choose</span>
             <span className="block text-sm text-muted-foreground mt-1">
               Processed entirely in your browser — your photo is never uploaded. No sign-up, no watermark, free.
@@ -262,35 +264,17 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
                 </p>
               </div>
               <div className="flex flex-wrap gap-3">
-                <Button size="lg" onClick={handleDownload}>
-                  <Download className="mr-2 h-4 w-4" /> Download JPG ({spec.pxW}×{spec.pxH})
+                <Button size="lg" className="rounded-full" onClick={handleDownload}>
+                  <TfDownloadIcon className="mr-2 h-5 w-5" /> Download JPG ({spec.pxW}×{spec.pxH})
                 </Button>
-                <Button size="lg" variant="outline" onClick={handlePrintSheet}>
-                  <Printer className="mr-2 h-4 w-4" /> 4×6 print sheet
+                <Button size="lg" variant="outline" className="rounded-full" onClick={handlePrintSheet}>
+                  <TfPrintSheetIcon className="mr-2 h-5 w-5" /> 4×6 print sheet
                 </Button>
-                <Button size="lg" variant="ghost" onClick={() => fileRef.current?.click()}>
+                <Button size="lg" variant="ghost" className="rounded-full" onClick={() => fileRef.current?.click()}>
                   Change photo
                 </Button>
               </div>
-              {showCoffee && (
-                <div className="relative rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 pr-10">
-                  <button
-                    type="button"
-                    aria-label="Dismiss"
-                    onClick={() => setShowCoffee(false)}
-                    className="absolute right-2 top-2 text-muted-foreground hover:text-foreground"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                  <p className="text-sm">
-                    Most sites charge ~$8 for this. ToolsFlow is free, built by one 18-year-old student.
-                    If it helped, buy me a coffee.
-                  </p>
-                  <Button asChild size="sm" className="mt-3">
-                    <Link to="/support-us"><Coffee className="mr-2 h-4 w-4" /> Buy me a coffee</Link>
-                  </Button>
-                </div>
-              )}
+              {showCoffee && <CoffeeCard onDismiss={() => setShowCoffee(false)} />}
             </div>
           </div>
         )}

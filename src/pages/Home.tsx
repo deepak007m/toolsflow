@@ -1,11 +1,14 @@
 import { Helmet } from "react-helmet";
-import { FileText, Image, Type, Search, Zap, Shield, Smartphone, Download, CheckCircle, ArrowRight, BookOpen, BarChart3, Target, Code } from "lucide-react";
+import { Zap, Shield, Smartphone, Download, CheckCircle, ArrowRight, BookOpen, BarChart3, Target } from "lucide-react";
 import { ToolCard } from "@/components/ToolCard";
 import { Input } from "@/components/ui/input";
 import { NavLink } from "@/components/NavLink";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { registryTools } from "@/data/toolRegistry";
+import { TfFlag } from "@/components/icons/flags";
+import { TfPassportPhotoIcon, TfSearchCommandIcon, toolIconBySlug, categoryIconByName } from "@/components/icons/icons";
+import { CategoryChip } from "@/components/widgets";
 import { passportSpecs } from "@/data/passportSpecs";
 
 const homepageCategories: Record<string, string> = {
@@ -26,13 +29,11 @@ const allTools = registryTools.map((tool) => ({
   category: homepageCategories[tool.slug] ?? homepageCategories[tool.category],
 }));
 
-const categories = [
-  { name: "Image Tools", icon: Image, tools: allTools.filter(t => t.category === "Image Tools"), color: "from-emerald-500/20 to-emerald-600/10 border-emerald-500/30" },
-  { name: "PDF Tools", icon: FileText, tools: allTools.filter(t => t.category === "PDF Tools"), color: "from-blue-500/20 to-blue-600/10 border-blue-500/30" },
-  { name: "Text Tools", icon: Type, tools: allTools.filter(t => t.category === "Text Tools"), color: "from-amber-500/20 to-amber-600/10 border-amber-500/30" },
-  { name: "Utility Tools", icon: Zap, tools: allTools.filter(t => t.category === "Utility Tools"), color: "from-violet-500/20 to-violet-600/10 border-violet-500/30" },
-  { name: "Developer Tools", icon: Code, tools: allTools.filter(t => t.category === "Developer Tools"), color: "from-rose-500/20 to-rose-600/10 border-rose-500/30" },
-];
+const categories = ["Image Tools", "PDF Tools", "Text Tools", "Utility Tools", "Developer Tools"].map((name) => ({
+  name,
+  icon: categoryIconByName[name],
+  tools: allTools.filter(t => t.category === name),
+}));
 
 const whyUs = [
   { icon: Zap, title: "Free to Use", desc: "All tools are 100% free with no hidden charges." },
@@ -75,7 +76,10 @@ const Home = () => {
     const q = searchParams.get("q");
     if (q !== null) setSearch(q);
   }, [searchParams]);
-  const filtered = allTools.filter(t => t.title.toLowerCase().includes(search.toLowerCase()));
+  const [activeCategory, setActiveCategory] = useState("All tools");
+  const filtered = allTools.filter(t =>
+    t.title.toLowerCase().includes(search.toLowerCase()) &&
+    (activeCategory === "All tools" || t.category === activeCategory));
 
   return (
     <>
@@ -109,13 +113,14 @@ const Home = () => {
             Fast, free, secure, and easy-to-use tools for everyday tasks. <strong className="text-foreground">35 free tools</strong> — <strong className="text-foreground">compress images online</strong>, <strong className="text-foreground">convert JPG to PDF</strong>, <strong className="text-foreground">resize images online</strong>, generate QR codes, and more — no sign-up required, everything runs in your browser.
           </p>
           <div className="max-w-lg mx-auto relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+            <TfSearchCommandIcon className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+            <kbd className="absolute right-4 top-1/2 -translate-y-1/2 rounded-md border border-border bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">⌘K</kbd>
             <Input
               type="search"
               placeholder="Search tools... (e.g. Image Compressor, QR Code)"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-12 h-12 text-base bg-card border-border rounded-xl shadow-card transition-all focus:shadow-hover"
+              className="pl-12 pr-14 h-12 text-base bg-card border-border rounded-full shadow-card transition-all focus:shadow-hover"
             />
           </div>
           {/* Trust bar */}
@@ -128,8 +133,16 @@ const Home = () => {
 
 
         {/* Passport wedge */}
-        <section className="p-8 md:p-10 rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 to-card shadow-hover text-center space-y-4">
+        <section className="p-8 md:p-10 rounded-[22px] border border-border bg-card shadow-hover text-center space-y-4">
+          <span className="inline-flex p-3 rounded-[14px] border border-border bg-secondary/10"><TfPassportPhotoIcon className="h-7 w-7" /></span>
           <h2 className="text-2xl md:text-3xl font-bold">Free Passport &amp; Visa Photos — {passportSpecs.length} Countries</h2>
+          <div className="flex flex-wrap justify-center gap-1.5" aria-label="Supported countries">
+            {passportSpecs.map((s) => (
+              <NavLink key={s.slug} to={`/passport-photo/${s.slug}`} title={`${s.country} ${s.document} photo`}>
+                <TfFlag slug={s.slug} className="w-9 h-6" />
+              </NavLink>
+            ))}
+          </div>
           <p className="text-muted-foreground max-w-2xl mx-auto">
             Drop your photo, pick your country, download the exact official size plus a
             print-ready 4×6 sheet. Most sites charge ~$8 for this — here it is free, no
@@ -137,7 +150,7 @@ const Home = () => {
           </p>
           <NavLink
             to="/passport-photo"
-            className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
+            className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
           >
             Make my passport photo <ArrowRight className="h-4 w-4" />
           </NavLink>
@@ -145,20 +158,27 @@ const Home = () => {
 
         {/* Popular Tools */}
         <section>
-          <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">Popular Free Online Tools</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-center mb-6">Popular Free Online Tools</h2>
+          <div className="flex flex-wrap justify-center gap-2 mb-8">
+            <CategoryChip icon={TfSearchCommandIcon} label="All tools" count={allTools.length}
+              active={activeCategory === "All tools"} onClick={() => setActiveCategory("All tools")} />
+            {categories.map((cat) => (
+              <CategoryChip key={cat.name} icon={cat.icon} label={cat.name.replace(" Tools", "")} count={cat.tools.length}
+                active={activeCategory === cat.name} onClick={() => setActiveCategory(cat.name)} />
+            ))}
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {(search ? filtered : allTools).map((tool, i) => (
+            {filtered.map((tool, i) => (
               <div key={tool.path} className="animate-fade-in" style={{ animationDelay: `${i * 0.05}s` }}>
                 <ToolCard
                   title={tool.title}
                   description={tool.description}
-                  icon={tool.icon}
+                  icon={toolIconBySlug[tool.path.slice(1)] ?? tool.icon}
                   path={tool.path}
-                  gradient={i % 2 === 0 ? "bg-gradient-to-br from-primary to-primary/80" : "bg-gradient-to-br from-secondary to-secondary/80"}
                 />
               </div>
             ))}
-            {search && filtered.length === 0 && (
+            {filtered.length === 0 && (
               <p className="col-span-full text-center text-muted-foreground py-8">No tools found for "{search}"</p>
             )}
           </div>
@@ -169,7 +189,7 @@ const Home = () => {
           <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">Popular Categories</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {categories.map((cat) => (
-              <div key={cat.name} className={`p-6 rounded-2xl border bg-gradient-to-br ${cat.color} transition-all hover:scale-[1.02]`}>
+              <div key={cat.name} className="p-6 rounded-[18px] border border-border bg-card shadow-card transition-all hover:shadow-hover hover:border-secondary/50">
                 <div className="flex items-center gap-3 mb-4">
                   <cat.icon className="h-6 w-6 text-foreground" />
                   <h3 className="font-semibold text-lg">{cat.name}</h3>

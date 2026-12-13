@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Menu, X, Search, Moon, Sun, Star } from "lucide-react";
+import { TfSearchCommandIcon } from "@/components/icons/icons";
 import { Button } from "@/components/ui/button";
 import { NavLink } from "@/components/NavLink";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -54,12 +55,12 @@ export const Layout = ({ children }: LayoutProps) => {
           <button
             type="button"
             onClick={() => setPaletteOpen(true)}
-            className="hidden sm:inline-flex items-center gap-2 rounded-lg border border-border bg-muted/50 px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+            className="hidden sm:inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-secondary/60 hover:text-foreground"
             aria-label="Search tools"
           >
-            <Search className="h-4 w-4" />
+            <TfSearchCommandIcon className="h-4 w-4" />
             <span className="hidden md:inline">Search tools</span>
-            <kbd className="hidden md:inline rounded border border-border px-1.5 text-[10px] font-medium">
+            <kbd className="hidden md:inline rounded-md border border-border bg-muted px-1.5 py-0.5 text-[10px] font-medium">
               ⌘K
             </kbd>
           </button>

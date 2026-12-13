@@ -1,17 +1,17 @@
 import { useMemo, useState } from "react";
 import { Helmet } from "react-helmet";
 import { Link, useNavigate } from "react-router-dom";
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Search, Upload, ShieldCheck, Mail, ArrowRight } from "lucide-react";
+import { Mail } from "lucide-react";
+import { TfSearchCommandIcon } from "@/components/icons/icons";
+import { CountryCard, DropZoneWidget, VerifiedBadge } from "@/components/widgets";
 import { passportSpecs } from "@/data/passportSpecs";
 
 const DOMAIN = "https://toolsflow.deepakmahto.me";
 
 const PassportHub = () => {
   const [query, setQuery] = useState("");
-  const [dragOver, setDragOver] = useState(false);
   const navigate = useNavigate();
 
   const filtered = useMemo(
@@ -70,60 +70,30 @@ const PassportHub = () => {
             Most sites charge ~$8 for this download — here it is free, and your
             photo is processed in your browser, never uploaded.
           </p>
-          <p className="inline-flex items-center gap-2 text-sm text-muted-foreground bg-muted/60 border border-border rounded-full px-4 py-1.5">
-            <ShieldCheck className="h-4 w-4 text-emerald-500" />
-            Specs verified December 2026 against official government sources
+          <p className="inline-flex items-center bg-muted/60 border border-border rounded-full px-4 py-1.5">
+            <VerifiedBadge text="Specs verified December 2026 against official government sources" />
           </p>
         </section>
 
         {/* Drop-a-photo router */}
         <section>
-          <label
-            onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
-            onDragLeave={() => setDragOver(false)}
-            onDrop={(e) => { e.preventDefault(); setDragOver(false); const f = e.dataTransfer.files?.[0]; if (f) routeFile(f); }}
-            className={`block rounded-2xl border-2 border-dashed p-8 text-center cursor-pointer transition-colors ${dragOver ? "border-primary bg-primary/5" : "border-border hover:border-primary/60"}`}
-          >
-            <Upload className="mx-auto h-9 w-9 text-primary mb-2" />
-            <span className="block font-semibold">Drop your photo here</span>
-            <span className="block text-sm text-muted-foreground mt-1">
-              Then pick your country below — we crop it to the exact official spec. Nothing is uploaded.
-            </span>
-            <input
-              type="file"
-              accept="image/*"
-              className="hidden"
-              onChange={(e) => e.target.files?.[0] && routeFile(e.target.files[0])}
-            />
-          </label>
+          <DropZoneWidget onFile={routeFile} />
         </section>
 
         <section id="country-picker" className="space-y-5">
           <div className="relative max-w-md mx-auto">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+            <TfSearchCommandIcon className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
             <Input
               type="search"
               placeholder="Search your country…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="pl-12 h-12 rounded-xl"
+              className="pl-12 h-12 rounded-full bg-card"
             />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {filtered.map((s) => (
-              <Card key={s.slug} className="border-border/50 shadow-card hover:shadow-hover transition-all">
-                <CardContent className="p-5 space-y-2">
-                  <h2 className="font-semibold text-lg">{s.country} {s.document} Photo</h2>
-                  <p className="text-sm text-muted-foreground">
-                    {s.sizeLabel} · {s.pxW}×{s.pxH}px · {s.background}
-                  </p>
-                  <Button asChild size="sm" className="mt-1">
-                    <Link to={`/passport-photo/${s.slug}`}>
-                      Make my photo <ArrowRight className="ml-1 h-4 w-4" />
-                    </Link>
-                  </Button>
-                </CardContent>
-              </Card>
+              <CountryCard key={s.slug} spec={s} />
             ))}
             {filtered.length === 0 && (
               <p className="col-span-full text-center text-muted-foreground py-6">
@@ -133,7 +103,7 @@ const PassportHub = () => {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-border/50 bg-card p-6 md:p-8 text-center space-y-3">
+        <section className="rounded-[22px] border border-border bg-card p-6 md:p-8 text-center space-y-3">
           <h2 className="text-xl md:text-2xl font-bold">Your country is missing?</h2>
           <p className="text-muted-foreground max-w-xl mx-auto">
             Tell us which country and document you need. Every request becomes our
