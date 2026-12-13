@@ -88,7 +88,7 @@ const PassportCountry = () => {
           </h1>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
             Free {spec.sizeLabel} photo ({spec.pxW}×{spec.pxH}px), {spec.background.toLowerCase()} background,
-            print-ready 4×6 sheet. No sign-up, no watermark — your photo never leaves your device.
+            print-ready 4×6 sheet. No sign-up, no watermark — cropping stays on your device; optional Auto background uploads only with your confirmation.
           </p>
         </section>
 
@@ -123,8 +123,8 @@ const PassportCountry = () => {
             ))}
           </ol>
           <p className="text-muted-foreground mt-4 max-w-3xl">
-            Background not plain enough? Run it through the{" "}
-            <Link to="/background-remover" className="text-primary hover:underline">Background Remover</Link> first.
+            Background not plain enough? Use the Auto background toggle in the tool above
+            (it explains the upload before anything is sent), or re-shoot against a plain wall.
             Portal rejecting the file size? The{" "}
             <Link to="/image-compressor" className="text-primary hover:underline">Image Compressor</Link> shrinks
             JPGs to an exact KB target. Need a different size entirely? Try the{" "}

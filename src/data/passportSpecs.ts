@@ -237,11 +237,29 @@ export const passportSpecs: PassportSpec[] = [
 
 export const specBySlug = (slug: string) => passportSpecs.find((s) => s.slug === slug);
 
+/**
+ * The exact fill colour used by the optional Auto background mode, derived
+ * from the spec: France gets light blue, Germany / New Zealand / Schengen /
+ * UK / Netherlands light grey, white-background countries white. Where the
+ * official rule forbids white, white is never returned. South Korea bans
+ * digitally removing/replacing the background, so Auto is disabled there.
+ */
+export const autoBackgroundForSpec = (s: PassportSpec) => {
+  const whiteForbidden = /white is NOT|NOT white/i.test(s.background);
+  const hex = whiteForbidden && s.bgHex.toLowerCase() === "#ffffff" ? "#e8e8e8" : s.bgHex;
+  const label =
+    hex.toLowerCase() === "#ffffff" ? "white"
+    : hex.toLowerCase() === "#dbeafe" ? "light blue"
+    : hex.toLowerCase() === "#e8e8e8" ? "light grey"
+    : hex;
+  return { hex, label, restricted: s.slug === "south-korea" };
+};
+
 export const specTitle = (s: PassportSpec) =>
-  `${s.country} ${s.document} Photo Maker – Free ${s.sizeLabel}, No Upload | ToolsFlow`;
+  `${s.country} ${s.document} Photo Maker – Free ${s.sizeLabel} | ToolsFlow`;
 
 export const specDescription = (s: PassportSpec) =>
-  `Make a ${s.country} ${s.document.toLowerCase()} photo free in your browser: exact ${s.sizeLabel} (${s.pxW}×${s.pxH}px), ${s.background.toLowerCase()} background, print-ready 4×6 sheet. No sign-up, no watermark, photo never uploaded.`;
+  `Make a ${s.country} ${s.document.toLowerCase()} photo free: exact ${s.sizeLabel} (${s.pxW}×${s.pxH}px), ${s.background.toLowerCase()} background, print-ready 4×6 sheet. No sign-up, no watermark. Cropping stays in your browser; optional Auto background uploads only with your confirmation.`;
 
 export const specFaqs = (s: PassportSpec) => [
   {
@@ -250,7 +268,7 @@ export const specFaqs = (s: PassportSpec) => [
   },
   {
     question: `What background does a ${s.country} ${s.document.toLowerCase()} photo need?`,
-    answer: `${s.background}. Shoot facing a window against a plain wall, avoid shadows behind your head, and keep the background even — the fill colour in the tool only covers empty edges, it cannot fix a busy background.`,
+    answer: `${s.background}. Shoot facing a window against a plain wall, avoid shadows behind your head, and keep the background even. The optional Auto background mode can replace a non-plain background with ${autoBackgroundForSpec(s).label}, but a real plain wall is always the safest option — see the Auto background question below.`,
   },
   {
     question: `How big should my head be in the photo?`,
@@ -258,7 +276,13 @@ export const specFaqs = (s: PassportSpec) => [
   },
   {
     question: `Is this ${s.country} photo maker really free? Is my photo uploaded?`,
-    answer: `Yes, free with no sign-up and no watermark — most sites charge around $8 for the same download. Your photo is processed entirely in your browser and is never uploaded to a server, so it stays on your device.`,
+    answer: `Yes, free with no sign-up and no watermark — most sites charge around $8 for the same download. Cropping, sizing and the print sheet run entirely in your browser and never upload your photo. The one exception is the optional Auto background mode: its AI cutout uploads the photo for processing, and only after you read that warning and confirm. You can also pick its on-device approximation, which uploads nothing.`,
+  },
+  {
+    question: `Can the tool replace my background automatically?`,
+    answer: autoBackgroundForSpec(s).restricted
+      ? `Not for ${s.country}: the official guide bans removing or replacing the background with editing software, so Auto background is disabled on this page. Photograph against a genuinely plain ${autoBackgroundForSpec(s).label} wall and use the tool only to crop and size.`
+      : `Yes — switch from Original to Auto background and the tool fills the frame with ${autoBackgroundForSpec(s).label}, the compliant colour for this spec (${s.background}). The AI cutout uploads your photo to our server, which forwards it to remove.bg; it runs only after you confirm that, and an on-device approximation that uploads nothing is offered too. Check hair and shoulder edges closely before submitting: cutouts can trim fine hair, and some authorities restrict digitally edited backgrounds or may reject them. Your original photo is always one tap away, and a real plain wall remains the safest background.`,
   },
   {
     question: `How do I print ${s.country} ${s.document.toLowerCase()} photos at home?`,
@@ -267,8 +291,10 @@ export const specFaqs = (s: PassportSpec) => [
 ];
 
 export const specSteps = (s: PassportSpec) => [
-  { step: "Drop your photo", detail: `Upload or drag in a clear front-facing photo. It stays in your browser — nothing is uploaded.` },
+  { step: "Drop your photo", detail: `Add a clear front-facing photo. Cropping stays in your browser — nothing is uploaded unless you later choose Auto background and confirm its upload warning.` },
   { step: "Frame your head", detail: `Drag to position and zoom until your head fits the dashed guide. ${s.headRule}` },
-  { step: "Check the background", detail: `${s.background}. Re-shoot against a plain wall if yours is busy or shadowed.` },
+  { step: "Check the background", detail: autoBackgroundForSpec(s).restricted
+      ? `${s.background}. Background replacement is banned for this document, so re-shoot against a plain wall if yours is busy or shadowed.`
+      : `${s.background}. If yours is busy or shadowed, re-shoot against a plain wall, or use the optional Auto background mode to fill it with ${autoBackgroundForSpec(s).label} — then check the edges carefully.` },
   { step: "Download", detail: `Get the exact ${s.pxW}×${s.pxH}px JPG for online applications, or the 4×6 print sheet for paper copies — free, no watermark.` },
 ];

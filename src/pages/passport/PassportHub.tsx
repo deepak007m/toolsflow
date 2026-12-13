@@ -7,6 +7,7 @@ import { Mail } from "lucide-react";
 import { TfSearchCommandIcon } from "@/components/icons/icons";
 import { CountryCard, DropZoneWidget, VerifiedBadge } from "@/components/widgets";
 import { passportSpecs } from "@/data/passportSpecs";
+import { openFeedback } from "@/components/Feedback";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 const DOMAIN = "https://toolsflow.deepakmahto.me";
@@ -30,9 +31,9 @@ const PassportHub = () => {
     document.getElementById("country-picker")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const title = `Free Passport & Visa Photo Maker for ${passportSpecs.length} Countries – No Upload | ToolsFlow`;
+  const title = `Free Passport & Visa Photo Maker for ${passportSpecs.length} Countries | ToolsFlow`;
   const description =
-     `Make passport and visa photos free in your browser for ${passportSpecs.length} countries: exact official size, no sign-up, no watermark, print-ready 4×6 sheet. Your photo never leaves your device.`;
+     `Make passport and visa photos free for ${passportSpecs.length} countries: exact official size, no sign-up, no watermark, print-ready 4×6 sheet. Cropping stays in your browser; optional Auto background uploads only with your confirmation.`;
 
   return (
     <>
