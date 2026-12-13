@@ -1,15 +1,10 @@
 const ALLOWED_ORIGINS = [
   'https://toolsflow.deepakmahto.me',
-  'https://id-preview--7937ca8f-bebe-4306-92cd-88e720699a4d.lovable.app',
 ];
 
 function buildCorsHeaders(req: Request): Record<string, string> {
   const origin = req.headers.get('origin') || '';
-  const allowOrigin = ALLOWED_ORIGINS.includes(origin)
-    || /^https:\/\/.*\.lovable\.app$/.test(origin)
-    || /^https:\/\/.*\.lovableproject\.com$/.test(origin)
-    ? origin
-    : ALLOWED_ORIGINS[0];
+  const allowOrigin = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
   return {
     'Access-Control-Allow-Origin': allowOrigin,
     'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',

@@ -92,8 +92,11 @@ export const ipToBinary = (s: string) =>
     })
     .join("\n");
 
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
 export const bionicReading = (s: string, fixation = 0.45) =>
-  s
+  escapeHtml(s)
     .split(/\n/)
     .map((line) =>
       line.replace(/[\p{L}\p{N}'’-]+/gu, (w) => {
