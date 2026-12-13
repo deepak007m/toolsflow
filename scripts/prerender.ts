@@ -39,7 +39,7 @@ routes.push({
     "Make free passport and visa photos for 19 countries at exact official size, plus 37 free image, PDF and text tools. No sign-up, no watermark — everything runs in your browser, files never leave your device.",
   h1: "Free tools that never see your files.",
   intro:
-    "Passport and visa photos for 19 countries, plus image, PDF and text tools to compress images online, convert JPG to PDF and resize images online. Everything runs in your browser — free, no sign-up, nothing uploaded.",
+    "Passport and visa photos for 19 countries, plus tools to compress images, convert JPG to PDF, and edit text, all running privately in your browser. ToolsFlow is a free, private utility platform for everyday file tasks — edit images, convert documents, and format text directly in your browser with no uploads, accounts, or watermarks.",
 });
 
 // Tool pages — derive from toolsContent

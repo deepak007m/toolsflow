@@ -45,15 +45,15 @@ const seoLinks = [
 ];
 
 const guides = [
-  { title: "How to Compress Images for Online Forms", slug: "how-to-compress-images" },
-  { title: "How to Convert JPG to PDF Online", slug: "how-to-convert-jpg-to-pdf" },
-  { title: "How to Remove Image Backgrounds", slug: "how-to-remove-backgrounds" },
-];
+  { title: "How to Compress Images for Online Forms", slug: "how-to-compress-images", descKey: "guides.desc.compressImages" },
+  { title: "How to Convert JPG to PDF Online", slug: "how-to-convert-jpg-to-pdf", descKey: "guides.desc.jpgToPdf" },
+  { title: "How to Remove Image Backgrounds", slug: "how-to-remove-backgrounds", descKey: "guides.desc.removeBackgrounds" },
+] as const;
 const comparisons = [
-  { title: "PNG vs JPG – Which Format is Better?", slug: "png-vs-jpg" },
-  { title: "Image Compressor vs Image Resizer", slug: "compressor-vs-resizer" },
-  { title: "Best Free Image Converter Tools", slug: "best-image-converters" },
-];
+  { title: "PNG vs JPG – Which Format is Better?", slug: "png-vs-jpg", descKey: "guides.desc.pngVsJpg" },
+  { title: "Image Compressor vs Image Resizer", slug: "compressor-vs-resizer", descKey: "guides.desc.compressorVsResizer" },
+  { title: "Best Free Image Converter Tools", slug: "best-image-converters", descKey: "guides.desc.bestConverters" },
+] as const;
 
 // English FAQ copy for schema/prerender; visible FAQ uses faq.q1..a5 keys.
 const faqs = [
@@ -183,7 +183,7 @@ const Home = () => {
           <div className="lg:col-span-7">
             <p className="tf-eyebrow">{t("home.heroEyebrow")}</p>
             <h1 className="mt-3 max-w-xl">{t("home.heroH1")}</h1>
-            <p className="mt-4 max-w-xl text-lg text-muted-foreground">{t("home.heroSub")}</p>
+            <p className="mt-4 max-w-xl text-lg text-muted-foreground">{t("home.heroSub", { count: passportSpecs.length })}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <NavLink to="/passport-photo" className="tf-btn-primary">{t("home.ctaPassport")}</NavLink>
               <button type="button" onClick={() => openAllTools()} className="tf-btn-outline">
@@ -311,7 +311,7 @@ const Home = () => {
                     <cat.icon className="h-5 w-5" />
                   </span>
                   <h3 className="tf-card-title flex-1">{t(`cat.${cat.id}` as TranslationKey)}</h3>
-                  <span className="tf-small font-semibold" style={{ color: `hsl(var(${cat.colorVar}))` }}>{t(cat.id === "photos" ? "cat.countCountries" : "cat.countTools", { count: cat.count })}</span>
+                  <span className="tf-small font-semibold" style={{ color: `hsl(var(${cat.colorVar}-text))` }}>{t(cat.id === "photos" ? "cat.countCountries" : "cat.countTools", { count: cat.count })}</span>
                 </div>
                 <p className="tf-small mt-2 text-muted-foreground">{t(`cat.goal.${cat.id}` as TranslationKey)}</p>
                 <div className="mt-3 divide-y divide-border border-t border-border">
@@ -448,24 +448,27 @@ const Home = () => {
               <NavLink key={g.slug} to={`/guides/${g.slug}`} className="tf-card group transition-colors hover:border-secondary/50">
                 <BookOpen className="h-5 w-5 text-secondary" />
                 <span className="tf-card-title mt-3 block group-hover:text-secondary">{g.title}</span>
-                <span className="tf-small mt-1 block text-muted-foreground">{t("guides.guideSub")}</span>
+                <span className="tf-small mt-1 block text-muted-foreground">{t(g.descKey)}</span>
               </NavLink>
             ))}
             {comparisons.map((c) => (
               <NavLink key={c.slug} to={`/compare/${c.slug}`} className="tf-card group transition-colors hover:border-secondary/50">
                 <BarChart3 className="h-5 w-5 text-secondary" />
                 <span className="tf-card-title mt-3 block group-hover:text-secondary">{c.title}</span>
-                <span className="tf-small mt-1 block text-muted-foreground">{t("guides.compareSub")}</span>
+                <span className="tf-small mt-1 block text-muted-foreground">{t(c.descKey)}</span>
               </NavLink>
             ))}
           </div>
-          <div className="mt-6 flex flex-wrap gap-2" aria-label="Popular solutions">
-            {seoLinks.map((link) => (
-              <NavLink key={link.path} to={link.path}
-                className="inline-flex h-9 items-center rounded-full border border-border bg-card px-3.5 text-sm font-medium transition-colors hover:border-secondary/60 hover:text-secondary">
-                {link.title}
-              </NavLink>
-            ))}
+          <div className="mt-8 rounded-[14px] border border-border bg-surface2/60 p-4">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t("guides.quickTasks")}</h3>
+            <div className="mt-3 flex flex-wrap gap-1.5" aria-label={t("guides.quickTasks")}>
+              {seoLinks.map((link) => (
+                <NavLink key={link.path} to={link.path}
+                  className="inline-flex h-8 items-center rounded-full border border-border bg-card px-3 text-[13px] font-medium text-muted-foreground transition-colors hover:border-secondary/60 hover:text-secondary">
+                  {link.title}
+                </NavLink>
+              ))}
+            </div>
           </div>
           <p className="mt-5 flex gap-5 text-sm font-bold">
             <NavLink to="/guides" className="text-secondary hover:underline">{t("guides.allGuides")}</NavLink>

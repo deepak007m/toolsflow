@@ -126,7 +126,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
               className="hidden h-10 w-10 items-center justify-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground sm:inline-flex">
               {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </button>
-            <NavLink to="/support-us" className="tf-btn-coffee hidden sm:inline-flex">
+            <NavLink to="/support-us" className="tf-btn-coffee-outline hidden sm:inline-flex">
               <TfCoffeeIcon className="h-4 w-4" /> {t("nav.coffee")}
             </NavLink>
             <NavLink to="/settings" aria-label={t("nav.settings")} title={t("nav.settings")}
@@ -158,7 +158,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
           <nav className="tf-container space-y-6 pb-10 pt-2" aria-label="Mobile">
             <div className="grid gap-2">
               <NavLink to="/passport-photo" onClick={closeAll} className="tf-btn-primary w-full">{t("nav.makePassport")}</NavLink>
-              <NavLink to="/support-us" onClick={closeAll} className="tf-btn-coffee h-12 w-full rounded-[12px] text-base">
+              <NavLink to="/support-us" onClick={closeAll} className="tf-btn-coffee-outline h-12 w-full rounded-[12px] text-base">
                 <TfCoffeeIcon className="h-5 w-5" /> {t("nav.coffee")}
               </NavLink>
             </div>

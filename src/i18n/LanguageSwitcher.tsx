@@ -76,7 +76,7 @@ export const LocalPill = ({ className = "" }: { className?: string }) => {
     <div ref={ref} className={`relative ${className}`}
       onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
       <button type="button" onClick={() => setOpen(!open)} aria-expanded={open}
-        className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 text-sm font-semibold text-emerald-600 transition-colors hover:bg-emerald-500/25 dark:text-emerald-400">
+        className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-700/40 bg-emerald-500/15 px-3 text-sm font-semibold text-[#065F46] transition-colors hover:bg-emerald-500/25 dark:border-emerald-400/40 dark:text-emerald-300">
         <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden />
         {t("local.pill")}
       </button>
