@@ -115,9 +115,16 @@ export const FeedbackWidget = () => {
   return (
     <>
       {!open && (
-        <button type="button" onClick={() => openFeedback()}
-          className="fixed bottom-[calc(10.25rem+env(safe-area-inset-bottom))] right-4 z-40 sm:bottom-[calc(5.75rem+env(safe-area-inset-bottom))] lg:bottom-4 inline-flex h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-semibold shadow-lg transition-colors hover:border-secondary/60">
-          <MessageSquarePlus className="h-4 w-4 text-secondary" />
+        <button type="button" onClick={() => openFeedback()} aria-label={t("feedback.button")}
+          className={`fixed right-4 z-40 inline-flex h-11 items-center gap-2 rounded-full border border-border/50 bg-card/70 px-4 text-sm font-semibold shadow-[0_12px_32px_-10px_rgba(0,0,0,0.35)] ring-1 ring-white/10 backdrop-blur-xl backdrop-saturate-150 transition-all hover:border-secondary/60 supports-[backdrop-filter]:bg-card/55 ${
+            // Mobile: sit 8px above the floating tab bar (bottom 0.75rem + ~4.25rem tall),
+            // right edge aligned with it. On passport country pages the sticky
+            // download bar occupies that row, so step above it instead.
+            location.pathname.startsWith("/passport-photo/")
+              ? "bottom-[calc(9.75rem+env(safe-area-inset-bottom))] md:bottom-[calc(5.5rem+env(safe-area-inset-bottom))]"
+              : "bottom-[calc(5.5rem+env(safe-area-inset-bottom))]"
+          } lg:bottom-4`}>
+          <MessageSquarePlus className="h-4 w-4 shrink-0 text-secondary" />
           {t("feedback.button")}
         </button>
       )}

@@ -249,7 +249,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
       </main>
 
       <footer className="mt-auto w-full border-t border-border bg-card">
-        <div className="tf-container pb-28 pt-10 md:pt-12 lg:pb-12">
+        <div className="tf-container pb-36 pt-10 md:pt-12 lg:pb-12">
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
             <div className="col-span-2 space-y-3 md:col-span-1">
               <p className="font-display text-lg font-bold">ToolsFlow</p>
