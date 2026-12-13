@@ -10,14 +10,14 @@ import { CheckCircle, Lightbulb, ArrowRight, Users, Star } from "lucide-react";
 import type { ToolContent } from "@/data/toolsData";
 import { toolsContent } from "@/data/toolsData";
 
-import beforeCompressor from "@/assets/before-compressor.jpg";
-import afterCompressor from "@/assets/after-compressor.jpg";
-import beforeBgremover from "@/assets/before-bgremover.jpg";
-import afterBgremover from "@/assets/after-bgremover.png";
-import beforeEnhancer from "@/assets/before-enhancer.jpg";
-import afterEnhancer from "@/assets/after-enhancer.png";
-import beforeResizer from "@/assets/before-resizer.jpg";
-import afterResizer from "@/assets/after-resizer.jpg";
+import beforeCompressor from "@/assets/before-compressor.webp";
+import afterCompressor from "@/assets/after-compressor.webp";
+import beforeBgremover from "@/assets/before-bgremover.webp";
+import afterBgremover from "@/assets/after-bgremover.webp";
+import beforeEnhancer from "@/assets/before-enhancer.webp";
+import afterEnhancer from "@/assets/after-enhancer.webp";
+import beforeResizer from "@/assets/before-resizer.webp";
+import afterResizer from "@/assets/after-resizer.webp";
 
 interface ToolPageSectionsProps {
   content: ToolContent;

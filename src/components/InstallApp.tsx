@@ -83,7 +83,7 @@ export function InstallAppBanner() {
     <>
       {ready && !installed && !dismissed && (
         <div role="dialog" aria-label="Install ToolsFlow app" className="fixed inset-x-3 bottom-[calc(9rem+env(safe-area-inset-bottom))] z-[90] flex items-center gap-3 rounded-2xl border border-border/50 bg-card/80 p-3 shadow-xl ring-1 ring-white/10 backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-card/65 sm:hidden">
-          <img src="/logo-72.png" alt="" className="h-11 w-11 shrink-0 object-contain" />
+          <img src="/logo-72.png" alt="ToolsFlow logo" width={44} height={44} className="h-11 w-11 shrink-0 object-contain" />
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold">Install ToolsFlow</p>
             <p className="text-xs text-muted-foreground">Works offline, straight from your home screen.</p>
@@ -96,7 +96,7 @@ export function InstallAppBanner() {
         <div role="dialog" aria-label="Install ToolsFlow" className="fixed inset-0 z-[110] grid place-items-end bg-black/50 p-3" onClick={() => setIosHelp(false)}>
           <div className="w-full max-w-md rounded-2xl bg-card p-5" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center gap-3">
-              <img src="/logo-72.png" alt="" className="h-11 w-11 object-contain" />
+              <img src="/logo-72.png" alt="ToolsFlow logo" width={44} height={44} className="h-11 w-11 object-contain" />
               <h2 className="text-lg font-semibold">Add ToolsFlow to Home Screen</h2>
             </div>
             {isIos() ? (

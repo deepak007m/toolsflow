@@ -243,7 +243,7 @@ const BackgroundRemover = () => {
               <Card>
                 <CardHeader><CardTitle className="text-lg">Original</CardTitle></CardHeader>
                 <CardContent>
-                  <img src={originalImage} alt="Original uploaded image" className="w-full h-auto rounded-lg border" />
+                  <img src={originalImage} alt="Original uploaded image" className="w-full aspect-[4/3] object-contain rounded-lg border" loading="lazy" decoding="async" />
                 </CardContent>
               </Card>
             )}
@@ -252,7 +252,7 @@ const BackgroundRemover = () => {
                 <CardHeader><CardTitle className="text-lg">Background Removed</CardTitle></CardHeader>
                 <CardContent className="space-y-4">
                   <div className="bg-[repeating-conic-gradient(#e0e0e0_0%_25%,#fff_0%_50%)] dark:bg-[repeating-conic-gradient(#333_0%_25%,#222_0%_50%)] bg-[length:20px_20px] rounded-lg p-4">
-                    <img src={processedImage} alt="Image with background removed" className="w-full h-auto" />
+                    <img src={processedImage} alt="Image with background removed" className="w-full aspect-[4/3] object-contain" loading="lazy" decoding="async" />
                   </div>
                   <Button onClick={() => openGate(downloadImage)} className="w-full animate-scale-in" size="lg">
                     <Download className="h-4 w-4 mr-2" />

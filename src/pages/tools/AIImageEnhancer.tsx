@@ -203,11 +203,11 @@ const AIImageEnhancer = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <p className="text-sm font-medium text-center text-muted-foreground">Original</p>
-                  <div className="rounded-lg overflow-hidden border border-border bg-muted/20"><img src={originalPreview} alt="Original" className="w-full h-auto max-h-64 object-contain" /></div>
+                  <div className="rounded-lg overflow-hidden border border-border bg-muted/20"><img src={originalPreview} alt="Original" className="w-full aspect-[4/3] max-h-64 object-contain" loading="lazy" decoding="async" /></div>
                 </div>
                 <div className="space-y-2">
                   <p className="text-sm font-medium text-center text-primary">Enhanced ({scale}x)</p>
-                  <div className="rounded-lg overflow-hidden border border-primary/30 bg-muted/20"><img src={enhancedPreview} alt="Enhanced" className="w-full h-auto max-h-64 object-contain" /></div>
+                  <div className="rounded-lg overflow-hidden border border-primary/30 bg-muted/20"><img src={enhancedPreview} alt="Enhanced" className="w-full aspect-[4/3] max-h-64 object-contain" loading="lazy" decoding="async" /></div>
                 </div>
               </div>
               <Button onClick={() => openGate(download)} className="w-full mt-4" size="lg">

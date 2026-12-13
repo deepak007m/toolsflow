@@ -181,7 +181,7 @@ const CompareArticle = () => {
           <Link to="/compare" className="text-sm text-primary hover:underline mb-4 inline-block">← Back to Comparisons</Link>
           <h1 className="text-3xl font-bold mb-2">{comparison.title}</h1>
           <p className="text-muted-foreground">{comparison.metaDescription}</p>
-    <p className="text-sm text-muted-foreground mt-2">Last updated: December 2026</p>
+    <p className="text-sm text-muted-foreground mt-2">Last updated: 14 December 2026</p>
         </div>
 
         

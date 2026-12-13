@@ -63,7 +63,7 @@ const GuideArticle = () => {
   <div>
     <p className="text-sm font-semibold"><Link to="/about-us" className="hover:underline">Deepak Mahto</Link></p>
     <p className="text-sm text-muted-foreground">Maker of ToolsFlow</p>
-    <p className="text-xs text-muted-foreground">Last updated: December 2026</p>
+    <p className="text-xs text-muted-foreground">Last updated: 14 December 2026</p>
   </div>
 </div>
           </div>

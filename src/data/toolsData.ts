@@ -1190,7 +1190,7 @@ export const comparisonsData: ComparisonData[] = [
   },
   {
     slug: "best-free-image-converter-tools",
-    title: "Best Free Image Converter Tools in 2025",
+    title: "Best Free Image Converter Tools in 2027",
     metaDescription: "Compare the best free online image converter tools. PDF to JPG, JPG to PDF, Image Compressor, and more.",
     toolA: { name: "PDF to JPG", slug: "pdf-to-jpg" },
     toolB: { name: "JPG to PDF", slug: "jpg-to-pdf" },
@@ -1499,7 +1499,7 @@ export const editorialGuides: EditorialGuide[] = [
   },
   {
     slug: "how-to-resize-photo-for-aadhaar-pan-and-exam-forms",
-    title: "How to Resize a Photo for Aadhaar, PAN and Exam Forms — Exact Sizes for 2026",
+    title: "How to Resize a Photo for Aadhaar, PAN and Exam Forms — Exact Sizes for 2026–2027",
     metaDescription: "Learn how to resize a photo for Aadhaar, PAN and exam forms in 2026. Get the exact photo and signature sizes for UPSC, SSC, banking and college forms, with step-by-step instructions and FAQs.",
     relatedToolSlug: "image-resizer",
     sections: [

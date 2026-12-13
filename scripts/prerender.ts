@@ -317,7 +317,7 @@ function guideBody(g: any): string {
   const sections = g.sections || [];
   for (const s of sections) { out += sectionHtml(s.heading, s.paragraphs); }
   if (g.relatedToolSlug) { out += '<p><a href="/' + esc(g.relatedToolSlug) + '">Open the free tool</a></p>'; }
-  out += "<p>By Deepak Mahto. Last updated: December 2026.</p>";
+  out += "<p>By Deepak Mahto. Last updated: 14 December 2026.</p>";
   return out;
 }
 function stepsHtml(steps: any[]): string {
@@ -378,6 +378,42 @@ for (const m of routes) {
   const seo = seoPages[m.path.slice(1)] || targetPresets.find(function (x: any) { return x.path === m.path; });
   if (seo) { m.body = seoBody(seo); }
 }
+
+function schemaHtml(m: RouteMeta, url: string): string {
+  const parts = m.path.split("/").filter(Boolean);
+  const crumbs = [{ "@type": "ListItem", position: 1, name: "ToolsFlow", item: DOMAIN + "/" }];
+  let acc = "";
+  parts.forEach((part, i) => {
+    acc += "/" + part;
+    crumbs.push({ "@type": "ListItem", position: i + 2,
+      name: i === parts.length - 1 ? m.h1 : part.replace(/-/g, " "),
+      item: DOMAIN + acc });
+  });
+  const graph: any[] = [
+    { "@type": "WebPage", "@id": url, url, name: m.title, description: m.description,
+      inLanguage: "en", dateModified: "2026-12-14",
+      isPartOf: { "@type": "WebSite", name: "ToolsFlow", url: DOMAIN + "/" } },
+    { "@type": "BreadcrumbList", itemListElement: crumbs },
+  ];
+  if (m.path.startsWith("/guides/") || m.path.startsWith("/compare/")) {
+    graph.push({ "@type": "Article", headline: m.h1, description: m.description,
+      datePublished: "2026-12-09", dateModified: "2026-12-14",
+      author: { "@type": "Person", name: "Deepak Mahto" },
+      publisher: { "@type": "Organization", name: "ToolsFlow", url: DOMAIN + "/" },
+      mainEntityOfPage: url });
+  }
+  // FAQ schema from prerendered body Q/A headings when present
+  const faqPairs = [...(m.body || "").matchAll(/<h3>([^<]+)<\/h3><p>([^<]+)<\/p>/g)];
+  if (faqPairs.length) {
+    graph.push({ "@type": "FAQPage", mainEntity: faqPairs.slice(0, 10).map((f) => ({
+      "@type": "Question", name: f[1],
+      acceptedAnswer: { "@type": "Answer", text: f[2] } })) });
+  }
+  const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph })
+    .replace(/</g, "\\u003c");
+  return `<script type="application/ld+json">${json}</script>`;
+}
+
 function patch(html: string, m: RouteMeta): string {
   // Use extensionless, no-trailing-slash canonicals because this is the exact
   // URL format crawlers receive from the sitemap and fetch on Lovable hosting.
@@ -404,6 +440,8 @@ function patch(html: string, m: RouteMeta): string {
     /<link\s+rel=["']canonical["'][^>]*>/i,
     `<link rel="canonical" href="${url}" />`,
   );
+
+  out = out.replace(/<\/head>/i, `${schemaHtml(m, url)}</head>`);
 
   // og:url
   out = out.replace(

@@ -63,10 +63,12 @@ function canonicalUrl(loc: string): string {
   return `${DOMAIN}${loc.replace(/\/$/, "")}`;
 }
 
+const LASTMOD = new Date().toISOString().slice(0, 10);
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url>
     <loc>${canonicalUrl(u.loc)}</loc>
+    <lastmod>${LASTMOD}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
   </url>`).join("\n")}
