@@ -7,6 +7,9 @@ import { CommandPalette, useCommandPalette } from "@/components/CommandPalette";
 import { useTheme } from "@/hooks/use-theme";
 import { tfCategories, catChipStyle } from "@/data/categories";
 import flowtoolMark from "@/assets/flowtool-mark.png";
+import { useLanguage } from "@/i18n/LanguageContext";
+import { LanguageSwitcher, LocalPill } from "@/i18n/LanguageSwitcher";
+import type { TranslationKey } from "@/i18n/translations";
 
 const navLinkCls =
   "inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground";
@@ -16,6 +19,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
   const [openMenu, setOpenMenu] = useState<"tools" | "guides" | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
   const { theme, toggleTheme } = useTheme();
+  const { t } = useLanguage();
   const { open: paletteOpen, setOpen: setPaletteOpen } = useCommandPalette();
 
   useEffect(() => {
@@ -34,7 +38,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
     <div className="flex min-h-screen w-full flex-col bg-background text-foreground">
       <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
         <div className="tf-container flex h-16 flex-nowrap items-center gap-2 md:gap-3">
-          <NavLink to="/" className="flex shrink-0 items-center gap-2 whitespace-nowrap" aria-label="ToolsFlow home">
+          <NavLink to="/" className="flex shrink-0 items-center gap-2 whitespace-nowrap" aria-label={t("nav.home")}>
             <img src={flowtoolMark} alt="ToolsFlow logo" width={36} height={36} className="h-9 w-9 shrink-0 object-contain" />
             <span className="font-display text-xl font-bold tracking-tight">ToolsFlow</span>
           </NavLink>
@@ -43,12 +47,12 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
           <nav ref={navRef} className="relative hidden flex-1 items-center justify-center gap-1 whitespace-nowrap lg:flex" aria-label="Main">
             <button type="button" className={navLinkCls} aria-expanded={openMenu === "tools"}
               onClick={() => setOpenMenu(openMenu === "tools" ? null : "tools")}>
-              Tools <ChevronDown className="h-4 w-4" />
+              {t("nav.tools")} <ChevronDown className="h-4 w-4" />
             </button>
-            <NavLink to="/passport-photo" className={navLinkCls} activeClassName="text-foreground">Passport photos</NavLink>
+            <NavLink to="/passport-photo" className={navLinkCls} activeClassName="text-foreground">{t("nav.passport")}</NavLink>
             <button type="button" className={navLinkCls} aria-expanded={openMenu === "guides"}
               onClick={() => setOpenMenu(openMenu === "guides" ? null : "guides")}>
-              Guides <ChevronDown className="h-4 w-4" />
+              {t("nav.guides")} <ChevronDown className="h-4 w-4" />
             </button>
 
             {openMenu === "tools" && (
@@ -61,23 +65,23 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
                         <cat.icon className="h-5 w-5" />
                       </span>
                       <span className="min-w-0">
-                        <span className="tf-card-title block">{cat.name}</span>
-                        <span className="tf-small block text-muted-foreground">{cat.countLabel}</span>
+                        <span className="tf-card-title block">{t(`cat.${cat.id}` as TranslationKey)}</span>
+                        <span className="tf-small block text-muted-foreground">{t(cat.id === "photos" ? "cat.countCountries" : "cat.countTools", { count: cat.count })}</span>
                       </span>
                     </NavLink>
                   ))}
                 </div>
                 <NavLink to="/#all-tools" onClick={closeAll}
                   className="mt-2 block rounded-[12px] border-t border-border px-3 pt-3 text-sm font-semibold text-secondary hover:underline">
-                  Browse all 35 tools →
+                  {t("nav.browseAll")}
                 </NavLink>
               </div>
             )}
             {openMenu === "guides" && (
               <div className="absolute left-1/2 top-[calc(100%+10px)] w-[260px] -translate-x-1/2 rounded-[14px] border border-border bg-popover p-2 text-popover-foreground">
                 {[
-                  { to: "/guides", label: "Guides", sub: "Step-by-step tutorials" },
-                  { to: "/compare", label: "Compare", sub: "Which tool or format wins" },
+                  { to: "/guides", label: t("nav.guides"), sub: t("nav.guidesSub") },
+                  { to: "/compare", label: t("nav.compare"), sub: t("nav.compareSub") },
                 ].map((item) => (
                   <NavLink key={item.to} to={item.to} onClick={closeAll}
                     className="block rounded-[12px] p-3 transition-colors hover:bg-accent">
@@ -90,25 +94,27 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
           </nav>
 
           <div className="ml-auto flex shrink-0 flex-nowrap items-center gap-1.5 md:gap-2 lg:ml-0">
-            <button type="button" onClick={() => setPaletteOpen(true)} aria-label="Search tools"
+            <LocalPill className="hidden md:block" />
+            <LanguageSwitcher />
+            <button type="button" onClick={() => setPaletteOpen(true)} aria-label={t("nav.searchTools")}
               className="hidden h-10 items-center gap-2 whitespace-nowrap rounded-full border border-border bg-card px-4 text-sm text-muted-foreground transition-colors hover:border-secondary/60 hover:text-foreground md:inline-flex">
-              <TfSearchCommandIcon className="h-4 w-4" /> Search
+              <TfSearchCommandIcon className="h-4 w-4" /> {t("nav.search")}
               <kbd className="rounded-md border border-border bg-muted px-1.5 py-0.5 text-[10px] font-medium">Ctrl K</kbd>
             </button>
-            <button type="button" onClick={() => setPaletteOpen(true)} aria-label="Search tools"
+            <button type="button" onClick={() => setPaletteOpen(true)} aria-label={t("nav.searchTools")}
               className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground md:hidden">
               <Search className="h-5 w-5" />
             </button>
             <button type="button" onClick={toggleTheme}
-              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              aria-label={theme === "dark" ? t("nav.switchLight") : t("nav.switchDark")}
               className="hidden h-10 w-10 items-center justify-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground sm:inline-flex">
               {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </button>
             <NavLink to="/support-us" className="tf-btn-coffee hidden sm:inline-flex">
-              <TfCoffeeIcon className="h-4 w-4" /> Buy me a coffee
+              <TfCoffeeIcon className="h-4 w-4" /> {t("nav.coffee")}
             </NavLink>
             <button type="button" onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-label={mobileOpen ? t("nav.closeMenu") : t("nav.openMenu")}
               className="inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-accent lg:hidden">
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -124,20 +130,20 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
               <img src={flowtoolMark} alt="" width={36} height={36} className="h-9 w-9 object-contain" />
               <span className="font-display text-xl font-bold">ToolsFlow</span>
             </span>
-            <button type="button" onClick={() => setMobileOpen(false)} aria-label="Close menu"
+            <button type="button" onClick={() => setMobileOpen(false)} aria-label={t("nav.closeMenu")}
               className="inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-accent">
               <X className="h-5 w-5" />
             </button>
           </div>
           <nav className="tf-container space-y-6 pb-10 pt-2" aria-label="Mobile">
             <div className="grid gap-2">
-              <NavLink to="/passport-photo" onClick={closeAll} className="tf-btn-primary w-full">Make a passport photo</NavLink>
+              <NavLink to="/passport-photo" onClick={closeAll} className="tf-btn-primary w-full">{t("nav.makePassport")}</NavLink>
               <NavLink to="/support-us" onClick={closeAll} className="tf-btn-coffee h-12 w-full rounded-[12px] text-base">
-                <TfCoffeeIcon className="h-5 w-5" /> Buy me a coffee
+                <TfCoffeeIcon className="h-5 w-5" /> {t("nav.coffee")}
               </NavLink>
             </div>
             <div>
-              <p className="tf-eyebrow mb-3">Tools</p>
+              <p className="tf-eyebrow mb-3">{t("nav.tools")}</p>
               <div className="grid gap-1">
                 {tfCategories.map((cat) => (
                   <NavLink key={cat.id} to={cat.href} onClick={closeAll}
@@ -145,18 +151,18 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px]" style={catChipStyle(cat.colorVar)}>
                       <cat.icon className="h-5 w-5" />
                     </span>
-                    <span className="tf-card-title flex-1">{cat.name}</span>
-                    <span className="tf-small text-muted-foreground">{cat.countLabel}</span>
+                    <span className="tf-card-title flex-1">{t(`cat.${cat.id}` as TranslationKey)}</span>
+                    <span className="tf-small text-muted-foreground">{t(cat.id === "photos" ? "cat.countCountries" : "cat.countTools", { count: cat.count })}</span>
                   </NavLink>
                 ))}
               </div>
             </div>
             <div>
-              <p className="tf-eyebrow mb-3">Learn</p>
+              <p className="tf-eyebrow mb-3">{t("nav.learn")}</p>
               <div className="grid grid-cols-2 gap-2">
                 {[
-                  { to: "/guides", label: "Guides" }, { to: "/compare", label: "Compare" },
-                  { to: "/about-us", label: "About" }, { to: "/contact-us", label: "Contact" },
+                  { to: "/guides", label: t("nav.guides") }, { to: "/compare", label: t("nav.compare") },
+                  { to: "/about-us", label: t("nav.about") }, { to: "/contact-us", label: t("nav.contact") },
                 ].map((i) => (
                   <NavLink key={i.to} to={i.to} onClick={closeAll}
                     className="flex h-12 items-center rounded-[12px] border border-border bg-card px-4 font-semibold">{i.label}</NavLink>
@@ -166,8 +172,12 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
             <button type="button" onClick={toggleTheme}
               className="flex h-12 w-full items-center gap-3 rounded-[12px] border border-border bg-card px-4 font-semibold">
               {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-              {theme === "dark" ? "Light mode" : "Dark mode"}
+              {theme === "dark" ? t("nav.light") : t("nav.dark")}
             </button>
+            <div className="flex items-center gap-3">
+              <LocalPill />
+              <LanguageSwitcher />
+            </div>
           </nav>
         </div>
       )}
@@ -186,39 +196,36 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
             <div className="col-span-2 space-y-3 md:col-span-1">
               <p className="font-display text-lg font-bold">ToolsFlow</p>
-              <p className="tf-small text-muted-foreground">
-                Free passport &amp; visa photos for 18 countries, plus 35 browser tools.
-                No sign-up, no watermark — files never leave your device.
-              </p>
+              <p className="tf-small text-muted-foreground">{t("footer.blurb")}</p>
               <NavLink to="/support-us" className="tf-btn-coffee">
-                <TfCoffeeIcon className="h-4 w-4" /> Buy me a coffee
+                <TfCoffeeIcon className="h-4 w-4" /> {t("nav.coffee")}
               </NavLink>
             </div>
             <div className="space-y-3">
-              <h4 className="tf-card-title">Tools</h4>
+              <h4 className="tf-card-title">{t("footer.tools")}</h4>
               <div className="flex flex-col gap-2 text-sm text-muted-foreground">
-                <NavLink to="/passport-photo" className="hover:text-foreground">Passport photos</NavLink>
+                <NavLink to="/passport-photo" className="hover:text-foreground">{t("footer.passport")}</NavLink>
                 <NavLink to="/image-compressor" className="hover:text-foreground">Image Compressor</NavLink>
                 <NavLink to="/jpg-to-pdf" className="hover:text-foreground">JPG to PDF</NavLink>
                 <NavLink to="/pdf-compressor" className="hover:text-foreground">PDF Compressor</NavLink>
-                <NavLink to="/#all-tools" className="hover:text-foreground">All 35 tools</NavLink>
+                <NavLink to="/#all-tools" className="hover:text-foreground">{t("footer.allTools")}</NavLink>
               </div>
             </div>
             <div className="space-y-3">
-              <h4 className="tf-card-title">Learn</h4>
+              <h4 className="tf-card-title">{t("footer.learn")}</h4>
               <div className="flex flex-col gap-2 text-sm text-muted-foreground">
-                <NavLink to="/guides" className="hover:text-foreground">Guides</NavLink>
-                <NavLink to="/compare" className="hover:text-foreground">Compare tools</NavLink>
-                <NavLink to="/about-us" className="hover:text-foreground">About</NavLink>
-                <NavLink to="/contact-us" className="hover:text-foreground">Contact</NavLink>
+                <NavLink to="/guides" className="hover:text-foreground">{t("footer.guides")}</NavLink>
+                <NavLink to="/compare" className="hover:text-foreground">{t("footer.compareTools")}</NavLink>
+                <NavLink to="/about-us" className="hover:text-foreground">{t("footer.about")}</NavLink>
+                <NavLink to="/contact-us" className="hover:text-foreground">{t("footer.contact")}</NavLink>
               </div>
             </div>
             <div className="space-y-3">
-              <h4 className="tf-card-title">Legal</h4>
+              <h4 className="tf-card-title">{t("footer.legal")}</h4>
               <div className="flex flex-col gap-2 text-sm text-muted-foreground">
-                <NavLink to="/privacy-policy" className="hover:text-foreground">Privacy Policy</NavLink>
-                <NavLink to="/terms-of-service" className="hover:text-foreground">Terms &amp; Conditions</NavLink>
-                <NavLink to="/disclaimer" className="hover:text-foreground">Disclaimer</NavLink>
+                <NavLink to="/privacy-policy" className="hover:text-foreground">{t("footer.privacy")}</NavLink>
+                <NavLink to="/terms-of-service" className="hover:text-foreground">{t("footer.terms")}</NavLink>
+                <NavLink to="/disclaimer" className="hover:text-foreground">{t("footer.disclaimer")}</NavLink>
                 <NavLink to="/dmca" className="hover:text-foreground">DMCA</NavLink>
               </div>
             </div>
@@ -226,9 +233,9 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
           <div className="mt-10 space-y-2 border-t border-border pt-6 text-sm text-muted-foreground">
             <div google-add-preferred-source-btn></div>
             <p>
-              Made by Deepak Mahto, a BCA (AI) student in India. Official site:{" "}
+              {t("footer.madeBy")}{" "}
               <a href="https://toolsflow.deepakmahto.me" className="font-medium text-foreground hover:underline">toolsflow.deepakmahto.me</a>
-              {" "}— sites with similar names aren't affiliated, don't upload your files to them.
+              {" "}{t("footer.notAffiliated")}
             </p>
             <p>
               © 2026 Deepak Mahto ·{" "}
