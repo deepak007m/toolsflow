@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Check, AlertCircle, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import toolsflowLogo from "@/assets/toolsflow-logo.png";
+import { LogoMark } from "@/components/LogoMark";
 
 export type LoaderState = "processing" | "success" | "error";
 
@@ -105,12 +105,8 @@ export const BrandedLoader = ({
             ))}
 
           {/* Logo */}
-          <motion.img
-            src={toolsflowLogo}
-            alt="ToolsFlow"
-            width={112}
-            height={112}
-            className="relative h-28 w-28 select-none object-contain drop-shadow-lg"
+          <motion.div
+            className="relative h-28 w-28 select-none drop-shadow-lg"
             animate={
               reduce
                 ? {}
@@ -125,7 +121,9 @@ export const BrandedLoader = ({
               repeat: state === "processing" ? Infinity : 0,
               ease: "easeInOut",
             }}
-          />
+          >
+            <LogoMark className="h-28 w-28" />
+          </motion.div>
 
           {/* Success check badge */}
           {state === "success" && (

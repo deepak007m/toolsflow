@@ -14,7 +14,7 @@ const CommandPalette = lazy(() => import("@/components/CommandPalette"));
 const FeedbackWidget = lazy(() => import("@/components/Feedback"));
 import { useTheme } from "@/hooks/use-theme";
 import { tfCategories, catChipStyle } from "@/data/categories";
-import toolsflowMark from "@/assets/toolsflow-mark.png";
+import { LogoMark } from "@/components/LogoMark";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { LanguageSwitcher, LocalPill } from "@/i18n/LanguageSwitcher";
 import type { TranslationKey } from "@/i18n/translations";
@@ -71,7 +71,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
       <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
         <div className="tf-container flex h-16 flex-nowrap items-center gap-2 md:gap-3">
           <NavLink to="/" className="flex shrink-0 items-center gap-2 whitespace-nowrap" aria-label={t("nav.home")}>
-            <img src={toolsflowMark} alt="ToolsFlow logo" width={36} height={36} className="h-9 w-9 shrink-0 object-contain" />
+            <LogoMark className="h-9 w-9" />
             <span className="font-display text-xl font-bold tracking-tight">ToolsFlow</span>
           </NavLink>
 
@@ -165,7 +165,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
         <div className="fixed inset-0 z-[60] overflow-y-auto bg-background lg:hidden">
           <div className="tf-container flex h-16 items-center justify-between">
             <span className="flex items-center gap-2">
-              <img src={toolsflowMark} alt="" width={36} height={36} className="h-9 w-9 object-contain" />
+              <LogoMark className="h-9 w-9" />
               <span className="font-display text-xl font-bold">ToolsFlow</span>
             </span>
             <button type="button" onClick={() => setMobileOpen(false)} aria-label={t("nav.closeMenu")}
