@@ -270,7 +270,7 @@ export const specTitle = (s: PassportSpec) =>
   `${s.country} ${s.document} Photo Maker – Free ${s.sizeLabel} | ToolsFlow`;
 
 export const specDescription = (s: PassportSpec) =>
-  `Make a ${s.country} ${s.document.toLowerCase()} photo free: exact ${s.sizeLabel} (${s.pxW}×${s.pxH}px), ${s.background.toLowerCase()} background, print-ready 4×6 sheet. No sign-up, no watermark. Cropping stays in your browser; optional Auto background uploads only with your confirmation.`;
+  `Make a ${s.country} ${s.document.toLowerCase()} photo free: exact ${s.sizeLabel} (${s.pxW}×${s.pxH}px), ${s.background.toLowerCase()} background, print-ready 4×6 sheet. No sign-up, no watermark. Everything stays in your browser, including optional Auto background — nothing is ever uploaded.`;
 
 export const specFaqs = (s: PassportSpec) => [
   {
@@ -287,13 +287,13 @@ export const specFaqs = (s: PassportSpec) => [
   },
   {
     question: `Is this ${s.country} photo maker really free? Is my photo uploaded?`,
-    answer: `Yes, free with no sign-up and no watermark — most sites charge around $8 for the same download. Cropping, sizing and the print sheet run entirely in your browser and never upload your photo. The one exception is the optional Auto background mode: its AI cutout uploads the photo for processing, and only after you read that warning and confirm. You can also pick its on-device approximation, which uploads nothing.`,
+    answer: `Yes, free with no sign-up and no watermark — most sites charge around $8 for the same download. Cropping, sizing, the print sheet and even the optional Auto background AI cutout run entirely in your browser — your photo is never uploaded. First use of Auto background downloads the AI model once; after that it is cached and works offline.`,
   },
   {
     question: `Can the tool replace my background automatically?`,
     answer: autoBackgroundForSpec(s).restricted
       ? `Not for ${s.country}: the official guide bans removing or replacing the background with editing software, so Auto background is disabled on this page. Photograph against a genuinely plain ${autoBackgroundForSpec(s).label} wall and use the tool only to crop and size.`
-      : `Yes — switch from Original to Auto background and the tool fills the frame with ${autoBackgroundForSpec(s).label}, the compliant colour for this spec (${s.background}). The AI cutout uploads your photo to our server, which forwards it to remove.bg; it runs only after you confirm that, and an on-device approximation that uploads nothing is offered too. Check hair and shoulder edges closely before submitting: cutouts can trim fine hair, and some authorities restrict digitally edited backgrounds or may reject them. Your original photo is always one tap away, and a real plain wall remains the safest background.`,
+      : `Yes — switch from Original to Auto background and the tool fills the frame with ${autoBackgroundForSpec(s).label}, the compliant colour for this spec (${s.background}). The AI cutout runs entirely on your device — your photo is never uploaded; first use downloads the model once, then it is cached. Check hair and shoulder edges closely before submitting: cutouts can trim fine hair, and some authorities restrict digitally edited backgrounds or may reject them. Your original photo is always one tap away, and a real plain wall remains the safest background.`,
   },
   {
     question: `How do I print ${s.country} ${s.document.toLowerCase()} photos at home?`,
@@ -302,7 +302,7 @@ export const specFaqs = (s: PassportSpec) => [
 ];
 
 export const specSteps = (s: PassportSpec) => [
-  { step: "Drop your photo", detail: `Add a clear front-facing photo. Cropping stays in your browser — nothing is uploaded unless you later choose Auto background and confirm its upload warning.` },
+  { step: "Drop your photo", detail: `Add a clear front-facing photo. Everything stays in your browser — nothing is ever uploaded, even with Auto background.` },
   { step: "Frame your head", detail: `Drag to position and zoom until your head fits the dashed guide. ${s.headRule}` },
   { step: "Check the background", detail: autoBackgroundForSpec(s).restricted
       ? `${s.background}. Background replacement is banned for this document, so re-shoot against a plain wall if yours is busy or shadowed.`

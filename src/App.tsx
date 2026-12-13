@@ -106,9 +106,23 @@ const PageLoader = () => (
   </div>
 );
 
+const TOOL_SLUGS = new Set<string>([
+  "word-counter", "password-generator", "qr-generator", "color-picker",
+  "image-compressor", "image-resizer", "text-to-speech", "url-shortener",
+  "jpg-to-pdf", "pdf-to-jpg", "pdf-compressor", "background-remover",
+  "ai-image-enhancer", "heic-to-jpg", "exif-remover", "caption-generator",
+  "json-formatter", "base64-tool",
+  ...textUtilityRoutes.map((r) => r.slug),
+  ...targetPresetIndex.map((r) => r.slug),
+]);
+
 const PageviewTracker = () => {
   const { pathname } = useLocation();
-  useEffect(() => { track("pageview"); }, [pathname]);
+  useEffect(() => {
+    track("pageview");
+    const slug = pathname.replace(/^\//, "").split("/")[0];
+    if (slug && TOOL_SLUGS.has(slug)) track("tool_used", { tool: slug });
+  }, [pathname]);
   return null;
 };
 

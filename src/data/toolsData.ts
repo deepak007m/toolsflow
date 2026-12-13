@@ -981,30 +981,30 @@ Do not encode passwords, API keys, or personal data as a security measure. Anyon
   "background-remover": {
     slug: "background-remover",
     name: "Background Remover",
-    title: "Free Background Remover Online – AI Powered | ToolsFlow",
-    metaDescription: "Remove backgrounds from images instantly with AI. Upload JPG or PNG, get transparent PNG in seconds. Free, fast, and high-quality. No signup required.",
-    shortDescription: "Remove image backgrounds instantly with AI. Upload your photo, get a transparent PNG in seconds.",
+    title: "Free Background Remover Online – AI, No Upload | ToolsFlow",
+    metaDescription: "Remove backgrounds from photos instantly with on-device AI. Your image never leaves your browser — no upload, no watermark, no daily limit, no signup. Free transparent PNG.",
+    shortDescription: "Remove image backgrounds instantly with on-device AI. Nothing is uploaded — get a transparent PNG in seconds, unlimited and free.",
     features: [
       "AI-powered background removal",
       "Supports JPG, PNG, and WEBP formats",
       "Download as transparent PNG",
       "Before & after comparison view",
-      "Drag & drop upload support",
-      "3 free removals per day",
-      "Auto-compresses large images for fast processing",
+      "Drag & drop support",
+      "Unlimited removals, nothing uploaded",
+      "AI model cached after first use, works offline",
       "No signup or installation required"
     ],
     description: `ToolsFlow Background Remover uses advanced AI technology to instantly remove backgrounds from your images. Whether you need clean product photos for your online store, transparent logos for your website, professional headshots, or creative social media graphics, our tool delivers high-quality results in seconds.
 
-Simply upload your image in JPG, PNG, or WEBP format, and our AI analyzes the foreground subject, separating it from the background with precision. The result is a transparent PNG file ready for immediate use in presentations, e-commerce listings, graphic design projects, and more.
+Simply choose your image in JPG, PNG, or WEBP format, and the AI — running entirely in your browser — analyzes the foreground subject, separating it from the background with precision. Your photo is never uploaded to any server. The result is a transparent PNG file ready for immediate use in presentations, e-commerce listings, graphic design projects, and more.
 
-Our tool automatically compresses large images before processing to ensure fast results without sacrificing quality. You get 3 free background removals per day — no account or signup required. The before-and-after comparison view lets you verify the quality before downloading. For best results, use images with clear contrast between the subject and background.`,
-    practicalGuide: `Use background removal when you need a subject isolated for a product listing, a presentation, or a graphic with a different backdrop. It is most helpful when the main subject is distinct from its surroundings. Upload a well-lit image with the entire subject visible, wait for processing, and inspect the outline before downloading the transparent PNG. Fine hair, glass, shadows, and objects that share a colour with the background can be difficult to separate cleanly, so check those edges at normal and close viewing sizes.
+Large images are scaled down on your device before processing to keep results fast. Removals are unlimited and free — no account or signup required. The first use downloads the AI model once (about 19 MB with its runtime); it is then cached, so later photos start in seconds and work offline. The before-and-after comparison view lets you verify the quality before downloading. For best results, use images with clear contrast between the subject and background.`,
+    practicalGuide: `Use background removal when you need a subject isolated for a product listing, a presentation, or a graphic with a different backdrop. It is most helpful when the main subject is distinct from its surroundings. Choose a well-lit image with the entire subject visible, wait for processing, and inspect the outline before downloading the transparent PNG. Fine hair, glass, shadows, and objects that share a colour with the background can be difficult to separate cleanly, so check those edges at normal and close viewing sizes.
 
-For an Indian passport, visa, or exam application, check the issuing authority's photo requirements before using a cut-out image; many applications specify an unaltered photograph or a particular background. Do not assume a transparent result will meet an official rule. If the cut-out will sit on a coloured design, place it over that intended background and review for leftover pixels or missing details. The processing service handles the uploaded image, so avoid submitting confidential or sensitive photographs unless you are comfortable doing so. Keep the original file in case you need to make a different version later.`,
+For an Indian passport, visa, or exam application, check the issuing authority's photo requirements before using a cut-out image; many applications specify an unaltered photograph or a particular background. Do not assume a transparent result will meet an official rule. If the cut-out will sit on a coloured design, place it over that intended background and review for leftover pixels or missing details. Processing happens entirely on your device, so even sensitive photographs never leave your browser. Keep the original file in case you need to make a different version later.`,
     howToUse: [
-      { step: "Upload an image", detail: "Click the upload area or drag & drop an image file (JPG, PNG, or WEBP, up to 12MB)." },
-      { step: "AI processes your image", detail: "Our AI automatically detects and removes the background. A progress bar shows the status." },
+      { step: "Choose an image", detail: "Click the area or drag & drop an image file (JPG, PNG, or WEBP). It stays on your device." },
+      { step: "AI processes your image", detail: "The on-device AI detects and removes the background. A progress bar shows the model download on first use, then processing." },
       { step: "Compare results", detail: "View the original and processed images side by side to verify quality." },
       { step: "Download", detail: "Click 'Download PNG' to save your image with a transparent background." }
     ],
@@ -1016,12 +1016,12 @@ For an Indian passport, visa, or exam application, check the issuing authority's
         "YouTubers preparing transparent thumbnails"
 ],
         faqs: [
-      { question: "What image formats are supported?", answer: "You can upload JPG, PNG, and WEBP images up to 12MB in size." },
+      { question: "What image formats are supported?", answer: "JPG, PNG, and WEBP images. Very large photos are scaled down on your device before processing." },
       { question: "How accurate is the background removal?", answer: "Our tool uses AI-powered processing for high-quality results. It works best with clear contrast between the subject and background." },
       { question: "What format is the output?", answer: "The output is always a PNG file with full transparency support." },
-      { question: "How many images can I process per day?", answer: "You get 3 free background removals per day. The limit resets every 24 hours." },
-      { question: "Are my images stored on your servers?", answer: "Images are sent to our secure backend for AI processing, then the result is returned immediately. We do not store your images." },
-      { question: "Can I process multiple images?", answer: "Yes, one at a time. Upload a new image after downloading your result." },
+      { question: "How many images can I process per day?", answer: "Unlimited. The AI runs on your device, so there is no daily limit, no credits and no signup." },
+      { question: "Are my images uploaded or stored anywhere?", answer: "No. The AI model runs entirely in your browser tab — your image is never uploaded to a server. The only download is the model itself on first use, which your browser caches." },
+      { question: "Can I process multiple images?", answer: "Yes, one at a time. Choose a new image after downloading your result." },
       { question: "Why are fine hair or transparent objects difficult to cut out?", answer: "Fine edges and objects with colours close to the background can be hard to distinguish. Use a clear source and inspect the outline." },
       { question: "Does a transparent PNG automatically meet passport photo rules?", answer: "No. Check the relevant authority's photo requirements; some applications specify a particular background or an unaltered photograph." },
       { question: "Can I check the cut-out on a different background?", answer: "Yes. Review the downloaded transparent PNG over the background where you plan to use it and look for missing or leftover pixels." }
@@ -1031,7 +1031,7 @@ For an Indian passport, visa, or exam application, check the issuing authority's
       "High-resolution images generally produce better and more detailed results.",
       "After removing the background, use our Image Resizer to adjust dimensions for your needs.",
       "For product photos, use a simple, single-color background for the cleanest removal.",
-      "Large images are automatically compressed before processing — no need to resize manually."
+      "Large images are scaled down on your device before processing — no need to resize manually."
     ],
     relatedTools: [
       { name: "Image Compressor", path: "/image-compressor" },

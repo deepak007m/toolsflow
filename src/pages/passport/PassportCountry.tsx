@@ -88,7 +88,7 @@ const PassportCountry = () => {
           </h1>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
             Free {spec.sizeLabel} photo ({spec.pxW}×{spec.pxH}px), {spec.background.toLowerCase()} background,
-            print-ready 4×6 sheet. No sign-up, no watermark — cropping stays on your device; optional Auto background uploads only with your confirmation.
+            print-ready 4×6 sheet. No sign-up, no watermark — everything stays on your device, including optional Auto background — nothing is ever uploaded.
           </p>
         </section>
 

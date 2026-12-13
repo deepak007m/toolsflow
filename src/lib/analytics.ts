@@ -20,7 +20,12 @@ export type AnalyticsEvent =
   | "passport_download"
   | "print_sheet_download"
   | "coffee_click"
-  | "share_click";
+  | "share_click"
+  | "passport_country"
+  | "tool_used"
+  | "install_prompt_shown"
+  | "install_prompt_clicked"
+  | "app_installed";
 
 const LOCAL_KEY = "toolsflow:analytics-counts";
 
@@ -35,7 +40,7 @@ function bumpLocal(event: AnalyticsEvent) {
   }
 }
 
-export function track(event: AnalyticsEvent, meta?: { country?: string }) {
+export function track(event: AnalyticsEvent, meta?: { country?: string; tool?: string }) {
   if (typeof window === "undefined") return;
   if (navigator.doNotTrack === "1") return;
   bumpLocal(event);
@@ -44,6 +49,9 @@ export function track(event: AnalyticsEvent, meta?: { country?: string }) {
       event,
       page: window.location.pathname,
       country: meta?.country ?? null,
+      // Only sent when set, so existing events keep working before the
+      // `tool` column migration (docs/analytics-events.sql) is run.
+      ...(meta?.tool ? { tool: meta.tool } : {}),
       lang: document.documentElement.lang || "en",
       referrer: document.referrer ? new URL(document.referrer).hostname : null,
     });

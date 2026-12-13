@@ -8,16 +8,13 @@ import { CoffeeCard } from "@/components/widgets";
 import { toast } from "sonner";
 import { autoBackgroundForSpec, type PassportSpec } from "@/data/passportSpecs";
 import { assertCutoutKeepsSubject, floodFillRemoveBackground } from "@/lib/passportBackground";
-import { removeBackgroundAi } from "@/lib/removeBackground";
+import { removeBackgroundModnet, type ModnetProgress } from "@/lib/modnetBackground";
 import { recordFile } from "@/lib/localData";
 import { track } from "@/lib/analytics";
 import { ErrorActions } from "@/components/ErrorActions";
 import { ActionButton, CopyButton } from "@/components/ActionFeedback";
 
 const COFFEE_KEY = "toolsflow:coffee-ask-shown";
-// Shared with the standalone Background Remover page: same edge function,
-// same free daily allowance.
-const BG_USAGE_KEY = "bg_remover_usage";
 
 type BgMode = "original" | "auto";
 type CutoutSource = "ai" | "device";
@@ -118,18 +115,6 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   });
 }
 
-function incrementBgUsage() {
-  try {
-    const today = new Date().toDateString();
-    const raw = localStorage.getItem(BG_USAGE_KEY);
-    const data = raw ? JSON.parse(raw) : null;
-    const count = data && data.date === today ? (data.count || 0) + 1 : 1;
-    localStorage.setItem(BG_USAGE_KEY, JSON.stringify({ date: today, count }));
-  } catch {
-    // Usage counting is best-effort; the edge function enforces the limit.
-  }
-}
-
 export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; initialFile?: File | null }) => {
   const [img, setImg] = useState<HTMLImageElement | null>(null);
   const [sourceFile, setSourceFile] = useState<File | null>(null);
@@ -141,7 +126,7 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
   const [downloaded, setDownloaded] = useState(false);
   const [mode, setMode] = useState<BgMode>("original");
   const [cutout, setCutout] = useState<Cutout | null>(null);
-  const [showConsent, setShowConsent] = useState(false);
+  const [bgProgress, setBgProgress] = useState<ModnetProgress | null>(null);
   const [processing, setProcessing] = useState<CutoutSource | null>(null);
   const [autoError, setAutoError] = useState<string | null>(null);
   const previewRef = useRef<HTMLCanvasElement>(null);
@@ -173,7 +158,6 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
       // New photo: any cached cutout belongs to the old one.
       setCutout(null);
       setMode("original");
-      setShowConsent(false);
       setAutoError(null);
       toast.success("Photo loaded — drag to position, zoom to frame your head.");
     };
@@ -190,10 +174,10 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
   }, [initialFile]);
 
   useEffect(() => {
+    track("passport_country", { country: spec.slug });
     setBg(spec.bgHex);
     if (autoBackgroundForSpec(spec).restricted) {
       setMode("original");
-      setShowConsent(false);
     }
   }, [spec]);
 
@@ -259,7 +243,6 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
   const applyCutout = useCallback((cutoutImg: HTMLImageElement, source: CutoutSource, photoId: number) => {
     setCutout({ img: cutoutImg, source, photoId });
     setMode("auto");
-    setShowConsent(false);
     setAutoError(null);
   }, []);
 
@@ -278,69 +261,33 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
       if (photoIdRef.current !== photoId) return;
       const msg = e instanceof Error ? e.message : "On-device background replacement failed.";
       setAutoError(`${msg} Your original photo is unchanged — try the AI cutout, or re-shoot against a plain wall.`);
-      setShowConsent(false);
       setMode("original");
     } finally {
       setProcessing(null);
     }
   };
 
-  /** AI cutout via the existing remove-background edge function (uploads). */
+  /** AI cutout with MODNet, entirely on-device — the photo is never uploaded. */
   const runAi = async () => {
     if (!img || !sourceFile) return;
     const photoId = photoIdRef.current;
     setProcessing("ai");
     setAutoError(null);
+    setBgProgress({ phase: "downloading", percent: null });
     try {
-      // Edge function accepts JPG/PNG/WEBP up to 12MB; shrink anything else.
-      let upload: Blob = sourceFile;
-      const allowed = ["image/jpeg", "image/png", "image/webp"].includes(sourceFile.type);
-      if (allowed && sourceFile.size > 4 * 1024 * 1024) {
-        try {
-          const { default: browserImageCompression } = await import("browser-image-compression");
-          upload = await browserImageCompression(sourceFile, {
-            maxSizeMB: 4,
-            maxWidthOrHeight: 4000,
-            useWebWorker: true,
-          });
-        } catch {
-          upload = sourceFile;
-        }
-      } else if (!allowed || sourceFile.size > 12 * 1024 * 1024) {
-        const maxDim = 2000;
-        const scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.round(img.naturalWidth * scale);
-        canvas.height = Math.round(img.naturalHeight * scale);
-        canvas.getContext("2d")!.drawImage(img, 0, 0, canvas.width, canvas.height);
-        upload = await new Promise<Blob>((resolve, reject) =>
-          canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Could not prepare the photo for upload."))), "image/jpeg", 0.92),
-        );
-      }
-
-      // Same-origin proxy: direct Supabase calls are CORS-blocked by the
-      // old project's allow-origin (see api/remove-background.ts).
-      const cutoutImg = await loadImage(await removeBackgroundAi(upload, "passport-photo.jpg"));
-      // Validate before applying: a cutout that ate the face is discarded
-      // and the original stays (fallback below then tries on-device).
-      {
-        const vc = document.createElement("canvas");
-        const vs = Math.min(1, 240 / Math.max(cutoutImg.naturalWidth, cutoutImg.naturalHeight));
-        vc.width = Math.max(2, Math.round(cutoutImg.naturalWidth * vs));
-        vc.height = Math.max(2, Math.round(cutoutImg.naturalHeight * vs));
-        const vctx = vc.getContext("2d", { willReadFrequently: true })!;
-        vctx.drawImage(cutoutImg, 0, 0, vc.width, vc.height);
-        assertCutoutKeepsSubject(vctx.getImageData(0, 0, vc.width, vc.height).data, vc.width, vc.height);
-      }
+      const cutoutImg = await loadImage(
+        await removeBackgroundModnet(sourceFile, (p) => {
+          if (photoIdRef.current === photoId) setBgProgress(p);
+        }),
+      );
       if (photoIdRef.current !== photoId) return;
-      incrementBgUsage();
       applyCutout(cutoutImg, "ai", photoId);
-      toast.success(`Background replaced with ${autoBg.label} — check hair and shoulder edges.`);
+      toast.success(`Background replaced on your device with ${autoBg.label} — check hair and shoulder edges.`);
     } catch (e) {
       if (photoIdRef.current !== photoId) return;
       const msg = e instanceof Error ? e.message : "AI background removal failed.";
-      // Honest fallback: try the no-upload approximation rather than leaving
-      // the user stuck, and say plainly that this is what happened.
+      // Honest fallback: try the plain-background approximation rather than
+      // leaving the user stuck, and say plainly that this is what happened.
       try {
         const cutoutImg = await runDeviceCutout();
         if (photoIdRef.current !== photoId) return;
@@ -349,11 +296,11 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
       } catch {
         if (photoIdRef.current !== photoId) return;
         setAutoError(`AI cutout failed (${msg}) and the on-device approximation could not separate this background either. Your original photo is unchanged — re-shoot against a plain wall for the safest result.`);
-        setShowConsent(false);
         setMode("original");
       }
     } finally {
       setProcessing(null);
+      setBgProgress(null);
     }
   };
 
@@ -361,17 +308,15 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
     if (processing) return;
     if (next === "original") {
       setMode("original");
-      setShowConsent(false);
       return;
     }
     if (autoBg.restricted) return;
     if (cachedCutout) {
-      // Cached per photo: toggling back never re-uploads or re-processes.
+      // Cached per photo: toggling back never re-processes.
       setMode("auto");
-      setShowConsent(false);
     } else {
-      // Nothing runs until the user reads the privacy note and confirms.
-      setShowConsent(true);
+      // Runs on-device; first use downloads the model (progress shown).
+      void runAi();
     }
   };
 
@@ -414,8 +359,8 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
             <TfDropUploadIcon className="mx-auto h-11 w-11 text-secondary mb-3" />
             <span className="block font-semibold">Drop your photo here, or tap to choose</span>
             <span className="block text-sm text-muted-foreground mt-1">
-              Cropping and download run in your browser — your photo is not uploaded unless you
-              choose Auto background and confirm its upload warning. No sign-up, no watermark, free.
+              Everything runs in your browser, including Auto background — your photo is never
+              uploaded. No sign-up, no watermark, free.
             </span>
           </button>
         ) : (
@@ -459,20 +404,20 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
                 <div className="inline-flex rounded-full border border-border p-1" role="group" aria-label="Background mode">
                   <button
                     type="button"
-                    aria-pressed={mode === "original" && !showConsent}
+                    aria-pressed={mode === "original"}
                     disabled={!!processing}
                     onClick={() => selectMode("original")}
-                    className={`px-4 py-2.5 min-h-11 rounded-full text-sm font-medium transition-colors ${mode === "original" && !showConsent ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
+                    className={`px-4 py-2.5 min-h-11 rounded-full text-sm font-medium transition-colors ${mode === "original" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
                   >
                     Original
                   </button>
                   <button
                     type="button"
-                    aria-pressed={mode === "auto" || showConsent}
+                    aria-pressed={mode === "auto" || processing === "ai"}
                     disabled={!!processing || autoBg.restricted}
                     title={autoBg.restricted ? "Background replacement is banned for this document" : undefined}
                     onClick={() => selectMode("auto")}
-                    className={`px-4 py-2.5 min-h-11 rounded-full text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${mode === "auto" || showConsent ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
+                    className={`px-4 py-2.5 min-h-11 rounded-full text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${mode === "auto" || processing === "ai" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
                   >
                     Auto background
                   </button>
@@ -489,56 +434,41 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
                   </p>
                 )}
 
-                {showConsent && !autoBg.restricted && (
-                  <div className="mt-3 rounded-[14px] border border-border bg-muted/40 p-4 space-y-3">
-                    <p className="text-sm">
-                      Replace the background with <strong>{autoBg.label}</strong> ({autoBg.hex}), the
-                      compliant colour for this spec? Required background: {spec.background}.
+                {processing === "ai" && (
+                  <div className="mt-3 rounded-[14px] border border-border bg-muted/40 p-4 space-y-2" role="status">
+                    <p className="text-sm flex items-center gap-2">
+                      <Loader2 className="h-4 w-4 animate-spin shrink-0" />
+                      {bgProgress?.phase === "downloading"
+                        ? `Downloading the on-device AI model${bgProgress.percent !== null && bgProgress.percent !== undefined ? ` — ${bgProgress.percent}%` : "…"}`
+                        : "Removing background on your device…"}
                     </p>
+                    {bgProgress?.phase === "downloading" && bgProgress.percent !== null && bgProgress.percent !== undefined && (
+                      <div className="h-2 rounded-full bg-border overflow-hidden" aria-hidden>
+                        <div className="h-full bg-primary transition-all" style={{ width: `${bgProgress.percent}%` }} />
+                      </div>
+                    )}
                     <p className="text-xs text-muted-foreground">
-                      <strong className="text-foreground">Privacy:</strong> the AI cutout{" "}
-                      <strong className="text-foreground">uploads this photo</strong> to our server
-                      (a Supabase Edge Function), which forwards it to remove.bg for processing.
-                      ToolsFlow does not store a copy. This is the only part of this tool that uploads
-                      anything — cropping, download and the print sheet stay on your device. Free AI
-                      cutouts are limited per day; if the limit or credits run out, we will try the
-                      on-device approximation instead and tell you.
+                      Your photo is never uploaded — the AI runs in this tab. First use downloads
+                      the model (~19 MB with its runtime); it is cached, so later photos start in
+                      seconds and work offline.
                     </p>
-                    <p className="text-xs text-muted-foreground">
-                      Cutouts can trim fine hair or leave rough edges, and some authorities restrict
-                      digitally edited backgrounds or may reject them. A real plain wall is safest.
-                      Your original stays available either way.
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      <Button size="sm" className="rounded-full" disabled={!!processing} onClick={runAi}>
-                        {processing === "ai" && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                        {processing === "ai" ? "Uploading & processing…" : "Upload photo & replace background"}
-                      </Button>
-                      <Button size="sm" variant="outline" className="rounded-full" disabled={!!processing} onClick={runDevice}>
-                        {processing === "device" && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                        {processing === "device" ? "Processing on device…" : "On-device only (no upload, cruder)"}
-                      </Button>
-                      <Button size="sm" variant="ghost" className="rounded-full" disabled={!!processing} onClick={() => setShowConsent(false)}>
-                        Cancel
-                      </Button>
-                    </div>
                   </div>
                 )}
 
-                {processing && !showConsent && (
-                  <p className="text-xs text-muted-foreground mt-2 flex items-center gap-2">
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" /> Replacing background…
+                {processing === "device" && (
+                  <p className="text-xs text-muted-foreground mt-2 flex items-center gap-2" role="status">
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" /> Replacing background on device…
                   </p>
                 )}
 
                 {autoError && (
                   <p className="text-xs mt-2 flex items-start gap-1.5 text-destructive" role="alert">
                     <TriangleAlert className="h-3.5 w-3.5 mt-0.5 shrink-0" />
-                    <span>{autoError}<ErrorActions onRetry={() => setShowConsent(true)} retryLabel="Retry background" /></span>
+                    <span>{autoError}<ErrorActions onRetry={() => void runAi()} retryLabel="Retry background" /></span>
                   </p>
                 )}
 
-                {mode === "auto" && cachedCutout && !showConsent ? (
+                {mode === "auto" && cachedCutout ? (
                   <div className="mt-3 space-y-2">
                     <div className="flex items-center gap-2">
                       <span
@@ -549,8 +479,8 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
                       </span>
                       <span className="text-xs text-muted-foreground">
                         {cachedCutout.source === "ai"
-                          ? "AI cutout (photo was uploaded for processing)"
-                          : "On-device approximation (nothing was uploaded)"}
+                          ? "AI cutout, done on your device — nothing was uploaded"
+                          : "On-device approximation — nothing was uploaded"}
                       </span>
                     </div>
                     <p className="text-xs text-muted-foreground flex items-start gap-1.5">
@@ -565,15 +495,15 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
                     <button
                       type="button"
                       disabled={!!processing}
-                      onClick={() => (cachedCutout.source === "ai" ? runDevice() : setShowConsent(true))}
+                      onClick={() => (cachedCutout.source === "ai" ? runDevice() : void runAi())}
                       className="text-xs text-primary hover:underline disabled:opacity-50"
                     >
                       {cachedCutout.source === "ai"
                         ? "Redo with the on-device approximation instead"
-                        : "Try the AI cutout instead (uploads the photo)"}
+                        : "Try the AI cutout instead (still on your device)"}
                     </button>
                   </div>
-                ) : mode === "original" && !showConsent ? (
+                ) : mode === "original" && !processing ? (
                   <div className="mt-3">
                     <span className="text-xs text-muted-foreground block mb-2">Edge fill colour (empty edges only)</span>
                     <div className="flex gap-2">

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { track } from "@/lib/analytics";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -18,6 +19,7 @@ if (typeof window !== "undefined") {
   });
   window.addEventListener("appinstalled", () => {
     deferred = null;
+    track("app_installed");
     notify();
   });
 }
@@ -45,6 +47,7 @@ export function useInstallPrompt() {
   const canPrompt = !!deferred;
 
   const install = async () => {
+    track("install_prompt_clicked");
     if (deferred) {
       await deferred.prompt();
       const choice = await deferred.userChoice.catch(() => null);
@@ -75,6 +78,13 @@ export function InstallAppBanner() {
   });
   const [ready, setReady] = useState(false);
   useEffect(() => { const t = setTimeout(() => setReady(true), 1200); return () => clearTimeout(t); }, []);
+  const shownRef = useState(() => ({ sent: false }))[0];
+  useEffect(() => {
+    if (ready && !installed && !dismissed && !shownRef.sent) {
+      shownRef.sent = true;
+      track("install_prompt_shown");
+    }
+  }, [ready, installed, dismissed, shownRef]);
   useEffect(() => {
     const open = () => setIosHelp(true);
     window.addEventListener("tf-install-help", open);

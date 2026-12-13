@@ -9,84 +9,56 @@ import { toast } from "sonner";
 import { ToolPageSections } from "@/components/ToolPageSections";
 import { toolsContent } from "@/data/toolsData";
 import { ProcessingOverlay } from "@/components/ProcessingOverlay";
-import { UsageLimitReached } from "@/components/UsageLimitReached";
-import { removeBackgroundAi } from "@/lib/removeBackground";
-import browserImageCompression from "browser-image-compression";
+import { removeBackgroundModnet, type ModnetProgress } from "@/lib/modnetBackground";
+import { floodFillRemoveBackground } from "@/lib/passportBackground";
 
 const content = toolsContent["background-remover"];
 
-const DAILY_LIMIT = 3;
-const STORAGE_KEY = "bg_remover_usage";
-
-function getUsageToday(): number {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return 0;
-    const data = JSON.parse(raw);
-    const today = new Date().toDateString();
-    if (data.date !== today) return 0;
-    return data.count || 0;
-  } catch {
-    return 0;
-  }
-}
-
-function incrementUsage() {
-  const today = new Date().toDateString();
-  const current = getUsageToday();
-  localStorage.setItem(STORAGE_KEY, JSON.stringify({ date: today, count: current + 1 }));
+/** Plain-background flood-fill fallback if the AI model cannot run. */
+async function floodFillFallback(file: File): Promise<string> {
+  const bitmap = await createImageBitmap(file);
+  const maxDim = 1600;
+  const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
+  const w = Math.max(2, Math.round(bitmap.width * scale));
+  const h = Math.max(2, Math.round(bitmap.height * scale));
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
+  ctx.drawImage(bitmap, 0, 0, w, h);
+  bitmap.close();
+  const imageData = ctx.getImageData(0, 0, w, h);
+  const result = floodFillRemoveBackground(imageData.data, w, h);
+  ctx.putImageData(new ImageData(result.data, w, h), 0, 0);
+  return canvas.toDataURL("image/png");
 }
 
 const BackgroundRemover = () => {
   const [originalImage, setOriginalImage] = useState<string>("");
   const [processedImage, setProcessedImage] = useState<string>("");
   const [loading, setLoading] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const [bgProgress, setBgProgress] = useState<ModnetProgress | null>(null);
   const [fileName, setFileName] = useState("");
   const [showComplete, setShowComplete] = useState(false);
   const [showError, setShowError] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
-  const [usageCount, setUsageCount] = useState(getUsageToday());
-
-  const remaining = DAILY_LIMIT - usageCount;
-  const limitReached = remaining <= 0;
 
   const processFile = async (file: File) => {
     if (!file.type.startsWith("image/")) {
-      toast.error("Please upload a valid image file (JPG, PNG, or WEBP)");
+      toast.error("Please choose a valid image file (JPG, PNG, or WEBP)");
       return;
     }
-
-    if (limitReached) {
-      toast.error("Free limit reached. Try again tomorrow.");
-      return;
-    }
-
     setFileName(file.name);
-
     const reader = new FileReader();
     reader.onload = (event) => setOriginalImage(event.target?.result as string);
     reader.readAsDataURL(file);
-
-    let processedFile = file;
-    if (file.size > 4 * 1024 * 1024) {
-      try {
-        processedFile = await browserImageCompression(file, {
-          maxSizeMB: 4,
-          maxWidthOrHeight: 4000,
-          useWebWorker: true,
-        });
-      } catch {
-        // Use original if compression fails
-      }
-    }
-
-    await removeBackground(processedFile);
+    await removeBackground(file);
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) processFile(file);
+    e.target.value = "";
   };
 
   const handleDrop = useCallback((e: React.DragEvent) => {
@@ -94,7 +66,8 @@ const BackgroundRemover = () => {
     setIsDragging(false);
     const file = e.dataTransfer.files?.[0];
     if (file) processFile(file);
-  }, [limitReached]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleDragOver = useCallback((e: React.DragEvent) => {
     e.preventDefault();
@@ -105,38 +78,37 @@ const BackgroundRemover = () => {
 
   const removeBackground = async (file: File) => {
     setLoading(true);
-    setProgress(0);
+    setBgProgress({ phase: "downloading", percent: null });
     setShowComplete(false);
     setShowError(false);
     setProcessedImage("");
-
-    const progressInterval = setInterval(() => {
-      setProgress((prev) => Math.min(prev + 5, 90));
-    }, 500);
-
     try {
-      // Same-origin proxy: direct Supabase calls are CORS-blocked by the
-      // old project's allow-origin (see api/remove-background.ts).
-      const image = await removeBackgroundAi(file, file.name || "photo.jpg");
-
-      clearInterval(progressInterval);
-
-      setProgress(100);
+      // MODNet portrait matting, entirely on-device: the photo is never
+      // uploaded, and there is no daily limit. First use downloads the
+      // model (~19MB with runtime), cached for later runs.
+      const image = await removeBackgroundModnet(file, setBgProgress);
       setProcessedImage(image);
-      incrementUsage();
-      setUsageCount(getUsageToday());
       setLoading(false);
+      setBgProgress(null);
       setShowComplete(true);
       setTimeout(() => setShowComplete(false), 1500);
-      toast.success("Background removed successfully!");
+      toast.success("Background removed on your device — nothing was uploaded.");
     } catch (error: unknown) {
-      clearInterval(progressInterval);
-      console.error("Background removal error:", error);
-      setLoading(false);
-      setShowError(true);
-      setTimeout(() => setShowError(false), 2000);
       const msg = error instanceof Error ? error.message : "Failed to remove background";
-      toast.error(msg);
+      try {
+        const image = await floodFillFallback(file);
+        setProcessedImage(image);
+        setLoading(false);
+        setBgProgress(null);
+        toast.warning(`AI cutout unavailable (${msg}) Used the plain-background approximation instead — check the edges.`);
+      } catch {
+        console.error("Background removal error:", error);
+        setLoading(false);
+        setBgProgress(null);
+        setShowError(true);
+        setTimeout(() => setShowError(false), 2000);
+        toast.error(msg);
+      }
     }
   };
 
@@ -152,19 +124,29 @@ const BackgroundRemover = () => {
   const [gateAction, setGateAction] = useState<(() => void) | null>(null);
   const openGate = (action: () => void) => setGateAction(() => action);
 
+  const overlayProgress =
+    bgProgress?.phase === "downloading"
+      ? Math.round((bgProgress.percent ?? 0) * 0.8)
+      : bgProgress?.phase === "processing"
+        ? 90
+        : 0;
+  const overlayMessage =
+    bgProgress?.phase === "downloading"
+      ? `Downloading AI model${bgProgress.percent !== null ? ` — ${bgProgress.percent}%` : ""}`
+      : "Removing background on your device";
 
   return (
     <>
       <Helmet>
-        <title>Free Background Remover Online – AI Powered | ToolsFlow</title>
-        <meta name="description" content="Remove backgrounds from images instantly with AI-powered background remover. Upload JPG or PNG, get transparent PNG in seconds. Free, fast, and high-quality. No signup required. Powered by ToolsFlow." />
+        <title>Free Background Remover Online – AI, No Upload | ToolsFlow</title>
+        <meta name="description" content="Remove backgrounds from photos instantly with on-device AI. Your image never leaves your browser — no upload, no watermark, no daily limit, no signup. Free transparent PNG download." />
       </Helmet>
 
       <ProcessingOverlay
         isProcessing={loading}
-        progress={progress}
-        message="Removing background..."
-        subMessage="AI is analyzing your image"
+        progress={overlayProgress}
+        message={overlayMessage}
+        subMessage="Runs in your browser — first use downloads the model, then it is cached"
         isComplete={showComplete}
         isError={showError}
       />
@@ -173,62 +155,54 @@ const BackgroundRemover = () => {
         <div>
           <h1 className="text-3xl font-bold mb-2">Free Background Remover Online</h1>
           <p className="text-muted-foreground">
-            Remove image backgrounds instantly with AI. Upload your photo, get a transparent PNG in seconds.
-          </p>
-          <p className="text-sm font-medium mt-2">
-            You have used {usageCount}/{DAILY_LIMIT} free uses today
+            Remove image backgrounds instantly with AI that runs on your device. Your photo is
+            never uploaded — get a transparent PNG in seconds, unlimited and free.
           </p>
         </div>
 
-        
+        <Card>
+          <CardHeader>
+            <CardTitle>Choose Image</CardTitle>
+            <CardDescription>Drag & drop or click to select an image (JPG, PNG, WEBP)</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div
+              className={`flex items-center justify-center w-full transition-colors ${isDragging ? "border-primary bg-primary/5" : ""}`}
+              onDrop={handleDrop}
+              onDragOver={handleDragOver}
+              onDragLeave={handleDragLeave}
+            >
+              <label className={`flex flex-col items-center justify-center w-full h-48 border-2 border-dashed rounded-lg cursor-pointer bg-muted/50 hover:bg-muted transition-colors ${isDragging ? "border-primary" : ""}`}>
+                <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                  {isDragging ? (
+                    <ImageIcon className="h-10 w-10 text-primary mb-3 animate-bounce" />
+                  ) : (
+                    <Upload className="h-10 w-10 text-muted-foreground mb-3" />
+                  )}
+                  <p className="mb-2 text-sm text-muted-foreground">
+                    <span className="font-semibold">{isDragging ? "Drop your image here" : "Click to choose or drag & drop"}</span>
+                  </p>
+                  <p className="text-xs text-muted-foreground">JPG, PNG, WEBP — processed on your device, never uploaded</p>
+                </div>
+                <input
+                  type="file"
+                  className="hidden"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={handleFileChange}
+                  disabled={loading}
+                />
+              </label>
+            </div>
+          </CardContent>
+        </Card>
 
-        {limitReached ? (
-          <UsageLimitReached toolName="Background Remover" />
-        ) : (
-          <Card>
-            <CardHeader>
-              <CardTitle>Upload Image</CardTitle>
-              <CardDescription>Drag & drop or click to select an image (JPG, PNG, WEBP — max 12MB)</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div
-                className={`flex items-center justify-center w-full transition-colors ${isDragging ? "border-primary bg-primary/5" : ""}`}
-                onDrop={handleDrop}
-                onDragOver={handleDragOver}
-                onDragLeave={handleDragLeave}
-              >
-                <label className={`flex flex-col items-center justify-center w-full h-48 border-2 border-dashed rounded-lg cursor-pointer bg-muted/50 hover:bg-muted transition-colors ${isDragging ? "border-primary" : ""}`}>
-                  <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                    {isDragging ? (
-                      <ImageIcon className="h-10 w-10 text-primary mb-3 animate-bounce" />
-                    ) : (
-                      <Upload className="h-10 w-10 text-muted-foreground mb-3" />
-                    )}
-                    <p className="mb-2 text-sm text-muted-foreground">
-                      <span className="font-semibold">{isDragging ? "Drop your image here" : "Click to upload or drag & drop"}</span>
-                    </p>
-                    <p className="text-xs text-muted-foreground">JPG, PNG, WEBP (max 12MB)</p>
-                  </div>
-                  <input
-                    type="file"
-                    className="hidden"
-                    accept="image/jpeg,image/png,image/webp"
-                    onChange={handleFileChange}
-                    disabled={loading}
-                  />
-                </label>
-              </div>
-            </CardContent>
-          </Card>
-        )}
-
-        {(originalImage || processedImage) && !loading && !limitReached && (
+        {(originalImage || processedImage) && !loading && (
           <div className="grid md:grid-cols-2 gap-6 animate-fade-in">
             {originalImage && (
               <Card>
                 <CardHeader><CardTitle className="text-lg">Original</CardTitle></CardHeader>
                 <CardContent>
-                  <img src={originalImage} alt="Original uploaded image" className="w-full aspect-[4/3] object-contain rounded-lg border" loading="lazy" decoding="async" />
+                  <img src={originalImage} alt="Original image" className="w-full aspect-[4/3] object-contain rounded-lg border" loading="lazy" decoding="async" />
                 </CardContent>
               </Card>
             )}
@@ -250,7 +224,7 @@ const BackgroundRemover = () => {
         )}
 
         <p className="text-xs text-center text-muted-foreground">
-          Free tool • Limited daily usage • No signup required
+          Free tool • Unlimited • No signup required • Nothing uploaded
         </p>
 
         <ToolPageSections content={content} />

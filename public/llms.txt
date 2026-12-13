@@ -59,9 +59,9 @@
 - [Compress PDF to 2MB](https://toolsflow.deepakmahto.me/compress-pdf-to-2mb): Scanned assignments and reports under 2MB.
 - [Compress PDF to 5MB](https://toolsflow.deepakmahto.me/compress-pdf-to-5mb): Portfolios, ebooks and large scans under 5MB.
 
-## Passport & visa photo makers (free; cropping in-browser, optional Auto background uploads only with confirmation)
+## Passport & visa photo makers (free; everything in-browser, nothing ever uploaded)
 
-- [Passport & Visa Photo Maker hub](https://toolsflow.deepakmahto.me/passport-photo): Free passport/visa photos for 19 countries, exact official size, print-ready 4x6 sheet, optional Auto background fills the compliant colour (AI cutout uploads only after user confirmation; on-device approximation available; disabled for South Korea where background replacement is banned).
+- [Passport & Visa Photo Maker hub](https://toolsflow.deepakmahto.me/passport-photo): Free passport/visa photos for 19 countries, exact official size, print-ready 4x6 sheet, optional Auto background fills the compliant colour (AI cutout runs on-device with MODNet, photo never uploaded; disabled for South Korea where background replacement is banned).
 - [United States Passport Photo Maker](https://toolsflow.deepakmahto.me/passport-photo/united-states)
 - [United Kingdom Passport Photo Maker](https://toolsflow.deepakmahto.me/passport-photo/united-kingdom)
 - [Canada Passport Photo Maker](https://toolsflow.deepakmahto.me/passport-photo/canada)

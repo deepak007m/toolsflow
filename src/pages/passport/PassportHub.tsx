@@ -33,7 +33,7 @@ const PassportHub = () => {
 
   const title = `Free Passport & Visa Photo Maker for ${passportSpecs.length} Countries | ToolsFlow`;
   const description =
-     `Make passport and visa photos free for ${passportSpecs.length} countries: exact official size, no sign-up, no watermark, print-ready 4×6 sheet. Cropping stays in your browser; optional Auto background uploads only with your confirmation.`;
+     `Make passport and visa photos free for ${passportSpecs.length} countries: exact official size, no sign-up, no watermark, print-ready 4×6 sheet. Everything stays in your browser, including optional Auto background — nothing is ever uploaded.`;
 
   return (
     <>

@@ -1,27 +1,11 @@
 // Background replacement helpers for the passport photo tool.
 //
-// Two paths exist, and the UI must never blur them:
-//  1. AI cutout — the existing Supabase `remove-background` edge function,
-//     which forwards the photo to remove.bg. This UPLOADS the photo and is
-//     only run after explicit consent in the UI.
-//  2. On-device approximation — the flood-fill below. No upload, but it only
-//     works when the original background is fairly plain and contrasts with
-//     the subject. It is a fallback, not AI.
-
-/** Validate the edge function's JSON payload and return the cutout data URL. */
-export function extractCutoutImage(data: unknown): string {
-  const payload = (data ?? {}) as { image?: unknown; error?: unknown; rateLimited?: unknown };
-  if (payload.rateLimited) {
-    throw new Error("Free background-removal limit reached for today.");
-  }
-  if (typeof payload.error === "string" && payload.error) {
-    throw new Error(payload.error);
-  }
-  if (typeof payload.image !== "string" || !payload.image.startsWith("data:image/")) {
-    throw new Error("Background removal returned no image.");
-  }
-  return payload.image;
-}
+// Two paths exist, both fully on-device (nothing is uploaded):
+//  1. AI cutout — MODNet portrait matting in the browser
+//     (see src/lib/modnetBackground.ts).
+//  2. On-device approximation — the flood-fill below. No model download,
+//     but it only works when the original background is fairly plain and
+//     contrasts with the subject. It is a fallback, not AI.
 
 export interface FloodFillResult {
   /** Copy of the input RGBA buffer with background pixels made transparent. */
