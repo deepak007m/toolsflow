@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Check, AlertCircle, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import flowtoolLogo from "@/assets/flowtool-logo.png";
+import toolsflowLogo from "@/assets/toolsflow-logo.png";
 
 export type LoaderState = "processing" | "success" | "error";
 
@@ -106,7 +106,7 @@ export const BrandedLoader = ({
 
           {/* Logo */}
           <motion.img
-            src={flowtoolLogo}
+            src={toolsflowLogo}
             alt="ToolsFlow"
             width={112}
             height={112}

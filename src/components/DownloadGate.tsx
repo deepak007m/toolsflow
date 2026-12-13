@@ -8,7 +8,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import flowtoolLogo from "@/assets/flowtool-logo.png";
+import toolsflowLogo from "@/assets/toolsflow-logo.png";
 
 const COUNTDOWN_SECONDS = 5;
 
@@ -50,7 +50,7 @@ export const DownloadGate = ({ open, onClose, onConfirm, fileName }: DownloadGat
       <DialogContent className="max-w-xl">
         <DialogHeader>
           <div className="mx-auto mb-1 flex h-12 w-12 items-center justify-center rounded-full border border-border bg-card">
-            <img src={flowtoolLogo} alt="" className="h-8 w-8 object-contain" aria-hidden="true" />
+            <img src={toolsflowLogo} alt="" className="h-8 w-8 object-contain" aria-hidden="true" />
           </div>
           <DialogTitle className="text-center text-xl">
             {ready ? "Your file is ready!" : "Preparing your download"}
