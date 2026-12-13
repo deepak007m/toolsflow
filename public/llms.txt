@@ -41,6 +41,18 @@
 - [Fake Credit Card Generator](https://toolsflow.deepakmahto.me/fake-credit-card-generator): Luhn-valid test card numbers for development.
 - [Random IP Generator](https://toolsflow.deepakmahto.me/random-ip-generator): Generate random IPv4 or IPv6 addresses for testing.
 
+## Compress to an exact size (free, no upload)
+
+- [Compress Image to 20KB](https://toolsflow.deepakmahto.me/compress-image-to-20kb): Photo/signature under 20KB for exam and recruitment forms.
+- [Compress Image to 50KB](https://toolsflow.deepakmahto.me/compress-image-to-50kb): ID and job-application photos under 50KB.
+- [Compress Image to 100KB](https://toolsflow.deepakmahto.me/compress-image-to-100kb): Document scans and admission uploads under 100KB.
+- [Compress Image to 200KB](https://toolsflow.deepakmahto.me/compress-image-to-200kb): Product, blog and assignment images under 200KB.
+- [Compress Image to 500KB](https://toolsflow.deepakmahto.me/compress-image-to-500kb): Website, presentation and email photos under 500KB.
+- [Compress Image to 1MB](https://toolsflow.deepakmahto.me/compress-image-to-1mb): Camera photos under 1MB for upload limits.
+- [Compress PDF to 1MB](https://toolsflow.deepakmahto.me/compress-pdf-to-1mb): Resume and application PDFs under 1MB; lossless pass first, honest result.
+- [Compress PDF to 2MB](https://toolsflow.deepakmahto.me/compress-pdf-to-2mb): Scanned assignments and reports under 2MB.
+- [Compress PDF to 5MB](https://toolsflow.deepakmahto.me/compress-pdf-to-5mb): Portfolios, ebooks and large scans under 5MB.
+
 ## Passport & visa photo makers (free, no upload)
 
 - [Passport & Visa Photo Maker hub](https://toolsflow.deepakmahto.me/passport-photo): Free passport/visa photos for 18 countries, exact official size, print-ready 4x6 sheet, photo never uploaded.

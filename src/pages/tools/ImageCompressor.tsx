@@ -14,24 +14,26 @@ import { ToolPageSections } from "@/components/ToolPageSections";
 import { toolsContent } from "@/data/toolsData";
 import { ProcessingOverlay } from "@/components/ProcessingOverlay";
 import { Link } from "react-router-dom";
+import { compressImageToTarget, formatBytes } from "@/lib/compressToTarget";
+import { imageTargetPresets } from "@/data/targetPresetIndex";
 
 const content = toolsContent["image-compressor"];
 
 type CompressionMode = "low" | "medium" | "high" | "target";
 
-const PRESET_TARGETS = [20, 50, 100, 200];
+const PRESET_TARGETS = [
+  { kb: 20, label: "20 KB" },
+  { kb: 50, label: "50 KB" },
+  { kb: 100, label: "100 KB" },
+  { kb: 200, label: "200 KB" },
+  { kb: 500, label: "500 KB" },
+  { kb: 1000, label: "1 MB" },
+];
 
 const MODE_CONFIG: Record<Exclude<CompressionMode, "target">, { quality: number; label: string; desc: string }> = {
   low: { quality: 0.92, label: "Low Compression", desc: "Best visual quality, minimal size reduction" },
   medium: { quality: 0.7, label: "Medium Compression", desc: "Balanced quality and file size" },
   high: { quality: 0.4, label: "High Compression", desc: "Maximum size reduction" },
-};
-
-const formatBytes = (bytes: number) => {
-  if (bytes === 0) return "0 Bytes";
-  if (bytes < 1024) return bytes + " Bytes";
-  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
-  return (bytes / (1024 * 1024)).toFixed(2) + " MB";
 };
 
 const ImageCompressor = () => {
@@ -50,6 +52,7 @@ const ImageCompressor = () => {
   const [isDragging, setIsDragging] = useState(false);
   const [showComplete, setShowComplete] = useState(false);
   const [showError, setShowError] = useState(false);
+  const [targetOutcome, setTargetOutcome] = useState<{ reached: boolean; targetKB: number } | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const createPreview = useCallback((file: Blob): Promise<string> => {
@@ -68,40 +71,17 @@ const ImageCompressor = () => {
   }, []);
 
   const compressToTargetSize = useCallback(async (file: File, targetKB: number): Promise<Blob> => {
-    const targetBytes = targetKB * 1024;
-    if (file.size <= targetBytes) { toast.info("File is already smaller than target size!"); return file; }
-    let quality = 0.9, bestResult: Blob = file, step = 0;
-    const maxSteps = 15;
-    setProgress(0);
-    while (step < maxSteps && quality >= 0.05) {
-      step++;
-      setProgress(Math.round((step / maxSteps) * 90));
-      try {
-        const result = await imageCompression(file, { maxSizeMB: targetKB / 1024, maxWidthOrHeight: 4096, useWebWorker: true, initialQuality: quality });
-        bestResult = result;
-        if (result.size <= targetBytes) { setProgress(100); return result; }
-        const ratio = result.size / targetBytes;
-        if (ratio > 3) quality -= 0.15; else if (ratio > 1.5) quality -= 0.1; else quality -= 0.05;
-      } catch { break; }
-    }
-    if (bestResult.size > targetBytes) {
-      try {
-        const scaleFactor = Math.sqrt(targetBytes / bestResult.size);
-        const img = new Image();
-        const url = URL.createObjectURL(file);
-        await new Promise<void>((resolve) => { img.onload = () => resolve(); img.src = url; });
-        URL.revokeObjectURL(url);
-        const newMax = Math.max(Math.round(img.width * scaleFactor * 0.9), Math.round(img.height * scaleFactor * 0.9));
-        const result = await imageCompression(file, { maxSizeMB: targetKB / 1024, maxWidthOrHeight: newMax, useWebWorker: true, initialQuality: 0.6 });
-        if (result.size < bestResult.size) bestResult = result;
-      } catch { /* use best */ }
-    }
-    setProgress(100);
-    return bestResult;
+    // Decimal target (1 KB = 1,000 bytes) so the result also passes portals
+    // that count a KB as 1,024 bytes. Quality is binary-searched first;
+    // dimensions shrink before quality drops below a floor, so results stay clean.
+    const result = await compressImageToTarget(file, targetKB * 1000, setProgress);
+    setTargetOutcome({ reached: result.reachedTarget, targetKB });
+    if (result.alreadyUnder) toast.info("File is already smaller than the target size — returned unchanged.");
+    return result.blob;
   }, []);
 
   const handleCompress = useCallback(async (file: File, selectedMode: CompressionMode, target?: number) => {
-    setLoading(true); setProgress(0); setCompressedBlob(null); setCompressedPreview(""); setShowComplete(false); setShowError(false);
+    setLoading(true); setProgress(0); setCompressedBlob(null); setCompressedPreview(""); setShowComplete(false); setShowError(false); setTargetOutcome(null);
     try {
       const result = selectedMode === "target"
         ? await compressToTargetSize(file, target || targetSizeKB)
@@ -112,7 +92,11 @@ const ImageCompressor = () => {
       setLoading(false); setShowComplete(true);
       setTimeout(() => setShowComplete(false), 1500);
       const reduction = Math.round(((file.size - result.size) / file.size) * 100);
-      toast.success(`Compressed! ${reduction}% size reduction`);
+      if (selectedMode === "target" && result.size > (target || targetSizeKB) * 1000) {
+        toast.warning(`Could not reach the target size. Smallest version: ${formatBytes(result.size)}.`);
+      } else {
+        toast.success(`Compressed! ${reduction}% size reduction`);
+      }
     } catch (error) {
       console.error("Compression error:", error);
       setLoading(false); setShowError(true);
@@ -143,7 +127,7 @@ const ImageCompressor = () => {
 
   const downloadCompressed = () => {
     if (!compressedBlob || !originalFile) return;
-    const ext = originalFile.name.split(".").pop() || "jpg";
+    const ext = compressedBlob.type === "image/png" ? "png" : compressedBlob.type === "image/webp" ? "webp" : "jpg";
     const url = URL.createObjectURL(compressedBlob);
     const link = document.createElement("a"); link.href = url; link.download = `${downloadName}.${ext}`; link.click();
     URL.revokeObjectURL(url); toast.success("Download started!");
@@ -220,8 +204,8 @@ const ImageCompressor = () => {
               <div className="space-y-3">
                 <Label className="text-base font-semibold flex items-center gap-2"><Target className="h-4 w-4 text-secondary" />Compress to Target Size</Label>
                 <div className="flex flex-wrap gap-2">
-                  {PRESET_TARGETS.map((kb) => (
-                    <Button key={kb} variant={mode === "target" && targetSizeKB === kb ? "default" : "outline"} size="sm" onClick={() => handleTargetSelect(kb)} disabled={loading}>{kb} KB</Button>
+                  {PRESET_TARGETS.map(({ kb, label }) => (
+                    <Button key={kb} variant={mode === "target" && targetSizeKB === kb ? "default" : "outline"} size="sm" onClick={() => handleTargetSelect(kb)} disabled={loading}>{label}</Button>
                   ))}
                 </div>
                 <div className="flex gap-2 items-end">
@@ -231,6 +215,7 @@ const ImageCompressor = () => {
                   </div>
                   <Button onClick={handleCustomTargetApply} disabled={loading} variant="secondary"><Zap className="h-4 w-4 mr-1" />Compress</Button>
                 </div>
+                <p className="text-xs text-muted-foreground">Targets use 1 KB = 1,000 bytes, so results also pass portals that count 1 KB as 1,024 bytes. Target mode outputs JPG.</p>
               </div>
               {loading && (
                 <div className="space-y-2">
@@ -266,6 +251,13 @@ const ImageCompressor = () => {
           <Card className="animate-fade-in">
             <CardHeader><CardTitle>Compression Results</CardTitle></CardHeader>
             <CardContent className="space-y-4">
+              {targetOutcome && (
+                <p role="status" className={`rounded-lg p-3 text-sm ${targetOutcome.reached ? "bg-primary/10" : "bg-destructive/10"}`}>
+                  {targetOutcome.reached
+                    ? `Target reached: ${formatBytes(compressedSize)} is at or under ${targetOutcome.targetKB >= 1000 ? "1 MB" : `${targetOutcome.targetKB} KB`}.`
+                    : `Target not reached: the smallest version found is ${formatBytes(compressedSize)}, still over ${targetOutcome.targetKB >= 1000 ? "1 MB" : `${targetOutcome.targetKB} KB`}. Cropping tighter or resizing to smaller dimensions first usually fixes this.`}
+                </p>
+              )}
               <div className="grid grid-cols-3 gap-4 text-center">
                 <div className="p-3 rounded-lg bg-muted/50"><p className="text-xs text-muted-foreground">Original</p><p className="text-lg font-bold">{formatBytes(originalSize)}</p></div>
                 <div className="p-3 rounded-lg bg-muted/50"><p className="text-xs text-muted-foreground">Compressed</p><p className="text-lg font-bold text-secondary">{formatBytes(compressedSize)}</p></div>
@@ -278,6 +270,21 @@ const ImageCompressor = () => {
             </CardContent>
           </Card>
         )}
+
+        {/* Target-size preset pages */}
+        <Card>
+          <CardHeader><CardTitle className="text-xl"><h2>Compress to an Exact Size</h2></CardTitle></CardHeader>
+          <CardContent>
+            <p className="text-sm text-muted-foreground mb-3">Form or portal demanding a specific limit? Open the matching preset page — compression to that size starts as soon as you drop the image.</p>
+            <div className="flex flex-wrap gap-2">
+              {imageTargetPresets.map((preset) => (
+                <Link key={preset.slug} to={preset.path} className="rounded-full border border-border/60 px-3 py-1.5 text-sm font-medium hover:border-primary/40 hover:text-primary transition-colors">
+                  Under {preset.label}
+                </Link>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
 
         {/* SEO */}
         <Card>

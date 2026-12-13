@@ -4,6 +4,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "fs";
 import { resolve, join } from "path";
 import { toolsContent } from "../src/data/toolsData";
 import { seoPages } from "../src/data/seoPages";
+import { targetPresets } from "../src/data/targetPresets";
+import { imageTargetPresets, pdfTargetPresets } from "../src/data/targetPresetIndex";
 import { comparisonsData, editorialGuides } from "../src/data/toolsData";
 import { textUtilityTools } from "../src/data/utilityTools.text";
 import { passportSpecs, specTitle, specDescription, specFaqs, specSteps } from "../src/data/passportSpecs";
@@ -144,9 +146,19 @@ for (const s of passportSpecs) {
 
 // SEO landing pages
 for (const p of Object.values(seoPages)) {
-  if (p.slug === "compress-image-to-20kb" || p.slug === "compress-image-to-50kb") continue;
   routes.push({
     path: `/${p.slug}`,
+    title: p.metaTitle,
+    description: p.metaDescription,
+    h1: p.title,
+    intro: p.introduction.slice(0, 280),
+  });
+}
+
+// Target-size preset landing pages (real working tools, not core-tool count)
+for (const p of targetPresets) {
+  routes.push({
+    path: p.path,
     title: p.metaTitle,
     description: p.metaDescription,
     h1: p.title,
@@ -331,10 +343,17 @@ function toolBody(t: any): string {
 function seoBody(s: any): string {
   let out = "";
   if (s.introduction) { out += "<p>" + esc(s.introduction) + "</p>"; }
+  if (s.whenToUse) { out += "<h2>When to use this tool</h2><p>" + esc(s.whenToUse) + "</p>"; }
   if (s.howToUse && s.howToUse.length) { out += stepsHtml(s.howToUse); }
   const features = s.features || [];
   if (features.length) { out += "<h2>Features</h2><ul>"; for (const f of features) { out += "<li>" + esc(f) + "</li>"; } out += "</ul>"; }
   if (s.faqs && s.faqs.length) { out += faqsHtml(s.faqs); }
+  const related = [...(s.relatedTools || []), ...(s.relatedSeoPages || [])];
+  if (related.length) {
+    out += "<h2>Related tools</h2><ul>";
+    for (const r of related) { out += '<li><a href="' + esc(r.path || "") + '">' + esc(r.name || "") + "</a></li>"; }
+    out += "</ul>";
+  }
   return out;
 }
 function comparisonBody(c: any): string {
@@ -352,9 +371,9 @@ for (const m of routes) {
   if (m.path === "/tools") { m.body = "<h2>All tools</h2><p>" + Object.values(toolsContent).map(function (t: any) { return esc(t.name || t.title); }).join(", ") + "</p>"; continue; }
   if (m.path === "/solutions") { m.body = "<h2>Solutions</h2><p>" + Object.keys(seoPages).map(function (k: string) { return esc(seoPages[k].title); }).join(", ") + "</p>"; continue; }
   if (m.path.startsWith("/guides/")) { const g = editorialGuides.find(function (x: any) { return m.path === "/guides/" + x.slug; }); if (g) { m.body = guideBody(g); } continue; }
-  if (Object.values(toolsContent).some(function (x: any) { return x.slug === m.path.slice(1); })) { const t = Object.values(toolsContent).find(function (x: any) { return x.slug === m.path.slice(1) || x.slug === m.path.slice(7); }); if (t) { m.body = toolBody(t); } continue; }
+  if (Object.values(toolsContent).some(function (x: any) { return x.slug === m.path.slice(1); })) { const t = Object.values(toolsContent).find(function (x: any) { return x.slug === m.path.slice(1) || x.slug === m.path.slice(7); }); if (t) { m.body = toolBody(t); } if (m.path === "/image-compressor" || m.path === "/pdf-compressor") { const presets = m.path === "/image-compressor" ? imageTargetPresets : pdfTargetPresets; m.body = (m.body || "") + "<h2>Compress to an exact size</h2><ul>" + presets.map(function (preset: any) { return '<li><a href="' + esc(preset.path) + '">' + esc(preset.name) + "</a></li>"; }).join("") + "</ul>"; } continue; }
   if (m.path.startsWith("/compare/")) { const c = comparisonsData.find(function (x: any) { return m.path === "/compare/" + x.slug; }); if (c) { m.body = comparisonBody(c); } continue; }
-  const seo = seoPages[m.path.slice(1)];
+  const seo = seoPages[m.path.slice(1)] || targetPresets.find(function (x: any) { return x.path === m.path; });
   if (seo) { m.body = seoBody(seo); }
 }
 function patch(html: string, m: RouteMeta): string {

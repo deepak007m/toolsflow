@@ -6,6 +6,7 @@ const DOMAIN = "https://toolsflow.deepakmahto.me";
 // Tool pages come straight from the single source of truth so any tool added to
 // the registry is automatically indexed.
 import { registryTools } from "../src/data/toolRegistry";
+import { targetPresetIndex } from "../src/data/targetPresetIndex";
 
 const toolPages = registryTools.map((tool) => tool.path);
 
@@ -50,6 +51,7 @@ const urls: UrlEntry[] = [
   ...toolPages.map((p) => ({ loc: p, changefreq: "monthly", priority: "0.8" })),
   ...passportPages.map((p) => ({ loc: p, changefreq: "monthly", priority: p === "/passport-photo" ? "0.9" : "0.8" })),
   ...seoPages.map((p) => ({ loc: p, changefreq: "monthly", priority: "0.7" })),
+  ...targetPresetIndex.map((p) => ({ loc: p.path, changefreq: "monthly", priority: "0.7" })),
   ...contentPages.map((p) => ({ loc: p, changefreq: "weekly", priority: "0.5" })),
   ...guideArticlePages.map((p) => ({ loc: p, changefreq: "monthly", priority: "0.6" })),
   ...comparePages.map((p) => ({ loc: p, changefreq: "monthly", priority: "0.6" })),

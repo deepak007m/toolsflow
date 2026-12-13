@@ -9,6 +9,8 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { registryTools, toolCategories, contentRoutes } from "@/data/toolRegistry";
+import { targetPresetIndex } from "@/data/targetPresetIndex";
+import { Target } from "lucide-react";
 import { useFavorites } from "@/hooks/use-favorites";
 import { Star } from "lucide-react";
 
@@ -75,6 +77,19 @@ export const CommandPalette = ({ open, onOpenChange }: CommandPaletteProps) => {
             </CommandGroup>
           );
         })}
+
+        <CommandGroup heading="Compress to a size">
+          {targetPresetIndex.map((preset) => (
+            <CommandItem
+              key={preset.slug}
+              value={`${preset.name} under ${preset.label} ${preset.keywords.join(" ")}`}
+              onSelect={() => go(preset.path)}
+            >
+              <Target className="mr-2 h-4 w-4 text-muted-foreground" />
+              <span>{preset.name}</span>
+            </CommandItem>
+          ))}
+        </CommandGroup>
 
         <CommandGroup heading="Pages">
           {contentRoutes.map((path) => (

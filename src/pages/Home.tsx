@@ -32,6 +32,8 @@ const stripCountries = ["united-states", "united-kingdom", "canada", "australia"
 const seoLinks = [
   { title: "Compress Image to 20KB", path: "/compress-image-to-20kb" },
   { title: "Compress Image to 50KB", path: "/compress-image-to-50kb" },
+  { title: "Compress Image to 100KB", path: "/compress-image-to-100kb" },
+  { title: "Compress PDF to 1MB", path: "/compress-pdf-to-1mb" },
   { title: "Passport Size Photo Maker India", path: "/passport-size-photo-maker-india" },
   { title: "Signature Resize Online", path: "/signature-resize-online" },
   { title: "Convert JPG to PDF Under 100KB", path: "/convert-jpg-to-pdf-under-100kb" },

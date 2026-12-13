@@ -10,6 +10,7 @@ import { Loader2 } from "lucide-react";
 import { LegacyRedirect } from "@/components/LegacyRedirect";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { textUtilityTools } from "@/data/utilityTools.text";
+import { targetPresetIndex } from "@/data/targetPresetIndex";
 
 const lazyWithRetry = <T extends ComponentType<unknown>>(
   importer: () => Promise<{ default: T }>,
@@ -84,6 +85,7 @@ const ResizeImageForWhatsAppDP = lazyWithRetry(() => import("./pages/seo/ResizeI
 const ConvertPngToJpgOnline = lazyWithRetry(() => import("./pages/seo/ConvertPngToJpgOnline"), "ConvertPngToJpgOnline");
 const ReduceImageSizeWithoutLosingQuality = lazyWithRetry(() => import("./pages/seo/ReduceImageSizeWithoutLosingQuality"), "ReduceImageSizeWithoutLosingQuality");
 const FreeQRCodeGenerator = lazyWithRetry(() => import("./pages/seo/FreeQRCodeGenerator"), "FreeQRCodeGenerator");
+const TargetPresetPage = lazyWithRetry(() => import("./pages/seo/TargetPresetPage"), "TargetPresetPage");
 
 const queryClient = new QueryClient();
 
@@ -130,9 +132,11 @@ const App = () => {
                 {/* Passport / visa photo wedge */}
                 <Route path="/passport-photo" element={<PassportHub />} />
                 <Route path="/passport-photo/:slug" element={<PassportCountry />} />
+                {/* Target-size preset landing pages (real working tools) */}
+                {targetPresetIndex.map((preset) => (
+                  <Route key={preset.slug} path={preset.path} element={<TargetPresetPage />} />
+                ))}
                 {/* SEO Landing Pages */}
-                <Route path="/compress-image-to-20kb" element={<LegacyRedirect to="/image-compressor-for-online-forms" />} />
-                <Route path="/compress-image-to-50kb" element={<LegacyRedirect to="/image-compressor-for-online-forms" />} />
                 <Route path="/passport-size-photo-maker-india" element={<PassportSizePhotoMakerIndia />} />
                 <Route path="/signature-resize-online" element={<SignatureResizeOnline />} />
                 <Route path="/convert-jpg-to-pdf-under-100kb" element={<ConvertJpgToPdfUnder100KB />} />

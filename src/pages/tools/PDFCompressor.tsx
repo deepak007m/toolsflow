@@ -1,7 +1,5 @@
 import { useRef, useState } from "react";
 import { Helmet } from "react-helmet";
-import { PDFDict, PDFDocument, PDFName } from "pdf-lib";
-import { jsPDF } from "jspdf";
 import { z } from "zod";
 import { ArrowRight, Download, FileText, RotateCcw, Upload } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -13,6 +11,15 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { toolsContent } from "@/data/toolsData";
+import {
+  PDF_COMPRESSION_LEVELS,
+  PDF_RASTER_WARNING,
+  formatBytes,
+  optimizePdfStructure,
+  renderPdfWithSettings,
+  type PdfCompressionLevel,
+} from "@/lib/compressToTarget";
+import { pdfTargetPresets } from "@/data/targetPresetIndex";
 
 const content = toolsContent["pdf-compressor"];
 const MAX_FILE_SIZE = 10_000_000;
@@ -23,127 +30,10 @@ const pdfUploadSchema = z.object({
     .refine((file) => file.type === "application/pdf", "File must be a PDF"),
 });
 
-const COMPRESSION_LEVELS = {
-  low: { label: "Low", description: "Best quality", dpi: 150, jpegQuality: 0.8 },
-  medium: { label: "Medium", description: "Balanced size and quality", dpi: 120, jpegQuality: 0.7 },
-  high: { label: "High", description: "Smallest file", dpi: 100, jpegQuality: 0.55 },
-} as const;
-
-type CompressionLevel = keyof typeof COMPRESSION_LEVELS;
-
-interface PdfJsViewport {
-  width: number;
-  height: number;
-}
-
-interface PdfJsPage {
-  getViewport: (options: { scale: number }) => PdfJsViewport;
-  render: (options: { canvasContext: CanvasRenderingContext2D; viewport: PdfJsViewport }) => { promise: Promise<void> };
-  cleanup: () => void;
-}
-
-interface PdfJsDocument {
-  numPages: number;
-  getPage: (pageNumber: number) => Promise<PdfJsPage>;
-  destroy: () => Promise<void>;
-}
-
-interface PdfJsLibrary {
-  GlobalWorkerOptions: { workerSrc: string };
-  getDocument: (options: { data: ArrayBuffer }) => { promise: Promise<PdfJsDocument> };
-}
-
-const formatBytes = (bytes: number) => {
-  if (bytes < 1024) return `${bytes} Bytes`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-};
-
-const getPdfJs = () => (window as unknown as { pdfjsLib?: PdfJsLibrary }).pdfjsLib;
-
-const loadPdfJs = async () => {
-  if (getPdfJs()) return;
-  await new Promise<void>((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
-    script.onload = () => {
-      const pdfjsLib = getPdfJs();
-      if (!pdfjsLib) {
-        reject(new Error("PDF rendering library could not be loaded."));
-        return;
-      }
-      pdfjsLib.GlobalWorkerOptions.workerSrc =
-        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-      resolve();
-    };
-    script.onerror = () => reject(new Error("PDF rendering library could not be loaded."));
-    document.head.appendChild(script);
-  });
-};
-
-const stripMetadata = (document: PDFDocument) => {
-  const infoReference = document.context.trailerInfo.Info;
-  if (infoReference) {
-    const info = document.context.lookup(infoReference, PDFDict);
-    for (const key of info.keys()) info.delete(key);
-  }
-  document.catalog.delete(PDFName.of("Metadata"));
-};
-
-const renderCompressedPdf = async (
-  file: File,
-  level: CompressionLevel,
-  onProgress: (progress: number) => void,
-) => {
-  await loadPdfJs();
-  const pdfjsLib = getPdfJs();
-  if (!pdfjsLib) throw new Error("PDF rendering library could not be loaded.");
-  const source = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
-  const settings = COMPRESSION_LEVELS[level];
-  let output: jsPDF | null = null;
-
-  try {
-    for (let pageNumber = 1; pageNumber <= source.numPages; pageNumber += 1) {
-      const page = await source.getPage(pageNumber);
-      const scale = settings.dpi / 72;
-      const viewport = page.getViewport({ scale });
-      const canvas = document.createElement("canvas");
-      const context = canvas.getContext("2d");
-      if (!context) throw new Error("Could not prepare a canvas to render this PDF.");
-      canvas.width = viewport.width;
-      canvas.height = viewport.height;
-      await page.render({ canvasContext: context, viewport }).promise;
-
-      const width = viewport.width / scale;
-      const height = viewport.height / scale;
-      if (!output) {
-        output = new jsPDF({
-          unit: "pt",
-          format: [width, height],
-          orientation: width > height ? "landscape" : "portrait",
-          compress: true,
-        });
-      } else {
-        output.addPage([width, height], width > height ? "landscape" : "portrait");
-      }
-      output.addImage(canvas.toDataURL("image/jpeg", settings.jpegQuality), "JPEG", 0, 0, width, height);
-      canvas.width = 0;
-      canvas.height = 0;
-      page.cleanup();
-      onProgress(20 + Math.round((pageNumber / source.numPages) * 70));
-    }
-
-    if (!output) throw new Error("This PDF does not contain any pages.");
-    return new Blob([output.output("arraybuffer")], { type: "application/pdf" });
-  } finally {
-    await source.destroy();
-  }
-};
-
 const PDFCompressor = () => {
   const [pdfFile, setPdfFile] = useState<File | null>(null);
   const [compressedFile, setCompressedFile] = useState<Blob | null>(null);
-  const [level, setLevel] = useState<CompressionLevel>("medium");
+  const [level, setLevel] = useState<PdfCompressionLevel>("medium");
   const [progress, setProgress] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -189,23 +79,29 @@ const PDFCompressor = () => {
     setProgress(5);
 
     try {
-      const pdfDocument = await PDFDocument.load(await pdfFile.arrayBuffer());
-      stripMetadata(pdfDocument);
-      const optimizedBytes = await pdfDocument.save({ useObjectStreams: true });
-      const optimizedCopy = new Blob([optimizedBytes], { type: "application/pdf" });
+      const optimizedCopy = await optimizePdfStructure(pdfFile);
       setProgress(20);
 
       let smallest = pdfFile.size <= optimizedCopy.size
         ? new Blob([pdfFile], { type: "application/pdf" })
         : optimizedCopy;
+      let usedRenderedCopy = false;
 
       try {
-        const renderedCopy = await renderCompressedPdf(pdfFile, level, setProgress);
-        if (renderedCopy.size < smallest.size) smallest = renderedCopy;
+        const rendered = await renderPdfWithSettings(
+          pdfFile,
+          PDF_COMPRESSION_LEVELS[level],
+          (pagePercent) => setProgress(20 + Math.round(pagePercent * 0.7)),
+        );
+        if (rendered.blob.size < smallest.size) {
+          smallest = rendered.blob;
+          usedRenderedCopy = true;
+        }
       } catch (renderError) {
         console.warn("Page-based PDF compression was unavailable:", renderError);
         setRenderWarning("Page-based compression could not be completed, so only PDF metadata and structure were optimized.");
       }
+      if (usedRenderedCopy) setRenderWarning(PDF_RASTER_WARNING);
 
       setCompressedFile(smallest);
       setProgress(100);
@@ -322,7 +218,7 @@ const PDFCompressor = () => {
             </CardHeader>
             <CardContent className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {(Object.entries(COMPRESSION_LEVELS) as [CompressionLevel, typeof COMPRESSION_LEVELS[CompressionLevel]][]).map(([key, option]) => (
+                {(Object.entries(PDF_COMPRESSION_LEVELS) as [PdfCompressionLevel, typeof PDF_COMPRESSION_LEVELS[PdfCompressionLevel]][]).map(([key, option]) => (
                   <button
                     key={key}
                     type="button"
@@ -374,6 +270,20 @@ const PDFCompressor = () => {
             </CardContent>
           </Card>
         )}
+
+        <Card>
+          <CardHeader><CardTitle className="text-xl"><h2>Compress to an Exact Size</h2></CardTitle></CardHeader>
+          <CardContent>
+            <p className="text-sm text-muted-foreground mb-3">Portal demanding a specific limit? Open the matching preset page — it tries progressively stronger settings until your PDF fits, and says plainly if it cannot.</p>
+            <div className="flex flex-wrap gap-2">
+              {pdfTargetPresets.map((preset) => (
+                <Link key={preset.slug} to={preset.path} className="rounded-full border border-border/60 px-3 py-1.5 text-sm font-medium hover:border-primary/40 hover:text-primary transition-colors">
+                  PDF under {preset.label}
+                </Link>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
 
         <p className="text-sm text-muted-foreground text-center">
           Your PDF is processed locally and never leaves your browser.{" "}
