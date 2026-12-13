@@ -54,6 +54,8 @@ const PDFtoJPG = lazyWithRetry(() => import("./pages/tools/PDFtoJPG"), "PDFtoJPG
 const PDFCompressor = lazyWithRetry(() => import("./pages/tools/PDFCompressor"), "PDFCompressor");
 const BackgroundRemover = lazyWithRetry(() => import("./pages/tools/BackgroundRemover"), "BackgroundRemover");
 const AIImageEnhancer = lazyWithRetry(() => import("./pages/tools/AIImageEnhancer"), "AIImageEnhancer");
+const HeicToJpg = lazyWithRetry(() => import("./pages/tools/HeicToJpg"), "HeicToJpg");
+const ExifRemover = lazyWithRetry(() => import("./pages/tools/ExifRemover"), "ExifRemover");
 const CaptionGenerator = lazyWithRetry(() => import("./pages/tools/CaptionGenerator"), "CaptionGenerator");
 const JSONFormatter = lazyWithRetry(() => import("./pages/tools/JSONFormatter"), "JSONFormatter");
 const Base64Tool = lazyWithRetry(() => import("./pages/tools/Base64Tool"), "Base64Tool");
@@ -123,6 +125,8 @@ const App = () => {
                 <Route path="/pdf-compressor" element={<PDFCompressor />} />
                 <Route path="/background-remover" element={<BackgroundRemover />} />
                 <Route path="/ai-image-enhancer" element={<AIImageEnhancer />} />
+                <Route path="/heic-to-jpg" element={<HeicToJpg />} />
+                <Route path="/exif-remover" element={<ExifRemover />} />
                 <Route path="/caption-generator" element={<CaptionGenerator />} />
                 <Route path="/json-formatter" element={<JSONFormatter />} />
                 <Route path="/base64-tool" element={<Base64Tool />} />

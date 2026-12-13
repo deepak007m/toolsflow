@@ -34,9 +34,9 @@ const routes: RouteMeta[] = [];
 // Homepage
 routes.push({
   path: "/",
-  title: "Free Passport & Visa Photos + 35 Browser Tools – ToolsFlow",
+  title: "Free Passport & Visa Photos + 37 Browser Tools – ToolsFlow",
   description:
-    "Make free passport and visa photos for 18 countries at exact official size, plus 35 free image, PDF and text tools. No sign-up, no watermark — everything runs in your browser, files never leave your device.",
+    "Make free passport and visa photos for 18 countries at exact official size, plus 37 free image, PDF and text tools. No sign-up, no watermark — everything runs in your browser, files never leave your device.",
   h1: "Free tools that never see your files.",
   intro:
     "Passport and visa photos for 18 countries, plus image, PDF and text tools to compress images online, convert JPG to PDF and resize images online. Everything runs in your browser — free, no sign-up, nothing uploaded.",
@@ -57,6 +57,8 @@ const toolSlugToPath: Record<string, string> = {
   "pdf-compressor": "/pdf-compressor",
   "background-remover": "/background-remover",
   "ai-image-enhancer": "/ai-image-enhancer",
+  "heic-to-jpg": "/heic-to-jpg",
+  "exif-remover": "/exif-remover",
   "caption-generator": "/caption-generator",
   "json-formatter": "/json-formatter",
   "base64-tool": "/base64-tool",

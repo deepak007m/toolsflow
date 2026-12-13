@@ -2,7 +2,7 @@
 //
 // These are landing pages for the existing Image Compressor / PDF Compressor,
 // NOT separate core tools, so they deliberately live outside toolRegistry and
-// do not change the 35-tool count. This module stays small (no SEO copy) so
+// do not change the 37-tool count. This module stays small (no SEO copy) so
 // the command palette and compressor pages can import it cheaply; the full
 // per-page copy lives in targetPresets.ts.
 //

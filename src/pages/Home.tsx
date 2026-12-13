@@ -72,12 +72,18 @@ const faqKeys = [1, 2, 3, 4, 5] as const;
 
 type Suggestion = { labelKey: TranslationKey; path: string };
 const suggestionsFor = (file: File): Suggestion[] => {
+  if (/\.(heic|heif)$/i.test(file.name) || file.type === "image/heic" || file.type === "image/heif") return [
+    { labelKey: "suggest.heic", path: "/heic-to-jpg" },
+    { labelKey: "suggest.passport", path: "/passport-photo" },
+    { labelKey: "suggest.browse", path: "/#all-tools" },
+  ];
   if (file.type.startsWith("image/")) return [
     { labelKey: "suggest.passport", path: "/passport-photo" },
     { labelKey: "suggest.compressImage", path: "/image-compressor" },
     { labelKey: "suggest.jpgPdf", path: "/jpg-to-pdf" },
     { labelKey: "suggest.bg", path: "/background-remover" },
     { labelKey: "suggest.resize", path: "/image-resizer" },
+    { labelKey: "suggest.exif", path: "/exif-remover" },
   ];
   if (file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")) return [
     { labelKey: "suggest.compressPdf", path: "/pdf-compressor" },
@@ -151,9 +157,9 @@ const Home = () => {
   return (
     <>
       <Helmet>
-        <title>Free Passport & Visa Photos + 35 Browser Tools – ToolsFlow</title>
+        <title>{`Free Passport & Visa Photos + ${registryTools.length} Browser Tools – ToolsFlow`}</title>
         <meta name="description"
-          content="Make free passport and visa photos for 18 countries at exact official size, plus 35 free image, PDF and text tools. No sign-up, no watermark — everything runs in your browser, files never leave your device." />
+          content={`Make free passport and visa photos for 18 countries at exact official size, plus ${registryTools.length} free image, PDF and text tools. No sign-up, no watermark — everything runs in your browser, files never leave your device.`} />
         <link rel="canonical" href="https://toolsflow.deepakmahto.me/" />
         <script type="application/ld+json">{JSON.stringify({
           "@context": "https://schema.org", "@type": "ItemList",

@@ -8,6 +8,8 @@
 - [Image Resizer](https://toolsflow.deepakmahto.me/image-resizer): Resize images to exact dimensions.
 - [Background Remover](https://toolsflow.deepakmahto.me/background-remover): Remove the background from images automatically.
 - [AI Image Enhancer](https://toolsflow.deepakmahto.me/ai-image-enhancer): Enhance and upscale images.
+- [HEIC to JPG Converter](https://toolsflow.deepakmahto.me/heic-to-jpg): Convert iPhone HEIC/HEIF photos to JPG in the browser, batch up to 10, no upload; output carries no EXIF/GPS.
+- [EXIF Remover](https://toolsflow.deepakmahto.me/exif-remover): Show and strip EXIF/GPS/camera metadata from JPG, PNG and WebP photos in the browser, with output verification, no upload.
 - [JPG to PDF](https://toolsflow.deepakmahto.me/jpg-to-pdf): Convert JPG images to PDF documents.
 - [PDF to JPG](https://toolsflow.deepakmahto.me/pdf-to-jpg): Convert PDF pages to JPG images.
 - [PDF Compressor](https://toolsflow.deepakmahto.me/pdf-compressor): Reduce PDF file size privately in your browser.

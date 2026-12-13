@@ -306,8 +306,8 @@ Start with a copy of the original and a moderate quality setting. Compare the pr
     relatedTools: [
       { name: "Image Resizer", path: "/image-resizer" },
       { name: "Background Remover", path: "/background-remover" },
-      { name: "JPG to PDF", path: "/jpg-to-pdf" },
-      { name: "PDF to JPG", path: "/pdf-to-jpg" }
+      { name: "EXIF Remover", path: "/exif-remover" },
+      { name: "HEIC to JPG Converter", path: "/heic-to-jpg" }
     ]
   },
   "image-resizer": {
@@ -706,6 +706,106 @@ Enhancement can make edges appear clearer, but it cannot reliably restore a face
       { name: "Image Resizer", path: "/image-resizer" },
       { name: "Background Remover", path: "/background-remover" },
       { name: "Color Picker", path: "/color-picker" }
+    ]
+  },
+  "heic-to-jpg": {
+    slug: "heic-to-jpg",
+    name: "HEIC to JPG Converter",
+    title: "HEIC to JPG Converter – Free, No Upload | ToolsFlow",
+    metaDescription: "Convert iPhone HEIC and HEIF photos to JPG free in your browser. Batch up to 10 files, quality control, preview and sizes. No upload, no sign-up, no watermark.",
+    shortDescription: "Convert HEIC/HEIF photos from an iPhone to JPG that opens everywhere — decoded locally in your browser, never uploaded.",
+    features: [
+      "Batch convert up to 10 HEIC/HEIF files at once",
+      "JPG quality slider from 50% to 100%",
+      "Preview and file-size comparison before download",
+      "Decoder loads on demand; photos are never uploaded",
+      "Converted JPGs do not carry over EXIF or GPS data",
+      "No sign-up, no watermark, works on phone and desktop"
+    ],
+    description: `Since iOS 11, iPhones save photos as HEIC by default. HEIC files are smaller than JPGs at similar quality, but many Windows PCs, older Android phones, exam portals, job-application forms and websites still cannot open them — you get an "unsupported format" error or a blank thumbnail. This converter decodes the HEIC file with a WebAssembly HEIF decoder (libheif) running inside your browser tab and re-encodes it as a standard JPG that opens everywhere.\n\nYour photos are never uploaded. The decoder library itself (about 1.3 MB) downloads once when you start your first conversion, but the image data stays on your device — you can confirm this in your browser's Network tab. Because the JPG is freshly encoded from the decoded pixels, EXIF data such as GPS location and camera details from the original HEIC is not carried into the output.`,
+    practicalGuide: `Use this when an iPhone photo is rejected by a portal or will not open on a Windows computer. Add up to 10 files (30 MB each), pick a quality, and convert. Quality 90% is a good default: visually near-identical to the original with a reasonable file size. Choose 100% only when you will edit the photo further, and lower values when a form has a strict size limit — or convert first, then run the JPG through our Image Compressor to hit an exact KB target.\n\nKnow the limits before you rely on it. A Live Photo converts to its still frame only, and burst or multi-image HEIF files convert the main image, not every frame. Portrait-mode depth data and HDR gain maps are not preserved, so very bright HDR scenes may look slightly flatter as JPG. Decoding is heavy work for a browser tab: on a low-memory phone, convert two or three large photos at a time instead of ten. If a file fails, it is usually a damaged file or an unusual HEIF variant — exporting it as JPG from the iPhone Photos app (Share, then Save as JPEG via Files, or set Camera > Formats > Most Compatible for future photos) is the fallback.`,
+    howToUse: [
+      { step: "Add HEIC files", detail: "Click the upload area or drag in up to 10 .heic or .heif files, 30 MB each. They stay on your device." },
+      { step: "Choose JPG quality", detail: "Move the quality slider. 90% suits most uses; higher quality means a larger JPG." },
+      { step: "Convert", detail: "Press Convert. The first conversion downloads the decoder library once; decoding then happens locally, one file at a time." },
+      { step: "Preview and download", detail: "Check each preview and size, then download the JPGs one by one or all together." }
+    ],
+    useCases: [
+      "Opening iPhone photos on a Windows PC without extra software",
+      "Uploading a photo to an exam, visa or job portal that rejects HEIC",
+      "Sending photos to Android users who cannot view HEIC",
+      "Preparing iPhone photos for a website, blog or marketplace listing"
+    ],
+    faqs: [
+      { question: "Are my HEIC photos uploaded to a server?", answer: "No. Decoding runs in your browser with a WebAssembly library that downloads once on your first conversion. The photo data itself never leaves your device." },
+      { question: "Why won't my HEIC photo open on Windows or a website?", answer: "HEIC is Apple's default photo format, but Windows, older Android versions and many upload portals do not support it without extra codecs. JPG is supported everywhere, which is why converting fixes the problem." },
+      { question: "How many files can I convert at once?", answer: "Up to 10 files per batch, each up to 30 MB. On low-memory phones, smaller batches are more reliable because HEIC decoding uses a lot of RAM." },
+      { question: "Does the converted JPG keep GPS location and camera data?", answer: "No. The JPG is freshly encoded from the decoded pixels, so EXIF, GPS and other metadata from the HEIC original are not carried over. Keep the original HEIC if you need that data." },
+      { question: "What happens to Live Photos and burst shots?", answer: "Only the main still image is converted. The motion part of a Live Photo and the extra frames of a burst are not included in the JPG." },
+      { question: "Why did a conversion fail?", answer: "The file may be damaged, renamed from another format, or an unusual HEIF variant the decoder cannot handle. Check the file opens in your Photos app, try converting it alone, or export it as JPG from the iPhone as a fallback." },
+      { question: "What quality should I choose?", answer: "90% is a good default for sharing and uploads. Use 100% for photos you will edit further, and lower settings — or our Image Compressor afterwards — when a form demands a small file." }
+    ],
+    tips: [
+      "To stop future HEIC files on iPhone: Settings > Camera > Formats > Most Compatible (uses more storage).",
+      "Convert at 90% quality, then use the Image Compressor if a portal needs an exact KB size.",
+      "Keep the original HEIC if you may want the Live Photo motion or edit data later.",
+      "On an older phone, convert a few photos at a time to avoid the tab running out of memory."
+    ],
+    relatedTools: [
+      { name: "EXIF Remover", path: "/exif-remover" },
+      { name: "Image Compressor", path: "/image-compressor" },
+      { name: "Image Resizer", path: "/image-resizer" },
+      { name: "JPG to PDF", path: "/jpg-to-pdf" }
+    ]
+  },
+  "exif-remover": {
+    slug: "exif-remover",
+    name: "EXIF Remover",
+    title: "EXIF Remover – Strip Photo Metadata & GPS | ToolsFlow",
+    metaDescription: "Remove EXIF metadata, GPS location, camera and date data from JPG, PNG and WebP photos free in your browser. See what is inside first, verify it is gone, no upload.",
+    shortDescription: "See the hidden metadata in a photo — camera, date, GPS presence — then download a clean copy with it stripped, verified in your browser.",
+    features: [
+      "Shows camera, date, software and GPS presence before you strip",
+      "GPS coordinates are never displayed, only whether they exist",
+      "Strips EXIF, XMP, IPTC, comments and PNG text chunks",
+      "Output as JPG (quality control) or PNG (lossless pixels)",
+      "Re-parses the output file to verify metadata is gone",
+      "Runs entirely in your browser — the photo is never uploaded"
+    ],
+    description: `Most phone and camera photos carry EXIF metadata: the camera model, the date and time, exposure settings, software used to edit, and often GPS coordinates precise enough to identify a home address. Social networks usually strip this when you post, but the original file you email, attach to a form, or send in a chat keeps all of it. This tool reads the metadata segments of a JPG, PNG or WebP file, shows you a summary, and then produces a clean copy.\n\nStripping works by decoding the image to pixels and re-encoding it from scratch with the browser's canvas encoder. Metadata segments cannot survive that process because the new file is written from pixels alone. After encoding, the tool parses the output file again and reports whether any EXIF, XMP, text or comment segments remain, so you do not have to take the claim on trust. Everything happens locally; the photo is never uploaded.`,
+    practicalGuide: `Use this before sharing an original photo file outside social media: selling something with a photo taken at home, sending documents or screenshots to strangers, posting on a forum that keeps originals, or attaching photos to applications. Drop the file in and read the summary first — if it says GPS location is present, the file reveals where it was taken until you strip it. The coordinates themselves are never shown on this page.\n\nChoose the output format with the trade-off in mind. JPG at 92% quality keeps the file small and looks near-identical, but re-encoding is lossy, so avoid repeatedly stripping the same JPG. PNG keeps every pixel exactly and preserves transparency, but photos become much larger. Two honest limits: an animated WebP or PNG converts to its first frame, and the embedded colour profile is dropped, which can shift colours slightly on wide-gamut images. Metadata burned into the pixels themselves — a visible watermark or timestamp printed on the photo — cannot be removed by any metadata tool.`,
+    howToUse: [
+      { step: "Add a photo", detail: "Click the upload area or drag in a JPG, PNG or WebP file up to 30 MB. It stays on your device." },
+      { step: "Review the metadata", detail: "Read the summary: camera, dates, software, and whether GPS location is present. Coordinates are never displayed." },
+      { step: "Choose output", detail: "Pick JPG with a quality setting for a small file, or PNG for lossless pixels and transparency." },
+      { step: "Strip, verify, download", detail: "Press Remove metadata. The output is re-parsed to confirm no metadata segments remain before you download it." }
+    ],
+    useCases: [
+      "Removing home GPS coordinates before posting a marketplace listing photo",
+      "Sharing original photos by email or chat without location history",
+      "Cleaning screenshots and scans of text chunks and software tags",
+      "Checking what a photo reveals before sending it to an employer or portal"
+    ],
+    faqs: [
+      { question: "Is my photo uploaded anywhere?", answer: "No. The metadata is parsed and the clean copy is encoded entirely in your browser. You can verify this in your browser's Network tab while the tool runs." },
+      { question: "Will the tool show my GPS coordinates?", answer: "No. It only reports whether GPS data is present in the file. The coordinate values are never read into the summary or displayed." },
+      { question: "How do I know the metadata is really gone?", answer: "After stripping, the tool parses the output file with the same parser and lists any metadata segments it still finds. A clean result means no EXIF, XMP, IPTC, comment or text segments were detected in the downloaded file." },
+      { question: "Does stripping reduce photo quality?", answer: "JPG output is re-encoded, so at 92% quality the loss is minimal but real. PNG output is pixel-lossless and keeps transparency, at the cost of a much larger file for photos." },
+      { question: "Which formats are supported?", answer: "JPG, PNG and WebP input, with JPG or PNG output. Animated WebP or PNG files convert to their first frame. HEIC photos should be converted with our HEIC to JPG tool first, which also drops their metadata." },
+      { question: "Do social networks already remove EXIF?", answer: "Most large platforms strip metadata from posted copies, but the original file you send by email, chat attachment or direct upload to a smaller site usually keeps everything. Stripping it yourself works everywhere." },
+      { question: "What metadata cannot be removed?", answer: "Anything visible in the pixels — a printed timestamp, watermark or recognisable location in the scene — stays. This tool removes the hidden data segments, not what the photo shows." }
+    ],
+    tips: [
+      "Check the summary before stripping: GPS presence is the field that matters most.",
+      "Use PNG output for screenshots and graphics; JPG for camera photos.",
+      "Strip once from the original rather than re-stripping copies, to avoid repeated JPG loss.",
+      "Turn off location tagging in your camera app if you never want GPS recorded."
+    ],
+    relatedTools: [
+      { name: "HEIC to JPG Converter", path: "/heic-to-jpg" },
+      { name: "Image Compressor", path: "/image-compressor" },
+      { name: "Image Resizer", path: "/image-resizer" },
+      { name: "Background Remover", path: "/background-remover" }
     ]
   },
   "caption-generator": {

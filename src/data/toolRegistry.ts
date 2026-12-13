@@ -14,6 +14,8 @@ import {
   Sparkles,
   Eraser,
   MessageSquareQuote,
+  ImageDown,
+  MapPinOff,
   type LucideIcon,
 } from "lucide-react";
 
@@ -82,6 +84,26 @@ const coreTools: RegistryTool[] = [
     icon: Sparkles,
     blurb: "Sharpen and brighten low quality photos",
     keywords: ["upscale", "sharpen", "quality"],
+    clientSide: true,
+  },
+  {
+    slug: "heic-to-jpg",
+    name: "HEIC to JPG Converter",
+    path: "/heic-to-jpg",
+    category: "image",
+    icon: ImageDown,
+    blurb: "Convert iPhone HEIC photos to JPG, no upload",
+    keywords: ["heic", "heif", "iphone", "convert", "jpeg", "apple photo"],
+    clientSide: true,
+  },
+  {
+    slug: "exif-remover",
+    name: "EXIF Remover",
+    path: "/exif-remover",
+    category: "image",
+    icon: MapPinOff,
+    blurb: "Strip GPS and camera metadata from photos",
+    keywords: ["exif", "metadata", "gps", "location", "privacy", "strip"],
     clientSide: true,
   },
   {

@@ -133,12 +133,22 @@ export const TfCheckShieldIcon = (props: TfIconProps) => (
   <TfSvg {...props}><path d="M12 3.5 5 6v5.5c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9V6Z"/><circle cx="12" cy="11.5" r="1.6" fill="hsl(var(--secondary))" stroke="none"/></TfSvg>
 );
 
+export const TfHeicConvertIcon = (props: TfIconProps) => (
+  <TfSvg {...props}><rect x="3.5" y="5" width="12" height="14" rx="2.5"/><circle cx="7.5" cy="10" r="1.4"/><path d="M4 16.5 8 13l2.5 2.2L13 13.5l2.5 2"/><path d="M17.5 9.5h3M19 8l1.5 1.5L19 11" stroke="hsl(var(--secondary))"/></TfSvg>
+);
+
+export const TfExifShieldIcon = (props: TfIconProps) => (
+  <TfSvg {...props}><path d="M12 3.5 5 6v5.5c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9V6Z"/><path d="M12 8.2c-1.7 0-3 1.3-3 2.9 0 2.1 3 4.7 3 4.7s3-2.6 3-4.7c0-1.6-1.3-2.9-3-2.9Z"/><path d="m8.5 16.5 7-7" stroke="hsl(var(--secondary))"/></TfSvg>
+);
+
 /** Slug -> own icon, for tool cards (falls back to category icon). */
 export const toolIconBySlug: Record<string, TfIconComponent> = {
   "image-compressor": TfImageCompressIcon,
   "image-resizer": TfResizeIcon,
   "background-remover": TfBackgroundRemoverIcon,
   "ai-image-enhancer": TfSparkleEnhanceIcon,
+  "heic-to-jpg": TfHeicConvertIcon,
+  "exif-remover": TfExifShieldIcon,
   "jpg-to-pdf": TfPdfDocIcon,
   "pdf-to-jpg": TfCategoryPdfIcon,
   "pdf-compressor": TfPdfDocIcon,
