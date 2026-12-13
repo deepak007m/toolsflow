@@ -31,7 +31,9 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
   useEffect(() => {
     const tool = registryTools.find((x) => x.path === location.pathname);
     if (tool) recordToolVisit(tool.slug);
-    else if (location.pathname.startsWith("/passport-photo")) recordToolVisit("passport-photo");
+    else if (location.pathname === "/passport-photo") recordToolVisit("passport-photo");
+    else if (location.pathname.startsWith("/passport-photo/"))
+      recordToolVisit(`passport-photo/${location.pathname.slice("/passport-photo/".length)}`);
   }, [location.pathname]);
 
   useEffect(() => {
@@ -109,11 +111,13 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
             <LocalPill className="hidden md:block" />
             <LanguageSwitcher />
             <button type="button" onClick={() => setPaletteOpen(true)} aria-label={t("nav.searchTools")}
+              aria-keyshortcuts="Control+K Meta+K" aria-haspopup="dialog"
               className="hidden h-10 items-center gap-2 whitespace-nowrap rounded-full border border-border bg-card px-4 text-sm text-muted-foreground transition-colors hover:border-secondary/60 hover:text-foreground md:inline-flex">
               <TfSearchCommandIcon className="h-4 w-4" /> {t("nav.search")}
               <kbd className="rounded-md border border-border bg-muted px-1.5 py-0.5 text-[10px] font-medium">Ctrl K</kbd>
             </button>
             <button type="button" onClick={() => setPaletteOpen(true)} aria-label={t("nav.searchTools")}
+              aria-haspopup="dialog"
               className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground md:hidden">
               <Search className="h-5 w-5" />
             </button>

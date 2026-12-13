@@ -191,6 +191,16 @@ const en = {
   "feedback.required": "Please write a short message first.",
   "feedback.footer": "Feedback / request a country",
   "card.unfavorite": "Remove from favorites",
+  "palette.title": "Search ToolsFlow",
+  "palette.desc": "Search all tools, passport countries, guides and pages. Use arrow keys and Enter.",
+  "palette.placeholder": "Search tools, countries, guides…",
+  "palette.empty": "No results. Try “passport”, “compress” or “100kb”.",
+  "palette.recent": "Recently used",
+  "palette.favorites": "Favorites",
+  "palette.passport": "Passport & visa photos",
+  "palette.compressSize": "Compress to a size",
+  "palette.pages": "Pages",
+  "palette.hints": "↑↓ navigate · Enter open · Esc close",
 } as const;
 
 export type TranslationKey = keyof typeof en;
@@ -376,6 +386,16 @@ const es: Dict = {
   "feedback.required": "Escribe primero un mensaje corto.",
   "feedback.footer": "Opinión / solicitar un país",
   "card.unfavorite": "Quitar de favoritos",
+  "palette.title": "Buscar en ToolsFlow",
+  "palette.desc": "Busca herramientas, países de pasaporte, guías y páginas. Usa las flechas y Enter.",
+  "palette.placeholder": "Buscar herramientas, países, guías…",
+  "palette.empty": "Sin resultados. Prueba «pasaporte», «comprimir» o «100kb».",
+  "palette.recent": "Usados recientemente",
+  "palette.favorites": "Favoritos",
+  "palette.passport": "Fotos de pasaporte y visado",
+  "palette.compressSize": "Comprimir a un tamaño",
+  "palette.pages": "Páginas",
+  "palette.hints": "↑↓ navegar · Enter abrir · Esc cerrar",
 };
 
 const fr: Dict = {
@@ -558,6 +578,16 @@ const fr: Dict = {
   "feedback.required": "Écrivez d'abord un court message.",
   "feedback.footer": "Avis / demander un pays",
   "card.unfavorite": "Retirer des favoris",
+  "palette.title": "Rechercher dans ToolsFlow",
+  "palette.desc": "Recherchez outils, pays de passeport, guides et pages. Flèches et Entrée pour naviguer.",
+  "palette.placeholder": "Rechercher outils, pays, guides…",
+  "palette.empty": "Aucun résultat. Essayez « passeport », « compresser » ou « 100kb ».",
+  "palette.recent": "Utilisés récemment",
+  "palette.favorites": "Favoris",
+  "palette.passport": "Photos de passeport et visa",
+  "palette.compressSize": "Compresser à une taille",
+  "palette.pages": "Pages",
+  "palette.hints": "↑↓ naviguer · Entrée ouvrir · Échap fermer",
 };
 
 const de: Dict = {
@@ -740,6 +770,16 @@ const de: Dict = {
   "feedback.required": "Bitte zuerst eine kurze Nachricht schreiben.",
   "feedback.footer": "Feedback / Land anfragen",
   "card.unfavorite": "Aus Favoriten entfernen",
+  "palette.title": "ToolsFlow durchsuchen",
+  "palette.desc": "Durchsuche alle Tools, Pass-Länder, Anleitungen und Seiten. Pfeiltasten und Enter.",
+  "palette.placeholder": "Tools, Länder, Anleitungen suchen…",
+  "palette.empty": "Keine Treffer. Versuche „Passfoto“, „komprimieren“ oder „100kb“.",
+  "palette.recent": "Zuletzt verwendet",
+  "palette.favorites": "Favoriten",
+  "palette.passport": "Pass- & Visafotos",
+  "palette.compressSize": "Auf eine Größe komprimieren",
+  "palette.pages": "Seiten",
+  "palette.hints": "↑↓ navigieren · Enter öffnen · Esc schließen",
 };
 
 const pt: Dict = {
@@ -922,6 +962,16 @@ const pt: Dict = {
   "feedback.required": "Escreva primeiro uma mensagem curta.",
   "feedback.footer": "Opinião / solicitar um país",
   "card.unfavorite": "Remover dos favoritos",
+  "palette.title": "Pesquisar no ToolsFlow",
+  "palette.desc": "Pesquise ferramentas, países de passaporte, guias e páginas. Setas e Enter.",
+  "palette.placeholder": "Pesquisar ferramentas, países, guias…",
+  "palette.empty": "Sem resultados. Tente «passaporte», «comprimir» ou «100kb».",
+  "palette.recent": "Usados recentemente",
+  "palette.favorites": "Favoritos",
+  "palette.passport": "Fotos de passaporte e visto",
+  "palette.compressSize": "Comprimir para um tamanho",
+  "palette.pages": "Páginas",
+  "palette.hints": "↑↓ navegar · Enter abrir · Esc fechar",
 };
 
 const hi: Dict = {
@@ -1104,6 +1154,16 @@ const hi: Dict = {
   "feedback.required": "पहले छोटा-सा संदेश लिखें।",
   "feedback.footer": "फ़ीडबैक / देश का अनुरोध",
   "card.unfavorite": "पसंदीदा से हटाएँ",
+  "palette.title": "ToolsFlow में खोजें",
+  "palette.desc": "सभी टूल, पासपोर्ट देश, गाइड और पेज खोजें। एरो कुंजियाँ और Enter इस्तेमाल करें।",
+  "palette.placeholder": "टूल, देश, गाइड खोजें…",
+  "palette.empty": "कोई परिणाम नहीं। “पासपोर्ट”, “compress” या “100kb” आज़माएँ।",
+  "palette.recent": "हाल में उपयोग किए",
+  "palette.favorites": "पसंदीदा",
+  "palette.passport": "पासपोर्ट और वीज़ा फ़ोटो",
+  "palette.compressSize": "किसी साइज़ तक कंप्रेस करें",
+  "palette.pages": "पेज",
+  "palette.hints": "↑↓ चुनें · Enter खोलें · Esc बंद करें",
 };
 
 export const translations: Record<Lang, Dict> = { en, es, fr, de, pt, hi };
