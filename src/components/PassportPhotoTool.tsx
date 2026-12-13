@@ -7,7 +7,7 @@ import { TfDropUploadIcon, TfDownloadIcon, TfPrintSheetIcon } from "@/components
 import { CoffeeCard } from "@/components/widgets";
 import { toast } from "sonner";
 import { autoBackgroundForSpec, type PassportSpec } from "@/data/passportSpecs";
-import { extractCutoutImage, floodFillRemoveBackground } from "@/lib/passportBackground";
+import { assertCutoutKeepsSubject, extractCutoutImage, floodFillRemoveBackground } from "@/lib/passportBackground";
 import { recordFile } from "@/lib/localData";
 import { track } from "@/lib/analytics";
 import { ErrorActions } from "@/components/ErrorActions";
@@ -249,6 +249,7 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
     ctx.drawImage(img, 0, 0, w, h);
     const imageData = ctx.getImageData(0, 0, w, h);
     const result = floodFillRemoveBackground(imageData.data, w, h);
+    assertCutoutKeepsSubject(result.data, w, h);
     ctx.putImageData(new ImageData(result.data, w, h), 0, 0);
     return loadImage(canvas.toDataURL("image/png"));
   }, [img]);
@@ -330,6 +331,17 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
         throw new Error(error.message || "Background removal failed.");
       }
       const cutoutImg = await loadImage(extractCutoutImage(data));
+      // Validate before applying: a cutout that ate the face is discarded
+      // and the original stays (fallback below then tries on-device).
+      {
+        const vc = document.createElement("canvas");
+        const vs = Math.min(1, 240 / Math.max(cutoutImg.naturalWidth, cutoutImg.naturalHeight));
+        vc.width = Math.max(2, Math.round(cutoutImg.naturalWidth * vs));
+        vc.height = Math.max(2, Math.round(cutoutImg.naturalHeight * vs));
+        const vctx = vc.getContext("2d", { willReadFrequently: true })!;
+        vctx.drawImage(cutoutImg, 0, 0, vc.width, vc.height);
+        assertCutoutKeepsSubject(vctx.getImageData(0, 0, vc.width, vc.height).data, vc.width, vc.height);
+      }
       if (photoIdRef.current !== photoId) return;
       incrementBgUsage();
       applyCutout(cutoutImg, "ai", photoId);
