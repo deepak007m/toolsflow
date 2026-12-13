@@ -8,6 +8,7 @@ import { LanguageProvider } from "@/i18n/LanguageContext";
 import { lazy, Suspense, type ComponentType } from "react";
 import { Loader2 } from "lucide-react";
 import { LegacyRedirect } from "@/components/LegacyRedirect";
+import { ScrollToTop } from "@/components/ScrollToTop";
 import { textUtilityTools } from "@/data/utilityTools.text";
 
 const lazyWithRetry = <T extends ComponentType<unknown>>(
@@ -101,6 +102,7 @@ const App = () => {
         <Toaster />
         <Sonner />
         <BrowserRouter>
+          <ScrollToTop />
           <Layout>
             <Suspense fallback={<PageLoader />}>
               <Routes>
