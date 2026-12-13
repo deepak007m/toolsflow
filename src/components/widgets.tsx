@@ -168,7 +168,7 @@ export const DropZoneWidget = ({
 
 export const CoffeeCard = ({ onDismiss }: { onDismiss?: () => void }) => (
   <div className="rounded-[18px] border border-border bg-card p-5 space-y-3">
-    <span className="inline-flex p-3 rounded-[14px] border border-border bg-secondary/10 text-foreground">
+    <span className="flex h-12 w-12 items-center justify-center rounded-[14px] border border-border bg-secondary/10 text-foreground">
       <TfCoffeeIcon className="h-6 w-6" />
     </span>
     <p className="font-semibold">Made by one person, kept free.</p>

@@ -48,9 +48,24 @@ export const Layout = ({ children }: LayoutProps) => {
             <span className="bg-gradient-primary bg-clip-text text-transparent">ToolsFlow</span>
           </NavLink>
 
-          <div className="flex-1 flex justify-center">
+          <nav className="hidden flex-1 items-center justify-center gap-1 lg:flex" aria-label="Main">
+            {[
+              { to: "/passport-photo", label: "Passport Photos" },
+              { to: "/#all-tools", label: "Tools" },
+              { to: "/guides", label: "Guides" },
+              { to: "/support-us", label: "Support" },
+            ].map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className="rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                activeClassName="text-foreground"
+              >
+                {item.label}
+              </NavLink>
+            ))}
             <MegaMenu />
-          </div>
+          </nav>
 
           <button
             type="button"
@@ -89,6 +104,23 @@ export const Layout = ({ children }: LayoutProps) => {
         {mobileOpen && (
           <div className="lg:hidden border-t border-border bg-popover text-popover-foreground max-h-[70vh] overflow-y-auto">
             <nav className="mx-auto max-w-7xl px-4 py-4 space-y-5">
+              <div className="grid grid-cols-2 gap-1">
+                {[
+                  { to: "/passport-photo", label: "Passport Photos" },
+                  { to: "/#all-tools", label: "All Tools" },
+                  { to: "/guides", label: "Guides" },
+                  { to: "/support-us", label: "Support / Coffee" },
+                ].map((item) => (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    onClick={() => setMobileOpen(false)}
+                    className="rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors hover:bg-accent hover:text-accent-foreground"
+                  >
+                    {item.label}
+                  </NavLink>
+                ))}
+              </div>
               {favoriteTools.length > 0 && (
                 <div>
                   <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
@@ -175,21 +207,31 @@ export const Layout = ({ children }: LayoutProps) => {
             <div className="col-span-2 md:col-span-1 space-y-3">
               <h3 className="font-semibold text-lg">ToolsFlow</h3>
               <p className="text-sm text-muted-foreground">
-                Your comprehensive collection of free online tools for everyday tasks.
+                Free passport &amp; visa photos for 18 countries, plus 35 browser tools.
+                No sign-up, no watermark — files never leave your device.
+              </p>
+              <p className="text-sm text-muted-foreground">
+                Official site:{" "}
+                <a href="https://toolsflow.deepakmahto.me" className="font-medium text-foreground hover:underline">
+                  toolsflow.deepakmahto.me
+                </a>{" "}
+                by Deepak Mahto. Sites with similar names aren't affiliated — don't upload your files to them.
               </p>
             </div>
 
             <div className="space-y-3">
-              <h4 className="font-semibold text-sm">Navigation</h4>
+              <h4 className="font-semibold text-sm">Explore</h4>
               <div className="flex flex-col space-y-2 text-sm text-muted-foreground">
                 <NavLink to="/" className="hover:text-primary transition-colors">Home</NavLink>
+                <NavLink to="/passport-photo" className="hover:text-primary transition-colors">Passport Photos</NavLink>
+                <NavLink to="/#all-tools" className="hover:text-primary transition-colors">All Tools</NavLink>
                 <NavLink to="/guides" className="hover:text-primary transition-colors">Guides</NavLink>
                 <NavLink to="/compare" className="hover:text-primary transition-colors">Compare Tools</NavLink>
               </div>
             </div>
 
             <div className="space-y-3">
-              <h4 className="font-semibold text-sm">Popular Tools</h4>
+              <h4 className="font-semibold text-sm">Tools</h4>
               <div className="flex flex-col space-y-2 text-sm text-muted-foreground">
                 <NavLink to="/image-compressor" className="hover:text-primary transition-colors">Image Compressor</NavLink>
                 <NavLink to="/image-resizer" className="hover:text-primary transition-colors">Image Resizer</NavLink>
@@ -200,7 +242,7 @@ export const Layout = ({ children }: LayoutProps) => {
             </div>
 
             <div className="space-y-3">
-              <h4 className="font-semibold text-sm">Popular Solutions</h4>
+              <h4 className="font-semibold text-sm">Categories &amp; Solutions</h4>
               <div className="flex flex-col space-y-2 text-sm text-muted-foreground">
                 <NavLink to="/image-compressor-for-online-forms" className="hover:text-primary transition-colors">Compress Images for Forms</NavLink>
                 <NavLink to="/passport-size-photo-maker-india" className="hover:text-primary transition-colors">Passport Size Photo Maker</NavLink>
