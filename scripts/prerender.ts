@@ -32,12 +32,12 @@ const routes: RouteMeta[] = [];
 // Homepage
 routes.push({
   path: "/",
-  title: "ToolsFlow - Free Online Image, PDF & Text Tools",
+  title: "Free Passport & Visa Photos + 35 Browser Tools – ToolsFlow",
   description:
-    "Free online tools for PDF conversion, image editing, text utilities, and more. No registration required. 100% free and easy to use.",
-  h1: "Free Online Tools for Images, PDFs, and Text",
+    "Make free passport and visa photos for 18 countries at exact official size, plus 35 free image, PDF and text tools. No sign-up, no watermark — everything runs in your browser, files never leave your device.",
+  h1: "Free tools that never see your files.",
   intro:
-    "Fast, free, secure, and easy-to-use tools for everyday tasks. Compress images online, convert JPG to PDF, resize images online, generate QR codes, and more — no sign-up required, everything runs in your browser.",
+    "Passport and visa photos for 18 countries, plus image, PDF and text tools to compress images online, convert JPG to PDF and resize images online. Everything runs in your browser — free, no sign-up, nothing uploaded.",
 });
 
 // Tool pages — derive from toolsContent

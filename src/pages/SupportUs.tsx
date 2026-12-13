@@ -29,10 +29,10 @@ const tiers = [
 
 const cardStyles = {
   supporter:
-    "border-primary/30 bg-gradient-to-br from-card to-primary/5 hover:shadow-[0_0_30px_hsl(217_91%_60%/0.15)] hover:border-primary/50",
-  pro: "border-secondary/50 bg-gradient-to-br from-card via-secondary/10 to-primary/10 hover:shadow-[0_0_40px_hsl(199_89%_48%/0.25)] hover:border-secondary/70 scale-[1.03] ring-1 ring-secondary/30",
+    "border-border bg-card hover:border-secondary/50",
+  pro: "border-secondary/50 bg-card ring-1 ring-secondary/30",
   elite:
-    "border-amber-500/40 bg-gradient-to-br from-card via-amber-900/10 to-purple-900/15 hover:shadow-[0_0_50px_hsl(45_90%_50%/0.2)] hover:border-amber-500/60",
+    "border-border bg-card hover:border-highlight/60",
 };
 
 

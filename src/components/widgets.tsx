@@ -167,8 +167,8 @@ export const DropZoneWidget = ({
 };
 
 export const CoffeeCard = ({ onDismiss }: { onDismiss?: () => void }) => (
-  <div className="rounded-[18px] border border-border bg-card p-5 space-y-3">
-    <span className="flex h-12 w-12 items-center justify-center rounded-[14px] border border-border bg-secondary/10 text-foreground">
+  <div className="rounded-[14px] border border-border bg-card p-5 space-y-3">
+    <span className="flex h-12 w-12 items-center justify-center rounded-[12px]" style={{ background: "hsl(var(--highlight) / 0.18)", color: "hsl(var(--highlight))" }}>
       <TfCoffeeIcon className="h-6 w-6" />
     </span>
     <p className="font-semibold">Made by one person, kept free.</p>
@@ -177,7 +177,7 @@ export const CoffeeCard = ({ onDismiss }: { onDismiss?: () => void }) => (
       student. If it helped, buy me a coffee.
     </p>
     <div className="flex gap-2">
-      <Button asChild size="sm"><Link to="/support-us">Buy me a coffee</Link></Button>
+      <Link to="/support-us" className="tf-btn-coffee"><TfCoffeeIcon className="h-4 w-4" /> Buy me a coffee</Link>
       {onDismiss && <Button size="sm" variant="ghost" onClick={onDismiss}>Dismiss</Button>}
     </div>
   </div>
