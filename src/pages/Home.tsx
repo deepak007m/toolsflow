@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet";
-import { ArrowRight, BookOpen, BarChart3, Check, X } from "lucide-react";
+import { ArrowRight, BookOpen, BarChart3, Check, X, Download } from "lucide-react";
+import { useInstallPrompt } from "@/components/InstallApp";
 import { ToolCard } from "@/components/ToolCard";
 import { Input } from "@/components/ui/input";
 import { NavLink } from "@/components/NavLink";
@@ -104,6 +105,7 @@ const SectionHead = ({ label, title, sub }: { label: string; title: string; sub?
 );
 
 const Home = () => {
+  const { showButton: showInstall, install: installApp } = useInstallPrompt();
   const { t } = useLanguage();
   const { favorites } = useFavorites();
   const [, setLocalTick] = useState(0);
@@ -191,6 +193,11 @@ const Home = () => {
               <button type="button" onClick={() => openAllTools()} className="tf-btn-outline">
                 {t("home.ctaBrowse")} <ArrowRight className="h-4 w-4" />
               </button>
+              {showInstall && (
+                <button type="button" onClick={installApp} className="tf-btn-outline lg:hidden">
+                  <Download className="h-4 w-4" /> Download app — works offline
+                </button>
+              )}
             </div>
             <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-muted-foreground">
               {[t("home.trust1"), t("home.trust2"), t("home.trust3")].map((t) => (

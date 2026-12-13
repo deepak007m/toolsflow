@@ -154,6 +154,12 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
               className="hidden h-11 w-11 items-center justify-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground sm:inline-flex">
               <SettingsIcon className="h-5 w-5" />
             </NavLink>
+            {showInstall && (
+              <button type="button" onClick={installApp} aria-label="Download app — works offline" title="Download app — works offline"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-secondary hover:bg-accent lg:hidden">
+                <Download className="h-5 w-5" />
+              </button>
+            )}
             <button type="button" onClick={() => setMobileOpen(!mobileOpen)}
               aria-label={mobileOpen ? t("nav.closeMenu") : t("nav.openMenu")}
               className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-accent lg:hidden">

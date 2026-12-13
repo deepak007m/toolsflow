@@ -17,7 +17,6 @@ if (typeof window !== "undefined") {
   });
   window.addEventListener("appinstalled", () => {
     deferred = null;
-    try { localStorage.setItem("tf-app-installed", "1"); } catch { /* ignore */ }
     notify();
   });
 }
@@ -39,7 +38,9 @@ export function useInstallPrompt() {
     return () => { listeners.delete(l); };
   }, []);
 
-  const installed = isStandalone() || (() => { try { return localStorage.getItem("tf-app-installed") === "1"; } catch { return false; } })();
+  // Only standalone (actually running as the installed app) hides install UI.
+  // A stale localStorage flag must not hide it after uninstall / in a browser tab.
+  const installed = isStandalone();
   const canPrompt = !!deferred;
 
   const install = async () => {
@@ -48,37 +49,39 @@ export function useInstallPrompt() {
       const choice = await deferred.userChoice.catch(() => null);
       if (choice?.outcome === "accepted") deferred = null;
       notify();
-    } else if (isIos()) {
+    } else {
+      // Chrome may not fire beforeinstallprompt (already installed once,
+      // engagement heuristics, in-app browsers). Never dead-end: show steps.
       setIosHelp(true);
-      window.dispatchEvent(new Event("tf-ios-install-help"));
+      window.dispatchEvent(new Event("tf-install-help"));
     }
   };
 
-  return { installed, canPrompt, showButton: !installed && (canPrompt || isIos()), install, iosHelp, setIosHelp };
+  return { installed, canPrompt, showButton: !installed, install, iosHelp, setIosHelp };
 }
 
 /** Mobile install banner (dismissible, snoozed 7 days) + iOS instructions sheet. */
 export function InstallAppBanner() {
-  const { installed, canPrompt, install, iosHelp, setIosHelp } = useInstallPrompt();
+  const { installed, install, iosHelp, setIosHelp } = useInstallPrompt();
   const [dismissed, setDismissed] = useState(() => {
-    try { return Date.now() < Number(localStorage.getItem("tf-install-snooze") || 0); } catch { return false; }
+    try { return Date.now() < Number(localStorage.getItem("tf-install-snooze-v2") || 0); } catch { return false; }
   });
   const [ready, setReady] = useState(false);
-  useEffect(() => { const t = setTimeout(() => setReady(true), 2500); return () => clearTimeout(t); }, []);
+  useEffect(() => { const t = setTimeout(() => setReady(true), 1200); return () => clearTimeout(t); }, []);
   useEffect(() => {
     const open = () => setIosHelp(true);
-    window.addEventListener("tf-ios-install-help", open);
-    return () => window.removeEventListener("tf-ios-install-help", open);
+    window.addEventListener("tf-install-help", open);
+    return () => window.removeEventListener("tf-install-help", open);
   }, [setIosHelp]);
 
   const dismiss = () => {
     setDismissed(true);
-    try { localStorage.setItem("tf-install-snooze", String(Date.now() + 7 * 24 * 3600 * 1000)); } catch { /* ignore */ }
+    try { localStorage.setItem("tf-install-snooze-v2", String(Date.now() + 7 * 24 * 3600 * 1000)); } catch { /* ignore */ }
   };
 
   return (
     <>
-      {ready && !installed && !dismissed && (canPrompt || isIos()) && (
+      {ready && !installed && !dismissed && (
         <div role="dialog" aria-label="Install ToolsFlow app" className="fixed inset-x-3 bottom-3 z-[90] flex items-center gap-3 rounded-2xl border border-border bg-card p-3 shadow-xl sm:hidden">
           <img src="/logo-72.png" alt="" className="h-11 w-11 shrink-0 object-contain" />
           <div className="min-w-0 flex-1">
@@ -90,17 +93,25 @@ export function InstallAppBanner() {
         </div>
       )}
       {iosHelp && (
-        <div role="dialog" aria-label="Install on iPhone" className="fixed inset-0 z-[110] grid place-items-end bg-black/50 p-3" onClick={() => setIosHelp(false)}>
+        <div role="dialog" aria-label="Install ToolsFlow" className="fixed inset-0 z-[110] grid place-items-end bg-black/50 p-3" onClick={() => setIosHelp(false)}>
           <div className="w-full max-w-md rounded-2xl bg-card p-5" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center gap-3">
               <img src="/logo-72.png" alt="" className="h-11 w-11 object-contain" />
               <h2 className="text-lg font-semibold">Add ToolsFlow to Home Screen</h2>
             </div>
-            <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm text-muted-foreground">
-              <li>Tap the <strong className="text-foreground">Share</strong> button in Safari (square with arrow up).</li>
-              <li>Scroll and tap <strong className="text-foreground">Add to Home Screen</strong>.</li>
-              <li>Tap <strong className="text-foreground">Add</strong> — ToolsFlow then opens like an app and works offline.</li>
-            </ol>
+            {isIos() ? (
+              <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm text-muted-foreground">
+                <li>Tap the <strong className="text-foreground">Share</strong> button in Safari (square with arrow up).</li>
+                <li>Scroll and tap <strong className="text-foreground">Add to Home Screen</strong>.</li>
+                <li>Tap <strong className="text-foreground">Add</strong> — ToolsFlow then opens like an app and works offline.</li>
+              </ol>
+            ) : (
+              <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm text-muted-foreground">
+                <li>Tap the <strong className="text-foreground">⋮ menu</strong> in Chrome (top right).</li>
+                <li>Tap <strong className="text-foreground">Install app</strong> or <strong className="text-foreground">Add to Home screen</strong>.</li>
+                <li>Tap <strong className="text-foreground">Install</strong> — ToolsFlow then opens like an app and works offline.</li>
+              </ol>
+            )}
             <button onClick={() => setIosHelp(false)} className="mt-5 w-full rounded-full bg-primary py-2.5 text-sm font-semibold text-primary-foreground">Got it</button>
           </div>
         </div>
