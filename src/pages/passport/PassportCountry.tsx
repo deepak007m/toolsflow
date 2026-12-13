@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { openFeedback } from "@/components/Feedback";
+import { openFeedback } from "@/lib/feedbackBus";
 import { Helmet } from "react-helmet";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";

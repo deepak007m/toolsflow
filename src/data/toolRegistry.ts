@@ -19,7 +19,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-import { textUtilityTools } from "./utilityTools.text";
+import { textUtilityRegistry } from "./utilityRoutes";
 
 export type ToolCategory = "image" | "pdf" | "text" | "web" | "social";
 
@@ -230,16 +230,7 @@ const coreTools: RegistryTool[] = [
 
 export const registryTools: RegistryTool[] = [
   ...coreTools,
-  ...textUtilityTools.map((tool) => ({
-    slug: tool.slug,
-    name: tool.name,
-    path: tool.path,
-    category: tool.category,
-    icon: tool.icon,
-    blurb: tool.blurb,
-    keywords: tool.keywords,
-    clientSide: true,
-  })),
+  ...textUtilityRegistry,
 ];
 
 export const toolsByCategory = (category: ToolCategory) =>

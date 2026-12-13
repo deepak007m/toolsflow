@@ -435,17 +435,12 @@ function patch(html: string, m: RouteMeta): string {
   // that don't execute JS see unique content. Vite moves the module script
   // into <head> in production, so this must not depend on a script tag
   // appearing after #root.
-  const rootBlock = `<div id="root"><div style="background:#FAF7F2;max-width:1200px;margin:0 auto;padding:64px 16px 32px;text-align:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><h1 style="font-size:2.25rem;font-weight:800;line-height:1.15;margin:0 0 16px;color:#1C1826">${h1}</h1><p style="font-size:1.125rem;color:#5F586E;max-width:48rem;margin:0 auto">${intro}</p></div></div>`;
-  const rootBlockFull = rootBlock.replace("</p></div></div>", "</p>" + (m.body || "") + "</div></div>"); const rootWithFallbackPattern = /<div\s+id=["']root["'][^>]*>\s*<div\s+style=["'][^"']*["']>\s*<h1\s+style=["'][^"']*["']>[\s\S]*?<\/h1>\s*<p\s+style=["'][^"']*["']>[\s\S]*?<\/p>\s*<\/div>\s*<\/div>/i;
-  const emptyRootPattern = /<div\s+id=["']root["'][^>]*>\s*<\/div>/i;
-
-  if (rootWithFallbackPattern.test(out)) {
-    out = out.replace(rootWithFallbackPattern, rootBlockFull);
-  } else if (emptyRootPattern.test(out)) {
-    out = out.replace(emptyRootPattern, rootBlockFull);
-  } else {
+  const rootBlockFull = `<div id="root"><div class="tf-boot" aria-busy="true"><div class="tf-boot-nav"><img class="tf-boot-logo" src="/favicon-48x48.png" alt="" width="32" height="32"><span class="tf-boot-brand">ToolsFlow</span><span class="tf-boot-pill" style="width:180px;margin-left:24px"></span><span class="tf-boot-pill" style="width:120px;margin-left:auto"></span></div><div class="tf-boot-hero"><div><span class="tf-boot-eyebrow">Free \u00b7 No sign-up \u00b7 Nothing uploaded</span><h1>${h1}</h1><p class="tf-boot-intro">${intro}</p><div class="tf-boot-cta"><span class="tf-boot-btn" style="width:210px"></span><span class="tf-boot-btn alt" style="width:170px"></span></div></div><div class="tf-boot-drop"><span class="tf-boot-spin"></span><b>Loading ToolsFlow\u2026</b><span>Your files never leave this device.</span></div></div><div class="tf-boot-body">${m.body || ""}</div></div></div>`;
+  const rootPattern = /<div\s+id=["']root["'][\s\S]*<\/div>(?=\s*(?:<script|<\/body>))/i;
+  if (!rootPattern.test(out)) {
     throw new Error(`Unable to replace #root prerender fallback for ${m.path}`);
   }
+  out = out.replace(rootPattern, rootBlockFull);
 
   return out;
 }

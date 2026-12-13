@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
 import { Menu, X, Search, Moon, Sun, ChevronDown, Settings as SettingsIcon } from "lucide-react";
 import { useLocation } from "react-router-dom";
@@ -7,8 +7,11 @@ import { recordToolVisit } from "@/lib/localData";
 import { TfSearchCommandIcon, TfCoffeeIcon } from "@/components/icons/icons";
 import { NavLink } from "@/components/NavLink";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { CommandPalette, useCommandPalette } from "@/components/CommandPalette";
-import { FeedbackWidget, openFeedback } from "@/components/Feedback";
+import { openFeedback, FEEDBACK_EVENT } from "@/lib/feedbackBus";
+
+// Palette + feedback (with Supabase client) load after first paint / on demand.
+const CommandPalette = lazy(() => import("@/components/CommandPalette"));
+const FeedbackWidget = lazy(() => import("@/components/Feedback"));
 import { useTheme } from "@/hooks/use-theme";
 import { tfCategories, catChipStyle } from "@/data/categories";
 import toolsflowMark from "@/assets/toolsflow-mark.png";
@@ -25,7 +28,21 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
   const navRef = useRef<HTMLDivElement>(null);
   const { theme, toggleTheme } = useTheme();
   const { t } = useLanguage();
-  const { open: paletteOpen, setOpen: setPaletteOpen } = useCommandPalette();
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [paletteLoaded, setPaletteLoaded] = useState(false);
+  const [feedbackLoaded, setFeedbackLoaded] = useState(false);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey) && !e.altKey) {
+        e.preventDefault(); setPaletteLoaded(true); setPaletteOpen((v) => !v);
+      }
+    };
+    const onFeedback = () => setFeedbackLoaded(true);
+    document.addEventListener("keydown", onKey);
+    window.addEventListener(FEEDBACK_EVENT, onFeedback);
+    const idle = window.setTimeout(() => { setPaletteLoaded(true); setFeedbackLoaded(true); }, 2500);
+    return () => { document.removeEventListener("keydown", onKey); window.removeEventListener(FEEDBACK_EVENT, onFeedback); window.clearTimeout(idle); };
+  }, []);
   const location = useLocation();
 
   // Recently used tools: record slug only (toggleable in Settings).
@@ -111,13 +128,13 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
           <div className="ml-auto flex shrink-0 flex-nowrap items-center gap-1.5 md:gap-2 lg:ml-0">
             <LocalPill className="hidden md:block" />
             <LanguageSwitcher />
-            <button type="button" onClick={() => setPaletteOpen(true)} aria-label={t("nav.searchTools")}
+            <button type="button" onClick={() => { setPaletteLoaded(true); setPaletteOpen(true); }} aria-label={t("nav.searchTools")}
               aria-keyshortcuts="Control+K Meta+K" aria-haspopup="dialog"
               className="hidden h-10 items-center gap-2 whitespace-nowrap rounded-full border border-border bg-card px-4 text-sm text-muted-foreground transition-colors hover:border-secondary/60 hover:text-foreground md:inline-flex">
               <TfSearchCommandIcon className="h-4 w-4" /> {t("nav.search")}
               <kbd className="rounded-md border border-border bg-muted px-1.5 py-0.5 text-[10px] font-medium">Ctrl K</kbd>
             </button>
-            <button type="button" onClick={() => setPaletteOpen(true)} aria-label={t("nav.searchTools")}
+            <button type="button" onClick={() => { setPaletteLoaded(true); setPaletteOpen(true); }} aria-label={t("nav.searchTools")}
               aria-haspopup="dialog"
               className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground md:hidden">
               <Search className="h-5 w-5" />
@@ -204,8 +221,10 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
         </div>
       )}
 
-      <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
-      <FeedbackWidget />
+      <Suspense fallback={null}>
+        {paletteLoaded && <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />}
+        {feedbackLoaded && <FeedbackWidget />}
+      </Suspense>
 
       <main className="w-full flex-1 animate-fade-in">
         <div className="tf-container py-6 md:py-8">

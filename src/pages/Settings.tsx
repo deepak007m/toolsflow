@@ -8,7 +8,7 @@ import { useLanguage } from "@/i18n/LanguageContext";
 import { languages } from "@/i18n/translations";
 import { registryTools } from "@/data/toolRegistry";
 import { TfCoffeeIcon } from "@/components/icons/icons";
-import { openFeedback } from "@/components/Feedback";
+import { openFeedback } from "@/lib/feedbackBus";
 import {
   LS, applyReducedMotion, clearRecentFiles, clearRecentTools, eraseAllLocalData,
   readFlag, readRecentFiles, readRecentTools, readReducedMotion, storedKB, writeFlag,

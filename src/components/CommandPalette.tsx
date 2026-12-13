@@ -357,3 +357,4 @@ export const useCommandPalette = () => {
 
   return { open, setOpen };
 };
+export default CommandPalette;

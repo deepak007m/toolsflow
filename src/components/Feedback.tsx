@@ -5,13 +5,8 @@ import { feedbackSupabase, type FeedbackRow } from "@/integrations/supabase/feed
 import { useLanguage } from "@/i18n/LanguageContext";
 import type { TranslationKey } from "@/i18n/translations";
 
-export type FeedbackType = "country" | "bug" | "idea" | "other";
-export interface FeedbackOpenDetail { type?: FeedbackType; country?: string }
-
-const EVENT = "toolsflow:open-feedback";
-/** Open the in-site feedback modal from anywhere — no redirect, no account. */
-export const openFeedback = (detail: FeedbackOpenDetail = {}) =>
-  window.dispatchEvent(new CustomEvent<FeedbackOpenDetail>(EVENT, { detail }));
+import { FEEDBACK_EVENT as EVENT, openFeedback, type FeedbackOpenDetail, type FeedbackType } from "@/lib/feedbackBus";
+export type { FeedbackOpenDetail, FeedbackType };
 
 const RATE_KEY = "toolsflow:feedback-sent";
 const MAX_PER_HOUR = 3;
@@ -46,9 +41,15 @@ export const FeedbackWidget = () => {
       if (d.country) setCountry(d.country);
       setStatus("idle"); setCopied(false);
       openedAt.current = Date.now();
+      (window as unknown as { __tfPendingFeedback?: FeedbackOpenDetail }).__tfPendingFeedback = undefined;
       setOpen(true);
     };
     window.addEventListener(EVENT, onOpen);
+    const pending = (window as unknown as { __tfPendingFeedback?: FeedbackOpenDetail }).__tfPendingFeedback;
+    if (pending) {
+      (window as unknown as { __tfPendingFeedback?: FeedbackOpenDetail }).__tfPendingFeedback = undefined;
+      onOpen(new CustomEvent(EVENT, { detail: pending }));
+    }
     return () => window.removeEventListener(EVENT, onOpen);
   }, []);
 
@@ -210,3 +211,5 @@ export const FeedbackWidget = () => {
     </>
   );
 };
+
+export default FeedbackWidget;

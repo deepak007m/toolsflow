@@ -1,8 +1,40 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
+    <script>try{var t=localStorage.getItem("theme");if(t==="dark"||((!t||t==="system")&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}</script>
     <meta charset="UTF-8" />
+    <style id="tf-critical">
+*{box-sizing:border-box}html{background:#FAF7F2}html.dark{background:#131118}
+body{margin:0;background:#FAF7F2;color:#1C1826;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.dark body{background:#131118;color:#F3EFF7}
+.tf-boot{max-width:1200px;margin:0 auto;padding:0 16px 48px}
+.tf-boot-nav{display:flex;align-items:center;gap:12px;height:64px;border-bottom:1px solid #E5DFD3}
+.dark .tf-boot-nav{border-color:#332F40}
+.tf-boot-logo{width:32px;height:32px;border-radius:9px}
+.tf-boot-brand{font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif;font-weight:700;font-size:20px;letter-spacing:-.02em}
+.tf-boot-pill{height:36px;border-radius:999px;background:#F3EEE6;flex:0 0 auto}
+.dark .tf-boot-pill{background:#25212F}
+.tf-boot-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:56px 0 40px}
+@media(max-width:820px){.tf-boot-hero{grid-template-columns:1fr;padding:36px 0 28px}.tf-boot-nav .tf-boot-pill{display:none}}
+.tf-boot-eyebrow{display:inline-block;padding:6px 12px;border:1px solid #E5DFD3;border-radius:999px;background:#fff;color:#5B32E0;font-size:13px;font-weight:600}
+.dark .tf-boot-eyebrow{background:#1C1923;border-color:#332F40;color:#B39BFF}
+.tf-boot h1{font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:700;line-height:1.08;letter-spacing:-.02em;margin:16px 0 0;max-width:36rem}
+.tf-boot-intro{font-size:1.125rem;line-height:1.6;color:#5F586E;max-width:36rem;margin:16px 0 0}
+.dark .tf-boot-intro{color:#B8B2C6}
+.tf-boot-cta{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.tf-boot-btn{height:48px;border-radius:999px;background:#6D4AFF}
+.tf-boot-btn.alt{background:#fff;border:1px solid #E5DFD3}
+.dark .tf-boot-btn.alt{background:#1C1923;border-color:#332F40}
+.tf-boot-drop{border:2px dashed #CFC6B8;border-radius:20px;background:#fff;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;color:#5F586E}
+.dark .tf-boot-drop{background:#1C1923;border-color:#332F40;color:#B8B2C6}
+.tf-boot-drop b{color:#1C1826;font-size:18px}.dark .tf-boot-drop b{color:#F3EFF7}
+.tf-boot-spin{width:34px;height:34px;border-radius:50%;border:3px solid #E5DFD3;border-top-color:#6D4AFF;animation:tfspin .8s linear infinite}
+@keyframes tfspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.tf-boot-spin{animation:none}}
+.tf-boot-body{max-width:48rem;line-height:1.7;color:#5F586E}.dark .tf-boot-body{color:#B8B2C6}
+.tf-boot-body h2{color:#1C1826;font-size:1.35rem;margin:28px 0 8px}.dark .tf-boot-body h2{color:#F3EFF7}
+.tf-boot-body a{color:#5B32E0}.dark .tf-boot-body a{color:#B39BFF}
+</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="bLWZVSv8SBnwimEvSjcJ3pdo60RWlrGHoHeLr4gbr0M" />
     <meta name="yandex-verification" content="4240e51b369accea" />
@@ -109,7 +141,8 @@
     <!-- Preload critical font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Inter:wght@400;500;600;700&display=swap"></noscript>
     
     <!-- Font display optimization -->
     <style>
@@ -127,7 +160,8 @@
 </head>
 
   <body>
-    <div id="root"><div style="background:#FAF7F2;max-width:1200px;margin:0 auto;padding:64px 16px 32px;text-align:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><h1 style="font-size:2.25rem;font-weight:800;line-height:1.15;margin:0 0 16px;color:#1C1826">ToolsFlow: free tools that never see your files.</h1><p style="font-size:1.125rem;color:#5F586E;max-width:48rem;margin:0 auto">Fast, free, secure, and easy-to-use tools for everyday tasks. Compress images online, convert JPG to PDF, resize images online, generate QR codes, and more — no sign-up required, everything runs in your browser.</p></div></div>
+    <div id="root"><div class="tf-boot" aria-busy="true"><div class="tf-boot-nav"><img class="tf-boot-logo" src="/favicon-48x48.png" alt="" width="32" height="32"><span class="tf-boot-brand">ToolsFlow</span><span class="tf-boot-pill" style="width:180px;margin-left:24px"></span><span class="tf-boot-pill" style="width:120px;margin-left:auto"></span></div><div class="tf-boot-hero"><div><span class="tf-boot-eyebrow">Free · No sign-up · Nothing uploaded</span><h1>ToolsFlow: free tools that never see your files.</h1><p class="tf-boot-intro">Passport and visa photos for 19 countries, plus tools to compress images, convert JPG to PDF, and edit text, all running privately in your browser.</p><div class="tf-boot-cta"><span class="tf-boot-btn" style="width:210px"></span><span class="tf-boot-btn alt" style="width:170px"></span></div></div><div class="tf-boot-drop"><span class="tf-boot-spin"></span><b>Loading ToolsFlow…</b><span>Your files never leave this device.</span></div></div></div></div>
     <script type="module" src="/src/main.tsx"></script>
+  <script>window.addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;s.src="https://news.google.com/swg/js/v1/publisher.js";document.head.appendChild(s)},3000)})</script>
   </body>
 </html>

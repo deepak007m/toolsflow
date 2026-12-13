@@ -1,4 +1,4 @@
-import { openFeedback } from "@/components/Feedback";
+import { openFeedback } from "@/lib/feedbackBus";
 
 /** Inline error recovery: retry the failed action or report it in-site. */
 export const ErrorActions = ({ onRetry, retryLabel = "Try again" }: {

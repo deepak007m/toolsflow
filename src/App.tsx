@@ -1,7 +1,4 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import { track } from "@/lib/analytics";
@@ -11,7 +8,7 @@ import { lazy, Suspense, type ComponentType } from "react";
 
 import { LegacyRedirect } from "@/components/LegacyRedirect";
 import { ScrollToTop } from "@/components/ScrollToTop";
-import { textUtilityTools } from "@/data/utilityTools.text";
+import { textUtilityRoutes } from "@/data/utilityRoutes";
 import { targetPresetIndex } from "@/data/targetPresetIndex";
 
 const lazyWithRetry = <T extends ComponentType<unknown>>(
@@ -91,7 +88,8 @@ const ReduceImageSizeWithoutLosingQuality = lazyWithRetry(() => import("./pages/
 const FreeQRCodeGenerator = lazyWithRetry(() => import("./pages/seo/FreeQRCodeGenerator"), "FreeQRCodeGenerator");
 const TargetPresetPage = lazyWithRetry(() => import("./pages/seo/TargetPresetPage"), "TargetPresetPage");
 
-const queryClient = new QueryClient();
+const Toaster = lazy(() => import("@/components/ui/toaster").then((m) => ({ default: m.Toaster })));
+const Sonner = lazy(() => import("@/components/ui/sonner").then((m) => ({ default: m.Toaster })));
 
 const PageLoader = () => (
   <div aria-busy="true" aria-label="Loading" className="mx-auto w-full max-w-3xl animate-pulse space-y-4 py-10">
@@ -116,10 +114,8 @@ const App = () => {
 
   return (
     <LanguageProvider>
-    <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <Toaster />
-        <Sonner />
+        <Suspense fallback={null}><Toaster /><Sonner /></Suspense>
         <BrowserRouter>
           <PageviewTracker />
           <ScrollToTop />
@@ -146,8 +142,8 @@ const App = () => {
                 <Route path="/caption-generator" element={<CaptionGenerator />} />
                 <Route path="/json-formatter" element={<JSONFormatter />} />
                 <Route path="/base64-tool" element={<Base64Tool />} />
-                {textUtilityTools.map((tool) => (
-                  <Route key={tool.slug} path={tool.path} element={<UtilityToolPage def={tool} />} />
+                {textUtilityRoutes.map((tool) => (
+                  <Route key={tool.slug} path={tool.path} element={<UtilityToolPage slug={tool.slug} />} />
                 ))}
                 {/* Passport / visa photo wedge */}
                 <Route path="/passport-photo" element={<PassportHub />} />
@@ -187,7 +183,6 @@ const App = () => {
           </Layout>
         </BrowserRouter>
       </TooltipProvider>
-    </QueryClientProvider>
     </LanguageProvider>
   );
 };

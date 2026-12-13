@@ -11,7 +11,7 @@ import { toast } from "sonner";
 import { ToolPageSections } from "@/components/ToolPageSections";
 import type { ToolContent } from "@/data/toolsData";
 import { registryTools } from "@/data/toolRegistry";
-import type { UtilityToolDef } from "@/data/utilityToolTypes";
+import { textUtilityTools } from "@/data/utilityTools.text";
 
 const stripHtml = (html: string) => {
   const el = document.createElement("div");
@@ -19,7 +19,8 @@ const stripHtml = (html: string) => {
   return el.textContent || "";
 };
 
-export const UtilityToolPage = ({ def }: { def: UtilityToolDef }) => {
+export const UtilityToolPage = ({ slug }: { slug: string }) => {
+  const def = textUtilityTools.find((t) => t.slug === slug)!;
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
   const [copied, setCopied] = useState(false);

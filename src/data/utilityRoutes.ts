@@ -1,0 +1,46 @@
+import { Binary, BookOpenText, CaseLower, CaseSensitive, CaseUpper, CreditCard, Dices, FlipHorizontal, Hash, Languages, ListOrdered, Network, Repeat, Shuffle, Type } from "lucide-react";
+
+// Light route + registry index so main bundle does not ship full utility definitions.
+export const textUtilityRoutes = [
+  { slug: "character-counter", path: "/character-counter" },
+  { slug: "uppercase-text", path: "/uppercase-text" },
+  { slug: "lowercase-text", path: "/lowercase-text" },
+  { slug: "capitalize-words", path: "/capitalize-words" },
+  { slug: "reverse-text", path: "/reverse-text" },
+  { slug: "reverse-list", path: "/reverse-list" },
+  { slug: "randomize-list", path: "/randomize-list" },
+  { slug: "repeat-text", path: "/repeat-text" },
+  { slug: "text-to-binary", path: "/text-to-binary" },
+  { slug: "text-to-ascii", path: "/text-to-ascii" },
+  { slug: "ascii-to-text", path: "/ascii-to-text" },
+  { slug: "numbers-to-words", path: "/numbers-to-words" },
+  { slug: "bionic-reading-converter", path: "/bionic-reading-converter" },
+  { slug: "ip-to-binary", path: "/ip-to-binary" },
+  { slug: "random-object-generator", path: "/random-object-generator" },
+  { slug: "unicode-to-krutidev", path: "/unicode-to-krutidev" },
+  { slug: "krutidev-to-unicode", path: "/krutidev-to-unicode" },
+  { slug: "fake-credit-card-generator", path: "/fake-credit-card-generator" },
+  { slug: "random-ip-generator", path: "/random-ip-generator" },
+] as const;
+
+export const textUtilityRegistry = [
+  { slug: "character-counter", name: "Character Counter", path: "/character-counter", category: "text" as const, icon: Type, blurb: "Count characters, letters, digits and message parts", keywords: ["characters", "limit", "sms", "twitter", "bio"], clientSide: true },
+  { slug: "uppercase-text", name: "Uppercase Text Converter", path: "/uppercase-text", category: "text" as const, icon: CaseUpper, blurb: "Convert any text to capital letters instantly", keywords: ["caps", "capital", "all caps", "upper"], clientSide: true },
+  { slug: "lowercase-text", name: "Lowercase Text Converter", path: "/lowercase-text", category: "text" as const, icon: CaseLower, blurb: "Convert shouting capitals into clean lowercase", keywords: ["lower", "small letters", "uncapitalize"], clientSide: true },
+  { slug: "capitalize-words", name: "Capitalize Words Tool", path: "/capitalize-words", category: "text" as const, icon: CaseSensitive, blurb: "Capitalise each word or apply smart title case", keywords: ["title case", "capitalise", "headline"], clientSide: true },
+  { slug: "reverse-text", name: "Reverse Text Generator", path: "/reverse-text", category: "text" as const, icon: FlipHorizontal, blurb: "Flip text backwards character by character", keywords: ["backwards", "mirror", "flip"], clientSide: true },
+  { slug: "reverse-list", name: "Reverse List Tool", path: "/reverse-list", category: "text" as const, icon: ListOrdered, blurb: "Flip the order of lines in any list", keywords: ["list", "lines", "order", "flip"], clientSide: true },
+  { slug: "randomize-list", name: "Randomize List Tool", path: "/randomize-list", category: "text" as const, icon: Shuffle, blurb: "Shuffle list items into a fair random order", keywords: ["shuffle", "random", "draw", "picker"], clientSide: true },
+  { slug: "repeat-text", name: "Repeat Text Generator", path: "/repeat-text", category: "text" as const, icon: Repeat, blurb: "Duplicate a word or phrase any number of times", keywords: ["duplicate", "repeat", "bulk", "filler"], clientSide: true },
+  { slug: "text-to-binary", name: "Text to Binary Converter", path: "/text-to-binary", category: "text" as const, icon: Binary, blurb: "Convert text to binary and binary back to text", keywords: ["binary", "bits", "utf-8", "decode"], clientSide: true },
+  { slug: "text-to-ascii", name: "Text to ASCII Converter", path: "/text-to-ascii", category: "text" as const, icon: Hash, blurb: "Show the character code for every character", keywords: ["ascii", "char code", "unicode", "codepoint"], clientSide: true },
+  { slug: "ascii-to-text", name: "ASCII to Text Converter", path: "/ascii-to-text", category: "text" as const, icon: Hash, blurb: "Rebuild readable text from character codes", keywords: ["ascii", "decode", "char code", "numbers"], clientSide: true },
+  { slug: "numbers-to-words", name: "Numbers to Words Converter", path: "/numbers-to-words", category: "text" as const, icon: Type, blurb: "Spell out numbers in English words", keywords: ["spell", "cheque", "amount", "lakh", "crore"], clientSide: true },
+  { slug: "bionic-reading-converter", name: "Bionic Reading Converter", path: "/bionic-reading-converter", category: "text" as const, icon: BookOpenText, blurb: "Bold word beginnings to guide faster reading", keywords: ["speed reading", "adhd", "focus", "bionic"], clientSide: true },
+  { slug: "ip-to-binary", name: "IP to Binary Converter", path: "/ip-to-binary", category: "web" as const, icon: Network, blurb: "Convert IPv4 addresses into binary octets", keywords: ["ipv4", "subnet", "octet", "networking"], clientSide: true },
+  { slug: "random-object-generator", name: "Random Object Generator", path: "/random-object-generator", category: "text" as const, icon: Dices, blurb: "Pick random everyday objects for games and prompts", keywords: ["random", "prompt", "game", "idea"], clientSide: true },
+  { slug: "unicode-to-krutidev", name: "Unicode to Krutidev Converter", path: "/unicode-to-krutidev", category: "text" as const, icon: Languages, blurb: "Convert Unicode Hindi into legacy Kruti Dev text", keywords: ["hindi", "kruti dev", "devanagari", "legacy font"], clientSide: true },
+  { slug: "krutidev-to-unicode", name: "Krutidev to Unicode Converter", path: "/krutidev-to-unicode", category: "text" as const, icon: Languages, blurb: "Turn legacy Kruti Dev text into modern Unicode Hindi", keywords: ["hindi", "kruti dev", "unicode", "mangal"], clientSide: true },
+  { slug: "fake-credit-card-generator", name: "Fake Credit Card Generator", path: "/fake-credit-card-generator", category: "web" as const, icon: CreditCard, blurb: "Luhn-valid test card numbers for development", keywords: ["test data", "luhn", "sandbox", "qa", "developer"], clientSide: true },
+  { slug: "random-ip-generator", name: "Random IP Generator", path: "/random-ip-generator", category: "web" as const, icon: Network, blurb: "Generate random IPv4 or IPv6 addresses for testing", keywords: ["ip", "ipv4", "ipv6", "test data", "network"], clientSide: true },
+];

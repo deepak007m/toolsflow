@@ -7,7 +7,7 @@ import { Mail } from "lucide-react";
 import { TfSearchCommandIcon } from "@/components/icons/icons";
 import { CountryCard, DropZoneWidget, VerifiedBadge } from "@/components/widgets";
 import { passportSpecs } from "@/data/passportSpecs";
-import { openFeedback } from "@/components/Feedback";
+import { openFeedback } from "@/lib/feedbackBus";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 const DOMAIN = "https://toolsflow.deepakmahto.me";
