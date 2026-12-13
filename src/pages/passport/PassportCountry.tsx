@@ -112,6 +112,51 @@ const PassportCountry = () => {
           <p className="text-muted-foreground mt-4 max-w-3xl">{spec.notes}</p>
         </section>
 
+        {/* Sample print sheet + what changes (trust, no fake sample person) */}
+        <section className="grid md:grid-cols-2 gap-6">
+          <div className="rounded-[22px] border border-border bg-card p-6 space-y-4">
+            <h2 className="text-xl font-bold">Your 4×6 print sheet, previewed</h2>
+            <div className="rounded-xl bg-white border border-border p-3" aria-label={`Sample 4 by 6 inch print sheet layout for ${spec.country}`}>
+              <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${Math.max(1, Math.floor(1800 / Math.round((spec.mmW / 25.4) * 300)))}, minmax(0,1fr))` }}>
+                {Array.from({ length: Math.max(1, Math.floor(1800 / Math.round((spec.mmW / 25.4) * 300))) * Math.max(1, Math.floor(1200 / Math.round((spec.mmH / 25.4) * 300))) }).map((_, i) => (
+                  <div key={i} className="border border-dashed border-neutral-300 flex flex-col items-center justify-center text-neutral-400" style={{ aspectRatio: `${spec.mmW} / ${spec.mmH}`, background: spec.bgHex }}>
+                    <span className="text-lg leading-none">◯</span>
+                    <span className="text-[10px]">{spec.sizeLabel}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <p className="text-sm text-muted-foreground">
+              Sample layout only — your sheet uses your photo. {Math.max(1, Math.floor(1800 / Math.round((spec.mmW / 25.4) * 300))) * Math.max(1, Math.floor(1200 / Math.round((spec.mmH / 25.4) * 300)))} copies at true {spec.sizeLabel} size on one 4×6 inch sheet.
+              Print at 100% scale (not "fit to page"), then cut along the guides.
+            </p>
+          </div>
+          <div className="rounded-[22px] border border-border bg-card p-6 space-y-4">
+            <h2 className="text-xl font-bold">Before → after</h2>
+            <div className="grid grid-cols-2 gap-3 text-sm">
+              <div className="rounded-xl border border-border p-4 space-y-2">
+                <p className="font-semibold">Your phone photo</p>
+                <ul className="text-muted-foreground space-y-1 list-disc pl-4">
+                  <li>Any size, any background</li>
+                  <li>Head too big or too small</li>
+                  <li>Portal rejects it</li>
+                </ul>
+              </div>
+              <div className="rounded-xl border border-border p-4 space-y-2">
+                <p className="font-semibold">ToolsFlow download</p>
+                <ul className="text-muted-foreground space-y-1 list-disc pl-4">
+                  <li>Exact {spec.pxW}×{spec.pxH}px ({spec.sizeLabel})</li>
+                  <li>{spec.background} background, head guide checked</li>
+                  <li>Free, no watermark, no upload by default</li>
+                </ul>
+              </div>
+            </div>
+            <p className="text-sm text-muted-foreground">
+              Spec verified December 2026 against {spec.sourceName}. Final acceptance is always the issuing authority's decision.
+            </p>
+          </div>
+        </section>
+
         <section>
           <h2 className="text-2xl font-bold mb-4">How to make your {spec.country} {spec.document.toLowerCase()} photo</h2>
           <ol className="space-y-3 max-w-3xl">

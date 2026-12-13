@@ -1,4 +1,5 @@
 // Widget set — Claude structure (14–22px radii, 1px borders, pills, no gradients)
+import { track } from "@/lib/analytics";
 // in ToolsFlow colours (charcoal primary, violet --secondary accent).
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
@@ -163,7 +164,7 @@ export const CoffeeCard = ({ onDismiss }: { onDismiss?: () => void }) => {
     <p className="font-semibold">{t("coffee.title")}</p>
     <p className="text-sm text-muted-foreground">{t("coffee.body")}</p>
     <div className="flex gap-2">
-      <Link to="/support-us" className="tf-btn-coffee"><TfCoffeeIcon className="h-4 w-4" /> {t("coffee.button")}</Link>
+      <Link to="/support-us" className="tf-btn-coffee" onClick={() => track("coffee_click")}><TfCoffeeIcon className="h-4 w-4" /> {t("coffee.button")}</Link>
       {onDismiss && <Button size="sm" variant="ghost" onClick={onDismiss}>{t("coffee.dismiss")}</Button>}
     </div>
   </div>

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { track } from "@/lib/analytics";
 import { Menu, X, Search, Moon, Sun, ChevronDown, Settings as SettingsIcon } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import { registryTools } from "@/data/toolRegistry";
@@ -126,7 +127,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
               className="hidden h-10 w-10 items-center justify-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground sm:inline-flex">
               {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </button>
-            <NavLink to="/support-us" className="tf-btn-coffee-outline hidden sm:inline-flex">
+            <NavLink to="/support-us" className="tf-btn-coffee-outline hidden sm:inline-flex" onClick={() => track("coffee_click")}>
               <TfCoffeeIcon className="h-4 w-4" /> {t("nav.coffee")}
             </NavLink>
             <NavLink to="/settings" aria-label={t("nav.settings")} title={t("nav.settings")}
@@ -219,7 +220,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
             <div className="col-span-2 space-y-3 md:col-span-1">
               <p className="font-display text-lg font-bold">ToolsFlow</p>
               <p className="tf-small text-muted-foreground">{t("footer.blurb")}</p>
-              <NavLink to="/support-us" className="tf-btn-coffee">
+              <NavLink to="/support-us" className="tf-btn-coffee" onClick={() => track("coffee_click")}>
                 <TfCoffeeIcon className="h-4 w-4" /> {t("nav.coffee")}
               </NavLink>
             </div>

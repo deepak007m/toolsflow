@@ -2,7 +2,9 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { useEffect } from "react";
+import { track } from "@/lib/analytics";
 import { Layout } from "@/components/Layout";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 import { lazy, Suspense, type ComponentType } from "react";
@@ -97,6 +99,12 @@ const PageLoader = () => (
   </div>
 );
 
+const PageviewTracker = () => {
+  const { pathname } = useLocation();
+  useEffect(() => { track("pageview"); }, [pathname]);
+  return null;
+};
+
 const App = () => {
 
   return (
@@ -106,6 +114,7 @@ const App = () => {
         <Toaster />
         <Sonner />
         <BrowserRouter>
+          <PageviewTracker />
           <ScrollToTop />
           <Layout>
             <Suspense fallback={<PageLoader />}>

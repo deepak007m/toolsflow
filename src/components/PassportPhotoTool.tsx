@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { autoBackgroundForSpec, type PassportSpec } from "@/data/passportSpecs";
 import { extractCutoutImage, floodFillRemoveBackground } from "@/lib/passportBackground";
 import { recordFile } from "@/lib/localData";
+import { track } from "@/lib/analytics";
 
 const COFFEE_KEY = "toolsflow:coffee-ask-shown";
 // Shared with the standalone Background Remover page: same edge function,
@@ -134,6 +135,7 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
   const [bg, setBg] = useState(spec.bgHex);
   const [dragOver, setDragOver] = useState(false);
   const [showCoffee, setShowCoffee] = useState(false);
+  const [downloaded, setDownloaded] = useState(false);
   const [mode, setMode] = useState<BgMode>("original");
   const [cutout, setCutout] = useState<Cutout | null>(null);
   const [showConsent, setShowConsent] = useState(false);
@@ -217,6 +219,8 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
     if (!activeImg) return;
     downloadCanvas(renderPhoto(activeImg, spec, zoom, offset.x, offset.y, activeBg), `${spec.slug}-photo-${spec.pxW}x${spec.pxH}.jpg`);
     toast.success(`Downloaded ${spec.pxW}×${spec.pxH}px JPG.`);
+    track("passport_download", { country: spec.slug });
+    setDownloaded(true);
     maybeShowCoffee();
   };
 
@@ -225,6 +229,8 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
     const photo = renderPhoto(activeImg, spec, zoom, offset.x, offset.y, activeBg);
     downloadCanvas(renderPrintSheet(photo, spec), `${spec.slug}-photo-4x6-print-sheet.jpg`);
     toast.success("Print sheet downloaded — print at 4×6 inch, 100% scale, then cut along the lines.");
+    track("print_sheet_download", { country: spec.slug });
+    setDownloaded(true);
     maybeShowCoffee();
   };
 
@@ -604,6 +610,25 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
                   Change photo
                 </Button>
               </div>
+              {downloaded && (
+                <div className="flex flex-wrap items-center gap-2 text-sm">
+                  <span className="text-muted-foreground">Saved you money? Share it:</span>
+                  <a className="tf-btn-coffee-outline" target="_blank" rel="noreferrer"
+                     onClick={() => track("share_click", { country: spec.slug })}
+                     href={`https://wa.me/?text=${encodeURIComponent(`Free ${spec.country} passport photo, exact official size, no watermark: https://toolsflow.deepakmahto.me/passport-photo/${spec.slug}`)}`}>
+                    WhatsApp
+                  </a>
+                  <a className="tf-btn-coffee-outline" target="_blank" rel="noreferrer"
+                     onClick={() => track("share_click", { country: spec.slug })}
+                     href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`Free ${spec.country} passport photo in your browser — no upload, no watermark`)}&url=${encodeURIComponent(`https://toolsflow.deepakmahto.me/passport-photo/${spec.slug}`)}`}>
+                    Share on X
+                  </a>
+                  <button type="button" className="tf-btn-coffee-outline"
+                    onClick={() => { void navigator.clipboard?.writeText(`https://toolsflow.deepakmahto.me/passport-photo/${spec.slug}`); track("share_click", { country: spec.slug }); toast.success("Link copied."); }}>
+                    Copy link
+                  </button>
+                </div>
+              )}
               {showCoffee && <CoffeeCard onDismiss={() => setShowCoffee(false)} />}
             </div>
           </div>
