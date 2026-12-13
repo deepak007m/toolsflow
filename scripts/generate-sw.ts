@@ -26,10 +26,9 @@ const precache = files.filter(
 const routes = precache
   .filter((f) => f.endsWith(".html") && f !== "/index.html" && f !== "/offline.html")
   .map((f) => f.replace(/\.html$/, ""));
-const version = createHash("sha256")
-  .update(precache.map((f) => f + statSync(join(dist, f)).size).join("|"))
-  .digest("hex")
-  .slice(0, 12);
+const hash = createHash("sha256");
+for (const f of precache) { hash.update(f); hash.update(readFileSync(join(dist, f))); }
+const version = hash.digest("hex").slice(0, 12);
 
 const sw = `// ToolsFlow offline service worker — generated at build, do not edit.
 const VERSION = ${JSON.stringify(version)};
@@ -39,9 +38,9 @@ const RUNTIME = "tf-runtime-" + VERSION;
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
-    caches.open(SHELL).then((c) =>
-      Promise.allSettled(PRECACHE.map((u) => c.add(u)))
-    )
+    caches.open(SHELL)
+      .then((c) => Promise.allSettled(PRECACHE.map((u) => c.add(u))))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -79,9 +78,11 @@ self.addEventListener("fetch", (e) => {
 
   // Navigations: network-first, then cached route, then app shell, then offline page.
   if (request.mode === "navigate") {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 2500);
     e.respondWith(
-      fetch(request)
-        .then((r) => {
+      fetch(request, { signal: ctrl.signal })
+        .then((r) => { clearTimeout(timer);
           if (r.ok) { const copy = r.clone(); caches.open(SHELL).then((c) => c.put(request, copy)); }
           return r;
         })
