@@ -232,6 +232,17 @@ export const passportSpecs: PassportSpec[] = [
     sourceName: "Italian Ministry of Foreign Affairs (esteri.it) — ICAO photo guidelines",
     notes: "Italy follows the ICAO 35×45 mm standard for electronic passports. Some Questura/consulate pages still quote the older 35×40 mm formato tessera — confirm with your issuing office before printing. Recent photo, under 6 months old, on high-quality photo paper.",
   },
+  {
+    slug: "ireland-visa", country: "Ireland", document: "Visa",
+    mmW: 35, mmH: 45, sizeLabel: "35 × 45 mm (official range 35–38 × 45–50 mm)", pxW: 826, pxH: 1063,
+    pixelLabel: "print-quality export of the 35×45 mm size inside the official range",
+    background: "Plain white or light grey", bgHex: "#ffffff",
+    headRule: "Close up of your face and the top of your shoulders, head centred, with your face taking up 70–80% of the photo.",
+    headTopPct: 7, headHeightPct: 75, headWidthPct: 64,
+    sourceUrl: "https://www.irishimmigration.ie/photograph-rules-for-visa-applications/",
+    sourceName: "Irish Immigration Service — photograph rules for visa applications",
+    notes: "This is the Irish visa photo, not an Irish passport photo — passport applicants follow the Department of Foreign Affairs photo guidelines instead. A visa application needs two identical colour photos under 6 months old, printed on photographic paper with a white, unglazed reverse. Write your name and visa application/transaction number in block capitals on the back of each photo (ignore the number for a re-entry visa), put them in the same envelope as the form, and do not staple or attach them to it. Neutral expression, mouth closed, eyes open, no hair covering your eyes, and no shadows or glare.",
+  },
 
 ];
 

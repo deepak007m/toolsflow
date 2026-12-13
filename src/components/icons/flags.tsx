@@ -1,5 +1,5 @@
 // Flag chips — Claude spec: simplified 3:2 SVG, rounded chip, 1px outline.
-// Self-hosted in code, no CDN, no emoji. 18 passport countries.
+// Self-hosted in code, no CDN, no emoji. 19 passport countries.
 import type { ReactNode } from "react";
 
 export interface TfFlagProps { className?: string }
@@ -65,6 +65,9 @@ export const flagBySlug: Record<string, (props: TfFlagProps) => JSX.Element> = {
   ),
   "italy": (props: TfFlagProps) => (
     <TfFlagSvg label="Italy flag" {...props}><rect width="12" height="24" fill="#009246"/><rect x="12" width="12" height="24" fill="#fff"/><rect x="24" width="12" height="24" fill="#CE2B37"/></TfFlagSvg>
+  ),
+  "ireland-visa": (props: TfFlagProps) => (
+    <TfFlagSvg label="Ireland flag" {...props}><rect width="12" height="24" fill="#169B62"/><rect x="12" width="12" height="24" fill="#fff"/><rect x="24" width="12" height="24" fill="#FF883E"/></TfFlagSvg>
   ),
 };
 

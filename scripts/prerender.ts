@@ -36,10 +36,10 @@ routes.push({
   path: "/",
   title: "Free Passport & Visa Photos + 37 Browser Tools – ToolsFlow",
   description:
-    "Make free passport and visa photos for 18 countries at exact official size, plus 37 free image, PDF and text tools. No sign-up, no watermark — everything runs in your browser, files never leave your device.",
+    "Make free passport and visa photos for 19 countries at exact official size, plus 37 free image, PDF and text tools. No sign-up, no watermark — everything runs in your browser, files never leave your device.",
   h1: "Free tools that never see your files.",
   intro:
-    "Passport and visa photos for 18 countries, plus image, PDF and text tools to compress images online, convert JPG to PDF and resize images online. Everything runs in your browser — free, no sign-up, nothing uploaded.",
+    "Passport and visa photos for 19 countries, plus image, PDF and text tools to compress images online, convert JPG to PDF and resize images online. Everything runs in your browser — free, no sign-up, nothing uploaded.",
 });
 
 // Tool pages — derive from toolsContent

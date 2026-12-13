@@ -64,7 +64,7 @@ const faqs = [
   { q: "How do I make a passport or visa photo?",
     a: "Open the passport photo maker, pick your country, drop your photo, adjust the crop to the head guide, then download the exact official size or a print-ready 4×6 sheet." },
   { q: "Which countries are supported for passport photos?",
-    a: "18 countries and visas, including the US, UK, Canada, Australia, Germany, France, India, Schengen and China visa — each checked against the official government spec." },
+    a: "19 countries and visas, including the US, UK, Canada, Australia, Germany, France, India, Schengen and China visa — each checked against the official government spec." },
   { q: "Does ToolsFlow work on my phone?",
     a: "Yes. Every tool is built mobile-first and works on phones, tablets and desktops with nothing to install." },
 ];
@@ -159,7 +159,7 @@ const Home = () => {
       <Helmet>
         <title>{`Free Passport & Visa Photos + ${registryTools.length} Browser Tools – ToolsFlow`}</title>
         <meta name="description"
-          content={`Make free passport and visa photos for 18 countries at exact official size, plus ${registryTools.length} free image, PDF and text tools. No sign-up, no watermark — everything runs in your browser, files never leave your device.`} />
+          content={`Make free passport and visa photos for 19 countries at exact official size, plus ${registryTools.length} free image, PDF and text tools. No sign-up, no watermark — everything runs in your browser, files never leave your device.`} />
         <link rel="canonical" href="https://toolsflow.deepakmahto.me/" />
         <script type="application/ld+json">{JSON.stringify({
           "@context": "https://schema.org", "@type": "ItemList",

@@ -35,6 +35,7 @@ export const passportSearchIndex: PassportSearchEntry[] = [
   { slug: "netherlands", country: "Netherlands", document: "Passport", sizeLabel: "35 × 45 mm", flag: "🇳🇱", aliases: ["dutch", "holland"] },
   { slug: "spain", country: "Spain", document: "Passport & DNI", sizeLabel: "26 × 32 mm", flag: "🇪🇸", aliases: ["spanish", "dni", "espana"] },
   { slug: "italy", country: "Italy", document: "Passport", sizeLabel: "35 × 45 mm", flag: "🇮🇹", aliases: ["italian", "italia"] },
+  { slug: "ireland-visa", country: "Ireland", document: "Visa", sizeLabel: "35 × 45 mm (official range 35–38 × 45–50 mm)", flag: "🇮🇪", aliases: ["irish", "eire", "visa"] },
 ];
 
 export interface ContentSearchEntry {

@@ -286,6 +286,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://toolsflow.deepakmahto.me/passport-photo/ireland-visa</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://toolsflow.deepakmahto.me/passport-size-photo-maker-india</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
