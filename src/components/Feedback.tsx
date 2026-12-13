@@ -121,8 +121,8 @@ export const FeedbackWidget = () => {
             // right edge aligned with it. On passport country pages the sticky
             // download bar occupies that row, so step above it instead.
             location.pathname.startsWith("/passport-photo/")
-              ? "bottom-[calc(9.75rem+env(safe-area-inset-bottom))] md:bottom-[calc(5.5rem+env(safe-area-inset-bottom))]"
-              : "bottom-[calc(5.5rem+env(safe-area-inset-bottom))]"
+              ? "bottom-[calc(var(--tf-tabbar-h)+6rem+env(safe-area-inset-bottom))] md:bottom-[calc(var(--tf-tabbar-h)+1.25rem+env(safe-area-inset-bottom))]"
+              : "bottom-[calc(var(--tf-tabbar-h)+1.25rem+env(safe-area-inset-bottom))]"
           } lg:bottom-4`}>
           <MessageSquarePlus className="h-4 w-4 shrink-0 text-secondary" />
           {t("feedback.button")}

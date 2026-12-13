@@ -1,8 +1,13 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 
 /** Registers the offline service worker and shows an update prompt when a new version is ready. */
 export function PwaUpdatePrompt() {
   const [waiting, setWaiting] = useState<ServiceWorker | null>(null);
+  const { pathname } = useLocation();
+  const bottomCls = pathname.startsWith("/passport-photo/")
+    ? "bottom-[calc(var(--tf-tabbar-h)+9.5rem+env(safe-area-inset-bottom))]"
+    : "bottom-[calc(var(--tf-tabbar-h)+4.75rem+env(safe-area-inset-bottom))]";
 
   useEffect(() => {
     if (!("serviceWorker" in navigator) || import.meta.env.DEV) return;
@@ -39,7 +44,7 @@ export function PwaUpdatePrompt() {
   return (
     <div
       role="alert"
-      className="fixed bottom-[calc(9rem+env(safe-area-inset-bottom))] left-1/2 z-[100] lg:bottom-4 flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 items-center gap-3 rounded-2xl border border-border/50 bg-card/80 px-4 py-3 shadow-xl ring-1 ring-white/10 backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-card/65"
+      className={`fixed ${bottomCls} left-1/2 z-[100] lg:bottom-4 flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 items-center gap-3 rounded-2xl border border-border/50 bg-card/80 px-4 py-3 shadow-xl ring-1 ring-white/10 backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-card/65`}
     >
       <img src="/logo-72.png" alt="ToolsFlow logo" width={36} height={36} className="h-9 w-9 shrink-0 object-contain" />
       <p className="flex-1 text-sm font-medium">New ToolsFlow version ready</p>

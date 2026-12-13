@@ -15,6 +15,25 @@ export function MobileTabBar({ onSearch, searchOpen }: { onSearch: () => void; s
   const { pathname, hash } = useLocation();
   const [compact, setCompact] = useState(false);
   const lastY = useRef(0);
+  const navRef = useRef<HTMLElement>(null);
+
+  // Publish the bar's live height: it shrinks while scrolling, and every
+  // floating element above it (sticky download bar, feedback pill, install
+  // banner) anchors to --tf-tabbar-h instead of a fixed offset — a fixed
+  // offset left a visible gap whenever the bar compacted.
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const root = document.documentElement;
+    const publish = () => root.style.setProperty("--tf-tabbar-h", `${nav.offsetHeight}px`);
+    publish();
+    const ro = new ResizeObserver(publish);
+    ro.observe(nav);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty("--tf-tabbar-h");
+    };
+  }, []);
 
   useEffect(() => {
     let ticking = false;
@@ -51,6 +70,7 @@ export function MobileTabBar({ onSearch, searchOpen }: { onSearch: () => void; s
 
   return (
     <nav
+      ref={navRef}
       aria-label="Mobile"
       className={`fixed inset-x-4 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 mx-auto flex items-stretch gap-1 rounded-full border border-border/50 bg-card/70 p-1.5 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.35)] ring-1 ring-white/10 backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-card/55 transition-all duration-300 lg:hidden ${
         compact ? "max-w-[280px]" : "max-w-sm"

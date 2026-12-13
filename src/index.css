@@ -6,6 +6,9 @@
 /* Claude redesign spec tokens. Light default, .dark overrides. HSL triplets. */
 @layer base {
   :root {
+    /* Measured live by MobileTabBar (it shrinks on scroll); floating bars
+       anchor to this so no gap opens above the compact tab bar. */
+    --tf-tabbar-h: 4.25rem;
     --background: 38 44% 96%;        /* #FAF7F2 */
     --foreground: 257 23% 12%;       /* #1C1826 */
     --card: 0 0% 100%;               /* #FFFFFF surface */

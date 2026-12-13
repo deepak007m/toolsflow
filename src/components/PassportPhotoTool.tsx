@@ -7,7 +7,8 @@ import { TfDropUploadIcon, TfDownloadIcon, TfPrintSheetIcon } from "@/components
 import { CoffeeCard } from "@/components/widgets";
 import { toast } from "sonner";
 import { autoBackgroundForSpec, type PassportSpec } from "@/data/passportSpecs";
-import { assertCutoutKeepsSubject, extractCutoutImage, floodFillRemoveBackground } from "@/lib/passportBackground";
+import { assertCutoutKeepsSubject, floodFillRemoveBackground } from "@/lib/passportBackground";
+import { removeBackgroundAi } from "@/lib/removeBackground";
 import { recordFile } from "@/lib/localData";
 import { track } from "@/lib/analytics";
 import { ErrorActions } from "@/components/ErrorActions";
@@ -317,21 +318,9 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
         );
       }
 
-      const { supabase } = await import("@/integrations/supabase/client");
-      const formData = new FormData();
-      formData.append("image_file", upload, "passport-photo.jpg");
-      const { data, error } = await supabase.functions.invoke("remove-background", { body: formData });
-      if (error) {
-        // Surface the function's own JSON (rate limit / credits) when present
-        // instead of supabase-js's generic non-2xx message.
-        const context = (error as { context?: Response }).context;
-        if (context) {
-          // Throws the function's own rate-limit/credits message.
-          extractCutoutImage(await context.clone().json().catch(() => null));
-        }
-        throw new Error(error.message || "Background removal failed.");
-      }
-      const cutoutImg = await loadImage(extractCutoutImage(data));
+      // Same-origin proxy: direct Supabase calls are CORS-blocked by the
+      // old project's allow-origin (see api/remove-background.ts).
+      const cutoutImg = await loadImage(await removeBackgroundAi(upload, "passport-photo.jpg"));
       // Validate before applying: a cutout that ate the face is discarded
       // and the original stays (fallback below then tries on-device).
       {
@@ -645,7 +634,7 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
               )}
               {showCoffee && <CoffeeCard onDismiss={() => setShowCoffee(false)} />}
               {/* Sticky mobile download bar: crop controls scroll, download stays reachable */}
-              <div className="fixed inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-40 border-t border-border bg-background/95 px-4 py-3 backdrop-blur md:hidden">
+              <div className="fixed inset-x-0 bottom-[calc(var(--tf-tabbar-h)+1rem+env(safe-area-inset-bottom))] z-40 border-t border-border bg-background/95 px-4 py-3 backdrop-blur md:hidden">
                 <div className="flex gap-2">
                   <ActionButton className="h-12 flex-1 rounded-full" disabled={!!processing} disabledReason="Wait for background processing to finish" onAction={handleDownload} doneLabel="Downloaded" workingLabel="Preparing…">
                     <TfDownloadIcon className="mr-2 h-5 w-5" /> Download JPG

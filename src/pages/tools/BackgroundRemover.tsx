@@ -10,7 +10,7 @@ import { ToolPageSections } from "@/components/ToolPageSections";
 import { toolsContent } from "@/data/toolsData";
 import { ProcessingOverlay } from "@/components/ProcessingOverlay";
 import { UsageLimitReached } from "@/components/UsageLimitReached";
-import { supabase } from "@/integrations/supabase/client";
+import { removeBackgroundAi } from "@/lib/removeBackground";
 import browserImageCompression from "browser-image-compression";
 
 const content = toolsContent["background-remover"];
@@ -115,29 +115,14 @@ const BackgroundRemover = () => {
     }, 500);
 
     try {
-      const formData = new FormData();
-      formData.append("image_file", file);
-
-      const { data, error } = await supabase.functions.invoke("remove-background", {
-        body: formData,
-      });
+      // Same-origin proxy: direct Supabase calls are CORS-blocked by the
+      // old project's allow-origin (see api/remove-background.ts).
+      const image = await removeBackgroundAi(file, file.name || "photo.jpg");
 
       clearInterval(progressInterval);
 
-      if (error) throw new Error(error.message || "Failed to remove background");
-
-      if (data?.rateLimited) {
-        toast.error("Free limit reached. Try again tomorrow.");
-        setLoading(false);
-        setShowError(true);
-        setTimeout(() => setShowError(false), 2000);
-        return;
-      }
-
-      if (data?.error) throw new Error(data.error);
-
       setProgress(100);
-      setProcessedImage(data.image);
+      setProcessedImage(image);
       incrementUsage();
       setUsageCount(getUsageToday());
       setLoading(false);

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -63,6 +64,12 @@ export function useInstallPrompt() {
 /** Mobile install banner (dismissible, snoozed 7 days) + iOS instructions sheet. */
 export function InstallAppBanner() {
   const { installed, install, iosHelp, setIosHelp } = useInstallPrompt();
+  const { pathname } = useLocation();
+  // Passport country pages stack sticky download bar + feedback pill above
+  // the tab bar; step above the whole stack there.
+  const bottomCls = pathname.startsWith("/passport-photo/")
+    ? "bottom-[calc(var(--tf-tabbar-h)+9.5rem+env(safe-area-inset-bottom))]"
+    : "bottom-[calc(var(--tf-tabbar-h)+4.75rem+env(safe-area-inset-bottom))]";
   const [dismissed, setDismissed] = useState(() => {
     try { return Date.now() < Number(localStorage.getItem("tf-install-snooze-v2") || 0); } catch { return false; }
   });
@@ -82,7 +89,7 @@ export function InstallAppBanner() {
   return (
     <>
       {ready && !installed && !dismissed && (
-        <div role="dialog" aria-label="Install ToolsFlow app" className="fixed inset-x-3 bottom-[calc(9rem+env(safe-area-inset-bottom))] z-[90] flex items-center gap-3 rounded-2xl border border-border/50 bg-card/80 p-3 shadow-xl ring-1 ring-white/10 backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-card/65 sm:hidden">
+        <div role="dialog" aria-label="Install ToolsFlow app" className={`fixed inset-x-3 ${bottomCls} z-[90] flex items-center gap-3 rounded-2xl border border-border/50 bg-card/80 p-3 shadow-xl ring-1 ring-white/10 backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-card/65 sm:hidden`}>
           <img src="/logo-72.png" alt="ToolsFlow logo" width={44} height={44} className="h-11 w-11 shrink-0 object-contain" />
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold">Install ToolsFlow</p>
