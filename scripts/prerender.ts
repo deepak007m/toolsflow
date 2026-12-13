@@ -34,10 +34,10 @@ const routes: RouteMeta[] = [];
 // Homepage
 routes.push({
   path: "/",
-  title: "Free Passport & Visa Photos + 37 Browser Tools – ToolsFlow",
+  title: "ToolsFlow – Free Passport & Visa Photos + 37 Browser Tools",
   description:
     "Make free passport and visa photos for 19 countries at exact official size, plus 37 free image, PDF and text tools. No sign-up, no watermark — everything runs in your browser, files never leave your device.",
-  h1: "Free tools that never see your files.",
+  h1: "ToolsFlow: free tools that never see your files.",
   intro:
     "Passport and visa photos for 19 countries, plus tools to compress images, convert JPG to PDF, and edit text, all running privately in your browser. ToolsFlow is a free, private utility platform for everyday file tasks — edit images, convert documents, and format text directly in your browser with no uploads, accounts, or watermarks.",
 });

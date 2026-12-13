@@ -157,7 +157,7 @@ const Home = () => {
   return (
     <>
       <Helmet>
-        <title>{`Free Passport & Visa Photos + ${registryTools.length} Browser Tools – ToolsFlow`}</title>
+        <title>{`ToolsFlow – Free Passport & Visa Photos + ${registryTools.length} Browser Tools`}</title>
         <meta name="description"
           content={`Make free passport and visa photos for 19 countries at exact official size, plus ${registryTools.length} free image, PDF and text tools. No sign-up, no watermark — everything runs in your browser, files never leave your device.`} />
         <link rel="canonical" href="https://toolsflow.deepakmahto.me/" />
