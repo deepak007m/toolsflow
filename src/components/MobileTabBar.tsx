@@ -52,7 +52,7 @@ export function MobileTabBar({ onSearch, searchOpen }: { onSearch: () => void; s
   return (
     <nav
       aria-label="Mobile"
-      className={`fixed inset-x-4 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 mx-auto flex items-stretch gap-1 rounded-full border border-border bg-card/95 p-1.5 shadow-xl backdrop-blur transition-all duration-300 lg:hidden ${
+      className={`fixed inset-x-4 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 mx-auto flex items-stretch gap-1 rounded-full border border-border/50 bg-card/70 p-1.5 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.35)] ring-1 ring-white/10 backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-card/55 transition-all duration-300 lg:hidden ${
         compact ? "max-w-[280px]" : "max-w-sm"
       }`}
     >
