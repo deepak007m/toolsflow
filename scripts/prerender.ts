@@ -6,6 +6,7 @@ import { toolsContent } from "../src/data/toolsData";
 import { seoPages } from "../src/data/seoPages";
 import { comparisonsData, editorialGuides } from "../src/data/toolsData";
 import { textUtilityTools } from "../src/data/utilityTools.text";
+import { passportSpecs, specTitle, specDescription, specFaqs, specSteps } from "../src/data/passportSpecs";
 
 const DOMAIN = "https://toolsflow.deepakmahto.me";
 
@@ -101,6 +102,43 @@ for (const tool of textUtilityTools) {
         : "") +
       stepsHtml(tool.seo.howToUse) +
       faqsHtml(tool.seo.faqs),
+  });
+}
+
+// Passport / visa photo hub + country pages
+routes.push({
+  path: "/passport-photo",
+  title: `Free Passport & Visa Photo Maker for ${passportSpecs.length} Countries – No Upload | ToolsFlow`,
+  description:
+    "Make passport and visa photos free in your browser: exact official size per country, no sign-up, no watermark, print-ready 4x6 sheet. Your photo never leaves your device.",
+  h1: `Free Passport & Visa Photos for ${passportSpecs.length} Countries`,
+  intro:
+    "Drop your photo, pick your country, download the exact official size — free, no sign-up, no watermark, processed entirely in your browser. Most sites charge ~$8 for this.",
+  body:
+    "<h2>Countries</h2><ul>" +
+    passportSpecs
+      .map((s) => `<li><a href="/passport-photo/${esc(s.slug)}">${esc(s.country)} ${esc(s.document)} photo</a> — ${esc(s.sizeLabel)}, ${s.pxW}x${s.pxH}px, ${esc(s.background)}</li>`)
+      .join("") +
+    "</ul><p>Specs verified December 2026 against official government sources. Country missing? Email deepakmahto1038@gmail.com to request it.</p>",
+});
+for (const s of passportSpecs) {
+  routes.push({
+    path: `/passport-photo/${s.slug}`,
+    title: specTitle(s),
+    description: specDescription(s),
+    h1: `${s.country} ${s.document} Photo Maker`,
+    intro: `Free ${s.sizeLabel} ${s.country} ${s.document.toLowerCase()} photo (${s.pxW}x${s.pxH}px), ${s.background.toLowerCase()} background, print-ready 4x6 sheet. No sign-up, no watermark, photo never uploaded.`,
+    body:
+      `<h2>Official requirements</h2><ul>` +
+      `<li>Photo size: ${esc(s.sizeLabel)}</li>` +
+      `<li>Download: ${s.pxW} x ${s.pxH} pixels (${esc(s.pixelLabel)})</li>` +
+      `<li>Background: ${esc(s.background)}</li>` +
+      `<li>Head size: ${esc(s.headRule)}</li>` +
+      (s.fileRule ? `<li>Digital file: ${esc(s.fileRule)}</li>` : "") +
+      `</ul><p>${esc(s.notes)}</p>` +
+      `<p>Verified December 2026 against the official source: <a href="${esc(s.sourceUrl)}">${esc(s.sourceName)}</a>.</p>` +
+      stepsHtml(specSteps(s)) +
+      faqsHtml(specFaqs(s)),
   });
 }
 

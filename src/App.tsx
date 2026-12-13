@@ -55,6 +55,8 @@ const CaptionGenerator = lazyWithRetry(() => import("./pages/tools/CaptionGenera
 const JSONFormatter = lazyWithRetry(() => import("./pages/tools/JSONFormatter"), "JSONFormatter");
 const Base64Tool = lazyWithRetry(() => import("./pages/tools/Base64Tool"), "Base64Tool");
 const UtilityToolPage = lazyWithRetry(() => import("./pages/tools/UtilityToolPage"), "UtilityToolPage");
+const PassportHub = lazyWithRetry(() => import("./pages/passport/PassportHub"), "PassportHub");
+const PassportCountry = lazyWithRetry(() => import("./pages/passport/PassportCountry"), "PassportCountry");
 
 // Lazy load content pages
 const NotFound = lazyWithRetry(() => import("./pages/NotFound"), "NotFound");
@@ -120,6 +122,9 @@ const App = () => {
                 {textUtilityTools.map((tool) => (
                   <Route key={tool.slug} path={tool.path} element={<UtilityToolPage def={tool} />} />
                 ))}
+                {/* Passport / visa photo wedge */}
+                <Route path="/passport-photo" element={<PassportHub />} />
+                <Route path="/passport-photo/:slug" element={<PassportCountry />} />
                 {/* SEO Landing Pages */}
                 <Route path="/compress-image-to-20kb" element={<LegacyRedirect to="/image-compressor-for-online-forms" />} />
                 <Route path="/compress-image-to-50kb" element={<LegacyRedirect to="/image-compressor-for-online-forms" />} />

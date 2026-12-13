@@ -30,6 +30,9 @@ const legalPages = [
 // Pull dynamic guide & comparison slugs straight from the source-of-truth data.
 // Any new guide/article added to toolsData.ts will be picked up automatically.
 import { comparisonsData, editorialGuides } from "../src/data/toolsData";
+import { passportSpecs } from "../src/data/passportSpecs";
+
+const passportPages = ["/passport-photo", ...passportSpecs.map((s) => `/passport-photo/${s.slug}`)];
 
 const guideArticlePages = [
   ...editorialGuides.map((a) => `/guides/${a.slug}`),
@@ -45,6 +48,7 @@ interface UrlEntry {
 const urls: UrlEntry[] = [
   { loc: "/", changefreq: "daily", priority: "1.0" },
   ...toolPages.map((p) => ({ loc: p, changefreq: "monthly", priority: "0.8" })),
+  ...passportPages.map((p) => ({ loc: p, changefreq: "monthly", priority: p === "/passport-photo" ? "0.9" : "0.8" })),
   ...seoPages.map((p) => ({ loc: p, changefreq: "monthly", priority: "0.7" })),
   ...contentPages.map((p) => ({ loc: p, changefreq: "weekly", priority: "0.5" })),
   ...guideArticlePages.map((p) => ({ loc: p, changefreq: "monthly", priority: "0.6" })),

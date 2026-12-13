@@ -41,6 +41,28 @@
 - [Fake Credit Card Generator](https://toolsflow.deepakmahto.me/fake-credit-card-generator): Luhn-valid test card numbers for development.
 - [Random IP Generator](https://toolsflow.deepakmahto.me/random-ip-generator): Generate random IPv4 or IPv6 addresses for testing.
 
+## Passport & visa photo makers (free, no upload)
+
+- [Passport & Visa Photo Maker hub](https://toolsflow.deepakmahto.me/passport-photo): Free passport/visa photos for 18 countries, exact official size, print-ready 4x6 sheet, photo never uploaded.
+- [United States Passport Photo Maker](https://toolsflow.deepakmahto.me/passport-photo/united-states)
+- [United Kingdom Passport Photo Maker](https://toolsflow.deepakmahto.me/passport-photo/united-kingdom)
+- [Canada Passport Photo Maker](https://toolsflow.deepakmahto.me/passport-photo/canada)
+- [Australia Passport Photo Maker](https://toolsflow.deepakmahto.me/passport-photo/australia)
+- [Germany Passport Photo Maker](https://toolsflow.deepakmahto.me/passport-photo/germany)
+- [France Passport Photo Maker](https://toolsflow.deepakmahto.me/passport-photo/france)
+- [New Zealand Passport Photo Maker](https://toolsflow.deepakmahto.me/passport-photo/new-zealand)
+- [Singapore Passport Photo Maker](https://toolsflow.deepakmahto.me/passport-photo/singapore)
+- [India Passport Photo Maker](https://toolsflow.deepakmahto.me/passport-photo/india)
+- [Schengen Visa Photo Maker](https://toolsflow.deepakmahto.me/passport-photo/schengen-visa)
+- [China Visa Photo Maker](https://toolsflow.deepakmahto.me/passport-photo/china-visa)
+- [Japan Passport Photo Maker](https://toolsflow.deepakmahto.me/passport-photo/japan)
+- [South Korea Passport Photo Maker](https://toolsflow.deepakmahto.me/passport-photo/south-korea)
+- [Brazil Passport Photo Maker](https://toolsflow.deepakmahto.me/passport-photo/brazil)
+- [South Africa Passport Photo Maker](https://toolsflow.deepakmahto.me/passport-photo/south-africa)
+- [Netherlands Passport Photo Maker](https://toolsflow.deepakmahto.me/passport-photo/netherlands)
+- [Spain Passport & DNI Photo Maker](https://toolsflow.deepakmahto.me/passport-photo/spain)
+- [Italy Passport Photo Maker](https://toolsflow.deepakmahto.me/passport-photo/italy)
+
 ## Guides
 
 - [How to optimise images for the web](https://toolsflow.deepakmahto.me/guides/how-to-optimize-images-for-web)

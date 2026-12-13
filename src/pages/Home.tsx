@@ -6,6 +6,7 @@ import { NavLink } from "@/components/NavLink";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { registryTools } from "@/data/toolRegistry";
+import { passportSpecs } from "@/data/passportSpecs";
 
 const homepageCategories: Record<string, string> = {
   image: "Image Tools",
@@ -125,6 +126,22 @@ const Home = () => {
           </div>
         </section>
 
+
+        {/* Passport wedge */}
+        <section className="p-8 md:p-10 rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 to-card shadow-hover text-center space-y-4">
+          <h2 className="text-2xl md:text-3xl font-bold">Free Passport &amp; Visa Photos — {passportSpecs.length} Countries</h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto">
+            Drop your photo, pick your country, download the exact official size plus a
+            print-ready 4×6 sheet. Most sites charge ~$8 for this — here it is free, no
+            sign-up, no watermark, and your photo never leaves your device.
+          </p>
+          <NavLink
+            to="/passport-photo"
+            className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
+          >
+            Make my passport photo <ArrowRight className="h-4 w-4" />
+          </NavLink>
+        </section>
 
         {/* Popular Tools */}
         <section>
