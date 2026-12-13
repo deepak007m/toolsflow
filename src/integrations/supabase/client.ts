@@ -3,8 +3,12 @@ import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
 import { brokeredPreviewStorage } from './previewAuthStorage';
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+// Publishable (anon) key: public by design, shipped in the browser bundle.
+// It is NOT a secret; access is controlled by Supabase Row Level Security.
+// Never put a service_role/secret key here. Env vars override these defaults.
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || "https://yiqsiyloukbgnuqxmlvv.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY =
+  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlpcXNpeWxvdWtiZ251cXhtbHZ2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM0NTgzNDcsImV4cCI6MjA3OTAzNDM0N30.399ichu7zGylaEZ9g10HbFVuM6CxECpF1fOHF-tQp5U";
 
 // Import the supabase client like this:
 // import { supabase } from "@/integrations/supabase/client";
