@@ -133,7 +133,7 @@ export const FeedbackWidget = () => {
                 <p className="tf-small mt-1 text-muted-foreground">{t("feedback.sub")}</p>
               </div>
               <button type="button" onClick={() => setOpen(false)} aria-label={t("feedback.close")}
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full hover:bg-accent">
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-accent">
                 <X className="h-5 w-5" />
               </button>
             </div>

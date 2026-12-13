@@ -17,7 +17,7 @@ import { LanguageSwitcher, LocalPill } from "@/i18n/LanguageSwitcher";
 import type { TranslationKey } from "@/i18n/translations";
 
 const navLinkCls =
-  "inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground";
+  "inline-flex h-11 items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground";
 
 export const Layout = ({ children }: { children: React.ReactNode }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -119,24 +119,24 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
             </button>
             <button type="button" onClick={() => setPaletteOpen(true)} aria-label={t("nav.searchTools")}
               aria-haspopup="dialog"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground md:hidden">
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground md:hidden">
               <Search className="h-5 w-5" />
             </button>
             <button type="button" onClick={toggleTheme}
               aria-label={theme === "dark" ? t("nav.switchLight") : t("nav.switchDark")}
-              className="hidden h-10 w-10 items-center justify-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground sm:inline-flex">
+              className="hidden h-11 w-11 items-center justify-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground sm:inline-flex">
               {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </button>
             <NavLink to="/support-us" className="tf-btn-coffee-outline hidden sm:inline-flex" onClick={() => track("coffee_click")}>
               <TfCoffeeIcon className="h-4 w-4" /> {t("nav.coffee")}
             </NavLink>
             <NavLink to="/settings" aria-label={t("nav.settings")} title={t("nav.settings")}
-              className="hidden h-10 w-10 items-center justify-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground sm:inline-flex">
+              className="hidden h-11 w-11 items-center justify-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground sm:inline-flex">
               <SettingsIcon className="h-5 w-5" />
             </NavLink>
             <button type="button" onClick={() => setMobileOpen(!mobileOpen)}
               aria-label={mobileOpen ? t("nav.closeMenu") : t("nav.openMenu")}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-accent lg:hidden">
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-accent lg:hidden">
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
@@ -152,7 +152,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
               <span className="font-display text-xl font-bold">ToolsFlow</span>
             </span>
             <button type="button" onClick={() => setMobileOpen(false)} aria-label={t("nav.closeMenu")}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-accent">
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-accent">
               <X className="h-5 w-5" />
             </button>
           </div>

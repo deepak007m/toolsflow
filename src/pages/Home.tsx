@@ -58,7 +58,7 @@ const comparisons = [
 // English FAQ copy for schema/prerender; visible FAQ uses faq.q1..a5 keys.
 const faqs = [
   { q: "Are ToolsFlow tools really free?",
-    a: "Yes. Every tool is free with no sign-up and no watermark. ToolsFlow is kept free by one student maker — if a tool helped you, you can buy a coffee on the support page." },
+    a: "Yes. Every tool is free with no sign-up and no watermark. ToolsFlow is kept free by its maker — if a tool helped you, you can buy a coffee on the support page." },
   { q: "Do my files get uploaded to a server?",
     a: "No. Tools run directly in your browser and your files are processed locally on your device. Photos, PDFs and documents never leave your device — you can verify this in your browser's Network tab." },
   { q: "How do I make a passport or visa photo?",
@@ -121,6 +121,8 @@ const Home = () => {
   const [search, setSearch] = useState(searchParams.get("q") ?? "");
   const [activeCategory, setActiveCategory] = useState("All tools");
   const [showAll, setShowAll] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(12);
+  const [openCat, setOpenCat] = useState<string | null>(null);
   const [dropped, setDropped] = useState<File | null>(null);
   const [dragOver, setDragOver] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -259,13 +261,13 @@ const Home = () => {
             <div className="flex flex-wrap items-center gap-2">
               {stripCountries.map((s) => (
                 <NavLink key={s.slug} to={`/passport-photo/${s.slug}`}
-                  className="inline-flex h-10 items-center gap-2 rounded-full border border-border bg-background px-3 text-sm font-semibold transition-colors hover:border-secondary/60">
+                  className="inline-flex h-11 items-center gap-2 rounded-full border border-border bg-background px-3 text-sm font-semibold transition-colors hover:border-secondary/60">
                   <TfFlag slug={s.slug} className="h-4 w-6" />
                   {s.slug === "united-states" ? "US" : s.slug === "united-kingdom" ? "UK" : s.country}
                 </NavLink>
               ))}
               <NavLink to="/passport-photo"
-                className="inline-flex h-10 items-center gap-1 rounded-full px-3 text-sm font-bold text-secondary hover:underline">
+                className="inline-flex h-11 items-center gap-1 rounded-full px-3 text-sm font-bold text-secondary hover:underline">
                 {t("strip.all")} <ArrowRight className="h-4 w-4" />
               </NavLink>
             </div>
@@ -273,7 +275,16 @@ const Home = () => {
           <p className="tf-small mt-3 text-muted-foreground">{t("strip.note")}</p>
         </section>
 
-        {/* Your tools: favorites + recent, only when non-empty */}
+        {/* Your tools: favorites + recent, with an example when empty */}
+        {yourTools.length === 0 && (
+          <section aria-label={t("settings.yourTools")} className="pt-12 md:pt-16">
+            <SectionHead label={t("settings.recent")} title={t("settings.yourTools")} />
+            <p className="tf-small text-muted-foreground">{t("settings.empty")}{" "}
+              <NavLink to="/passport-photo" className="font-semibold text-secondary hover:underline">Passport Photos</NavLink>{" · "}
+              <NavLink to="/image-compressor" className="font-semibold text-secondary hover:underline">Image Compressor</NavLink>
+            </p>
+          </section>
+        )}
         {yourTools.length > 0 && (
           <section aria-label={t("settings.yourTools")} className="pt-12 md:pt-16">
             <SectionHead label={t("settings.recent")} title={t("settings.yourTools")} />
@@ -314,7 +325,12 @@ const Home = () => {
                   <span className="tf-small font-semibold" style={{ color: `hsl(var(${cat.colorVar}-text))` }}>{t(cat.id === "photos" ? "cat.countCountries" : "cat.countTools", { count: cat.count })}</span>
                 </div>
                 <p className="tf-small mt-2 text-muted-foreground">{t(`cat.goal.${cat.id}` as TranslationKey)}</p>
-                <div className="mt-3 divide-y divide-border border-t border-border">
+                <button type="button" aria-expanded={openCat === cat.id}
+                  onClick={() => setOpenCat(openCat === cat.id ? null : cat.id)}
+                  className="mt-2 inline-flex h-11 items-center text-sm font-bold text-secondary md:hidden">
+                  {openCat === cat.id ? "Hide" : "Show"} {cat.id === "photos" ? "countries" : "tools"}
+                </button>
+                <div className={`mt-3 divide-y divide-border border-t border-border ${openCat === cat.id ? "" : "hidden"} md:block`}>
                   {cat.id === "photos"
                     ? stripCountries.slice(0, 4).map((s) => (
                         <NavLink key={s.slug} to={`/passport-photo/${s.slug}`}
@@ -358,14 +374,14 @@ const Home = () => {
             <div className="relative mt-4 max-w-lg">
               <TfSearchCommandIcon className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
               <Input type="search" placeholder={t("directory.searchPlaceholder")}
-                value={search} onChange={(e) => { setSearch(e.target.value); setShowAll(true); }}
+                value={search} onChange={(e) => { setSearch(e.target.value); setShowAll(true); setVisibleCount(12); }}
                 className="h-12 rounded-full border-border bg-card pl-12 pr-4 text-base" />
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
               {["All tools", ...tfCategories.filter((c) => c.tools.length).map((c) => c.name)].map((name) => (
                 <button key={name} type="button" aria-pressed={activeCategory === name}
-                  onClick={() => { setActiveCategory(name); setShowAll(true); }}
-                  className={`inline-flex h-9 items-center rounded-full border px-3.5 text-sm font-medium transition-colors ${
+                  onClick={() => { setActiveCategory(name); setShowAll(true); setVisibleCount(12); }}
+                  className={`inline-flex h-11 items-center rounded-full border px-3.5 text-sm font-medium transition-colors ${
                     activeCategory === name
                       ? "border-secondary bg-secondary text-secondary-foreground"
                       : "border-border bg-card hover:border-secondary/60"}`}>
@@ -377,7 +393,7 @@ const Home = () => {
             {showAll ? (
               <>
                 <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {filtered.map((tool) => (
+                  {filtered.slice(0, visibleCount).map((tool) => (
                     <ToolCard key={tool.path} title={tool.name} description={tool.blurb}
                       icon={toolIconBySlug[tool.slug] ?? tool.icon} path={tool.path}
                       colorVar={colorVarForTool(tool)} />
@@ -386,6 +402,12 @@ const Home = () => {
                     <p className="col-span-full py-6 text-muted-foreground">{t("directory.noTools", { search })}</p>
                   )}
                 </div>
+                {filtered.length > visibleCount && (
+                  <button type="button" onClick={() => setVisibleCount((n) => n + 12)}
+                    className="mt-5 mr-4 inline-flex h-11 items-center rounded-full border border-border bg-card px-5 text-sm font-semibold hover:border-secondary/60">
+                    Show more tools ({filtered.length - visibleCount} left)
+                  </button>
+                )}
                 <button type="button" onClick={() => setShowAll(false)}
                   className="mt-5 text-sm font-semibold text-muted-foreground hover:text-foreground">
                   {t("directory.showFewer")}

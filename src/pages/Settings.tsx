@@ -47,7 +47,11 @@ const toolFor = (slug: string) =>
 
 const ToolRows = ({ slugs, empty }: { slugs: string[]; empty: string }) => {
   const tools = slugs.map(toolFor).filter(Boolean) as { name: string; path: string }[];
-  if (!tools.length) return <p className="tf-small mt-4 text-muted-foreground">{empty}</p>;
+  if (!tools.length) return (
+    <p className="tf-small mt-4 text-muted-foreground">{empty}{" "}
+      <Link to="/passport-photo" className="font-semibold text-secondary hover:underline">Passport Photos</Link>{" · "}
+      <Link to="/image-compressor" className="font-semibold text-secondary hover:underline">Image Compressor</Link>
+    </p>);
   return (
     <ul className="mt-4 divide-y divide-border rounded-[14px] border border-border bg-card">
       {tools.map((tool) => (
@@ -143,7 +147,7 @@ const Settings = () => {
                 onText={t("settings.on")} offText={t("settings.off")}
                 onChange={(v) => { writeFlag(LS.trackFiles, v); refresh(); }} />
               <button type="button" onClick={() => { clearRecentFiles(); refresh(); }}
-                className="inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-card px-4 text-sm font-semibold hover:border-secondary/60">
+                className="inline-flex h-11 items-center gap-1.5 rounded-full border border-border bg-card px-4 text-sm font-semibold hover:border-secondary/60">
                 <Trash2 className="h-4 w-4" /> {t("settings.clearFiles")}
               </button>
             </span>
@@ -168,7 +172,7 @@ const Settings = () => {
                 onText={t("settings.on")} offText={t("settings.off")}
                 onChange={(v) => { writeFlag(LS.trackRecent, v); refresh(); }} />
               <button type="button" onClick={() => { clearRecentTools(); refresh(); }}
-                className="inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-card px-4 text-sm font-semibold hover:border-secondary/60">
+                className="inline-flex h-11 items-center gap-1.5 rounded-full border border-border bg-card px-4 text-sm font-semibold hover:border-secondary/60">
                 <Trash2 className="h-4 w-4" /> {t("settings.clearHistory")}
               </button>
             </span>
@@ -194,7 +198,7 @@ const Settings = () => {
                   window.location.reload();
                 }
               }}
-              className="inline-flex h-10 items-center gap-1.5 rounded-full border border-red-500/50 px-4 text-sm font-semibold text-red-500 transition-colors hover:bg-red-500/10">
+              className="inline-flex h-11 items-center gap-1.5 rounded-full border border-red-500/50 px-4 text-sm font-semibold text-red-500 transition-colors hover:bg-red-500/10">
               <Trash2 className="h-4 w-4" /> {t("settings.erase")}
             </button>
           </Section>

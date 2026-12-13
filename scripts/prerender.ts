@@ -435,7 +435,7 @@ function patch(html: string, m: RouteMeta): string {
   // that don't execute JS see unique content. Vite moves the module script
   // into <head> in production, so this must not depend on a script tag
   // appearing after #root.
-  const rootBlock = `<div id="root"><div style="max-width:1200px;margin:0 auto;padding:64px 16px 32px;text-align:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><h1 style="font-size:2.25rem;font-weight:800;line-height:1.15;margin:0 0 16px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent">${h1}</h1><p style="font-size:1.125rem;color:#94a3b8;max-width:48rem;margin:0 auto">${intro}</p></div></div>`;
+  const rootBlock = `<div id="root"><div style="background:#FAF7F2;max-width:1200px;margin:0 auto;padding:64px 16px 32px;text-align:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif"><h1 style="font-size:2.25rem;font-weight:800;line-height:1.15;margin:0 0 16px;color:#1C1826">${h1}</h1><p style="font-size:1.125rem;color:#5F586E;max-width:48rem;margin:0 auto">${intro}</p></div></div>`;
   const rootBlockFull = rootBlock.replace("</p></div></div>", "</p>" + (m.body || "") + "</div></div>"); const rootWithFallbackPattern = /<div\s+id=["']root["'][^>]*>\s*<div\s+style=["'][^"']*["']>\s*<h1\s+style=["'][^"']*["']>[\s\S]*?<\/h1>\s*<p\s+style=["'][^"']*["']>[\s\S]*?<\/p>\s*<\/div>\s*<\/div>/i;
   const emptyRootPattern = /<div\s+id=["']root["'][^>]*>\s*<\/div>/i;
 

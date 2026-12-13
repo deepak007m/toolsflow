@@ -8,7 +8,7 @@ import { track } from "@/lib/analytics";
 import { Layout } from "@/components/Layout";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 import { lazy, Suspense, type ComponentType } from "react";
-import { Loader2 } from "lucide-react";
+
 import { LegacyRedirect } from "@/components/LegacyRedirect";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { textUtilityTools } from "@/data/utilityTools.text";
@@ -94,8 +94,15 @@ const TargetPresetPage = lazyWithRetry(() => import("./pages/seo/TargetPresetPag
 const queryClient = new QueryClient();
 
 const PageLoader = () => (
-  <div className="flex items-center justify-center min-h-[40vh]">
-    <Loader2 className="h-8 w-8 text-primary animate-spin" />
+  <div aria-busy="true" aria-label="Loading" className="mx-auto w-full max-w-3xl animate-pulse space-y-4 py-10">
+    <div className="h-4 w-32 rounded-full bg-muted" />
+    <div className="h-10 w-3/4 rounded-[12px] bg-muted" />
+    <div className="h-5 w-1/2 rounded-full bg-muted" />
+    <div className="h-64 rounded-[14px] border border-border bg-card" />
+    <div className="grid gap-4 sm:grid-cols-2">
+      <div className="h-24 rounded-[14px] border border-border bg-card" />
+      <div className="h-24 rounded-[14px] border border-border bg-card" />
+    </div>
   </div>
 );
 

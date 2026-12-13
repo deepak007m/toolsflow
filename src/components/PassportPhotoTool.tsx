@@ -10,6 +10,7 @@ import { autoBackgroundForSpec, type PassportSpec } from "@/data/passportSpecs";
 import { extractCutoutImage, floodFillRemoveBackground } from "@/lib/passportBackground";
 import { recordFile } from "@/lib/localData";
 import { track } from "@/lib/analytics";
+import { ErrorActions } from "@/components/ErrorActions";
 
 const COFFEE_KEY = "toolsflow:coffee-ask-shown";
 // Shared with the standalone Background Remover page: same edge function,
@@ -408,7 +409,7 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
             onDrop={(e) => { e.preventDefault(); setDragOver(false); const f = e.dataTransfer.files?.[0]; if (f) { recordFile(f); loadFile(f); } }}
             className={`w-full rounded-[22px] border-2 border-dashed p-10 text-center transition-colors ${dragOver ? "border-secondary bg-secondary/5" : "border-border hover:border-secondary/60"}`}
           >
-            <TfDropUploadIcon className="mx-auto h-10 w-10 text-secondary mb-3" />
+            <TfDropUploadIcon className="mx-auto h-11 w-11 text-secondary mb-3" />
             <span className="block font-semibold">Drop your photo here, or tap to choose</span>
             <span className="block text-sm text-muted-foreground mt-1">
               Cropping and download run in your browser — your photo is not uploaded unless you
@@ -459,7 +460,7 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
                     aria-pressed={mode === "original" && !showConsent}
                     disabled={!!processing}
                     onClick={() => selectMode("original")}
-                    className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${mode === "original" && !showConsent ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
+                    className={`px-4 py-2.5 min-h-11 rounded-full text-sm font-medium transition-colors ${mode === "original" && !showConsent ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
                   >
                     Original
                   </button>
@@ -469,7 +470,7 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
                     disabled={!!processing || autoBg.restricted}
                     title={autoBg.restricted ? "Background replacement is banned for this document" : undefined}
                     onClick={() => selectMode("auto")}
-                    className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${mode === "auto" || showConsent ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
+                    className={`px-4 py-2.5 min-h-11 rounded-full text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${mode === "auto" || showConsent ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
                   >
                     Auto background
                   </button>
@@ -531,7 +532,7 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
                 {autoError && (
                   <p className="text-xs mt-2 flex items-start gap-1.5 text-destructive" role="alert">
                     <TriangleAlert className="h-3.5 w-3.5 mt-0.5 shrink-0" />
-                    <span>{autoError}</span>
+                    <span>{autoError}<ErrorActions onRetry={() => setShowConsent(true)} retryLabel="Retry background" /></span>
                   </p>
                 )}
 
@@ -539,7 +540,7 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
                   <div className="mt-3 space-y-2">
                     <div className="flex items-center gap-2">
                       <span
-                        className="h-9 px-3 rounded-lg border border-primary ring-2 ring-primary/30 text-xs font-medium inline-flex items-center"
+                        className="h-11 px-3 rounded-lg border border-primary ring-2 ring-primary/30 text-xs font-medium inline-flex items-center"
                         style={{ backgroundColor: autoBg.hex, color: "#111" }}
                       >
                         {autoBg.label} {autoBg.hex}
@@ -583,7 +584,7 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
                           key={c.hex}
                           type="button"
                           onClick={() => setBg(c.hex)}
-                          className={`h-9 px-3 rounded-lg border text-xs font-medium ${bg === c.hex ? "border-primary ring-2 ring-primary/30" : "border-border"}`}
+                          className={`h-11 px-3 rounded-lg border text-xs font-medium ${bg === c.hex ? "border-primary ring-2 ring-primary/30" : "border-border"}`}
                           style={{ backgroundColor: c.hex, color: "#111" }}
                         >
                           {c.label}
@@ -630,6 +631,18 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
                 </div>
               )}
               {showCoffee && <CoffeeCard onDismiss={() => setShowCoffee(false)} />}
+              {/* Sticky mobile download bar: crop controls scroll, download stays reachable */}
+              <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
+                <div className="flex gap-2">
+                  <Button className="h-12 flex-1 rounded-full" disabled={!!processing} onClick={handleDownload}>
+                    <TfDownloadIcon className="mr-2 h-5 w-5" /> Download JPG
+                  </Button>
+                  <Button variant="outline" className="h-12 flex-1 rounded-full" disabled={!!processing} onClick={handlePrintSheet}>
+                    <TfPrintSheetIcon className="mr-2 h-5 w-5" /> Print sheet
+                  </Button>
+                </div>
+              </div>
+              <div className="h-20 md:hidden" aria-hidden />
             </div>
           </div>
         )}

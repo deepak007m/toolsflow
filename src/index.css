@@ -21,7 +21,7 @@
     --highlight: 29 100% 71%;        /* coffee #FFB36B */
     --highlight-foreground: 25 68% 10%; /* #2A1608 */
     --muted: 37 35% 93%;
-    --muted-foreground: 261 9% 43%;  /* #6B6478 */
+    --muted-foreground: 261 10% 38%;  /* #5F586E, 6.3:1 on bg */
     --accent: 37 35% 93%;
     --accent-foreground: 257 23% 12%;
     --destructive: 4 66% 53%;
@@ -78,7 +78,7 @@
     --highlight: 29 100% 71%;
     --highlight-foreground: 25 68% 10%;
     --muted: 257 18% 16%;
-    --muted-foreground: 257 13% 68%; /* #A9A3B8 */
+    --muted-foreground: 257 14% 74%; /* #B8B2C6, 7.6:1 on surface2 */
     --accent: 257 18% 16%;
     --accent-foreground: 270 33% 95%;
     --border: 254 15% 22%;           /* #332F40 */
@@ -141,12 +141,12 @@
   }
   .tf-btn-outline:hover { border-color: hsl(var(--secondary) / 0.6); }
   .tf-btn-coffee {
-    @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-bold transition-opacity hover:opacity-90;
+    @apply inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-bold transition-opacity hover:opacity-90;
     background: hsl(var(--highlight)); color: hsl(var(--highlight-foreground));
   }
   /* Header coffee: subtle outline; solid stays in footer/support sections */
   .tf-btn-coffee-outline {
-    @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-border bg-transparent px-4 text-sm font-semibold text-foreground transition-colors;
+    @apply inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-border bg-transparent px-4 text-sm font-semibold text-foreground transition-colors;
   }
   .tf-btn-coffee-outline:hover { border-color: hsl(var(--highlight)); color: hsl(var(--foreground)); }
 }

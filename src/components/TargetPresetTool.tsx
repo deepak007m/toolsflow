@@ -10,6 +10,7 @@ import {
   formatBytes,
 } from "@/lib/compressToTarget";
 import type { TargetPreset } from "@/data/targetPresets";
+import { ErrorActions } from "@/components/ErrorActions";
 
 interface ResultState {
   blob: Blob;
@@ -203,6 +204,7 @@ export const TargetPresetTool = ({ preset }: { preset: TargetPreset }) => {
       {error && (
         <p role="alert" className="text-sm text-destructive">
           {error}
+          <ErrorActions onRetry={() => fileInputRef.current?.click()} retryLabel="Choose another file" />
         </p>
       )}
 

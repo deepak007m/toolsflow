@@ -62,7 +62,7 @@ const GuideArticle = () => {
   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-lg font-bold">D</div>
   <div>
     <p className="text-sm font-semibold"><Link to="/about-us" className="hover:underline">Deepak Mahto</Link></p>
-    <p className="text-sm text-muted-foreground">BCA (AI) student, built ToolsFlow for college forms</p>
+    <p className="text-sm text-muted-foreground">Maker of ToolsFlow</p>
     <p className="text-xs text-muted-foreground">Last updated: December 2026</p>
   </div>
 </div>

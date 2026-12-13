@@ -37,7 +37,7 @@ export const ToolCard = ({ title, description, icon: Icon, path, colorVar = "--c
     <button type="button" aria-pressed={fav}
       aria-label={fav ? t("card.unfavorite") : t("card.favorite")}
       onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleFavorite(slug); }}
-      className={`absolute right-2.5 top-2.5 rounded-full p-1.5 transition-colors hover:bg-accent ${fav ? "text-secondary" : "text-muted-foreground/50 hover:text-secondary"}`}>
+      className={`absolute right-2.5 top-2.5 flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-accent ${fav ? "text-secondary" : "text-muted-foreground hover:text-secondary"}`}>
       <Star className="h-4 w-4" fill={fav ? "currentColor" : "none"} />
     </button>
   </Link>

@@ -67,7 +67,7 @@ const SupportUs = () => {
             We keep powerful tools free for everyone. Your support helps us run
             servers, APIs, and build future features.
           </p>
-          <p className="text-xs text-muted-foreground/70 flex items-center justify-center gap-2 flex-wrap">
+          <p className="text-xs text-muted-foreground flex items-center justify-center gap-2 flex-wrap">
             <Shield className="h-3.5 w-3.5" /> 100% secure payments
             <span>•</span> No subscription <span>•</span> One-time support
           </p>
