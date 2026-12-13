@@ -15,9 +15,11 @@
 //    with holes in independent testing; WASM is slower but correct.
 //  - dtype "q8" = model_quantized.onnx (6.6MB vs 25.9MB fp32).
 
-const TRANSFORMERS_URL =
-  "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js";
-const MODEL_ID = "Xenova/modnet";
+// Self-hosted same-origin (public/modnet + public/modnet-models): the CDN/HF
+// path failed on Deepak's phone (model download error) — same-origin removes
+// CDN/HF/CORS/CSP as failure points and lets the SW runtime-cache the files.
+const TRANSFORMERS_URL = "/modnet/transformers.min.js";
+const MODEL_ID = "modnet";
 
 export interface ModnetProgress {
   phase: "downloading" | "processing";
@@ -36,7 +38,9 @@ async function loadSegmenter(): Promise<(input: string) => Promise<unknown>> {
   // @vite-ignore: intentionally a runtime CDN import, not bundled.
   const transformers = await import(/* @vite-ignore */ TRANSFORMERS_URL);
   const { pipeline, env } = transformers;
-  env.allowLocalModels = false;
+  env.allowLocalModels = true;
+  env.allowRemoteModels = false;
+  env.localModelPath = "/modnet-models/";
   env.useBrowserCache = true;
   if (env.backends?.onnx?.wasm) {
     // Single thread: multi-thread WASM needs cross-origin isolation
@@ -45,8 +49,8 @@ async function loadSegmenter(): Promise<(input: string) => Promise<unknown>> {
     // Point at the plain WASM build (11MB) instead of the default JSEP
     // build (21.6MB, WebGPU-oriented) that ships beside the library.
     env.backends.onnx.wasm.wasmPaths = {
-      wasm: "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0-dev.20250409-89f8206ba4/dist/ort-wasm-simd-threaded.wasm",
-      mjs: "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0-dev.20250409-89f8206ba4/dist/ort-wasm-simd-threaded.mjs",
+      wasm: "/modnet/ort-wasm-simd-threaded.wasm",
+      mjs: "/modnet/ort-wasm-simd-threaded.mjs",
     };
   }
   return pipeline("background-removal", MODEL_ID, {
@@ -178,8 +182,9 @@ export async function removeBackgroundModnet(
     }
   } catch (e) {
     if (e instanceof Error && /discarded|separated|unexpected|prepare/.test(e.message)) throw e;
+    const detail = e instanceof Error ? `${e.name}: ${e.message}`.slice(0, 160) : String(e).slice(0, 160);
     throw new Error(
-      "On-device AI background removal could not run (the model download may have failed). Check your connection and try again.",
+      `On-device AI background removal could not run (${detail}). Check your connection and try again.`,
     );
   } finally {
     activeListener = null;
