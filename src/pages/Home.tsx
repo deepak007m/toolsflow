@@ -120,8 +120,8 @@ const Home = () => {
   const location = useLocation();
   const [search, setSearch] = useState(searchParams.get("q") ?? "");
   const [activeCategory, setActiveCategory] = useState("All tools");
-  const [showAll, setShowAll] = useState(false);
-  const [visibleCount, setVisibleCount] = useState(12);
+  const [showAll, setShowAll] = useState(true);
+  const [visibleCount, setVisibleCount] = useState(6);
   const [openCat, setOpenCat] = useState<string | null>(null);
   const [dropped, setDropped] = useState<File | null>(null);
   const [dragOver, setDragOver] = useState(false);
@@ -370,12 +370,17 @@ const Home = () => {
 
           {/* All-tools directory (collapsed until asked) */}
           <div ref={allToolsRef} id="all-tools" className="mt-10 scroll-mt-24">
-            <h3 className="font-display text-xl font-bold">{t("directory.allTools")}</h3>
-            <div className="relative mt-4 max-w-lg">
+            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <div>
+                <h3 className="font-display text-2xl font-bold">{t("directory.allTools")}</h3>
+                <p className="tf-small mt-1 text-muted-foreground">{t("directory.note")}</p>
+              </div>
+            <div className="relative w-full max-w-lg shrink-0">
               <TfSearchCommandIcon className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
               <Input type="search" placeholder={t("directory.searchPlaceholder")}
                 value={search} onChange={(e) => { setSearch(e.target.value); setShowAll(true); setVisibleCount(12); }}
                 className="h-12 rounded-full border-border bg-card pl-12 pr-4 text-base" />
+            </div>
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
               {["All tools", ...tfCategories.filter((c) => c.tools.length).map((c) => c.name)].map((name) => (
@@ -414,12 +419,9 @@ const Home = () => {
                 </button>
               </>
             ) : (
-              <p className="tf-small mt-4 text-muted-foreground">
-                {t("directory.note")}{" "}
-                <button type="button" onClick={() => setShowAll(true)} className="font-semibold text-secondary hover:underline">
-                  {t("directory.showFull")}
-                </button>.
-              </p>
+              <button type="button" onClick={() => setShowAll(true)} className="mt-4 text-sm font-semibold text-secondary hover:underline">
+                {t("directory.showFull")}
+              </button>
             )}
           </div>
         </section>
@@ -447,14 +449,14 @@ const Home = () => {
 
         {/* 6. Support / coffee */}
         <section aria-label="Support ToolsFlow" className="py-12 md:py-16">
-          <div className="tf-card flex flex-col gap-5 p-6 md:flex-row md:items-center md:p-8">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px]"
-              style={{ background: "hsl(var(--highlight) / 0.18)", color: "hsl(var(--highlight))" }}>
-              <TfCoffeeIcon className="h-6 w-6" />
+          <div className="tf-card relative overflow-hidden flex flex-col gap-5 p-6 md:flex-row md:items-center md:p-10" style={{background:"linear-gradient(120deg, hsl(var(--highlight) / 0.14), hsl(var(--card)) 55%)"}}>
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[16px]"
+              style={{ background: "hsl(var(--highlight) / 0.22)", color: "hsl(var(--highlight))" }}>
+              <TfCoffeeIcon className="h-7 w-7" />
             </span>
             <div className="flex-1">
-              <h2>{t("support.title")}</h2>
-              <p className="mt-2 max-w-2xl text-muted-foreground">{t("support.body")}</p>
+              <h2 className="font-display text-2xl md:text-3xl">{t("support.title")}</h2>
+              <p className="mt-2 max-w-xl text-muted-foreground">{t("support.body")}</p>
             </div>
             <NavLink to="/support-us" className="tf-btn-coffee h-12 shrink-0 rounded-[12px] px-6 text-base">
               <TfCoffeeIcon className="h-5 w-5" /> {t("coffee.button")}
