@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { track } from "@/lib/analytics";
+import { PWA_INSTALL_PROMOTION } from "@/lib/featureFlags";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -47,6 +48,7 @@ export function useInstallPrompt() {
   const canPrompt = !!deferred;
 
   const install = async () => {
+    if (!PWA_INSTALL_PROMOTION) return; // promotion paused — see featureFlags
     track("install_prompt_clicked");
     if (deferred) {
       await deferred.prompt();
@@ -61,7 +63,7 @@ export function useInstallPrompt() {
     }
   };
 
-  return { installed, canPrompt, showButton: !installed, install, iosHelp, setIosHelp };
+  return { installed, canPrompt, showButton: PWA_INSTALL_PROMOTION && !installed, install, iosHelp, setIosHelp };
 }
 
 /** Mobile install banner (dismissible, snoozed 7 days) + iOS instructions sheet. */
@@ -83,7 +85,7 @@ export function InstallAppBanner() {
     // Banner is sm:hidden — never count a "shown" event on desktop/tablet
     // where it is CSS-hidden, or the install funnel is corrupted.
     const bannerVisible = typeof window !== "undefined" && window.matchMedia("(max-width: 639px)").matches;
-    if (ready && bannerVisible && !installed && !dismissed && !shownRef.sent) {
+    if (PWA_INSTALL_PROMOTION && ready && bannerVisible && !installed && !dismissed && !shownRef.sent) {
       shownRef.sent = true;
       track("install_prompt_shown");
     }
@@ -101,7 +103,7 @@ export function InstallAppBanner() {
 
   return (
     <>
-      {ready && !installed && !dismissed && (
+      {PWA_INSTALL_PROMOTION && ready && !installed && !dismissed && (
         <div role="dialog" aria-label="Install ToolsFlow app" className={`fixed inset-x-3 ${bottomCls} z-[90] flex items-center gap-3 rounded-2xl border border-border/50 bg-card/80 p-3 shadow-xl ring-1 ring-white/10 backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-card/65 sm:hidden`}>
           <img src="/logo-72.png" alt="ToolsFlow logo" width={44} height={44} className="h-11 w-11 shrink-0 object-contain" />
           <div className="min-w-0 flex-1">
@@ -112,7 +114,7 @@ export function InstallAppBanner() {
           <button onClick={dismiss} aria-label="Dismiss install prompt" className="shrink-0 px-1 text-muted-foreground">✕</button>
         </div>
       )}
-      {iosHelp && (
+      {PWA_INSTALL_PROMOTION && iosHelp && (
         <div role="dialog" aria-label="Install ToolsFlow" className="fixed inset-0 z-[110] grid place-items-end bg-black/50 p-3" onClick={() => setIosHelp(false)}>
           <div className="w-full max-w-md rounded-2xl bg-card p-5" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center gap-3">
