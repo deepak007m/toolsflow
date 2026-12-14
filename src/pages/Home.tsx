@@ -183,7 +183,7 @@ const Home = () => {
 
       <div className="animate-slide-up">
         {/* 1. Hero split 7/5 */}
-        <section className="tf-hero grid items-center gap-8 py-12 md:py-14 lg:grid-cols-12 lg:gap-6" style={{ minHeight: undefined }}>
+        <section className="grid items-center gap-8 py-12 md:py-14 lg:grid-cols-12 lg:gap-6" style={{ minHeight: undefined }}>
           <div className="lg:col-span-7">
             <p className="tf-eyebrow">{t("home.heroEyebrow")}</p>
             <h1 className="mt-3 max-w-xl">{t("home.heroH1")}</h1>
