@@ -367,182 +367,304 @@ function assertModnetCutoutSane(img: RawCutout, afterRepair = false): void {
 
 /**
  * Repair MODNet mask holes before compositing. The quantized model
- * collapses on bright skin / white clothing against a contrasting
+ * collapses on bright skin / light clothing against a contrasting
  * background (verified on a real blue-background, white-shirt portrait:
  * chin alpha mean 77, neck 0, shirt 40 — the face blows out to the spec
  * colour). The original RGB survives under the transparent pixels, so
- * restoring alpha restores the subject. Three passes:
+ * restoring alpha restores the subject.
  *
- *  1. Alpha remap — push semi-opaque subject pixels solid, keep a soft
- *     ramp for hair edges, drop faint background haze to zero.
+ * v2 (15 Dec, yellow-wall phone failure): the old repair forced alpha
+ * inside a wide face ellipse + torso trapezoid for any pixel far from a
+ * single per-channel border median. On a yellow wall with a grey shirt
+ * that median is a Franken-colour far from the actual wall, so the wall
+ * beside the jaw/shoulders was restored as a yellow blob with an
+ * ellipse-shaped edge, while grey shoulders outside the trapezoid
+ * stayed faded. Raw model alpha on the wall was 0 — the repair created
+ * the blob. Geometry priors are now only a narrow, colour-gated rescue;
+ * the main passes are colour-cluster based:
+ *
+ *  1. Alpha remap — semi-opaque subject pixels solid, faint haze zero.
  *  2. Interior hole fill — transparent regions not connected to the
- *     image border are inside the subject, never background.
- *  3. Face-ellipse + torso force-opaque — inside the central ellipse
- *     (and the widening neck/shirt trapezoid below it), force alpha up
- *     for pixels whose colour is far from the measured background
- *     colour. The colour gate is what stops this restoring actual
- *     background beside the jaw/shoulders: blue wall stays removed,
- *     skin and white shirt (both far from blue) come back. On a white
- *     background, skin is still far from white and is restored; a white
- *     shirt is near the background colour and stays as the model left
- *     it, which composites invisibly on a light spec background.
+ *     border are inside the subject, never background.
+ *  3. Background-blob removal — pixels whose colour matches a border
+ *     background cluster (and not a subject colour), connected to the
+ *     border, are background even if the model kept them.
+ *  4. Subject-colour region growing — from confident subject pixels,
+ *     flood into faded pixels whose colour matches a subject colour
+ *     cluster (skin, hair, shirt…) and is clearly not background.
+ *     This restores grey/white shoulders wherever they are, without
+ *     restoring the wall beside them.
+ *  5. Narrow face rescue + edge peel/decontamination against the
+ *     nearest background cluster colour.
  */
+interface ColourCluster { r: number; g: number; b: number; count: number }
+
+function buildClusters(
+  data: Uint8ClampedArray,
+  include: (p: number) => boolean,
+  total: number,
+  step: number,
+  maxClusters: number,
+  minFrac = 0.004,
+): ColourCluster[] {
+  const bins = new Map<number, ColourCluster>();
+  let sampled = 0;
+  for (let p = 0; p < total; p += step) {
+    if (!include(p)) continue;
+    sampled++;
+    const i = p * 4;
+    const key = ((data[i] >> 5) << 6) | ((data[i + 1] >> 5) << 3) | (data[i + 2] >> 5);
+    let bin = bins.get(key);
+    if (!bin) {
+      bin = { r: 0, g: 0, b: 0, count: 0 };
+      bins.set(key, bin);
+    }
+    bin.r += data[i];
+    bin.g += data[i + 1];
+    bin.b += data[i + 2];
+    bin.count++;
+  }
+  const minCount = Math.max(12, sampled * minFrac);
+  return [...bins.values()]
+    .filter((bin) => bin.count >= minCount)
+    .sort((a, b) => b.count - a.count)
+    .slice(0, maxClusters)
+    .map((bin) => ({
+      r: bin.r / bin.count,
+      g: bin.g / bin.count,
+      b: bin.b / bin.count,
+      count: bin.count,
+    }));
+}
+
 function repairCutoutAlpha(img: RawCutout): void {
   const { data, width: w, height: h } = img;
   const total = w * h;
 
-  // Background reference colour: median of border pixels the model is
-  // confident are background. Falls back to all border pixels.
-  const border: number[] = [];
-  const collect = (x: number, y: number) => border.push(y * w + x);
-  for (let x = 0; x < w; x += 2) {
-    collect(x, 0);
-    collect(x, h - 1);
-  }
-  for (let y = 0; y < h; y += 2) {
-    collect(0, y);
-    collect(w - 1, y);
-  }
-  const confident = border.filter((p) => data[p * 4 + 3] < 10);
-  const refPixels = confident.length >= 20 ? confident : border;
-  const channelMedian = (c: number) => {
-    const values = refPixels.map((p) => data[p * 4 + c]).sort((a, b) => a - b);
-    return values[Math.floor(values.length / 2)] ?? 0;
-  };
-  const bgR = channelMedian(0);
-  const bgG = channelMedian(1);
-  const bgB = channelMedian(2);
-
-  // Original model alpha, kept for the torso/edge passes below.
   const origAlpha = new Uint8Array(total);
   for (let p = 0; p < total; p++) origAlpha[p] = data[p * 4 + 3];
 
-  // 1. Alpha remap — sharp. The old soft ramp (8–110, pow 0.8) left wide
-  // semi-transparent bands: shoulders faded into the spec colour and the
-  // cut line looked blurry. Now the transition band is narrow and steep,
-  // so edges read as a clean cut with ~1px of anti-aliasing.
+  const isBorder = (p: number) => {
+    const x = p % w;
+    const y = (p / w) | 0;
+    return x === 0 || y === 0 || x === w - 1 || y === h - 1;
+  };
+  const dist2 = (r: number, g: number, b: number, c: ColourCluster) => {
+    const dr = r - c.r;
+    const dg = g - c.g;
+    const db = b - c.b;
+    return dr * dr + dg * dg + db * db;
+  };
+  const nearestDist = (clusters: ColourCluster[], r: number, g: number, b: number) => {
+    let best = Infinity;
+    for (const c of clusters) {
+      const d = dist2(r, g, b, c);
+      if (d < best) best = d;
+    }
+    return Math.sqrt(best);
+  };
+  // Subject colours first: alpha >= 56, not >= 160 — faded clothing the
+  // model half-believes (white shirt alpha ~40-114) must still teach us
+  // its colour, or region growing has no shirt colour to grow into.
+  const subjectRaw = buildClusters(data, (p) => origAlpha[p] >= 56, total, 2, 20, 0.001);
+  // Background clusters from the TOP and upper-side borders only.
+  // Passport shoulders touch the bottom/lower-side borders, so a grey
+  // shirt otherwise becomes a "background" cluster and gets removed;
+  // the top border is background in any sane portrait. Multiple
+  // clusters — real walls are gradients; one median matches none.
+  // A cluster needs >= 3% of confident border pixels, else stray
+  // skin/shirt edge pixels become "background" and eat the face.
+  const isBgBorder = (p: number) => {
+    const x = p % w;
+    const y = (p / w) | 0;
+    return y === 0 || ((x === 0 || x === w - 1) && y < h * 0.35);
+  };
+  let confidentTop = 0;
+  for (let p = 0; p < total; p++) {
+    if (isBgBorder(p) && origAlpha[p] < 10) confidentTop++;
+  }
+  let bgClusters =
+    confidentTop >= (w + h * 0.7) * 0.25
+      ? buildClusters(data, (p) => isBgBorder(p) && origAlpha[p] < 10, total, 1, 14, 0.03)
+      : buildClusters(data, (p) => isBorder(p) && origAlpha[p] < 10, total, 1, 14, 0.03);
+  if (bgClusters.length === 0) {
+    bgClusters = buildClusters(data, isBorder, total, 1, 14, 0.03);
+  }
+  // Subject clusters minus background colours: a kept background blob
+  // must not teach us that wall-yellow is a subject colour.
+  let subjectClusters = subjectRaw.filter(
+    (c) => nearestDist(bgClusters, c.r, c.g, c.b) > 32,
+  );
+  if (subjectClusters.length === 0) {
+    subjectClusters = buildClusters(data, (p) => origAlpha[p] >= 28, total, 2, 20, 0.001)
+      .filter((c) => nearestDist(bgClusters, c.r, c.g, c.b) > 32);
+  }
+
+  // Colour-distance lookup per 8-step colour bin (32^3 bins): per-pixel
+  // cluster distance over a 1600px photo would be ~100M operations on a
+  // phone; the bin cache makes it a table lookup. 8-step bins keep the
+  // distance error under ~7, inside the gate margins (coarser bins
+  // misclassified shirt/skin and ate them — verified in testing).
+  const binDistBg = new Float32Array(32768).fill(-1);
+  const binDistSubj = new Float32Array(32768).fill(-1);
+  const colourDists = (p: number): [number, number] => {
+    const i = p * 4;
+    const key = ((data[i] >> 3) << 10) | ((data[i + 1] >> 3) << 5) | (data[i + 2] >> 3);
+    if (binDistBg[key] < 0) {
+      const r = (data[i] & 0xf8) + 4;
+      const g = (data[i + 1] & 0xf8) + 4;
+      const b = (data[i + 2] & 0xf8) + 4;
+      binDistBg[key] = bgClusters.length ? nearestDist(bgClusters, r, g, b) : 999;
+      binDistSubj[key] = subjectClusters.length ? nearestDist(subjectClusters, r, g, b) : 999;
+    }
+    return [binDistBg[key], binDistSubj[key]];
+  };
+
+  // 1. Alpha remap — narrow, steep transition so edges read as a clean
+  // cut; threshold low enough that faded light clothing goes solid.
   for (let p = 0; p < total; p++) {
     const i = p * 4 + 3;
     const a = data[i];
     if (a <= 16) data[i] = 0;
-    else if (a >= 72) data[i] = 255;
-    else data[i] = Math.round(255 * Math.pow((a - 16) / 56, 1.35));
+    else if (a >= 88) data[i] = 255;
+    else data[i] = Math.round(255 * Math.pow((a - 16) / 72, 1.3));
   }
 
-  // 2. Interior hole fill: flood transparent pixels from the border;
-  // anything transparent the flood cannot reach is a subject hole.
-  const reached = new Uint8Array(total);
-  const queue = new Int32Array(total);
-  let head = 0;
-  let tail = 0;
-  const seed = (p: number) => {
-    if (reached[p] || data[p * 4 + 3] >= 128) return;
-    reached[p] = 1;
-    queue[tail++] = p;
+  const flood = (
+    seed: (p: number) => boolean,
+    passable: (p: number) => boolean,
+    visit: (p: number) => void,
+  ) => {
+    const reached = new Uint8Array(total);
+    const queue = new Int32Array(total);
+    let head = 0;
+    let tail = 0;
+    const push = (p: number) => {
+      if (reached[p] || !passable(p)) return;
+      reached[p] = 1;
+      queue[tail++] = p;
+    };
+    for (let p = 0; p < total; p++) if (seed(p)) push(p);
+    while (head < tail) {
+      const p = queue[head++];
+      visit(p);
+      const x = p % w;
+      if (x > 0) push(p - 1);
+      if (x < w - 1) push(p + 1);
+      if (p >= w) push(p - w);
+      if (p < total - w) push(p + w);
+    }
+    return reached;
   };
-  for (let x = 0; x < w; x++) {
-    seed(x);
-    seed((h - 1) * w + x);
-  }
-  for (let y = 0; y < h; y++) {
-    seed(y * w);
-    seed(y * w + w - 1);
-  }
-  while (head < tail) {
-    const p = queue[head++];
-    const x = p % w;
-    if (x > 0) seed(p - 1);
-    if (x < w - 1) seed(p + 1);
-    if (p >= w) seed(p - w);
-    if (p < total - w) seed(p + w);
-  }
+
+  // 2. Interior hole fill.
+  const reachedFromBorder = flood(
+    isBorder,
+    (p) => data[p * 4 + 3] < 128,
+    () => {},
+  );
   for (let p = 0; p < total; p++) {
-    if (!reached[p] && data[p * 4 + 3] < 128) data[p * 4 + 3] = 255;
+    if (!reachedFromBorder[p] && data[p * 4 + 3] < 128) data[p * 4 + 3] = 255;
   }
 
-  // 3. Face ellipse + torso, gated by distance from the background
-  // colour. NO wide feather: the old 0.05-width torso feather plus a
-  // narrow trapezoid left the shoulders/body semi-transparent (visible
-  // fade at the bottom corners). The torso now widens fast enough to
-  // cover real shoulders, reaches the frame edges at the bottom, and is
-  // solid inside — the colour gate (plus a whisper of model alpha below
-  // the neck) is what keeps actual background out, not feathering.
+  // 3. Background-blob removal: border-connected pixels that match a
+  // background cluster and do not match a subject colour are wall,
+  // whatever alpha the model (or hole fill) gave them. Subject colours
+  // are protected by the subject-distance margin, so a grey shirt in
+  // front of a grey-ish wall survives.
+  // Two tiers: exact background colour is wall whatever the model said;
+  // near-background is only wall where the model was not confident —
+  // otherwise the flood leaks through skin highlights (yellow wall vs
+  // lit forehead) and eats the face, verified in testing.
+  const bgLike = (p: number) => {
+    const [dBg, dSubj] = colourDists(p);
+    if (dBg < 34 && dBg + 30 < dSubj) return true;
+    if (origAlpha[p] < 128 && dBg < 48 && dBg + 22 < dSubj) return true;
+    // Pale wall the model half-kept beside the head/neck (alpha 40-88,
+    // colour between wall and skin): remove above the shirt zone.
+    // Below it, faded clothing lives and region growing decides.
+    return origAlpha[p] < 88 && dBg < 64 && dBg + 8 < dSubj && p < total * 0.66;
+  };
+  flood(isBorder, bgLike, (p) => {
+    if (data[p * 4 + 3] > 0) data[p * 4 + 3] = 0;
+  });
+
+  // 4. Subject-colour region growing: restore faded subject (shoulders,
+  // neck, chin) connected to confident subject, gated by colour.
+  if (subjectClusters.length > 0) {
+    flood(
+      (p) => data[p * 4 + 3] >= 255 && !bgLike(p),
+      (p) => {
+        if (data[p * 4 + 3] >= 255) return !bgLike(p);
+        const [dBg, dSubj] = colourDists(p);
+        return dSubj < 72 && dBg > dSubj + 18;
+      },
+      (p) => {
+        if (data[p * 4 + 3] < 255) data[p * 4 + 3] = 255;
+      },
+    );
+  }
+
+  // 5a. Narrow face rescue: skin/hair-coloured pixels inside a tight
+  // central ellipse (neck/chin collapse zone), still colour-gated so
+  // wall beside the jaw is never restored.
   for (let y = 0; y < h; y++) {
     const fy = y / h;
-    // Torso half-width (fraction of width): neck → shoulders → frame edge.
-    const torsoHalf =
-      fy <= 0.52 ? 0 : 0.2 + 0.32 * Math.sqrt(Math.min(1, (fy - 0.52) / 0.28));
+    const ey = (fy - 0.4) / 0.27;
+    if (ey * ey >= 1) continue;
     for (let x = 0; x < w; x++) {
       const p = y * w + x;
       const i = p * 4;
       if (data[i + 3] >= 255) continue;
-      const fx = x / w;
-      const ex = (fx - 0.5) / 0.24;
-      const ey = (fy - 0.4) / 0.3;
-      const r = Math.sqrt(ex * ex + ey * ey);
-      let region = 0;
-      if (r < 1) region = r <= 0.94 ? 1 : (1 - r) / 0.06;
-      // No model-alpha requirement: the white-shirt chest measures
-      // alpha ~0 in the raw mask, so gating on it re-blows the body.
-      // The colour gate alone keeps the actual background out.
-      if (torsoHalf > 0) {
-        const dx = Math.abs(fx - 0.5);
-        if (dx < torsoHalf) {
-          const edge = torsoHalf - dx;
-          region = Math.max(region, edge >= 0.004 ? 1 : edge / 0.004);
-        }
-      }
-      if (region <= 0) continue;
-      const dr = data[i] - bgR;
-      const dg = data[i + 1] - bgG;
-      const db = data[i + 2] - bgB;
-      const dist = Math.sqrt(dr * dr + dg * dg + db * db);
-      const colourGate = Math.min(1, Math.max(0, (dist - 25) / 35));
-      const forced = Math.round(255 * region * colourGate);
-      if (forced > data[i + 3]) data[i + 3] = forced;
+      const ex = (x / w - 0.5) / 0.2;
+      if (ex * ex + ey * ey >= 1) continue;
+      const [dBg, dSubj] = colourDists(p);
+      if (dBg > 70 && dSubj < 88) data[i + 3] = 255;
     }
   }
 
-  // 4. Edge cleanup — kill the coloured fringe and sharpen the cut.
-  // Boundary pixels are blends of subject + background colour (the blue
-  // line along jaw/shoulders on a blue backdrop). A boundary pixel whose
-  // colour is still close to the background is mostly background: drop
-  // it. Remaining semi-transparent boundary pixels are decontaminated by
-  // unmixing the background colour out of their RGB.
-  // Peel up to 3 layers: the fringe is 2–3px wide, and only the
-  // outermost pixel touches transparency on the first pass.
+  // 5b. Edge cleanup: boundary pixels still matching the background are
+  // mostly background (coloured fringe) — drop them; decontaminate the
+  // rest by unmixing the nearest background cluster colour. Thresholds
+  // are tighter than v1 so light-grey clothing edges are not eaten.
   for (let pass = 0; pass < 3; pass++) {
-  const alphaCopy = new Uint8Array(total);
-  for (let p = 0; p < total; p++) alphaCopy[p] = data[p * 4 + 3];
-  const isEdge = (p: number, x: number) =>
-    (x > 0 && alphaCopy[p - 1] < 64) ||
-    (x < w - 1 && alphaCopy[p + 1] < 64) ||
-    (p >= w && alphaCopy[p - w] < 64) ||
-    (p < total - w && alphaCopy[p + w] < 64);
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      const p = y * w + x;
-      const i = p * 4;
-      const a = alphaCopy[p];
-      if (a === 0 || !isEdge(p, x)) continue;
-      const dr = data[i] - bgR;
-      const dg = data[i + 1] - bgG;
-      const db = data[i + 2] - bgB;
-      const dist = Math.sqrt(dr * dr + dg * dg + db * db);
-      if (dist < 95) {
-        data[i + 3] = 0;
-        continue;
-      }
-      if (dist < 130) data[i + 3] = Math.min(a, 48);
-      // Decontaminate: obs = c·fg + (1−c)·bg  ⇒  fg = (obs − (1−c)·bg)/c
-      const c = Math.max(a, origAlpha[p]) / 255;
-      if (c > 0.15 && c < 0.98) {
-        data[i] = Math.min(255, Math.max(0, Math.round((data[i] - (1 - c) * bgR) / c)));
-        data[i + 1] = Math.min(255, Math.max(0, Math.round((data[i + 1] - (1 - c) * bgG) / c)));
-        data[i + 2] = Math.min(255, Math.max(0, Math.round((data[i + 2] - (1 - c) * bgB) / c)));
+    const alphaCopy = new Uint8Array(total);
+    for (let p = 0; p < total; p++) alphaCopy[p] = data[p * 4 + 3];
+    const isEdge = (p: number, x: number) =>
+      (x > 0 && alphaCopy[p - 1] < 64) ||
+      (x < w - 1 && alphaCopy[p + 1] < 64) ||
+      (p >= w && alphaCopy[p - w] < 64) ||
+      (p < total - w && alphaCopy[p + w] < 64);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const p = y * w + x;
+        const i = p * 4;
+        const a = alphaCopy[p];
+        if (a === 0 || !isEdge(p, x)) continue;
+        const [dBg, dSubj] = colourDists(p);
+        if (dBg < 52 && dBg + 15 < dSubj) {
+          data[i + 3] = 0;
+          continue;
+        }
+        if (dBg < 78 && dBg + 15 < dSubj) data[i + 3] = Math.min(a, 48);
+        // Decontaminate against nearest background cluster.
+        let nearest: ColourCluster | null = null;
+        let best = Infinity;
+        for (const c of bgClusters) {
+          const d = dist2(data[i], data[i + 1], data[i + 2], c);
+          if (d < best) {
+            best = d;
+            nearest = c;
+          }
+        }
+        const cMix = Math.max(a, origAlpha[p]) / 255;
+        if (nearest && cMix > 0.15 && cMix < 0.98) {
+          data[i] = Math.min(255, Math.max(0, Math.round((data[i] - (1 - cMix) * nearest.r) / cMix)));
+          data[i + 1] = Math.min(255, Math.max(0, Math.round((data[i + 1] - (1 - cMix) * nearest.g) / cMix)));
+          data[i + 2] = Math.min(255, Math.max(0, Math.round((data[i + 2] - (1 - cMix) * nearest.b) / cMix)));
+        }
       }
     }
-  }
   }
 }
 
