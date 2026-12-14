@@ -117,7 +117,7 @@ interface RawCutout {
  * or the central face ellipse mostly transparent. A wider shot where the
  * head is smaller than the ellipse still passes.
  */
-function assertModnetCutoutSane(img: RawCutout): void {
+function assertModnetCutoutSane(img: RawCutout, afterRepair = false): void {
   const { data, width, height, channels } = img;
   if (channels !== 4 || width < 2 || height < 2) {
     throw new Error("Background removal returned an unexpected image.");
@@ -128,7 +128,7 @@ function assertModnetCutoutSane(img: RawCutout): void {
     if (data[i] < 10) transparent++;
   }
   const fraction = transparent / total;
-  if (fraction < 0.02) {
+  if (!afterRepair && fraction < 0.02) {
     throw new Error("No background could be separated — the subject may fill the whole frame.");
   }
   if (fraction > 0.95) {
@@ -152,6 +152,128 @@ function assertModnetCutoutSane(img: RawCutout): void {
 }
 
 /**
+ * Repair MODNet mask holes before compositing. The quantized model
+ * collapses on bright skin / white clothing against a contrasting
+ * background (verified on a real blue-background, white-shirt portrait:
+ * chin alpha mean 77, neck 0, shirt 40 — the face blows out to the spec
+ * colour). The original RGB survives under the transparent pixels, so
+ * restoring alpha restores the subject. Three passes:
+ *
+ *  1. Alpha remap — push semi-opaque subject pixels solid, keep a soft
+ *     ramp for hair edges, drop faint background haze to zero.
+ *  2. Interior hole fill — transparent regions not connected to the
+ *     image border are inside the subject, never background.
+ *  3. Face-ellipse + torso force-opaque — inside the central ellipse
+ *     (and the widening neck/shirt trapezoid below it), force alpha up
+ *     for pixels whose colour is far from the measured background
+ *     colour. The colour gate is what stops this restoring actual
+ *     background beside the jaw/shoulders: blue wall stays removed,
+ *     skin and white shirt (both far from blue) come back. On a white
+ *     background, skin is still far from white and is restored; a white
+ *     shirt is near the background colour and stays as the model left
+ *     it, which composites invisibly on a light spec background.
+ */
+function repairCutoutAlpha(img: RawCutout): void {
+  const { data, width: w, height: h } = img;
+  const total = w * h;
+
+  // Background reference colour: median of border pixels the model is
+  // confident are background. Falls back to all border pixels.
+  const border: number[] = [];
+  const collect = (x: number, y: number) => border.push(y * w + x);
+  for (let x = 0; x < w; x += 2) {
+    collect(x, 0);
+    collect(x, h - 1);
+  }
+  for (let y = 0; y < h; y += 2) {
+    collect(0, y);
+    collect(w - 1, y);
+  }
+  const confident = border.filter((p) => data[p * 4 + 3] < 10);
+  const refPixels = confident.length >= 20 ? confident : border;
+  const channelMedian = (c: number) => {
+    const values = refPixels.map((p) => data[p * 4 + c]).sort((a, b) => a - b);
+    return values[Math.floor(values.length / 2)] ?? 0;
+  };
+  const bgR = channelMedian(0);
+  const bgG = channelMedian(1);
+  const bgB = channelMedian(2);
+
+  // 1. Alpha remap.
+  for (let p = 0; p < total; p++) {
+    const i = p * 4 + 3;
+    const a = data[i];
+    if (a <= 8) data[i] = 0;
+    else if (a >= 110) data[i] = 255;
+    else data[i] = Math.round(255 * Math.pow((a - 8) / 102, 0.8));
+  }
+
+  // 2. Interior hole fill: flood transparent pixels from the border;
+  // anything transparent the flood cannot reach is a subject hole.
+  const reached = new Uint8Array(total);
+  const queue = new Int32Array(total);
+  let head = 0;
+  let tail = 0;
+  const seed = (p: number) => {
+    if (reached[p] || data[p * 4 + 3] >= 128) return;
+    reached[p] = 1;
+    queue[tail++] = p;
+  };
+  for (let x = 0; x < w; x++) {
+    seed(x);
+    seed((h - 1) * w + x);
+  }
+  for (let y = 0; y < h; y++) {
+    seed(y * w);
+    seed(y * w + w - 1);
+  }
+  while (head < tail) {
+    const p = queue[head++];
+    const x = p % w;
+    if (x > 0) seed(p - 1);
+    if (x < w - 1) seed(p + 1);
+    if (p >= w) seed(p - w);
+    if (p < total - w) seed(p + w);
+  }
+  for (let p = 0; p < total; p++) {
+    if (!reached[p] && data[p * 4 + 3] < 128) data[p * 4 + 3] = 255;
+  }
+
+  // 3. Face ellipse + torso trapezoid, gated by distance from the
+  // background colour and feathered at the region edge.
+  for (let y = 0; y < h; y++) {
+    const fy = y / h;
+    // Torso half-width (fraction of width) grows from neck to shoulders.
+    const torsoHalf = fy <= 0.55 ? 0 : 0.15 + 0.37 * Math.sqrt(Math.min(1, (fy - 0.55) / 0.45));
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      if (data[i + 3] >= 250) continue;
+      const fx = x / w;
+      const ex = (fx - 0.5) / 0.24;
+      const ey = (fy - 0.4) / 0.3;
+      const r = Math.sqrt(ex * ex + ey * ey);
+      let region = 0;
+      if (r < 1) region = r <= 0.82 ? 1 : (1 - r) / 0.18;
+      if (torsoHalf > 0) {
+        const dx = Math.abs(fx - 0.5);
+        if (dx < torsoHalf) {
+          const edge = torsoHalf - dx;
+          region = Math.max(region, edge >= 0.05 ? 1 : edge / 0.05);
+        }
+      }
+      if (region <= 0) continue;
+      const dr = data[i] - bgR;
+      const dg = data[i + 1] - bgG;
+      const db = data[i + 2] - bgB;
+      const dist = Math.sqrt(dr * dr + dg * dg + db * db);
+      const colourGate = Math.min(1, Math.max(0, (dist - 35) / 50));
+      const forced = Math.round(255 * region * colourGate);
+      if (forced > data[i + 3]) data[i + 3] = forced;
+    }
+  }
+}
+
+/**
  * Remove the background on-device. Returns a transparent PNG data URL.
  * Throws a user-readable Error; callers fall back to flood-fill.
  */
@@ -170,6 +292,11 @@ export async function removeBackgroundModnet(
       const output = await segmenter(url);
       const img = (Array.isArray(output) ? output[0] : output) as RawCutout;
       assertModnetCutoutSane(img);
+      repairCutoutAlpha(img);
+      // After repair the face must actually be there; if it is still
+      // mostly transparent, reject so callers fall back instead of
+      // compositing a blown-out face.
+      assertModnetCutoutSane(img, true);
       const blob = await img.toBlob();
       return await new Promise<string>((resolve, reject) => {
         const reader = new FileReader();
