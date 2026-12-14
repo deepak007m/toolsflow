@@ -114,10 +114,10 @@ routes.push({
   path: "/passport-photo",
   title: `Free Passport & Visa Photo Maker for ${passportSpecs.length} Countries | ToolsFlow`,
   description:
-    "Make passport and visa photos free: exact official size per country, no sign-up, no watermark, print-ready 4x6 sheet. Cropping stays in your browser; optional Auto background uploads only with your confirmation.",
+    "Make passport and visa photos free: exact official size per country, no sign-up, no watermark, print-ready 4x6 sheet. Cropping and optional Auto background (on-device MODNet) run in your browser — nothing is ever uploaded.",
   h1: `Free Passport & Visa Photos for ${passportSpecs.length} Countries`,
   intro:
-    "Drop your photo, pick your country, download the exact official size — free, no sign-up, no watermark. Cropping runs in your browser; the optional Auto background AI cutout uploads only after you confirm. Most sites charge ~$8 for this.",
+    "Drop your photo, pick your country, download the exact official size — free, no sign-up, no watermark. Cropping and the optional Auto background AI cutout (on-device MODNet) run in your browser — nothing is ever uploaded. Most sites charge ~$8 for this.",
   body:
     "<h2>Countries</h2><ul>" +
     passportSpecs
@@ -131,7 +131,7 @@ for (const s of passportSpecs) {
     title: specTitle(s),
     description: specDescription(s),
     h1: `${s.country} ${s.document} Photo Maker`,
-    intro: `Free ${s.sizeLabel} ${s.country} ${s.document.toLowerCase()} photo (${s.pxW}x${s.pxH}px), ${s.background.toLowerCase()} background, print-ready 4x6 sheet. No sign-up, no watermark. Cropping stays in your browser; optional Auto background uploads only with your confirmation.`,
+    intro: `Free ${s.sizeLabel} ${s.country} ${s.document.toLowerCase()} photo (${s.pxW}x${s.pxH}px), ${s.background.toLowerCase()} background, print-ready 4x6 sheet. No sign-up, no watermark. Cropping and optional Auto background (on-device MODNet) run in your browser — nothing is ever uploaded.`,
     body:
       `<h2>Official requirements</h2><ul>` +
       `<li>Photo size: ${esc(s.sizeLabel)}</li>` +
