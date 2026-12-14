@@ -9,6 +9,7 @@ import { CountryCard, DropZoneWidget, VerifiedBadge } from "@/components/widgets
 import { passportSpecs } from "@/data/passportSpecs";
 import { openFeedback } from "@/lib/feedbackBus";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { PassportBeforeAfter } from "@/components/PassportBeforeAfter";
 
 const DOMAIN = "https://toolsflow.deepakmahto.me";
 
@@ -78,6 +79,8 @@ const PassportHub = () => {
         <section>
           <DropZoneWidget onFile={routeFile} />
         </section>
+
+        <PassportBeforeAfter />
 
         <section id="country-picker" className="space-y-5">
           <div className="relative max-w-md mx-auto">
