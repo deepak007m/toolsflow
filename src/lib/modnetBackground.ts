@@ -199,13 +199,20 @@ function repairCutoutAlpha(img: RawCutout): void {
   const bgG = channelMedian(1);
   const bgB = channelMedian(2);
 
-  // 1. Alpha remap.
+  // Original model alpha, kept for the torso/edge passes below.
+  const origAlpha = new Uint8Array(total);
+  for (let p = 0; p < total; p++) origAlpha[p] = data[p * 4 + 3];
+
+  // 1. Alpha remap — sharp. The old soft ramp (8–110, pow 0.8) left wide
+  // semi-transparent bands: shoulders faded into the spec colour and the
+  // cut line looked blurry. Now the transition band is narrow and steep,
+  // so edges read as a clean cut with ~1px of anti-aliasing.
   for (let p = 0; p < total; p++) {
     const i = p * 4 + 3;
     const a = data[i];
-    if (a <= 8) data[i] = 0;
-    else if (a >= 110) data[i] = 255;
-    else data[i] = Math.round(255 * Math.pow((a - 8) / 102, 0.8));
+    if (a <= 16) data[i] = 0;
+    else if (a >= 72) data[i] = 255;
+    else data[i] = Math.round(255 * Math.pow((a - 16) / 56, 1.35));
   }
 
   // 2. Interior hole fill: flood transparent pixels from the border;
@@ -239,26 +246,36 @@ function repairCutoutAlpha(img: RawCutout): void {
     if (!reached[p] && data[p * 4 + 3] < 128) data[p * 4 + 3] = 255;
   }
 
-  // 3. Face ellipse + torso trapezoid, gated by distance from the
-  // background colour and feathered at the region edge.
+  // 3. Face ellipse + torso, gated by distance from the background
+  // colour. NO wide feather: the old 0.05-width torso feather plus a
+  // narrow trapezoid left the shoulders/body semi-transparent (visible
+  // fade at the bottom corners). The torso now widens fast enough to
+  // cover real shoulders, reaches the frame edges at the bottom, and is
+  // solid inside — the colour gate (plus a whisper of model alpha below
+  // the neck) is what keeps actual background out, not feathering.
   for (let y = 0; y < h; y++) {
     const fy = y / h;
-    // Torso half-width (fraction of width) grows from neck to shoulders.
-    const torsoHalf = fy <= 0.55 ? 0 : 0.15 + 0.37 * Math.sqrt(Math.min(1, (fy - 0.55) / 0.45));
+    // Torso half-width (fraction of width): neck → shoulders → frame edge.
+    const torsoHalf =
+      fy <= 0.52 ? 0 : 0.2 + 0.32 * Math.sqrt(Math.min(1, (fy - 0.52) / 0.28));
     for (let x = 0; x < w; x++) {
-      const i = (y * w + x) * 4;
-      if (data[i + 3] >= 250) continue;
+      const p = y * w + x;
+      const i = p * 4;
+      if (data[i + 3] >= 255) continue;
       const fx = x / w;
       const ex = (fx - 0.5) / 0.24;
       const ey = (fy - 0.4) / 0.3;
       const r = Math.sqrt(ex * ex + ey * ey);
       let region = 0;
-      if (r < 1) region = r <= 0.82 ? 1 : (1 - r) / 0.18;
+      if (r < 1) region = r <= 0.94 ? 1 : (1 - r) / 0.06;
+      // No model-alpha requirement: the white-shirt chest measures
+      // alpha ~0 in the raw mask, so gating on it re-blows the body.
+      // The colour gate alone keeps the actual background out.
       if (torsoHalf > 0) {
         const dx = Math.abs(fx - 0.5);
         if (dx < torsoHalf) {
           const edge = torsoHalf - dx;
-          region = Math.max(region, edge >= 0.05 ? 1 : edge / 0.05);
+          region = Math.max(region, edge >= 0.004 ? 1 : edge / 0.004);
         }
       }
       if (region <= 0) continue;
@@ -266,10 +283,52 @@ function repairCutoutAlpha(img: RawCutout): void {
       const dg = data[i + 1] - bgG;
       const db = data[i + 2] - bgB;
       const dist = Math.sqrt(dr * dr + dg * dg + db * db);
-      const colourGate = Math.min(1, Math.max(0, (dist - 35) / 50));
+      const colourGate = Math.min(1, Math.max(0, (dist - 25) / 35));
       const forced = Math.round(255 * region * colourGate);
       if (forced > data[i + 3]) data[i + 3] = forced;
     }
+  }
+
+  // 4. Edge cleanup — kill the coloured fringe and sharpen the cut.
+  // Boundary pixels are blends of subject + background colour (the blue
+  // line along jaw/shoulders on a blue backdrop). A boundary pixel whose
+  // colour is still close to the background is mostly background: drop
+  // it. Remaining semi-transparent boundary pixels are decontaminated by
+  // unmixing the background colour out of their RGB.
+  // Peel up to 3 layers: the fringe is 2–3px wide, and only the
+  // outermost pixel touches transparency on the first pass.
+  for (let pass = 0; pass < 3; pass++) {
+  const alphaCopy = new Uint8Array(total);
+  for (let p = 0; p < total; p++) alphaCopy[p] = data[p * 4 + 3];
+  const isEdge = (p: number, x: number) =>
+    (x > 0 && alphaCopy[p - 1] < 64) ||
+    (x < w - 1 && alphaCopy[p + 1] < 64) ||
+    (p >= w && alphaCopy[p - w] < 64) ||
+    (p < total - w && alphaCopy[p + w] < 64);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const p = y * w + x;
+      const i = p * 4;
+      const a = alphaCopy[p];
+      if (a === 0 || !isEdge(p, x)) continue;
+      const dr = data[i] - bgR;
+      const dg = data[i + 1] - bgG;
+      const db = data[i + 2] - bgB;
+      const dist = Math.sqrt(dr * dr + dg * dg + db * db);
+      if (dist < 95) {
+        data[i + 3] = 0;
+        continue;
+      }
+      if (dist < 130) data[i + 3] = Math.min(a, 48);
+      // Decontaminate: obs = c·fg + (1−c)·bg  ⇒  fg = (obs − (1−c)·bg)/c
+      const c = Math.max(a, origAlpha[p]) / 255;
+      if (c > 0.15 && c < 0.98) {
+        data[i] = Math.min(255, Math.max(0, Math.round((data[i] - (1 - c) * bgR) / c)));
+        data[i + 1] = Math.min(255, Math.max(0, Math.round((data[i + 1] - (1 - c) * bgG) / c)));
+        data[i + 2] = Math.min(255, Math.max(0, Math.round((data[i + 2] - (1 - c) * bgB) / c)));
+      }
+    }
+  }
   }
 }
 
