@@ -169,7 +169,7 @@ const PassportCountry = () => {
           </ol>
           <p className="text-muted-foreground mt-4 max-w-3xl">
             Background not plain enough? Use the Auto background toggle in the tool above
-            (it explains the upload before anything is sent), or re-shoot against a plain wall.
+            (it runs on your device — nothing is uploaded), or re-shoot against a plain wall.
             Portal rejecting the file size? The{" "}
             <Link to="/image-compressor" className="text-primary hover:underline">Image Compressor</Link> shrinks
             JPGs to an exact KB target. Need a different size entirely? Try the{" "}

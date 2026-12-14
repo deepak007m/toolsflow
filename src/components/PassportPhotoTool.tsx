@@ -13,6 +13,7 @@ import { recordFile } from "@/lib/localData";
 import { track } from "@/lib/analytics";
 import { ErrorActions } from "@/components/ErrorActions";
 import { ActionButton, CopyButton } from "@/components/ActionFeedback";
+import { SpecBadge, type SpecMeasurements } from "@/components/SpecBadge";
 
 const COFFEE_KEY = "toolsflow:coffee-ask-shown";
 
@@ -129,6 +130,7 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
   const [bgProgress, setBgProgress] = useState<ModnetProgress | null>(null);
   const [processing, setProcessing] = useState<CutoutSource | null>(null);
   const [autoError, setAutoError] = useState<string | null>(null);
+  const [measured, setMeasured] = useState<SpecMeasurements | null>(null);
   const previewRef = useRef<HTMLCanvasElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const dragRef = useRef<{ px: number; py: number; ox: number; oy: number } | null>(null);
@@ -190,6 +192,36 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
     canvas.height = rendered.height;
     canvas.getContext("2d")!.drawImage(rendered, 0, 0);
   }, [activeImg, spec, zoom, offset, activeBg]);
+
+  // Measure the exact download for the spec check: JPG file size and the
+  // background colour/plainness sampled from the top edge of the render.
+  useEffect(() => {
+    if (!activeImg) { setMeasured(null); return; }
+    const t = setTimeout(() => {
+      const rendered = renderPhoto(activeImg, spec, zoom, offset.x, offset.y, activeBg);
+      const ctx = rendered.getContext("2d", { willReadFrequently: true })!;
+      // Sample the two top corners only — the head occupies the centre.
+      const stripH = Math.max(2, Math.round(rendered.height * 0.06));
+      const cornerW = Math.round(rendered.width * 0.22);
+      const left = ctx.getImageData(0, 0, cornerW, stripH).data;
+      const right = ctx.getImageData(rendered.width - cornerW, 0, cornerW, stripH).data;
+      const data = new Uint8ClampedArray(left.length + right.length);
+      data.set(left); data.set(right, left.length);
+      let n = 0, sr = 0, sg = 0, sb = 0, sr2 = 0, sg2 = 0, sb2 = 0;
+      for (let i = 0; i < data.length; i += 16) { // every 4th pixel
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        n++; sr += r; sg += g; sb += b; sr2 += r * r; sg2 += g * g; sb2 += b * b;
+      }
+      const mean = [sr / n, sg / n, sb / n];
+      const spread = [sr2 / n - mean[0] ** 2, sg2 / n - mean[1] ** 2, sb2 / n - mean[2] ** 2]
+        .reduce((a, v) => a + Math.sqrt(Math.max(0, v)), 0) / 3;
+      const bgHex = "#" + mean.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
+      rendered.toBlob((blob) => {
+        if (blob) setMeasured({ fileSizeKB: blob.size / 1024, bgHex, bgSpread: spread, bgMode: mode });
+      }, "image/jpeg", 0.92);
+    }, 300);
+    return () => clearTimeout(t);
+  }, [activeImg, spec, zoom, offset, activeBg, mode]);
 
   const maybeShowCoffee = () => {
     try {
@@ -578,6 +610,7 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
             </div>
           </div>
         )}
+        <SpecBadge spec={spec} measured={measured} />
       </CardContent>
     </Card>
   );

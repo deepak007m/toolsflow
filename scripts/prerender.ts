@@ -139,7 +139,14 @@ for (const s of passportSpecs) {
       `<li>Background: ${esc(s.background)}</li>` +
       `<li>Head size: ${esc(s.headRule)}</li>` +
       (s.fileRule ? `<li>Digital file: ${esc(s.fileRule)}</li>` : "") +
-      `</ul><p>${esc(s.notes)}</p>` +
+      `</ul>` +
+      `<h2>Spec check</h2><p>Every ${esc(s.country)} download is measured on your device before you save it: ` +
+      `dimensions exactly ${s.pxW} x ${s.pxH} pixels (${esc(s.sizeLabel)}), JPG format, measured file size` +
+      (s.fileMinKB || s.fileMaxKB ? ` checked against the official ${s.fileMinKB ? `${s.fileMinKB} KB-` : "up to "}${s.fileMaxKB ? `${s.fileMaxKB.toLocaleString()} KB` : ""} range` : "") +
+      `, background colour sampled from the top edge of the photo (required: ${esc(s.background)}), ` +
+      `and a head guide oval ${Math.round((s.headHeightPct / 100) * s.mmH * 10) / 10} mm tall to frame against (${esc(s.headRule)}). ` +
+      `Spec last verified December 2026. These are measurements of your download, not a promise about the outcome - the issuing authority makes the final decision.</p>` +
+      `<p>${esc(s.notes)}</p>` +
       `<p>Verified December 2026 against the official source: <a href="${esc(s.sourceUrl)}">${esc(s.sourceName)}</a>.</p>` +
       stepsHtml(specSteps(s)) +
       faqsHtml(specFaqs(s)),
