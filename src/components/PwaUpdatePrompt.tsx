@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 
 /** Registers the offline service worker and shows an update prompt when a new version is ready. */
 export function PwaUpdatePrompt() {
   const [waiting, setWaiting] = useState<ServiceWorker | null>(null);
+  const [updateReady, setUpdateReady] = useState(false);
+  const userRequestedRef = useRef(false);
   const { pathname } = useLocation();
   const bottomCls = pathname.startsWith("/passport-photo/")
     ? "bottom-[calc(var(--tf-tabbar-h)+9.5rem+env(safe-area-inset-bottom))]"
@@ -11,17 +13,16 @@ export function PwaUpdatePrompt() {
 
   useEffect(() => {
     if (!("serviceWorker" in navigator) || import.meta.env.DEV) return;
-    let reloading = false;
-    // Only reload for an UPDATE (a previous SW was controlling). On
-    // first install, clients.claim() also fires controllerchange —
-    // reloading then wipes a just-loaded photo and kills an in-flight
-    // MODNet model download on slow phones (precache can take minutes,
-    // so the reload landed mid-download and looked like a hang/failure).
+    // Decision: NEVER force-reload. The SW skipWaiting()s on install, so
+    // controllerchange can fire mid-photo / mid-model-download on an
+    // hourly update check. Reload only when the user taps Refresh in
+    // the prompt below. First install (no previous controller) shows
+    // nothing — clients.claim() firing controllerchange is not an update.
     const hadController = !!navigator.serviceWorker.controller;
     const onControllerChange = () => {
-      if (reloading || !hadController) return;
-      reloading = true;
-      window.location.reload();
+      if (!hadController) return;
+      if (userRequestedRef.current) window.location.reload();
+      else setUpdateReady(true);
     };
     navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);
 
@@ -46,7 +47,7 @@ export function PwaUpdatePrompt() {
     return () => navigator.serviceWorker.removeEventListener("controllerchange", onControllerChange);
   }, []);
 
-  if (!waiting) return null;
+  if (!waiting && !updateReady) return null;
   return (
     <div
       role="alert"
@@ -55,12 +56,16 @@ export function PwaUpdatePrompt() {
       <img src="/logo-72.png" alt="ToolsFlow logo" width={36} height={36} className="h-9 w-9 shrink-0 object-contain" />
       <p className="flex-1 text-sm font-medium">New ToolsFlow version ready</p>
       <button
-        onClick={() => waiting.postMessage({ type: "SKIP_WAITING" })}
+        onClick={() => {
+          userRequestedRef.current = true;
+          if (waiting) waiting.postMessage({ type: "SKIP_WAITING" });
+          else window.location.reload();
+        }}
         className="shrink-0 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
       >
         Refresh
       </button>
-      <button onClick={() => setWaiting(null)} aria-label="Dismiss" className="shrink-0 px-1 text-muted-foreground">
+      <button onClick={() => { setWaiting(null); setUpdateReady(false); }} aria-label="Dismiss" className="shrink-0 px-1 text-muted-foreground">
         ✕
       </button>
     </div>

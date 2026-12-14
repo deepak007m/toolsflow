@@ -269,7 +269,7 @@ const loadPdfJs = async () => {
   if (getPdfJs()) return;
   await new Promise<void>((resolve, reject) => {
     const script = document.createElement("script");
-    script.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+    script.src = "/pdfjs/pdf.min.js"; // self-hosted pdf.js 3.11.174 (Apache-2.0, see /pdfjs/LICENSE) — CSP blocks CDNs
     script.onload = () => {
       const pdfjsLib = getPdfJs();
       if (!pdfjsLib) {
@@ -277,7 +277,7 @@ const loadPdfJs = async () => {
         return;
       }
       pdfjsLib.GlobalWorkerOptions.workerSrc =
-        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        "/pdfjs/pdf.worker.min.js";
       resolve();
     };
     script.onerror = () => reject(new Error("PDF rendering library could not be loaded."));

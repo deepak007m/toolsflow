@@ -46,14 +46,14 @@ const seoLinks = [
 ];
 
 const guides = [
-  { title: "How to Compress Images for Online Forms", slug: "how-to-compress-images", descKey: "guides.desc.compressImages" },
-  { title: "How to Convert JPG to PDF Online", slug: "how-to-convert-jpg-to-pdf", descKey: "guides.desc.jpgToPdf" },
-  { title: "How to Remove Image Backgrounds", slug: "how-to-remove-backgrounds", descKey: "guides.desc.removeBackgrounds" },
+  { title: "How to Compress PDF Online for Free", slug: "how-to-compress-pdf-online-for-free", descKey: "guides.desc.compressImages" },
+  { title: "How to Convert JPG to PDF for Exam Forms", slug: "how-to-convert-jpg-to-pdf-for-exam-forms", descKey: "guides.desc.jpgToPdf" },
+  { title: "How to Remove Background for a Passport Photo", slug: "how-to-remove-background-for-passport-photo", descKey: "guides.desc.removeBackgrounds" },
 ] as const;
 const comparisons = [
   { title: "PNG vs JPG – Which Format is Better?", slug: "png-vs-jpg", descKey: "guides.desc.pngVsJpg" },
-  { title: "Image Compressor vs Image Resizer", slug: "compressor-vs-resizer", descKey: "guides.desc.compressorVsResizer" },
-  { title: "Best Free Image Converter Tools", slug: "best-image-converters", descKey: "guides.desc.bestConverters" },
+  { title: "Image Compressor vs Image Resizer", slug: "image-compressor-vs-image-resizer", descKey: "guides.desc.compressorVsResizer" },
+  { title: "Best Free Image Converter Tools", slug: "best-free-image-converter-tools", descKey: "guides.desc.bestConverters" },
 ] as const;
 
 // English FAQ copy for schema/prerender; visible FAQ uses faq.q1..a5 keys.

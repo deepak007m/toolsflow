@@ -80,7 +80,10 @@ export function InstallAppBanner() {
   useEffect(() => { const t = setTimeout(() => setReady(true), 1200); return () => clearTimeout(t); }, []);
   const shownRef = useState(() => ({ sent: false }))[0];
   useEffect(() => {
-    if (ready && !installed && !dismissed && !shownRef.sent) {
+    // Banner is sm:hidden — never count a "shown" event on desktop/tablet
+    // where it is CSS-hidden, or the install funnel is corrupted.
+    const bannerVisible = typeof window !== "undefined" && window.matchMedia("(max-width: 639px)").matches;
+    if (ready && bannerVisible && !installed && !dismissed && !shownRef.sent) {
       shownRef.sent = true;
       track("install_prompt_shown");
     }

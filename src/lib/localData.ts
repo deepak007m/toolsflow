@@ -64,9 +64,12 @@ export const applyReducedMotion = (on: boolean) => {
 export const readReducedMotion = () => readFlag(LS.reducedMotion, false);
 
 // Storage size + erase
+const EXTRA_OUR_KEYS = ["shortUrls", "tf-install-snooze-v2", "tf_support_popup_last"];
 const isOurs = (key: string) =>
   (Object.values(LS) as string[]).includes(key) ||
-  key.startsWith("toolsflow:") || key.startsWith("flowtool:");
+  EXTRA_OUR_KEYS.includes(key) ||
+  key.startsWith("toolsflow:") || key.startsWith("flowtool:") ||
+  key.startsWith("tf-") || key.startsWith("tf_");
 export const storedKB = (): string => {
   let bytes = 0;
   try {

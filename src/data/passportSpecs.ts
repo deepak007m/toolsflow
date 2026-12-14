@@ -290,7 +290,9 @@ export const specTitle = (s: PassportSpec) =>
   `${s.country} ${s.document} Photo Maker – Free ${s.sizeLabel} | ToolsFlow`;
 
 export const specDescription = (s: PassportSpec) =>
-  `Make a ${s.country} ${s.document.toLowerCase()} photo free: exact ${s.sizeLabel} (${s.pxW}×${s.pxH}px), ${s.background.toLowerCase()} background, print-ready 4×6 sheet. No sign-up, no watermark. Everything stays in your browser, including optional Auto background — nothing is ever uploaded.`;
+  autoBackgroundForSpec(s).restricted
+    ? `Make a ${s.country} ${s.document.toLowerCase()} photo free: exact ${s.sizeLabel} (${s.pxW}×${s.pxH}px), ${s.background.toLowerCase()} background, print-ready 4×6 sheet. No sign-up, no watermark. Cropping and sizing stay in your browser — nothing is ever uploaded. Note: ${s.country} bans background replacement, so photograph against a real plain wall.`
+    : `Make a ${s.country} ${s.document.toLowerCase()} photo free: exact ${s.sizeLabel} (${s.pxW}×${s.pxH}px), ${s.background.toLowerCase()} background, print-ready 4×6 sheet. No sign-up, no watermark. Everything stays in your browser, including optional Auto background — nothing is ever uploaded.`;
 
 export const specFaqs = (s: PassportSpec) => [
   {
@@ -299,7 +301,9 @@ export const specFaqs = (s: PassportSpec) => [
   },
   {
     question: `What background does a ${s.country} ${s.document.toLowerCase()} photo need?`,
-    answer: `${s.background}. Shoot facing a window against a plain wall, avoid shadows behind your head, and keep the background even. The optional Auto background mode can replace a non-plain background with ${autoBackgroundForSpec(s).label}, but a real plain wall is always the safest option — see the Auto background question below.`,
+    answer: autoBackgroundForSpec(s).restricted
+      ? `${s.background}. Shoot facing a window against a genuinely plain wall, avoid shadows behind your head, and keep the background even. ${s.country} bans removing or replacing the background with editing software, so Auto background is disabled here — the wall in your photo must be real.`
+      : `${s.background}. Shoot facing a window against a plain wall, avoid shadows behind your head, and keep the background even. The optional Auto background mode can replace a non-plain background with ${autoBackgroundForSpec(s).label}, but a real plain wall is always the safest option — see the Auto background question below.`,
   },
   {
     question: `How big should my head be in the photo?`,
@@ -307,7 +311,9 @@ export const specFaqs = (s: PassportSpec) => [
   },
   {
     question: `Is this ${s.country} photo maker really free? Is my photo uploaded?`,
-    answer: `Yes, free with no sign-up and no watermark — most sites charge around $8 for the same download. Cropping, sizing, the print sheet and even the optional Auto background AI cutout run entirely in your browser — your photo is never uploaded. First use of Auto background downloads the AI model once; after that it is cached and works offline.`,
+    answer: autoBackgroundForSpec(s).restricted
+      ? `Yes, free with no sign-up and no watermark — most sites charge around $8 for the same download. Cropping, sizing and the print sheet run entirely in your browser — your photo is never uploaded. Auto background is disabled for ${s.country} because the official guide bans background replacement.`
+      : `Yes, free with no sign-up and no watermark — most sites charge around $8 for the same download. Cropping, sizing, the print sheet and even the optional Auto background AI cutout run entirely in your browser — your photo is never uploaded. First use of Auto background downloads the AI model once; after that it is cached and works offline.`,
   },
   {
     question: `Can the tool replace my background automatically?`,

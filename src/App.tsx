@@ -50,6 +50,7 @@ const ImageCompressor = lazyWithRetry(() => import("./pages/tools/ImageCompresso
 const ImageResizer = lazyWithRetry(() => import("./pages/tools/ImageResizer"), "ImageResizer");
 const TextToSpeech = lazyWithRetry(() => import("./pages/tools/TextToSpeech"), "TextToSpeech");
 const URLShortener = lazyWithRetry(() => import("./pages/tools/URLShortener"), "URLShortener");
+const ShortRedirect = lazyWithRetry(() => import("./pages/ShortRedirect"), "ShortRedirect");
 const JPGtoPDF = lazyWithRetry(() => import("./pages/tools/JPGtoPDF"), "JPGtoPDF");
 const PDFtoJPG = lazyWithRetry(() => import("./pages/tools/PDFtoJPG"), "PDFtoJPG");
 const PDFCompressor = lazyWithRetry(() => import("./pages/tools/PDFCompressor"), "PDFCompressor");
@@ -195,6 +196,7 @@ const App = () => {
                 <Route path="/contact-us" element={<ContactUs />} />
                 <Route path="/support-us" element={<SupportUs />} />
                 <Route path="/settings" element={<Settings />} />
+                <Route path="/s/:code" element={<ShortRedirect />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
