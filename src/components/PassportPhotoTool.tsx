@@ -8,7 +8,7 @@ import { CoffeeCard } from "@/components/widgets";
 import { toast } from "sonner";
 import { autoBackgroundForSpec, type PassportSpec } from "@/data/passportSpecs";
 import { assertCutoutKeepsSubject, floodFillRemoveBackground } from "@/lib/passportBackground";
-import { removeBackgroundModnet, type ModnetProgress } from "@/lib/modnetBackground";
+import { preloadModnet, removeBackgroundModnet, type ModnetProgress } from "@/lib/modnetBackground";
 import { recordFile } from "@/lib/localData";
 import { track } from "@/lib/analytics";
 import { ErrorActions } from "@/components/ErrorActions";
@@ -160,6 +160,10 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
       // New photo: any cached cutout belongs to the old one.
       setCutout(null);
       setMode("original");
+      // Start the resumable model download now, while the user crops,
+      // instead of making them wait after tapping Auto background.
+      // Skips itself on Data Saver / 2G.
+      void preloadModnet();
       setAutoError(null);
       toast.success("Photo loaded — drag to position, zoom to frame your head.");
     };
@@ -481,7 +485,7 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
                     )}
                     <p className="text-xs text-muted-foreground">
                       Your photo is never uploaded — the AI runs in this tab. First use downloads
-                      the model (~19 MB with its runtime); it is cached, so later photos start in
+                      the model (~8 MB compressed, resumable if your connection drops); it is cached, so later photos start in
                       seconds and work offline.
                     </p>
                   </div>

@@ -12,8 +12,14 @@ export function PwaUpdatePrompt() {
   useEffect(() => {
     if (!("serviceWorker" in navigator) || import.meta.env.DEV) return;
     let reloading = false;
+    // Only reload for an UPDATE (a previous SW was controlling). On
+    // first install, clients.claim() also fires controllerchange —
+    // reloading then wipes a just-loaded photo and kills an in-flight
+    // MODNet model download on slow phones (precache can take minutes,
+    // so the reload landed mid-download and looked like a hang/failure).
+    const hadController = !!navigator.serviceWorker.controller;
     const onControllerChange = () => {
-      if (reloading) return;
+      if (reloading || !hadController) return;
       reloading = true;
       window.location.reload();
     };

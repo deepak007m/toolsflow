@@ -85,7 +85,7 @@ const BackgroundRemover = () => {
     try {
       // MODNet portrait matting, entirely on-device: the photo is never
       // uploaded, and there is no daily limit. First use downloads the
-      // model (~19MB with runtime), cached for later runs.
+      // model (~8MB compressed, resumable), cached for later runs.
       const image = await removeBackgroundModnet(file, setBgProgress);
       setProcessedImage(image);
       setLoading(false);

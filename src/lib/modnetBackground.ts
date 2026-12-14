@@ -3,23 +3,42 @@
 // photo NEVER leaves the device, there is no per-image cost, no daily
 // limit and no API key.
 //
-// Loading strategy (all lazy — nothing here runs until the user picks
-// Auto background / opens the Background Remover and processes a photo):
-//  - transformers.js is dynamically imported from a pinned CDN build, so
-//    the ~900KB library and the ~11MB ONNX WASM runtime stay out of the
-//    app bundle and out of the service-worker precache.
-//  - The quantized MODNet model (~6.6MB) downloads from Hugging Face on
-//    first use and is cached by transformers.js in Cache Storage, so
-//    later runs start in seconds and work offline.
+// Loading strategy (lazy, but preloaded early — see preloadModnet):
+//  - All assets are self-hosted same-origin (public/modnet +
+//    public/modnet-models). The CDN/HF path failed on a real phone;
+//    same-origin removes CDN/HF/CORS/CSP as failure points.
+//  - Wire size is ~8MB total after brotli (lib 0.23 + WASM 2.56 +
+//    model 5.19MB) — still slow on a weak phone connection, and a
+//    single dropped connection used to kill the whole download with
+//    "TypeError: Failed to fetch". So assets are downloaded by
+//    preloadModnet() with per-file retry + Range resume into a
+//    PERSISTENT Cache Storage bucket (tf-modnet-v1) that the service
+//    worker serves cache-first and never deletes on deploy (the old
+//    versioned runtime cache was wiped every deploy, forcing a full
+//    re-download). Preload starts when a photo is loaded, while the
+//    user is still cropping — not when they tap Auto background.
 //  - device is pinned to WASM: MODNet on WebGPU produced blotchy masks
 //    with holes in independent testing; WASM is slower but correct.
 //  - dtype "q8" = model_quantized.onnx (6.6MB vs 25.9MB fp32).
-
-// Self-hosted same-origin (public/modnet + public/modnet-models): the CDN/HF
-// path failed on Deepak's phone (model download error) — same-origin removes
-// CDN/HF/CORS/CSP as failure points and lets the SW runtime-cache the files.
 const TRANSFORMERS_URL = "/modnet/transformers.min.js";
 const MODEL_ID = "modnet";
+
+/** Persistent cache shared with the service worker (scripts/generate-sw.ts).
+ *  Keep the name in sync there. Never versioned per deploy. */
+export const MODNET_CACHE = "tf-modnet-v1";
+
+interface ModnetAsset { url: string; size: number; type: string }
+// Exact identity sizes (for progress + resume validation). Largest first
+// so the long pole starts immediately.
+const MODNET_ASSETS: ModnetAsset[] = [
+  { url: "/modnet/ort-wasm-simd-threaded.wasm", size: 11133407, type: "application/wasm" },
+  { url: "/modnet-models/modnet/onnx/model_quantized.onnx", size: 6632188, type: "application/octet-stream" },
+  { url: "/modnet/transformers.min.js", size: 888173, type: "text/javascript" },
+  { url: "/modnet/ort-wasm-simd-threaded.mjs", size: 20856, type: "text/javascript" },
+  { url: "/modnet-models/modnet/preprocessor_config.json", size: 365, type: "application/json" },
+  { url: "/modnet-models/modnet/config.json", size: 83, type: "application/json" },
+];
+const MODNET_TOTAL_BYTES = MODNET_ASSETS.reduce((s, a) => s + a.size, 0);
 
 export interface ModnetProgress {
   phase: "downloading" | "processing";
@@ -33,6 +52,144 @@ type ProgressListener = (p: ModnetProgress) => void;
 // swapped per call so whichever tool triggered the download sees it.
 let segmenterPromise: Promise<(input: string) => Promise<unknown>> | null = null;
 let activeListener: ProgressListener | null = null;
+let preloadPromise: Promise<boolean> | null = null;
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * Download one asset with retry + resume. First attempt is a normal
+ * (brotli-compressed) fetch; the reader yields decoded identity bytes,
+ * so if the connection drops mid-stream the retry can Range-resume
+ * from the exact byte offset already received instead of restarting
+ * an 11MB file from zero. Throws after 4 attempts.
+ */
+async function downloadAsset(
+  asset: ModnetAsset,
+  onBytes: (receivedTotal: number) => void,
+): Promise<Blob> {
+  const chunks: Uint8Array[] = [];
+  let received = 0;
+  let lastError: unknown = null;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    if (attempt > 0) await sleep(800 * attempt);
+    try {
+      const headers: Record<string, string> =
+        received > 0 && received < asset.size ? { Range: `bytes=${received}-` } : {};
+      const res = await fetch(asset.url, { headers, cache: "no-store", priority: "high" } as RequestInit);
+      if (res.status === 200 && received > 0) {
+        // Server ignored Range — restart this file cleanly.
+        chunks.length = 0;
+        received = 0;
+      } else if (res.status === 206) {
+        const start = Number(/bytes (\d+)-/.exec(res.headers.get("content-range") ?? "")?.[1]);
+        if (start !== received) {
+          chunks.length = 0;
+          received = 0;
+          throw new Error(`Resume offset mismatch for ${asset.url}`);
+        }
+      } else if (!res.ok) {
+        throw new Error(`HTTP ${res.status} for ${asset.url}`);
+      }
+      if (!res.body) {
+        const buf = new Uint8Array(await res.arrayBuffer());
+        chunks.length = 0;
+        chunks.push(buf);
+        received = buf.length;
+      } else {
+        const reader = res.body.getReader();
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          if (value) {
+            chunks.push(value);
+            received += value.length;
+            onBytes(received);
+          }
+        }
+      }
+      if (received >= asset.size) {
+        onBytes(asset.size);
+        return new Blob(chunks as BlobPart[], { type: asset.type });
+      }
+      // Stream ended early (dropped connection) — loop resumes by Range.
+      lastError = new Error(`Short download for ${asset.url}: ${received}/${asset.size}`);
+    } catch (e) {
+      lastError = e;
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error(`Download failed: ${asset.url}`);
+}
+
+/**
+ * Download + cache every MODNet asset into the persistent cache the
+ * service worker serves from, so pipeline creation afterwards is a
+ * cache hit (fast, offline-capable, survives deploys/reinstalls of
+ * the app shell). Safe to call repeatedly; concurrent calls share one
+ * download. Automatic (non-forced) preloads respect Data Saver and
+ * 2G connections. Resolves false when skipped or when downloads fail
+ * (callers may still attempt the pipeline, which retries on its own).
+ */
+export function preloadModnet(
+  onProgress?: ProgressListener,
+  opts: { force?: boolean } = {},
+): Promise<boolean> {
+  if (preloadPromise) {
+    if (onProgress) activeListener = onProgress;
+    return preloadPromise;
+  }
+  const conn = (navigator as { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  if (!opts.force && (conn?.saveData || /(^|-)2g$/.test(conn?.effectiveType ?? ""))) {
+    return Promise.resolve(false);
+  }
+  preloadPromise = (async () => {
+    try {
+      if (!("caches" in window)) return false;
+      const cache = await caches.open(MODNET_CACHE);
+      const perAsset = new Map<string, number>();
+      const report = () => {
+        const done = [...perAsset.values()].reduce((s, n) => s + n, 0);
+        const percent = Math.min(100, Math.round((done / MODNET_TOTAL_BYTES) * 100));
+        (onProgress ?? activeListener)?.({ phase: "downloading", percent });
+      };
+      const missing: ModnetAsset[] = [];
+      for (const asset of MODNET_ASSETS) {
+        if (await cache.match(asset.url)) perAsset.set(asset.url, asset.size);
+        else {
+          perAsset.set(asset.url, 0);
+          missing.push(asset);
+        }
+      }
+      report();
+      if (missing.length === 0) return true;
+      // Two at a time: parallel enough for HTTP/2, gentle on weak links.
+      const queue = [...missing];
+      const workers = Array.from({ length: Math.min(2, queue.length) }, async () => {
+        for (let asset = queue.shift(); asset; asset = queue.shift()) {
+          const blob = await downloadAsset(asset, (n) => {
+            perAsset.set(asset.url, Math.min(n, asset.size));
+            report();
+          });
+          await cache.put(
+            asset.url,
+            new Response(blob, {
+              headers: { "Content-Type": asset.type, "Content-Length": String(asset.size) },
+            }),
+          );
+          perAsset.set(asset.url, asset.size);
+          report();
+        }
+      });
+      await Promise.all(workers);
+      return true;
+    } catch {
+      // Allow a later call to retry; partial files resume by Range only
+      // within downloadAsset, completed files stay cached.
+      preloadPromise = null;
+      return false;
+    }
+  })();
+  return preloadPromise;
+}
 
 async function loadSegmenter(): Promise<(input: string) => Promise<unknown>> {
   // @vite-ignore: intentionally a runtime CDN import, not bundled.
@@ -41,7 +198,10 @@ async function loadSegmenter(): Promise<(input: string) => Promise<unknown>> {
   env.allowLocalModels = true;
   env.allowRemoteModels = false;
   env.localModelPath = "/modnet-models/";
-  env.useBrowserCache = true;
+  // The persistent tf-modnet-v1 cache (preloadModnet + SW) already
+  // stores every asset; transformers' own Cache Storage copy would
+  // double the storage quota use for the model.
+  env.useBrowserCache = false;
   if (env.backends?.onnx?.wasm) {
     // Single thread: multi-thread WASM needs cross-origin isolation
     // (COEP), which would break fonts/embeds elsewhere on the site.
@@ -72,8 +232,28 @@ async function loadSegmenter(): Promise<(input: string) => Promise<unknown>> {
 
 function getSegmenter(): Promise<(input: string) => Promise<unknown>> {
   if (!segmenterPromise) {
-    segmenterPromise = loadSegmenter().catch((e) => {
-      // Let the next attempt retry the download instead of caching failure.
+    segmenterPromise = (async () => {
+      // Retry transient network failures (the phone "Failed to fetch"
+      // case) instead of failing the whole cutout on one dropped
+      // connection. Cached assets make retries cheap.
+      let lastError: unknown = null;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        if (attempt > 0) {
+          await sleep(1000 * attempt);
+          preloadPromise = null;
+          await preloadModnet(activeListener ?? undefined, { force: true });
+        }
+        try {
+          return await loadSegmenter();
+        } catch (e) {
+          lastError = e;
+          const msg = e instanceof Error ? e.message : String(e);
+          if (!/fetch|network|HTTP 5|load/i.test(msg)) break;
+        }
+      }
+      throw lastError;
+    })().catch((e) => {
+      // Let the next attempt retry instead of caching failure.
       segmenterPromise = null;
       throw e;
     });
@@ -343,6 +523,10 @@ export async function removeBackgroundModnet(
   activeListener = onProgress ?? null;
   try {
     onProgress?.({ phase: "downloading", percent: null });
+    // Resumable download into the persistent cache first (with real
+    // percent progress); pipeline creation then reads from cache.
+    // A preload failure is not fatal — getSegmenter retries itself.
+    await preloadModnet(onProgress, { force: true });
     const segmenter = await getSegmenter();
     const prepared = await prepareInput(input);
     const url = URL.createObjectURL(prepared);

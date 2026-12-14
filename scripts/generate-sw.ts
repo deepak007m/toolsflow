@@ -19,15 +19,19 @@ const precache = files.filter(
     f === "/offline.html" ||
     f === "/site.webmanifest" ||
     /^\/assets\/[^/]+\.(js|css)$/.test(f) ||
-    /^\/[^/]+\.html$/.test(f) ||
-    /^\/passport-photo\/[^/]+\.html$/.test(f) ||
     /^\/(favicon|apple-touch-icon|logo-|icon-)[^/]*\.(png|webp)$/.test(f),
 );
-const routes = precache
-  .filter((f) => f.endsWith(".html") && f !== "/index.html" && f !== "/offline.html")
+// Route HTML is precached by extensionless route only — precaching the
+// .html twin as well doubled first-visit downloads and starved the
+// MODNet model download behind hundreds of precache fetches on phones.
+const routes = files
+  .filter((f) => f.endsWith(".html") && !f.endsWith("/index.html") && f !== "/offline.html")
   .map((f) => f.replace(/\.html$/, ""));
 const hash = createHash("sha256");
 for (const f of precache) { hash.update(f); hash.update(readFileSync(join(dist, f))); }
+// SW logic changes must bust the version too, or installed PWAs keep
+// the old fetch handler indefinitely.
+hash.update(readFileSync(join(process.cwd(), "scripts/generate-sw.ts")));
 const version = hash.digest("hex").slice(0, 12);
 
 const sw = `// ToolsFlow offline service worker — generated at build, do not edit.
@@ -35,11 +39,27 @@ const VERSION = ${JSON.stringify(version)};
 const PRECACHE = ${JSON.stringify([...new Set(["/", ...precache, ...routes])])};
 const SHELL = "tf-shell-" + VERSION;
 const RUNTIME = "tf-runtime-" + VERSION;
+// Persistent, unversioned: MODNet assets (~18MB identity) must survive
+// deploys — deleting them with the runtime cache forced phones to
+// re-download the model after every release. Keep name in sync with
+// MODNET_CACHE in src/lib/modnetBackground.ts.
+const MODNET = "tf-modnet-v1";
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
     caches.open(SHELL)
-      .then((c) => Promise.allSettled(PRECACHE.map((u) => c.add(u))))
+      .then(async (c) => {
+        // Low priority + small batches: precache must never starve
+        // user-initiated downloads (e.g. the MODNet model) on a
+        // slow phone connection.
+        const queue = [...PRECACHE];
+        const workers = Array.from({ length: 4 }, async () => {
+          for (let u = queue.shift(); u; u = queue.shift()) {
+            try { await c.add(new Request(u, { priority: "low" })); } catch (err) {}
+          }
+        });
+        await Promise.all(workers);
+      })
       .then(() => self.skipWaiting())
   );
 });
@@ -47,7 +67,7 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("tf-") && k !== SHELL && k !== RUNTIME).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("tf-") && k !== SHELL && k !== RUNTIME && k !== MODNET).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -67,7 +87,7 @@ self.addEventListener("fetch", (e) => {
       e.respondWith(
         caches.open(RUNTIME).then(async (c) => {
           const hit = await c.match(request);
-          const net = fetch(request).then((r) => { if (r.ok || r.type === "opaque") c.put(request, r.clone()); return r; }).catch(() => hit);
+          const net = fetch(request).then((r) => { if (r.ok || r.type === "opaque") c.put(request, r.clone()).catch(() => {}); return r; }).catch(() => hit);
           return hit || net;
         })
       );
@@ -76,6 +96,39 @@ self.addEventListener("fetch", (e) => {
   }
   if (url.pathname === "/sw.js") return;
 
+  // MODNet assets: cache-first from the persistent cache. Range
+  // requests (download resume in preloadModnet) bypass the SW —
+  // caching a 206 would throw, and a cached full response must not
+  // answer a resume request. On a cache miss + network failure,
+  // return a real 504 response instead of a rejected respondWith,
+  // which surfaces in the page as an opaque "TypeError: Failed to
+  // fetch" and cannot be retried intelligently.
+  if (url.pathname.startsWith("/modnet/") || url.pathname.startsWith("/modnet-models/")) {
+    if (request.headers.has("range")) return;
+    e.respondWith(
+      caches.open(MODNET).then(async (c) => {
+        const hit = await c.match(url.pathname);
+        if (hit) return hit;
+        try {
+          const r = await fetch(request);
+          // NEVER await cache.put before returning: put consumes the
+          // cloned stream, and tee backpressure stalls delivery of
+          // multi-MB files to the page (model download appeared to
+          // hang on phones). Cache in the background instead. Skip
+          // the put for no-store requests — preloadModnet caches the
+          // assembled file itself.
+          if (r.ok && request.cache !== "no-store") {
+            e.waitUntil(c.put(url.pathname, r.clone()).catch(() => {}));
+          }
+          return r;
+        } catch (err) {
+          return new Response("MODNet asset download failed", { status: 504 });
+        }
+      })
+    );
+    return;
+  }
+
   // Navigations: network-first, then cached route, then app shell, then offline page.
   if (request.mode === "navigate") {
     const ctrl = new AbortController();
@@ -83,7 +136,7 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(
       fetch(request, { signal: ctrl.signal })
         .then((r) => { clearTimeout(timer);
-          if (r.ok) { const copy = r.clone(); caches.open(SHELL).then((c) => c.put(request, copy)); }
+          if (r.ok) { const copy = r.clone(); caches.open(SHELL).then((c) => c.put(request, copy)).catch(() => {}); }
           return r;
         })
         .catch(async () => {
@@ -107,7 +160,7 @@ self.addEventListener("fetch", (e) => {
       const hit = await c.match(request);
       if (hit && hashed) return hit;
       const net = fetch(request)
-        .then((r) => { if (r.ok) c.put(request, r.clone()); return r; })
+        .then((r) => { if (r.ok) c.put(request, r.clone()).catch(() => {}); return r; })
         .catch(() => hit);
       return hit || net;
     })
