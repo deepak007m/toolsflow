@@ -108,7 +108,9 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(
       caches.open(MODNET).then(async (c) => {
         const hit = await c.match(url.pathname);
-        if (hit) return hit;
+        // Never serve an HTML error/SPA-fallback page as a model asset.
+        if (hit && !(hit.headers.get("content-type") || "").includes("text/html")) return hit;
+        if (hit) c.delete(url.pathname).catch(() => {});
         try {
           const r = await fetch(request);
           // NEVER await cache.put before returning: put consumes the
@@ -116,9 +118,12 @@ self.addEventListener("fetch", (e) => {
           // multi-MB files to the page (model download appeared to
           // hang on phones). Cache in the background instead. Skip
           // the put for no-store requests — preloadModnet caches the
-          // assembled file itself.
-          if (r.ok && request.cache !== "no-store") {
-            e.waitUntil(c.put(url.pathname, r.clone()).catch(() => {}));
+          // assembled file itself. No e.waitUntil here: calling it
+          // after an await can throw InvalidStateError on Android
+          // Chrome, which the catch below turned into a 504 and the
+          // page saw "TypeError: Failed to fetch".
+          if (r.ok && request.cache !== "no-store" && !(r.headers.get("content-type") || "").includes("text/html")) {
+            c.put(url.pathname, r.clone()).catch(() => {});
           }
           return r;
         } catch (err) {

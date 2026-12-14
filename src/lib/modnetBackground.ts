@@ -90,6 +90,11 @@ async function downloadAsset(
       } else if (!res.ok) {
         throw new Error(`HTTP ${res.status} for ${asset.url}`);
       }
+      if ((res.headers.get("content-type") ?? "").includes("text/html")) {
+        // SPA fallback / error page masquerading as the asset — never
+        // cache it, it would poison every later attempt.
+        throw new Error(`Wrong content-type (HTML) for ${asset.url}`);
+      }
       if (!res.body) {
         const buf = new Uint8Array(await res.arrayBuffer());
         chunks.length = 0;
@@ -144,6 +149,9 @@ export function preloadModnet(
   preloadPromise = (async () => {
     try {
       if (!("caches" in window)) return false;
+      // Ask for persistent storage so Android doesn't evict the
+      // ~18MB model cache under storage pressure between visits.
+      navigator.storage?.persist?.().catch(() => {});
       const cache = await caches.open(MODNET_CACHE);
       const perAsset = new Map<string, number>();
       const report = () => {
@@ -153,8 +161,15 @@ export function preloadModnet(
       };
       const missing: ModnetAsset[] = [];
       for (const asset of MODNET_ASSETS) {
-        if (await cache.match(asset.url)) perAsset.set(asset.url, asset.size);
+        const hit = await cache.match(asset.url);
+        // Validate exact size: a corrupt/partial/HTML entry trusted
+        // forever makes every later attempt fail with an opaque
+        // "Failed to fetch" (seen on a real Android PWA). Evict and
+        // re-download anything that is not byte-exact.
+        const hitSize = hit ? (await hit.clone().blob()).size : -1;
+        if (hit && hitSize === asset.size) perAsset.set(asset.url, asset.size);
         else {
+          if (hit) await cache.delete(asset.url);
           perAsset.set(asset.url, 0);
           missing.push(asset);
         }
@@ -169,12 +184,18 @@ export function preloadModnet(
             perAsset.set(asset.url, Math.min(n, asset.size));
             report();
           });
-          await cache.put(
-            asset.url,
-            new Response(blob, {
-              headers: { "Content-Type": asset.type, "Content-Length": String(asset.size) },
-            }),
-          );
+          // Cache-put failure (storage quota on low-end Android) must
+          // not fail the download: the pipeline can still fetch over
+          // the network / HTTP cache. Previously a QuotaExceededError
+          // here silently aborted the whole preload.
+          try {
+            await cache.put(
+              asset.url,
+              new Response(blob, {
+                headers: { "Content-Type": asset.type, "Content-Length": String(asset.size) },
+              }),
+            );
+          } catch { /* quota — non-fatal */ }
           perAsset.set(asset.url, asset.size);
           report();
         }
@@ -191,9 +212,18 @@ export function preloadModnet(
   return preloadPromise;
 }
 
-async function loadSegmenter(): Promise<(input: string) => Promise<unknown>> {
-  // @vite-ignore: intentionally a runtime CDN import, not bundled.
-  const transformers = await import(/* @vite-ignore */ TRANSFORMERS_URL);
+async function loadSegmenter(attempt = 0): Promise<(input: string) => Promise<unknown>> {
+  // Cache-bust retries: Chrome's module map retains a failed dynamic
+  // import, so re-importing the same URL after a network drop returns
+  // the same rejection forever. A query suffix forces a fresh fetch
+  // (the SW matches on pathname, so the cached copy still serves).
+  const importUrl = attempt === 0 ? TRANSFORMERS_URL : `${TRANSFORMERS_URL}?retry=${attempt}`;
+  let transformers;
+  try {
+    transformers = await import(/* @vite-ignore */ importUrl);
+  } catch (e) {
+    throw new Error(`stage=import-lib ${e instanceof Error ? e.message : String(e)}`);
+  }
   const { pipeline, env } = transformers;
   env.allowLocalModels = true;
   env.allowRemoteModels = false;
@@ -213,7 +243,8 @@ async function loadSegmenter(): Promise<(input: string) => Promise<unknown>> {
       mjs: "/modnet/ort-wasm-simd-threaded.mjs",
     };
   }
-  return pipeline("background-removal", MODEL_ID, {
+  try {
+    return await pipeline("background-removal", MODEL_ID, {
     device: "wasm",
     dtype: "q8",
     progress_callback: (event: { status?: string; file?: string; progress?: number }) => {
@@ -227,7 +258,10 @@ async function loadSegmenter(): Promise<(input: string) => Promise<unknown>> {
         activeListener({ phase: "downloading", percent: null });
       }
     },
-  });
+    });
+  } catch (e) {
+    throw new Error(`stage=pipeline ${e instanceof Error ? e.message : String(e)}`);
+  }
 }
 
 function getSegmenter(): Promise<(input: string) => Promise<unknown>> {
@@ -244,7 +278,7 @@ function getSegmenter(): Promise<(input: string) => Promise<unknown>> {
           await preloadModnet(activeListener ?? undefined, { force: true });
         }
         try {
-          return await loadSegmenter();
+          return await loadSegmenter(attempt);
         } catch (e) {
           lastError = e;
           const msg = e instanceof Error ? e.message : String(e);
@@ -552,7 +586,7 @@ export async function removeBackgroundModnet(
     }
   } catch (e) {
     if (e instanceof Error && /discarded|separated|unexpected|prepare/.test(e.message)) throw e;
-    const detail = e instanceof Error ? `${e.name}: ${e.message}`.slice(0, 160) : String(e).slice(0, 160);
+    const detail = e instanceof Error ? `${e.name}: ${e.message}`.slice(0, 240) : String(e).slice(0, 240);
     throw new Error(
       `On-device AI background removal could not run (${detail}). Check your connection and try again.`,
     );
