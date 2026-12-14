@@ -394,8 +394,17 @@ function assertModnetCutoutSane(img: RawCutout, afterRepair = false): void {
  *     cluster (skin, hair, shirt…) and is clearly not background.
  *     This restores grey/white shoulders wherever they are, without
  *     restoring the wall beside them.
- *  5. Narrow face rescue + edge peel/decontamination against the
- *     nearest background cluster colour.
+ *  5. Edge peel/decontamination against the nearest background
+ *     cluster colour.
+ *
+ * v3 (15 Dec, grey-oval cap photo): raw model alpha on the wall was 0
+ * and face/cap/shirt were solid — repair v2 created the blob. Subject
+ * region growing at colour distance <72 flooded from cap-shadow /
+ * shirt-highlight grey clusters into the grey wall, and unconditional
+ * hole fill + the face-rescue ellipse could restore enclosed wall.
+ * v3 trusts confident model background: low-alpha pixels are only
+ * restored on an exact subject-colour match, growing distance is
+ * tight, hole fill is colour-gated, and there is NO ellipse rescue.
  */
 interface ColourCluster { r: number; g: number; b: number; count: number }
 
@@ -520,6 +529,29 @@ function repairCutoutAlpha(img: RawCutout): void {
     return [binDistBg[key], binDistSubj[key]];
   };
 
+  // Collapse gate: repair exists for quantized-model collapse on
+  // bright skin / light clothing. When the raw mask already has a
+  // solid face + torso (cap/earphones/grey-wall photo: face 255,
+  // shirt 244, wall 0), aggressive passes only create blobs and eat
+  // white caps/shirts that match the background colour. Minimal path:
+  // steep remap only, trust the model.
+  const regionAlpha = (x0: number, x1: number, y0: number, y1: number) => {
+    let sum = 0;
+    let n = 0;
+    for (let y = Math.floor(h * y0); y < h * y1; y++)
+      for (let x = Math.floor(w * x0); x < w * x1; x++) { sum += origAlpha[y * w + x]; n++; }
+    return n ? sum / n : 0;
+  };
+  const faceAlpha = regionAlpha(0.42, 0.58, 0.3, 0.48);
+  const torsoAlpha = regionAlpha(0.35, 0.65, 0.78, 0.96);
+  if (faceAlpha > 175 && torsoAlpha > 175) {
+    for (let p = 0; p < total; p++) {
+      const a = origAlpha[p];
+      data[p * 4 + 3] = a <= 96 ? 0 : a >= 160 ? 255 : Math.round(255 * (a - 96) / 64);
+    }
+    return;
+  }
+
   // 1. Alpha remap — narrow, steep transition so edges read as a clean
   // cut; threshold low enough that faded light clothing goes solid.
   for (let p = 0; p < total; p++) {
@@ -564,7 +596,11 @@ function repairCutoutAlpha(img: RawCutout): void {
     () => {},
   );
   for (let p = 0; p < total; p++) {
-    if (!reachedFromBorder[p] && data[p * 4 + 3] < 128) data[p * 4 + 3] = 255;
+    if (reachedFromBorder[p] || data[p * 4 + 3] >= 128) continue;
+    // Colour-gated: an enclosed wall-coloured region (grey oval behind
+    // a cap) is background, not a hole in the subject.
+    const [dBg, dSubj] = colourDists(p);
+    if (dSubj < 52 && dBg > dSubj + 18) data[p * 4 + 3] = 255;
   }
 
   // 3. Background-blob removal: border-connected pixels that match a
@@ -578,7 +614,7 @@ function repairCutoutAlpha(img: RawCutout): void {
   // lit forehead) and eats the face, verified in testing.
   const bgLike = (p: number) => {
     const [dBg, dSubj] = colourDists(p);
-    if (dBg < 34 && dBg + 30 < dSubj) return true;
+    if (origAlpha[p] <= 200 && dBg < 34 && dBg + 30 < dSubj) return true;
     if (origAlpha[p] < 128 && dBg < 48 && dBg + 22 < dSubj) return true;
     // Pale wall the model half-kept beside the head/neck (alpha 40-88,
     // colour between wall and skin): remove above the shirt zone.
@@ -588,6 +624,17 @@ function repairCutoutAlpha(img: RawCutout): void {
   flood(isBorder, bgLike, (p) => {
     if (data[p * 4 + 3] > 0) data[p * 4 + 3] = 0;
   });
+  // Exact background colour is wall even when not border-connected
+  // (enclosed oval/blob), unless the model is confident it is subject
+  // AND it exactly matches a subject colour (white cap/shirt on a
+  // white wall).
+  for (let p = 0; p < total; p++) {
+    if (data[p * 4 + 3] === 0) continue;
+    const [dBg, dSubj] = colourDists(p);
+    if (dBg < 40 && dBg + 26 < dSubj && origAlpha[p] <= 160) {
+      data[p * 4 + 3] = 0;
+    }
+  }
 
   // 4. Subject-colour region growing: restore faded subject (shoulders,
   // neck, chin) connected to confident subject, gated by colour.
@@ -597,7 +644,11 @@ function repairCutoutAlpha(img: RawCutout): void {
       (p) => {
         if (data[p * 4 + 3] >= 255) return !bgLike(p);
         const [dBg, dSubj] = colourDists(p);
-        return dSubj < 72 && dBg > dSubj + 18;
+        // Tight: distance 72 flooded grey wall from grey clothing
+        // clusters (v2 grey oval). Confident model background
+        // (alpha <= 16) needs an exact subject-colour match.
+        if (origAlpha[p] <= 16) return dSubj < 30 && dBg > dSubj + 40;
+        return dSubj < 44 && dBg > dSubj + 30;
       },
       (p) => {
         if (data[p * 4 + 3] < 255) data[p * 4 + 3] = 255;
@@ -605,25 +656,7 @@ function repairCutoutAlpha(img: RawCutout): void {
     );
   }
 
-  // 5a. Narrow face rescue: skin/hair-coloured pixels inside a tight
-  // central ellipse (neck/chin collapse zone), still colour-gated so
-  // wall beside the jaw is never restored.
-  for (let y = 0; y < h; y++) {
-    const fy = y / h;
-    const ey = (fy - 0.4) / 0.27;
-    if (ey * ey >= 1) continue;
-    for (let x = 0; x < w; x++) {
-      const p = y * w + x;
-      const i = p * 4;
-      if (data[i + 3] >= 255) continue;
-      const ex = (x / w - 0.5) / 0.2;
-      if (ex * ex + ey * ey >= 1) continue;
-      const [dBg, dSubj] = colourDists(p);
-      if (dBg > 70 && dSubj < 88) data[i + 3] = 255;
-    }
-  }
-
-  // 5b. Edge cleanup: boundary pixels still matching the background are
+  // 5. Edge cleanup: boundary pixels still matching the background are
   // mostly background (coloured fringe) — drop them; decontaminate the
   // rest by unmixing the nearest background cluster colour. Thresholds
   // are tighter than v1 so light-grey clothing edges are not eaten.
