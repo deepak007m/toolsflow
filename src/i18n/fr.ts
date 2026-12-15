@@ -119,7 +119,7 @@ const fr: Record<TranslationKey, string> = {
   "hub.demoBefore": "Avant · fond chargé",
   "hub.demoAfter": "Après · fond uni + taille exacte",
   "hub.demoDrag": "Faites glisser pour comparer",
-  "hub.demoNote": "Illustration. Votre vraie photo est recadrée selon la spécification officielle sur votre appareil — rien n'est jamais envoyé.",
+  "hub.demoNote": "Vraie photo de stock (Pexels / Jeffrey Reed Jr). Votre photo est recadrée selon la spécification officielle sur votre appareil — rien n'est jamais envoyé.",
   "hub.whyTitle": "Pourquoi est-ce gratuit alors que d'autres sites facturent 8 $ ?",
   "hub.whyBody": "Les sites de photos de passeport facturent 5 à 15 $ pour recadrer une photo à une taille publiée. Les règles de taille sont publiques et le recadrage fonctionne dans votre navigateur. ToolsFlow le fait donc gratuitement, sans inscription ni filigrane, financé par des dons café volontaires. Même le détourage IA du fond automatique fonctionne sur votre appareil : rien n'est jamais envoyé.",
   "hub.needFixes": "Fond non uni ? Chaque pays propose un mode fond automatique optionnel. Utilisez Image Compressor si le portail limite la taille, ou Image Resizer pour des dimensions personnalisées.",

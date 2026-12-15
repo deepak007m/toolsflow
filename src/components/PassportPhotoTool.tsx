@@ -8,7 +8,7 @@ import { CoffeeCard } from "@/components/widgets";
 import { toast } from "sonner";
 import { autoBackgroundForSpec, type PassportSpec } from "@/data/passportSpecs";
 import { assertCutoutKeepsSubject, floodFillRemoveBackground } from "@/lib/passportBackground";
-import { preloadModnet, removeBackgroundModnet, type ModnetProgress } from "@/lib/modnetBackground";
+import { preloadModnet, preloadModnetIdle, removeBackgroundModnet, type ModnetProgress } from "@/lib/modnetBackground";
 import { recordFile } from "@/lib/localData";
 import { track } from "@/lib/analytics";
 import { ErrorActions } from "@/components/ErrorActions";
@@ -178,6 +178,14 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
     if (initialFile) loadFile(initialFile);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialFile]);
+
+  // Start the ~8MB model download at idle on page open (skips Data
+  // Saver/2G), so Auto background is ready by upload/crop time
+  // instead of starting the download after the tap.
+  useEffect(() => {
+    if (!autoBackgroundForSpec(spec).restricted) preloadModnetIdle();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [spec.slug]);
 
   useEffect(() => {
     track("passport_country", { country: spec.slug });

@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { Helmet } from "react-helmet";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import { ToolPageSections } from "@/components/ToolPageSections";
 import { toolsContent } from "@/data/toolsData";
 import { ProcessingOverlay } from "@/components/ProcessingOverlay";
-import { removeBackgroundModnet, type ModnetProgress } from "@/lib/modnetBackground";
+import { preloadModnetIdle, removeBackgroundModnet, type ModnetProgress } from "@/lib/modnetBackground";
 import { floodFillRemoveBackground } from "@/lib/passportBackground";
 
 const content = toolsContent["background-remover"];
@@ -42,6 +42,10 @@ const BackgroundRemover = () => {
   const [showComplete, setShowComplete] = useState(false);
   const [showError, setShowError] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
+
+  // Warm the model cache at idle so the first removal is not gated
+  // on the full download (skips Data Saver/2G).
+  useEffect(() => { preloadModnetIdle(); }, []);
 
   const processFile = async (file: File) => {
     if (!file.type.startsWith("image/")) {

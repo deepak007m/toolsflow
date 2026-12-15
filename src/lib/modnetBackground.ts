@@ -28,15 +28,19 @@ const MODEL_ID = "modnet";
 export const MODNET_CACHE = "tf-modnet-v1";
 
 interface ModnetAsset { url: string; size: number; type: string }
-// Exact identity sizes (for progress + resume validation). Largest first
-// so the long pole starts immediately.
+// Exact identity sizes (for progress + resume validation). Small config
+// files first, then the large binaries: every asset downloads in
+// parallel (below), and the JSON configs must be cached before the
+// pipeline ever runs — a config fetch that failed in the service
+// worker used to surface as "Unexpected token 'M' ... is not valid
+// JSON" when the SW's plain-text 504 body was parsed as config.
 const MODNET_ASSETS: ModnetAsset[] = [
-  { url: "/modnet/ort-wasm-simd-threaded.wasm", size: 11133407, type: "application/wasm" },
-  { url: "/modnet-models/modnet/onnx/model_quantized.onnx", size: 6632188, type: "application/octet-stream" },
-  { url: "/modnet/transformers.min.js", size: 888173, type: "text/javascript" },
-  { url: "/modnet/ort-wasm-simd-threaded.mjs", size: 20856, type: "text/javascript" },
-  { url: "/modnet-models/modnet/preprocessor_config.json", size: 365, type: "application/json" },
   { url: "/modnet-models/modnet/config.json", size: 83, type: "application/json" },
+  { url: "/modnet-models/modnet/preprocessor_config.json", size: 365, type: "application/json" },
+  { url: "/modnet/ort-wasm-simd-threaded.mjs", size: 20856, type: "text/javascript" },
+  { url: "/modnet/transformers.min.js", size: 888173, type: "text/javascript" },
+  { url: "/modnet-models/modnet/onnx/model_quantized.onnx", size: 6632188, type: "application/octet-stream" },
+  { url: "/modnet/ort-wasm-simd-threaded.wasm", size: 11133407, type: "application/wasm" },
 ];
 const MODNET_TOTAL_BYTES = MODNET_ASSETS.reduce((s, a) => s + a.size, 0);
 
@@ -75,7 +79,14 @@ async function downloadAsset(
     try {
       const headers: Record<string, string> =
         received > 0 && received < asset.size ? { Range: `bytes=${received}-` } : {};
-      const res = await fetch(asset.url, { headers, cache: "no-store", priority: "high" } as RequestInit);
+      // First attempt may use the immutable HTTP cache (fastest path
+      // when Cache Storage was evicted but HTTP cache survived);
+      // retries/resume bypass it so a poisoned entry cannot loop.
+      const res = await fetch(asset.url, {
+        headers,
+        cache: attempt === 0 && received === 0 ? "force-cache" : "no-store",
+        priority: "high",
+      } as RequestInit);
       if (res.status === 200 && received > 0) {
         // Server ignored Range — restart this file cleanly.
         chunks.length = 0;
@@ -112,9 +123,23 @@ async function downloadAsset(
           }
         }
       }
-      if (received >= asset.size) {
+      if (received === asset.size) {
+        const blob = new Blob(chunks as BlobPart[], { type: asset.type });
+        // Validate content, not just size: a plain-text error body
+        // cached as config.json is exactly what produced the
+        // "Unexpected token 'M'" pipeline failure.
+        if (asset.type === "application/json") JSON.parse(await blob.text());
+        if (asset.url.endsWith(".wasm")) {
+          const magic = new Uint8Array(await blob.slice(0, 4).arrayBuffer());
+          if (!(magic[0] === 0 && magic[1] === 0x61 && magic[2] === 0x73 && magic[3] === 0x6d)) {
+            throw new Error(`Bad WASM magic for ${asset.url}`);
+          }
+        }
         onBytes(asset.size);
-        return new Blob(chunks as BlobPart[], { type: asset.type });
+        return blob;
+      }
+      if (received > asset.size) {
+        throw new Error(`Oversize download for ${asset.url}: ${received}/${asset.size}`);
       }
       // Stream ended early (dropped connection) — loop resumes by Range.
       lastError = new Error(`Short download for ${asset.url}: ${received}/${asset.size}`);
@@ -176,9 +201,12 @@ export function preloadModnet(
       }
       report();
       if (missing.length === 0) return true;
-      // Two at a time: parallel enough for HTTP/2, gentle on weak links.
+      // All assets in parallel over HTTP/2: the two-at-a-time queue
+      // left the tiny JSON configs last, so a failed large download
+      // abandoned the queue and the pipeline then fetched config
+      // itself — the exact path that produced the invalid-JSON error.
       const queue = [...missing];
-      const workers = Array.from({ length: Math.min(2, queue.length) }, async () => {
+      const workers = Array.from({ length: queue.length }, async () => {
         for (let asset = queue.shift(); asset; asset = queue.shift()) {
           const blob = await downloadAsset(asset, (n) => {
             perAsset.set(asset.url, Math.min(n, asset.size));
@@ -200,7 +228,14 @@ export function preloadModnet(
           report();
         }
       });
-      await Promise.all(workers);
+      // allSettled, not all: one failed asset must not abandon the
+      // others mid-download (orphaned workers kept competing with
+      // the pipeline fetch that followed).
+      const results = await Promise.allSettled(workers);
+      if (results.some((r) => r.status === "rejected")) {
+        preloadPromise = null; // allow an immediate retry
+        return false;
+      }
       return true;
     } catch {
       // Allow a later call to retry; partial files resume by Range only
@@ -210,6 +245,18 @@ export function preloadModnet(
     }
   })();
   return preloadPromise;
+}
+
+/**
+ * Start the model download while the user is still reading/uploading,
+ * not after they tap Auto background. Non-forced: respects Data Saver
+ * and 2G. Safe to call on every passport/background-remover mount.
+ */
+export function preloadModnetIdle(): void {
+  const start = () => { void preloadModnet(); };
+  const ric = (window as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => void }).requestIdleCallback;
+  if (ric) ric(start, { timeout: 2500 });
+  else setTimeout(start, 1200);
 }
 
 async function loadSegmenter(attempt = 0): Promise<(input: string) => Promise<unknown>> {
@@ -274,6 +321,12 @@ function getSegmenter(): Promise<(input: string) => Promise<unknown>> {
       for (let attempt = 0; attempt < 3; attempt++) {
         if (attempt > 0) {
           await sleep(1000 * attempt);
+          // A JSON parse failure means a poisoned/error body was
+          // served as config — evict the whole model cache and
+          // re-download clean instead of trusting it again.
+          if (/json|unexpected token/i.test(String(lastError))) {
+            try { await caches.delete(MODNET_CACHE); } catch { /* ignore */ }
+          }
           preloadPromise = null;
           await preloadModnet(activeListener ?? undefined, { force: true });
         }
@@ -282,7 +335,7 @@ function getSegmenter(): Promise<(input: string) => Promise<unknown>> {
         } catch (e) {
           lastError = e;
           const msg = e instanceof Error ? e.message : String(e);
-          if (!/fetch|network|HTTP 5|load/i.test(msg)) break;
+          if (!/fetch|network|http|load|json|unexpected token|504|modnet asset/i.test(msg)) break;
         }
       }
       throw lastError;
@@ -715,7 +768,14 @@ export async function removeBackgroundModnet(
     // Resumable download into the persistent cache first (with real
     // percent progress); pipeline creation then reads from cache.
     // A preload failure is not fatal — getSegmenter retries itself.
-    await preloadModnet(onProgress, { force: true });
+    const preloaded = await preloadModnet(onProgress, { force: true });
+    if (!preloaded) {
+      // One clean retry before letting the pipeline fetch anything
+      // itself; pipeline-first fetching is what hit the SW 504/JSON
+      // failure. Still proceed afterwards (quota/no-cache case).
+      await sleep(600);
+      await preloadModnet(onProgress, { force: true });
+    }
     const segmenter = await getSegmenter();
     const prepared = await prepareInput(input);
     const url = URL.createObjectURL(prepared);

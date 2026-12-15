@@ -119,7 +119,7 @@ const es: Record<TranslationKey, string> = {
   "hub.demoBefore": "Antes · fondo cargado",
   "hub.demoAfter": "Después · fondo liso + tamaño exacto",
   "hub.demoDrag": "Arrastra para comparar",
-  "hub.demoNote": "Ilustración. Tu foto real se recorta según la especificación oficial en tu dispositivo: nunca se sube nada.",
+  "hub.demoNote": "Foto real de stock (Pexels / Jeffrey Reed Jr). Tu foto se recorta según la especificación oficial en tu dispositivo: nunca se sube nada.",
   "hub.whyTitle": "¿Por qué es gratis si otros sitios cobran 8 $?",
   "hub.whyBody": "Los sitios de fotos de pasaporte cobran 5–15 $ por recortar una foto a un tamaño publicado. Las normas de tamaño son públicas y el recorte funciona en tu navegador, por eso ToolsFlow lo hace gratis, sin registro ni marca de agua, financiado por donaciones voluntarias de café. Incluso el recorte con IA del fondo automático funciona en tu dispositivo: nunca se sube nada.",
   "hub.needFixes": "¿Fondo no uniforme? Cada país tiene un modo opcional de fondo automático. Usa Image Compressor si el portal limita el tamaño, o Image Resizer para dimensiones personalizadas.",

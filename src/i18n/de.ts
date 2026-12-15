@@ -119,7 +119,7 @@ const de: Record<TranslationKey, string> = {
   "hub.demoBefore": "Vorher · unruhiger Hintergrund",
   "hub.demoAfter": "Nachher · schlicht + exakte Größe",
   "hub.demoDrag": "Zum Vergleichen ziehen",
-  "hub.demoNote": "Illustration. Dein echtes Foto wird auf deinem Gerät auf die offizielle Vorgabe zugeschnitten — nichts wird je hochgeladen.",
+  "hub.demoNote": "Echtes Stockfoto (Pexels / Jeffrey Reed Jr). Dein Foto wird auf deinem Gerät auf die offizielle Vorgabe zugeschnitten — nichts wird je hochgeladen.",
   "hub.whyTitle": "Warum kostenlos, wenn andere Seiten 8 $ verlangen?",
   "hub.whyBody": "Passfoto-Seiten verlangen 5–15 $, um ein Foto auf eine veröffentlichte Größe zuzuschneiden. Die Größenregeln sind öffentlich und der Zuschnitt läuft in Ihrem Browser. Darum macht ToolsFlow es kostenlos, ohne Anmeldung und Wasserzeichen, finanziert durch freiwillige Kaffee-Spenden. Sogar die KI-Freistellung des Auto-Hintergrunds läuft auf Ihrem Gerät — es wird nie etwas hochgeladen.",
   "hub.needFixes": "Hintergrund nicht einfarbig? Jede Länderseite hat einen optionalen Auto-Hintergrund. Nutzen Sie den Image Compressor bei Dateigrößen-Limits oder den Image Resizer für eigene Maße.",

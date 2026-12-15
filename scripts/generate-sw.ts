@@ -99,20 +99,38 @@ self.addEventListener("fetch", (e) => {
   // MODNet assets: cache-first from the persistent cache. Range
   // requests (download resume in preloadModnet) bypass the SW —
   // caching a 206 would throw, and a cached full response must not
-  // answer a resume request. On a cache miss + network failure,
-  // return a real 504 response instead of a rejected respondWith,
-  // which surfaces in the page as an opaque "TypeError: Failed to
-  // fetch" and cannot be retried intelligently.
+  // answer a resume request. On a cache miss the network fetch is
+  // retried here, then surfaces as a rejected fetch the page's
+  // retry loop understands.
   if (url.pathname.startsWith("/modnet/") || url.pathname.startsWith("/modnet-models/")) {
-    if (request.headers.has("range")) return;
+    // Range resume and preloadModnet's no-store retries go straight
+    // to the network: routing multi-MB downloads through the SW only
+    // added a failure point (its plain-text 504 body was parsed as
+    // config JSON by transformers.js — "Unexpected token 'M'").
+    if (request.headers.has("range") || request.cache === "no-store") return;
     e.respondWith(
       caches.open(MODNET).then(async (c) => {
         const hit = await c.match(url.pathname);
-        // Never serve an HTML error/SPA-fallback page as a model asset.
-        if (hit && !(hit.headers.get("content-type") || "").includes("text/html")) return hit;
+        const hitType = hit ? (hit.headers.get("content-type") || "") : "";
+        // Never serve an HTML error page, or a non-JSON body as a
+        // .json config, or a text body as WASM.
+        const hitBad = hit && (hitType.includes("text/html") ||
+          (url.pathname.endsWith(".json") && !hitType.includes("json")) ||
+          (url.pathname.endsWith(".wasm") && hitType.includes("text")));
+        if (hit && !hitBad) return hit;
         if (hit) c.delete(url.pathname).catch(() => {});
         try {
-          const r = await fetch(request);
+          let r = null;
+          let lastErr = null;
+          for (let attempt = 0; attempt < 3; attempt++) {
+            if (attempt > 0) await new Promise((res) => setTimeout(res, 400 * attempt));
+            try {
+              r = await fetch(request);
+              if (r.status < 500) break;
+              lastErr = new Error("HTTP " + r.status);
+            } catch (err) { lastErr = err; r = null; }
+          }
+          if (!r || r.status >= 500) throw lastErr || new Error("MODNet fetch failed");
           // NEVER await cache.put before returning: put consumes the
           // cloned stream, and tee backpressure stalls delivery of
           // multi-MB files to the page (model download appeared to
@@ -127,7 +145,10 @@ self.addEventListener("fetch", (e) => {
           }
           return r;
         } catch (err) {
-          return new Response("MODNet asset download failed", { status: 504 });
+          // A rejected fetch is retryable by the page; a plain-text
+          // 504 body is not — transformers.js JSON-parsed it as
+          // config and died with "Unexpected token 'M'".
+          return Response.error();
         }
       })
     );

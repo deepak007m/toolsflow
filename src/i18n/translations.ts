@@ -130,7 +130,7 @@ const en = {
   "hub.demoBefore": "Before · busy background",
   "hub.demoAfter": "After · plain + exact size",
   "hub.demoDrag": "Drag to compare",
-  "hub.demoNote": "Illustration. Your real photo is cropped to the official spec on your device — nothing is ever uploaded.",
+  "hub.demoNote": "Real stock photo (Pexels / Jeffrey Reed Jr). Your photo is cropped to the official spec on your device — nothing is ever uploaded.",
   "hub.whyTitle": "Why is this free when other sites charge $8?",
   "hub.whyBody": "Passport photo sites charge $5–15 to crop a photo to a published size. The size rules are public and the crop runs fine in your browser, so ToolsFlow does it free, with no sign-up and no watermark, funded by voluntary coffee donations. Even the Auto background AI cutout runs on your device — nothing is ever uploaded.",
   "hub.needFixes": "Background not plain? Each country page has an optional Auto background mode. Use the Image Compressor if your portal caps file size, or the Image Resizer for custom dimensions.",
