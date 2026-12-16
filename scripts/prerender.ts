@@ -245,12 +245,12 @@ const staticPages: RouteMeta[] = [
   },
   {
     path: "/support-us",
-    title: "Support ToolsFlow – Help Keep It Free",
+    title: "Support ToolsFlow – UPI & Sponsorship",
     description:
-      "Support ToolsFlow with an optional donation. Your contribution helps cover hosting and API costs and keeps every tool free for everyone.",
-    h1: "Support ToolsFlow",
+      "Support ToolsFlow voluntarily by UPI, or enquire about sponsorship. Passport and visa photos and browser tools stay free, with no watermark and no subscription.",
+    h1: "Keep ToolsFlow free",
     intro:
-      "ToolsFlow stays free thanks to ads and the kindness of supporters. If our tools save you time, consider a small one-time contribution.",
+      "Optional one-time UPI support for Deepak Loknath Mahto at deepakmahtoo@fam, plus an open call for sponsorship enquiries by email. Support does not unlock extra features.",
   },
   {
     path: "/settings",
