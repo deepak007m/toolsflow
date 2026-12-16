@@ -412,6 +412,18 @@ const SupportUs = () => {
               ))}
             </div>
 
+            <div className="mt-6 rounded-2xl border border-border bg-background p-5">
+              <h3 className="text-lg">Sponsor media kit</h3>
+              <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+                <li><strong className="text-foreground">Audience:</strong> people making passport &amp; visa photos for 19 countries, plus 37 free browser tools — high-intent, task-focused visitors.</li>
+                <li><strong className="text-foreground">Placements:</strong> sponsor listing on agreed pages (home, passport hub, country pages, support page) with a link to your site.</li>
+                <li><strong className="text-foreground">Honest numbers:</strong> ToolsFlow is early — we share real analytics with sponsors by email before any deal, no invented traffic.</li>
+                <li><strong className="text-foreground">Terms:</strong> fixed period, placement and price agreed in writing before anything goes live.</li>
+              </ul>
+              <a href={`mailto:${EMAIL}?subject=${encodeURIComponent("ToolsFlow sponsor media kit request")}&body=${encodeURIComponent("Hi Deepak,\n\nPlease send the ToolsFlow sponsor media kit with current analytics.\n\nCompany / product:\nWebsite:\nBudget and timeline:\n\nThanks,")}`} className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-secondary hover:underline">
+                <Mail className="h-4 w-4" aria-hidden="true" /> Request the media kit by email
+              </a>
+            </div>
             <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
               Prices are quoted by email — no fake logos, invented traffic
               numbers, or paid placement is promised here. Anything agreed

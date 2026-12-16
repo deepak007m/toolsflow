@@ -117,6 +117,12 @@ const PassportHub = () => {
           <h2 className="text-2xl font-bold text-foreground">{t("hub.whyTitle")}</h2>
           <p>{t("hub.whyBody")}</p>
           <p>{t("hub.needFixes")}</p>
+          <p>
+            Related free tools: <Link to="/background-remover" className="font-semibold text-secondary hover:underline">background remover</Link>{" · "}
+            <Link to="/image-compressor" className="font-semibold text-secondary hover:underline">image compressor</Link>{" · "}
+            <Link to="/guides" className="font-semibold text-secondary hover:underline">passport photo guides</Link>{" · "}
+            <Link to="/support-us" className="font-semibold text-secondary hover:underline">support ToolsFlow</Link>
+          </p>
           <button type="button" className="hidden" onClick={() => navigate("/")} aria-hidden tabIndex={-1} />
         </section>
       </div>

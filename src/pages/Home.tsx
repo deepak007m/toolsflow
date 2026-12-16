@@ -282,6 +282,29 @@ const Home = () => {
           <p className="tf-small mt-3 text-muted-foreground">{t("strip.note")}</p>
         </section>
 
+        {/* Demo: 30-second walkthrough */}
+        <section aria-label="How ToolsFlow passport photos work" className="py-12 md:py-16">
+          <SectionHead label="Demo" title="Passport photo in under a minute" sub="No sign-up, no upload, no watermark — everything runs in your browser." />
+          <div className="grid items-center gap-6 lg:grid-cols-2">
+            <ol className="space-y-4 text-base">
+              <li><strong>1. Pick your country.</strong> <NavLink to="/passport-photo" className="font-semibold text-secondary hover:underline">19 passport &amp; visa specs</NavLink>, each with its official source.</li>
+              <li><strong>2. Add your photo.</strong> Crop to the head guide; Auto background replaces a busy wall on-device — your photo is never uploaded.</li>
+              <li><strong>3. Download exact size.</strong> Official-size JPG plus a 4×6 print sheet. Check the live spec badge before you submit.</li>
+            </ol>
+            <img src="/gallery-before-after.png" alt="Before and after: busy background replaced with a plain passport background at exact official size" width={1270} height={760} loading="lazy" className="w-full rounded-[22px] border border-border" />
+          </div>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <NavLink to="/passport-photo" className="tf-btn-coffee h-12 rounded-[12px] px-6 text-base">Make my passport photo</NavLink>
+            <NavLink to="/support-us" className="inline-flex h-12 items-center rounded-[12px] border border-border px-6 font-semibold hover:border-secondary/60">Support ToolsFlow</NavLink>
+          </div>
+          <p className="tf-small mt-4 text-muted-foreground">
+            Also free in your browser: <NavLink to="/image-compressor" className="font-semibold text-secondary hover:underline">image compressor</NavLink>{" · "}
+            <NavLink to="/pdf-compressor" className="font-semibold text-secondary hover:underline">PDF compressor</NavLink>{" · "}
+            <NavLink to="/background-remover" className="font-semibold text-secondary hover:underline">background remover</NavLink>{" · "}
+            <NavLink to="/guides" className="font-semibold text-secondary hover:underline">guides</NavLink>
+          </p>
+        </section>
+
         {/* Your tools: favorites + recent, with an example when empty */}
         {yourTools.length === 0 && (
           <section aria-label={t("settings.yourTools")} className="pt-12 md:pt-16">

@@ -160,6 +160,7 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
       // New photo: any cached cutout belongs to the old one.
       setCutout(null);
       setMode("original");
+      setDownloaded(false);
       // Start the resumable model download now, while the user crops,
       // instead of making them wait after tapping Auto background.
       // Skips itself on Data Saver / 2G.
@@ -590,6 +591,16 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
               {processing && <p className="text-sm text-muted-foreground" role="status">Background processing is running — download unlocks when it finishes.</p>}
               {downloaded && (
                 <div className="flex flex-wrap items-center gap-2 text-sm">
+                  <span className="font-semibold">Done. One-tap redo:</span>
+                  <button type="button" className="tf-btn-coffee-outline"
+                    onClick={() => { setZoom(1); setOffset({ x: 0, y: 0 }); setDownloaded(false); track("passport_redo", { country: spec.slug }); }}>
+                    Redo this photo
+                  </button>
+                  <button type="button" className="tf-btn-coffee-outline"
+                    onClick={() => fileRef.current?.click()}>
+                    New photo, same country
+                  </button>
+                  <a className="tf-btn-coffee-outline" href="/passport-photo">Different country</a>
                   <span className="text-muted-foreground">Saved you money? Share it:</span>
                   <a className="tf-btn-coffee-outline" target="_blank" rel="noreferrer"
                      onClick={() => track("share_click", { country: spec.slug })}

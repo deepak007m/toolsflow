@@ -18,6 +18,7 @@ const SUPABASE_KEY =
 export type AnalyticsEvent =
   | "pageview"
   | "passport_download"
+  | "passport_redo"
   | "print_sheet_download"
   | "coffee_click"
   | "share_click"

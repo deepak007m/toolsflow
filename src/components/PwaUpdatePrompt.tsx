@@ -58,8 +58,17 @@ export function PwaUpdatePrompt() {
       <button
         onClick={() => {
           userRequestedRef.current = true;
-          if (waiting) waiting.postMessage({ type: "SKIP_WAITING" });
-          else window.location.reload();
+          // The SW skipWaiting()s on install, so a "waiting" worker here
+          // may already be redundant: postMessage then never triggers
+          // controllerchange and the tap looks dead. Always reload —
+          // immediately if the new SW already controls the page, else
+          // after a short grace period for SKIP_WAITING to take over.
+          if (waiting) {
+            try { waiting.postMessage({ type: "SKIP_WAITING" }); } catch { /* reload below */ }
+            window.setTimeout(() => window.location.reload(), 700);
+          } else {
+            window.location.reload();
+          }
         }}
         className="shrink-0 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
       >
