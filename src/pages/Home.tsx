@@ -17,6 +17,7 @@ import { useLanguage } from "@/i18n/LanguageContext";
 import type { TranslationKey } from "@/i18n/translations";
 import { useFavorites } from "@/hooks/use-favorites";
 import { readRecentTools, recordFile } from "@/lib/localData";
+import { homeFaqs } from "@/data/aeoContent";
 
 const popularSlugs = [
   "image-compressor", "background-remover", "jpg-to-pdf", "pdf-compressor",
@@ -57,18 +58,7 @@ const comparisons = [
 ] as const;
 
 // English FAQ copy for schema/prerender; visible FAQ uses faq.q1..a5 keys.
-const faqs = [
-  { q: "Are ToolsFlow tools really free?",
-    a: "Yes. Every tool is free with no sign-up and no watermark. ToolsFlow is kept free by its maker — if a tool helped you, you can buy a coffee on the support page." },
-  { q: "Do my files get uploaded to a server?",
-    a: "No. Tools run directly in your browser and your files are processed locally on your device. Photos, PDFs and documents never leave your device — you can verify this in your browser's Network tab." },
-  { q: "How do I make a passport or visa photo?",
-    a: "Open the passport photo maker, pick your country, drop your photo, adjust the crop to the head guide, then download the exact official size or a print-ready 4×6 sheet." },
-  { q: "Which countries are supported for passport photos?",
-    a: "19 countries and visas, including the US, UK, Canada, Australia, Germany, France, India, Schengen and China visa — each checked against the official government spec." },
-  { q: "Does ToolsFlow work on my phone?",
-    a: "Yes. Every tool is built mobile-first and works on phones, tablets and desktops with nothing to install." },
-];
+const faqs = homeFaqs;
 const faqKeys = [1, 2, 3, 4, 5] as const;
 
 type Suggestion = { labelKey: TranslationKey; path: string };

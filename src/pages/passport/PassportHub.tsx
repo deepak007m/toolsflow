@@ -10,6 +10,7 @@ import { passportSpecs } from "@/data/passportSpecs";
 import { openFeedback } from "@/lib/feedbackBus";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { PassportBeforeAfter } from "@/components/PassportBeforeAfter";
+import { passportHubFaqs, passportHubSteps } from "@/data/aeoContent";
 
 const DOMAIN = "https://toolsflow.deepakmahto.me";
 
@@ -62,6 +63,22 @@ const PassportHub = () => {
           operatingSystem: "Any (web browser)",
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         })}</script>
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: passportHubFaqs.map((f) => ({
+            "@type": "Question", name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        })}</script>
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          name: "How to make a passport or visa photo for free",
+          step: passportHubSteps.map((text, i) => ({
+            "@type": "HowToStep", position: i + 1, text,
+          })),
+        })}</script>
       </Helmet>
 
       <div className="space-y-10 animate-slide-up max-w-5xl mx-auto">
@@ -102,6 +119,30 @@ const PassportHub = () => {
                 {t("hub.noMatch", { query })}
               </p>
             )}
+          </div>
+        </section>
+
+        <section className="max-w-3xl mx-auto space-y-6">
+          <div className="space-y-3">
+            <h2 className="text-2xl font-bold">How to make a passport photo for free</h2>
+            <ol className="list-decimal space-y-2 pl-5 text-muted-foreground">
+              {passportHubSteps.map((step) => <li key={step}>{step}</li>)}
+            </ol>
+          </div>
+          <div className="space-y-4">
+            <h2 className="text-2xl font-bold">Passport photo questions, answered</h2>
+            {passportHubFaqs.map((f) => (
+              <div key={f.q} className="space-y-1">
+                <h3 className="font-semibold">{f.q}</h3>
+                <p className="text-muted-foreground">{f.a}</p>
+              </div>
+            ))}
+            <p className="text-muted-foreground">
+              Related: <Link to="/guides/how-to-remove-background-for-passport-photo" className="font-semibold text-secondary hover:underline">how to remove a passport photo background</Link>{" · "}
+              <Link to="/background-remover" className="font-semibold text-secondary hover:underline">background remover</Link>{" · "}
+              <Link to="/compress-image-to-50kb" className="font-semibold text-secondary hover:underline">compress image to 50KB</Link>{" · "}
+              <Link to="/passport-size-photo-maker-india" className="font-semibold text-secondary hover:underline">passport size photo maker India</Link>
+            </p>
           </div>
         </section>
 

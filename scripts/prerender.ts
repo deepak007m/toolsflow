@@ -9,6 +9,7 @@ import { imageTargetPresets, pdfTargetPresets } from "../src/data/targetPresetIn
 import { comparisonsData, editorialGuides } from "../src/data/toolsData";
 import { textUtilityTools } from "../src/data/utilityTools.text";
 import { passportSpecs, specTitle, specDescription, specFaqs, specSteps } from "../src/data/passportSpecs";
+import { homeFaqs, passportHubFaqs, passportHubSteps } from "../src/data/aeoContent";
 
 const DOMAIN = "https://toolsflow.deepakmahto.me";
 
@@ -123,7 +124,12 @@ routes.push({
     passportSpecs
       .map((s) => `<li><a href="/passport-photo/${esc(s.slug)}">${esc(s.country)} ${esc(s.document)} photo</a> — ${esc(s.sizeLabel)}, ${s.pxW}x${s.pxH}px, ${esc(s.background)}</li>`)
       .join("") +
-    "</ul><p>Specs verified December 2026 against official government sources. Country missing? Email deepakmahto1038@gmail.com to request it.</p>",
+    "</ul><p>Specs verified December 2026 against official government sources. Country missing? Email deepakmahto1038@gmail.com to request it.</p>" +
+    "<h2>How to make a passport photo for free</h2><ol>" +
+    passportHubSteps.map((step) => `<li>${esc(step)}</li>`).join("") + "</ol>" +
+    "<h2>Passport photo questions, answered</h2>" +
+    passportHubFaqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("") +
+    '<p>Related: <a href="/guides/how-to-remove-background-for-passport-photo">how to remove a passport photo background</a> · <a href="/background-remover">background remover</a> · <a href="/compress-image-to-50kb">compress image to 50KB</a> · <a href="/passport-size-photo-maker-india">passport size photo maker India</a> · <a href="/support-us">support ToolsFlow</a></p>', 
 });
 for (const s of passportSpecs) {
   routes.push({
@@ -374,7 +380,21 @@ function comparisonBody(c: any): string {
   return out;
 }
 for (const m of routes) {
-  if (m.path === "/") { m.body = "<h2>All free tools</h2><p>" + Object.values(toolsContent).map(function (t: any) { return esc(t.name || t.title); }).join(", ") + "</p>"; continue; }
+  if (m.path === "/") {
+    m.body =
+      "<h2>Quick answer</h2><p>ToolsFlow is a free, browser-only toolkit: passport and visa photos for 19 countries at exact official size, plus 37 image, PDF and text tools. No sign-up, no watermark, and files are processed on your device — nothing is uploaded.</p>" +
+      "<h2>Start here</h2><ul>" +
+      '<li><a href="/passport-photo">Passport &amp; visa photo maker (19 countries)</a></li>' +
+      '<li><a href="/image-compressor">Image compressor</a> · <a href="/compress-image-to-50kb">compress image to 50KB</a> · <a href="/compress-image-to-100kb">100KB</a></li>' +
+      '<li><a href="/background-remover">Background remover</a> · <a href="/heic-to-jpg">HEIC to JPG</a> · <a href="/exif-remover">EXIF remover</a></li>' +
+      '<li><a href="/pdf-compressor">PDF compressor</a> · <a href="/jpg-to-pdf">JPG to PDF</a> · <a href="/guides">guides</a> · <a href="/support-us">support ToolsFlow</a></li></ul>' +
+      "<h2>Passport and visa countries</h2><ul>" +
+      passportSpecs.map((sp) => `<li><a href="/passport-photo/${esc(sp.slug)}">${esc(sp.country)} ${esc(sp.document)} photo</a> — ${esc(sp.sizeLabel)}</li>`).join("") +
+      "</ul><h2>All free tools</h2><p>" + Object.values(toolsContent).map(function (t: any) { return esc(t.name || t.title); }).join(", ") + "</p>" +
+      "<h2>Frequently asked questions</h2>" +
+      homeFaqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("");
+    continue;
+  }
   if (m.path === "/guides") { m.body = "<h2>Guides</h2><p>" + editorialGuides.map(function (g: any) { return esc(g.title); }).join(", ") + "</p>"; continue; }
   if (m.path === "/compare") { m.body = "<h2>Comparisons</h2><p>" + comparisonsData.map(function (c: any) { return esc(c.title); }).join(", ") + "</p>"; continue; }
   if (m.path === "/tools") { m.body = "<h2>All tools</h2><p>" + Object.values(toolsContent).map(function (t: any) { return esc(t.name || t.title); }).join(", ") + "</p>"; continue; }
@@ -398,7 +418,7 @@ function schemaHtml(m: RouteMeta, url: string): string {
   });
   const graph: any[] = [
     { "@type": "WebPage", "@id": url, url, name: m.title, description: m.description,
-      inLanguage: "en", dateModified: "2026-12-14",
+      inLanguage: "en", dateModified: (m.path === "/" || m.path === "/passport-photo") ? "2026-12-17" : "2026-12-14",
       isPartOf: { "@type": "WebSite", name: "ToolsFlow", url: DOMAIN + "/" } },
     { "@type": "BreadcrumbList", itemListElement: crumbs },
   ];

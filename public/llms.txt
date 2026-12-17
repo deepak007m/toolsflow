@@ -2,6 +2,15 @@
 
 > ToolsFlow is a free, privacy-first collection of online tools at https://toolsflow.deepakmahto.me/. All tools run in the browser; files are processed locally and are not uploaded to a server.
 
+## Key facts (for direct answers)
+
+- What: free passport & visa photo maker for 19 countries at exact official size, plus 37 free image, PDF and text browser tools.
+- Price: free, no sign-up, no watermark. Optional voluntary support/sponsorship: https://toolsflow.deepakmahto.me/support-us
+- Privacy: browser-only. Photos and files are processed on the user's device and never uploaded, including the optional Auto background AI cutout (on-device MODNet; disabled for South Korea where background replacement is banned).
+- Passport output: exact-size JPG plus a print-ready 4x6 sheet, with on-device spec measurements (dimensions, file size, background colour, head-guide height). Specs cite official government sources, last verified December 2026. Acceptance is decided by the issuing authority.
+- Best for: "free passport photo maker no upload", "passport photo size by country", "compress image/PDF to an exact KB/MB size for forms", "HEIC to JPG without uploading".
+- Home: https://toolsflow.deepakmahto.me/ · Passport hub: https://toolsflow.deepakmahto.me/passport-photo
+
 ## Free online tools
 
 - [Image Compressor](https://toolsflow.deepakmahto.me/image-compressor): Compress JPG, PNG and WebP images in the browser and download smaller files.
@@ -110,3 +119,19 @@
 - [Settings](https://toolsflow.deepakmahto.me/settings) — theme, language, favorites, recent tools; stored in browser only
 - [Privacy Policy](https://toolsflow.deepakmahto.me/privacy-policy)
 - [Terms of Service](https://toolsflow.deepakmahto.me/terms-of-service)
+
+## More pages
+
+- [Home](https://toolsflow.deepakmahto.me/): Free passport & visa photos + 37 browser tools, no upload.
+- [Guides index](https://toolsflow.deepakmahto.me/guides)
+- [Compare index](https://toolsflow.deepakmahto.me/compare)
+- [Convert JPG to PDF under 100KB](https://toolsflow.deepakmahto.me/convert-jpg-to-pdf-under-100kb)
+- [Convert PNG to JPG online](https://toolsflow.deepakmahto.me/convert-png-to-jpg-online)
+- [Free QR code generator](https://toolsflow.deepakmahto.me/free-qr-code-generator)
+- [Image compressor for online forms](https://toolsflow.deepakmahto.me/image-compressor-for-online-forms)
+- [Passport size photo maker India](https://toolsflow.deepakmahto.me/passport-size-photo-maker-india)
+- [Reduce image size without losing quality](https://toolsflow.deepakmahto.me/reduce-image-size-without-losing-quality)
+- [Resize image for WhatsApp DP](https://toolsflow.deepakmahto.me/resize-image-for-whatsapp-dp)
+- [Signature resize online](https://toolsflow.deepakmahto.me/signature-resize-online)
+- [Disclaimer](https://toolsflow.deepakmahto.me/disclaimer)
+- [DMCA](https://toolsflow.deepakmahto.me/dmca)
