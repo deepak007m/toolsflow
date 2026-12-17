@@ -272,7 +272,7 @@ const PDFCompressor = () => {
         )}
 
         <Card>
-          <CardHeader><CardTitle className="text-xl"><h2>Compress to an Exact Size</h2></CardTitle></CardHeader>
+          <CardHeader><CardTitle className="text-xl">Compress to an Exact Size</CardTitle></CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground mb-3">Portal demanding a specific limit? Open the matching preset page — it tries progressively stronger settings until your PDF fits, and says plainly if it cannot.</p>
             <div className="flex flex-wrap gap-2">

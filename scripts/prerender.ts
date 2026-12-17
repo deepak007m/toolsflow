@@ -37,7 +37,7 @@ routes.push({
   path: "/",
   title: "ToolsFlow – Free Passport & Visa Photos + 37 Browser Tools",
   description:
-    "Make free passport and visa photos for 19 countries at exact official size, plus 37 free image, PDF and text tools. No sign-up, no watermark — everything runs in your browser, files never leave your device.",
+    "Free passport & visa photos for 19 countries at exact official size, plus 37 browser tools. No sign-up, no watermark, nothing uploaded.",
   h1: "ToolsFlow: free tools that never see your files.",
   intro:
     "Passport and visa photos for 19 countries, plus tools to compress images, convert JPG to PDF, and edit text, all running privately in your browser. ToolsFlow is a free, private utility platform for everyday file tasks — edit images, convert documents, and format text directly in your browser with no uploads, accounts, or watermarks.",
@@ -438,7 +438,7 @@ function schemaHtml(m: RouteMeta, url: string): string {
   }
   const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph })
     .replace(/</g, "\\u003c");
-  return `<script type="application/ld+json">${json}</script>`;
+  return `<script type="application/ld+json" data-tf-static="1">${json}</script>`;
 }
 
 function patch(html: string, m: RouteMeta): string {
@@ -459,13 +459,13 @@ function patch(html: string, m: RouteMeta): string {
   // meta description
   out = out.replace(
     /<meta\s+name=["']description["'][^>]*>/i,
-    `<meta name="description" content="${desc}" />`,
+    `<meta name="description" data-tf-static="1" content="${desc}" />`,
   );
 
   // canonical
   out = out.replace(
     /<link\s+rel=["']canonical["'][^>]*>/i,
-    `<link rel="canonical" href="${url}" />`,
+    `<link rel="canonical" data-tf-static="1" href="${url}" />`,
   );
 
   out = out.replace(/<\/head>/i, `${schemaHtml(m, url)}</head>`);
@@ -473,27 +473,27 @@ function patch(html: string, m: RouteMeta): string {
   // og:url
   out = out.replace(
     /<meta\s+property=["']og:url["'][^>]*>/i,
-    `<meta property="og:url" content="${url}" />`,
+    `<meta property="og:url" data-tf-static="1" content="${url}" />`,
   );
 
   // og:title / twitter:title
   out = out.replace(
     /<meta\s+property=["']og:title["'][^>]*>/i,
-    `<meta property="og:title" content="${title}" />`,
+    `<meta property="og:title" data-tf-static="1" content="${title}" />`,
   );
   out = out.replace(
     /<meta\s+name=["']twitter:title["'][^>]*>/i,
-    `<meta name="twitter:title" content="${title}" />`,
+    `<meta name="twitter:title" data-tf-static="1" content="${title}" />`,
   );
 
   // og:description / twitter:description
   out = out.replace(
     /<meta\s+property=["']og:description["'][^>]*>/i,
-    `<meta property="og:description" content="${desc}" />`,
+    `<meta property="og:description" data-tf-static="1" content="${desc}" />`,
   );
   out = out.replace(
     /<meta\s+name=["']twitter:description["'][^>]*>/i,
-    `<meta name="twitter:description" content="${desc}" />`,
+    `<meta name="twitter:description" data-tf-static="1" content="${desc}" />`,
   );
 
   // Replace the no-JS root content with per-route H1 + intro so crawlers

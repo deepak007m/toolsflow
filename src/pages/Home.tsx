@@ -152,7 +152,7 @@ const Home = () => {
       <Helmet>
         <title>{`ToolsFlow – Free Passport & Visa Photos + ${registryTools.length} Browser Tools`}</title>
         <meta name="description"
-          content={`Make free passport and visa photos for 19 countries at exact official size, plus ${registryTools.length} free image, PDF and text tools. No sign-up, no watermark — everything runs in your browser, files never leave your device.`} />
+          content={`Free passport & visa photos for 19 countries at exact official size, plus ${registryTools.length} browser tools. No sign-up, no watermark, nothing uploaded.`} />
         <link rel="canonical" href="https://toolsflow.deepakmahto.me/" />
         <script type="application/ld+json">{JSON.stringify({
           "@context": "https://schema.org", "@type": "ItemList",
@@ -395,7 +395,7 @@ const Home = () => {
               </div>
             <div className="relative w-full max-w-lg shrink-0">
               <TfSearchCommandIcon className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
-              <Input type="search" placeholder={t("directory.searchPlaceholder")}
+              <Input type="search" aria-label="Search tools" placeholder={t("directory.searchPlaceholder")}
                 value={search} onChange={(e) => { setSearch(e.target.value); setShowAll(true); setVisibleCount(12); }}
                 className="h-12 rounded-full border-border bg-card pl-12 pr-4 text-base" />
             </div>

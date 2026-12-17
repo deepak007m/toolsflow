@@ -8,6 +8,7 @@ import { lazy, Suspense, type ComponentType } from "react";
 
 import { LegacyRedirect } from "@/components/LegacyRedirect";
 import { ScrollToTop } from "@/components/ScrollToTop";
+import { HeadCleanup } from "@/components/HeadCleanup";
 import { PwaUpdatePrompt } from "@/components/PwaUpdatePrompt";
 import { InstallAppBanner } from "@/components/InstallApp";
 import { textUtilityRoutes } from "@/data/utilityRoutes";
@@ -135,6 +136,7 @@ const App = () => {
         <Suspense fallback={null}><Toaster /><Sonner /></Suspense>
         <BrowserRouter>
           <PageviewTracker />
+          <HeadCleanup />
           <PwaUpdatePrompt />
           <InstallAppBanner />
           <ScrollToTop />

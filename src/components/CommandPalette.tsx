@@ -260,6 +260,7 @@ export const CommandPalette = ({ open, onOpenChange }: CommandPaletteProps) => {
       <CommandInput
         value={query}
         onValueChange={setQuery}
+        aria-label="Search tools"
         placeholder={t("palette.placeholder")}
         aria-label={t("palette.title")}
         autoComplete="off"

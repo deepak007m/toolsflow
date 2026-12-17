@@ -70,7 +70,7 @@ const GuideArticle = () => {
 
           {editorial.sections.map((section, i) => (
             <Card key={i}>
-              <CardHeader><CardTitle><h2>{section.heading}</h2></CardTitle></CardHeader>
+              <CardHeader><CardTitle>{section.heading}</CardTitle></CardHeader>
               <CardContent className="space-y-4 text-muted-foreground leading-relaxed">
                 {section.paragraphs.map((p, j) => <p key={j}>{p}</p>)}
               </CardContent>
@@ -90,7 +90,7 @@ const GuideArticle = () => {
           )}
 
           <Card>
-            <CardHeader><CardTitle><h2>More Articles</h2></CardTitle></CardHeader>
+            <CardHeader><CardTitle>More Articles</CardTitle></CardHeader>
             <CardContent>
               <div className="grid sm:grid-cols-2 gap-3">
                 {otherEditorials.map((a) => (

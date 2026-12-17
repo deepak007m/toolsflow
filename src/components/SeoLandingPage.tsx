@@ -83,7 +83,7 @@ export const SeoLandingPage = ({ page, children }: SeoLandingPageProps) => {
         {page.whenToUse && (
           <Card className="card-hover">
             <CardHeader>
-              <CardTitle className="text-xl"><h2>When to Use This Tool</h2></CardTitle>
+              <CardTitle className="text-xl">When to Use This Tool</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground leading-relaxed">{page.whenToUse}</p>
@@ -107,7 +107,7 @@ export const SeoLandingPage = ({ page, children }: SeoLandingPageProps) => {
         {/* How to Use */}
         <Card className="card-hover">
           <CardHeader>
-            <CardTitle className="text-xl"><h2>How to Use This Tool</h2></CardTitle>
+            <CardTitle className="text-xl">How to Use This Tool</CardTitle>
           </CardHeader>
           <CardContent>
             <ol className="space-y-4">
@@ -129,7 +129,7 @@ export const SeoLandingPage = ({ page, children }: SeoLandingPageProps) => {
         {/* Features */}
         <Card className="card-hover">
           <CardHeader>
-            <CardTitle className="text-xl"><h2>Features</h2></CardTitle>
+            <CardTitle className="text-xl">Features</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid sm:grid-cols-2 gap-3">
@@ -146,7 +146,7 @@ export const SeoLandingPage = ({ page, children }: SeoLandingPageProps) => {
         {/* FAQ */}
         <Card className="card-hover">
           <CardHeader>
-            <CardTitle className="text-xl"><h2>Frequently Asked Questions</h2></CardTitle>
+            <CardTitle className="text-xl">Frequently Asked Questions</CardTitle>
           </CardHeader>
           <CardContent>
             <Accordion type="single" collapsible className="w-full">
@@ -166,7 +166,7 @@ export const SeoLandingPage = ({ page, children }: SeoLandingPageProps) => {
         {/* Related Tools */}
         <Card className="card-hover">
           <CardHeader>
-            <CardTitle className="text-xl"><h2>Related Tools</h2></CardTitle>
+            <CardTitle className="text-xl">Related Tools</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid sm:grid-cols-2 gap-3">
@@ -187,7 +187,7 @@ export const SeoLandingPage = ({ page, children }: SeoLandingPageProps) => {
         {/* Related SEO Pages */}
         <Card className="card-hover">
           <CardHeader>
-            <CardTitle className="text-xl"><h2>You May Also Like</h2></CardTitle>
+            <CardTitle className="text-xl">You May Also Like</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid sm:grid-cols-2 gap-3">

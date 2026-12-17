@@ -23,6 +23,7 @@ const PassportCountry = () => {
   const { slug } = useParams();
   const spec = slug ? specBySlug(slug) : undefined;
   const [dropped, setDropped] = useState<File | null>(null);
+  const [indiaDomestic, setIndiaDomestic] = useState(false);
 
   useEffect(() => {
     const w = window as unknown as { __toolsflowDroppedPhoto?: File };
@@ -92,7 +93,36 @@ const PassportCountry = () => {
           </p>
         </section>
 
-        <PassportPhotoTool spec={spec} initialFile={dropped} />
+        {spec.slug === "india" && (
+          <div className="flex flex-wrap items-center justify-center gap-2 text-sm">
+            <span className="text-muted-foreground">Which India photo?</span>
+            <button type="button" aria-pressed={!indiaDomestic} onClick={() => setIndiaDomestic(false)}
+              className={`h-10 px-4 rounded-full border font-medium ${!indiaDomestic ? "border-primary ring-2 ring-primary/30" : "border-border"}`}>
+              Passport / visa / OCI abroad — 2×2 in
+            </button>
+            <button type="button" aria-pressed={indiaDomestic} onClick={() => setIndiaDomestic(true)}
+              className={`h-10 px-4 rounded-full border font-medium ${indiaDomestic ? "border-primary ring-2 ring-primary/30" : "border-border"}`}>
+              Paper forms in India — 35×45 mm
+            </button>
+            <p className="w-full text-center text-xs text-muted-foreground">
+              Missions abroad, e-Visa and OCI use the square 2×2 inch photo. Printed photos asked for
+              inside India (paper forms, PAN/exam where a print is required) are 35×45 mm. Passport Seva
+              Kendra usually captures your photo live.
+            </p>
+          </div>
+        )}
+        <PassportPhotoTool
+          key={spec.slug === "india" && indiaDomestic ? "india-domestic" : spec.slug}
+          spec={spec.slug === "india" && indiaDomestic ? {
+            ...spec, mmW: 35, mmH: 45, sizeLabel: "35 × 45 mm", pxW: 826, pxH: 1063,
+            pixelLabel: "print-quality export of the 35×45 mm size",
+            headRule: "Face height chin to crown about 32–36 mm (70–80% of photo height), full face, ears visible.",
+            headTopPct: 7, headHeightPct: 75, headWidthPct: 64,
+            fileRule: "For printed paper-form photos inside India. Online portals state their own KB limits — use the Under-KB presets in the tool.",
+            fileMinKB: undefined, fileMaxKB: undefined,
+          } : spec}
+          initialFile={dropped}
+        />
 
         {/* Official spec table */}
         <section>
@@ -170,7 +200,9 @@ const PassportCountry = () => {
           <p className="text-muted-foreground mt-4 max-w-3xl">
             Background not plain enough? Use the Auto background toggle in the tool above
             (it runs on your device — nothing is uploaded), or re-shoot against a plain wall.
-            Portal rejecting the file size? The{" "}
+            Read the{" "}
+            <Link to="/guides/how-to-remove-background-for-passport-photo" className="text-primary hover:underline">background-removal guide</Link>{" "}
+            before you shoot. Portal rejecting the file size? The{" "}
             <Link to="/image-compressor" className="text-primary hover:underline">Image Compressor</Link> shrinks
             JPGs to an exact KB target. Need a different size entirely? Try the{" "}
             <Link to="/image-resizer" className="text-primary hover:underline">Image Resizer</Link>.

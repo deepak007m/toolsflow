@@ -273,7 +273,7 @@ const ImageCompressor = () => {
 
         {/* Target-size preset pages */}
         <Card>
-          <CardHeader><CardTitle className="text-xl"><h2>Compress to an Exact Size</h2></CardTitle></CardHeader>
+          <CardHeader><CardTitle className="text-xl">Compress to an Exact Size</CardTitle></CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground mb-3">Form or portal demanding a specific limit? Open the matching preset page — compression to that size starts as soon as you drop the image.</p>
             <div className="flex flex-wrap gap-2">
@@ -288,7 +288,7 @@ const ImageCompressor = () => {
 
         {/* SEO */}
         <Card>
-          <CardHeader><CardTitle className="text-xl"><h2>Free Online Image Compressor – Reduce Image Size Instantly</h2></CardTitle></CardHeader>
+          <CardHeader><CardTitle className="text-xl">Free Online Image Compressor – Reduce Image Size Instantly</CardTitle></CardHeader>
           <CardContent className="space-y-4 text-muted-foreground text-sm leading-relaxed">
             <p>Need to <strong>compress image to 20KB</strong> for an online form or government application? Our free image compressor tool lets you <strong>reduce image size online</strong> with precision. Choose from preset compression modes or set an exact target file size — whether it's 20KB, 50KB, 100KB, or any custom value.</p>
             <p>Unlike basic compressors, this tool uses a <strong>smart compression engine</strong> that gradually reduces quality step-by-step to hit your target while maintaining the best possible visual quality. It supports JPG, PNG, and WEBP formats and processes everything locally in your browser — your images are never uploaded to any server.</p>
@@ -297,20 +297,6 @@ const ImageCompressor = () => {
           </CardContent>
         </Card>
 
-        {/* Popular Tools */}
-        <Card>
-          <CardHeader><CardTitle className="text-xl"><h2>Popular Tools</h2></CardTitle></CardHeader>
-          <CardContent>
-            <div className="grid sm:grid-cols-3 gap-3">
-              {popularTools.map((tool, i) => (
-                <Link key={i} to={tool.path} className="flex items-center justify-between p-3 rounded-lg border border-border/50 hover:border-primary/30 hover:bg-muted/50 transition-all group">
-                  <span className="font-medium text-sm group-hover:text-primary transition-colors">{tool.name}</span>
-                  <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
-                </Link>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
 
         <ToolPageSections content={content} />
 

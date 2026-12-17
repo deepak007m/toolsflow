@@ -58,9 +58,9 @@ export function renderPhoto(
 }
 
 /** Tile copies at true physical size on a 4x6 inch sheet at 300 DPI. */
-export function renderPrintSheet(photo: HTMLCanvasElement, spec: PassportSpec): HTMLCanvasElement {
-  const sheetW = 1800; // 6in * 300dpi
-  const sheetH = 1200; // 4in * 300dpi
+export function renderPrintSheet(photo: HTMLCanvasElement, spec: PassportSpec, paper: "4x6" | "a4" = "4x6"): HTMLCanvasElement {
+  const sheetW = paper === "a4" ? 2480 : 1800; // A4 210mm / 6in at 300dpi
+  const sheetH = paper === "a4" ? 3508 : 1200; // A4 297mm / 4in at 300dpi
   const dpi = 300;
   const copyW = Math.round((spec.mmW / 25.4) * dpi);
   const copyH = Math.round((spec.mmH / 25.4) * dpi);
@@ -107,6 +107,21 @@ function downloadCanvas(canvas: HTMLCanvasElement, filename: string) {
   );
 }
 
+/** Encode JPG at the highest quality that fits maxKB (binary search). */
+async function encodeJpegUnderKB(canvas: HTMLCanvasElement, maxKB: number): Promise<Blob | null> {
+  const encode = (q: number) => new Promise<Blob | null>((res) => canvas.toBlob(res, "image/jpeg", q));
+  let lo = 0.3, hi = 0.92, best: Blob | null = null;
+  const first = await encode(hi);
+  if (first && first.size <= maxKB * 1024) return first;
+  for (let i = 0; i < 7; i++) {
+    const mid = (lo + hi) / 2;
+    const blob = await encode(mid);
+    if (!blob) break;
+    if (blob.size <= maxKB * 1024) { best = blob; lo = mid; } else { hi = mid; }
+  }
+  return best ?? (await encode(0.3));
+}
+
 function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const image = new Image();
@@ -131,6 +146,7 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
   const [processing, setProcessing] = useState<CutoutSource | null>(null);
   const [autoError, setAutoError] = useState<string | null>(null);
   const [measured, setMeasured] = useState<SpecMeasurements | null>(null);
+  const [maxKB, setMaxKB] = useState<number>(0); // 0 = no limit
   const previewRef = useRef<HTMLCanvasElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const dragRef = useRef<{ px: number; py: number; ox: number; oy: number } | null>(null);
@@ -247,20 +263,38 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
     }
   };
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     if (!activeImg) return;
-    downloadCanvas(renderPhoto(activeImg, spec, zoom, offset.x, offset.y, activeBg), `${spec.slug}-photo-${spec.pxW}x${spec.pxH}.jpg`);
-    toast.success(`Downloaded ${spec.pxW}×${spec.pxH}px JPG.`);
+    const rendered = renderPhoto(activeImg, spec, zoom, offset.x, offset.y, activeBg);
+    if (maxKB > 0) {
+      const blob = await encodeJpegUnderKB(rendered, maxKB);
+      if (blob) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${spec.slug}-photo-${spec.pxW}x${spec.pxH}-under-${maxKB}kb.jpg`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+        const kb = Math.round(blob.size / 1024);
+        if (kb <= maxKB) toast.success(`Downloaded ${spec.pxW}×${spec.pxH}px JPG at ${kb} KB (under ${maxKB} KB).`);
+        else toast.error(`Smallest clean JPG is ${kb} KB — over your ${maxKB} KB target. Try a plainer background.`);
+      }
+    } else {
+      downloadCanvas(rendered, `${spec.slug}-photo-${spec.pxW}x${spec.pxH}.jpg`);
+      toast.success(`Downloaded ${spec.pxW}×${spec.pxH}px JPG.`);
+    }
     track("passport_download", { country: spec.slug });
     setDownloaded(true);
     maybeShowCoffee();
   };
 
-  const handlePrintSheet = () => {
+  const handlePrintSheet = (paper: "4x6" | "a4" = "4x6") => {
     if (!activeImg) return;
     const photo = renderPhoto(activeImg, spec, zoom, offset.x, offset.y, activeBg);
-    downloadCanvas(renderPrintSheet(photo, spec), `${spec.slug}-photo-4x6-print-sheet.jpg`);
-    toast.success("Print sheet downloaded — print at 4×6 inch, 100% scale, then cut along the lines.");
+    downloadCanvas(renderPrintSheet(photo, spec, paper), `${spec.slug}-photo-${paper}-print-sheet.jpg`);
+    toast.success(paper === "a4"
+      ? "A4 print sheet downloaded — print on A4 at 100% scale (not fit-to-page), then cut along the lines."
+      : "Print sheet downloaded — print at 4×6 inch, 100% scale, then cut along the lines.");
     track("print_sheet_download", { country: spec.slug });
     setDownloaded(true);
     maybeShowCoffee();
@@ -577,12 +611,26 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
                 ) : null}
               </div>
 
+              <div className="flex flex-wrap items-center gap-2 text-sm">
+                <span className="text-muted-foreground">Portal file-size limit?</span>
+                {[0, 20, 50, 100, 240].map((kb) => (
+                  <button key={kb} type="button" onClick={() => setMaxKB(kb)}
+                    aria-pressed={maxKB === kb}
+                    className={`h-9 px-3 rounded-full border text-xs font-medium ${maxKB === kb ? "border-primary ring-2 ring-primary/30" : "border-border"}`}>
+                    {kb === 0 ? "No limit" : `Under ${kb} KB`}
+                  </button>
+                ))}
+                {spec.fileMaxKB ? <span className="text-xs text-muted-foreground">Official limit here: {spec.fileMinKB ? `${spec.fileMinKB}–` : "under "}{spec.fileMaxKB} KB</span> : null}
+              </div>
               <div className="flex flex-wrap gap-3">
                 <ActionButton size="lg" className="rounded-full" disabled={!!processing} disabledReason="Wait for background processing to finish" onAction={handleDownload} doneLabel="Downloaded" workingLabel="Preparing…">
                   <TfDownloadIcon className="mr-2 h-5 w-5" /> Download JPG ({spec.pxW}×{spec.pxH})
                 </ActionButton>
-                <ActionButton size="lg" variant="outline" className="rounded-full" disabled={!!processing} disabledReason="Wait for background processing to finish" onAction={handlePrintSheet} doneLabel="Downloaded" workingLabel="Preparing…">
+                <ActionButton size="lg" variant="outline" className="rounded-full" disabled={!!processing} disabledReason="Wait for background processing to finish" onAction={() => handlePrintSheet("4x6")} doneLabel="Downloaded" workingLabel="Preparing…">
                   <TfPrintSheetIcon className="mr-2 h-5 w-5" /> 4×6 print sheet
+                </ActionButton>
+                <ActionButton size="lg" variant="outline" className="rounded-full" disabled={!!processing} disabledReason="Wait for background processing to finish" onAction={() => handlePrintSheet("a4")} doneLabel="Downloaded" workingLabel="Preparing…">
+                  <TfPrintSheetIcon className="mr-2 h-5 w-5" /> A4 print sheet
                 </ActionButton>
                 <Button size="lg" variant="ghost" className="rounded-full" disabled={!!processing} title={processing ? "Wait for background processing to finish" : undefined} onClick={() => fileRef.current?.click()}>
                   Change photo
@@ -624,7 +672,7 @@ export const PassportPhotoTool = ({ spec, initialFile }: { spec: PassportSpec; i
                   <ActionButton className="h-12 flex-1 rounded-full" disabled={!!processing} disabledReason="Wait for background processing to finish" onAction={handleDownload} doneLabel="Downloaded" workingLabel="Preparing…">
                     <TfDownloadIcon className="mr-2 h-5 w-5" /> Download JPG
                   </ActionButton>
-                  <ActionButton variant="outline" className="h-12 flex-1 rounded-full" disabled={!!processing} disabledReason="Wait for background processing to finish" onAction={handlePrintSheet} doneLabel="Downloaded" workingLabel="Preparing…">
+                  <ActionButton variant="outline" className="h-12 flex-1 rounded-full" disabled={!!processing} disabledReason="Wait for background processing to finish" onAction={() => handlePrintSheet("4x6")} doneLabel="Downloaded" workingLabel="Preparing…">
                     <TfPrintSheetIcon className="mr-2 h-5 w-5" /> Print sheet
                   </ActionButton>
                 </div>

@@ -99,7 +99,7 @@ const ChildSeoPage = () => {
         {/* Pro Tips */}
         <Card className="card-hover">
           <CardHeader>
-            <CardTitle className="text-xl"><h2>Pro Tips for Best Results</h2></CardTitle>
+            <CardTitle className="text-xl">Pro Tips for Best Results</CardTitle>
           </CardHeader>
           <CardContent>
             <ul className="space-y-3">
@@ -126,7 +126,7 @@ const ChildSeoPage = () => {
         {/* FAQ */}
         <Card className="card-hover">
           <CardHeader>
-            <CardTitle className="text-xl"><h2>Frequently Asked Questions</h2></CardTitle>
+            <CardTitle className="text-xl">Frequently Asked Questions</CardTitle>
           </CardHeader>
           <CardContent>
             <Accordion type="single" collapsible className="w-full">
@@ -145,7 +145,7 @@ const ChildSeoPage = () => {
         {/* Related Child Pages */}
         <Card className="card-hover">
           <CardHeader>
-            <CardTitle className="text-xl"><h2>Related Solutions</h2></CardTitle>
+            <CardTitle className="text-xl">Related Solutions</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid sm:grid-cols-2 gap-3">
@@ -162,7 +162,7 @@ const ChildSeoPage = () => {
         {/* Related Tools */}
         <Card className="card-hover">
           <CardHeader>
-            <CardTitle className="text-xl"><h2>Related Tools</h2></CardTitle>
+            <CardTitle className="text-xl">Related Tools</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid sm:grid-cols-2 gap-3">

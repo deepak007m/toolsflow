@@ -188,7 +188,7 @@ const CompareArticle = () => {
 
         {/* Introduction */}
         <Card>
-          <CardHeader><CardTitle><h2>Introduction</h2></CardTitle></CardHeader>
+          <CardHeader><CardTitle>Introduction</CardTitle></CardHeader>
           <CardContent className="space-y-4 text-muted-foreground leading-relaxed">
             {comparison.intro.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
           </CardContent>
@@ -196,23 +196,23 @@ const CompareArticle = () => {
 
         {/* Tool cards */}
         <Card>
-          <CardHeader><CardTitle><h2>When to Use {comparison.toolA.name}</h2></CardTitle></CardHeader>
+          <CardHeader><CardTitle>When to Use {comparison.toolA.name}</CardTitle></CardHeader>
           <CardContent className="text-muted-foreground leading-relaxed"><p>{comparison.whenToUseA}</p></CardContent>
         </Card>
         <Card>
-          <CardHeader><CardTitle><h2>When to Use {comparison.toolB.name}</h2></CardTitle></CardHeader>
+          <CardHeader><CardTitle>When to Use {comparison.toolB.name}</CardTitle></CardHeader>
           <CardContent className="text-muted-foreground leading-relaxed"><p>{comparison.whenToUseB}</p></CardContent>
         </Card>
         {comparison.toolC && comparison.whenToUseC && (
           <Card>
-            <CardHeader><CardTitle><h2>When to Use {comparison.toolC.name}</h2></CardTitle></CardHeader>
+            <CardHeader><CardTitle>When to Use {comparison.toolC.name}</CardTitle></CardHeader>
             <CardContent className="text-muted-foreground leading-relaxed"><p>{comparison.whenToUseC}</p></CardContent>
           </Card>
         )}
 
         {/* Comparison Table */}
         <Card>
-          <CardHeader><CardTitle><h2>Feature Comparison</h2></CardTitle></CardHeader>
+          <CardHeader><CardTitle>Feature Comparison</CardTitle></CardHeader>
           <CardContent>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
@@ -241,7 +241,7 @@ const CompareArticle = () => {
 
         {/* Conclusion */}
         <Card>
-          <CardHeader><CardTitle><h2>Which Should You Choose?</h2></CardTitle></CardHeader>
+          <CardHeader><CardTitle>Which Should You Choose?</CardTitle></CardHeader>
           <CardContent className="space-y-4">
             <p className="text-muted-foreground leading-relaxed">{comparison.verdict}</p>
             <div className="flex flex-wrap gap-3">
@@ -262,7 +262,7 @@ const CompareArticle = () => {
 
         {/* FAQ */}
         <Card>
-          <CardHeader><CardTitle><h2>Frequently Asked Questions</h2></CardTitle></CardHeader>
+          <CardHeader><CardTitle>Frequently Asked Questions</CardTitle></CardHeader>
           <CardContent>
             <Accordion type="single" collapsible className="w-full">
               {comparison.faqs.map((faq, i) => (
