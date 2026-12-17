@@ -140,13 +140,13 @@
     font-family: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
     font-weight: 700; letter-spacing: -0.02em; @apply text-foreground;
   }
-  h1 { font-size: clamp(36px, 4.2vw, 52px); line-height: 1.08; }
-  h2 { font-size: 28px; line-height: 34px; }
+  h1 { font-size: clamp(40px, 5vw, 64px); line-height: 1.04; letter-spacing: -0.03em; }
+  h2 { font-size: clamp(26px, 3vw, 34px); line-height: 1.15; }
 }
 
 @layer components {
   .tf-container { @apply mx-auto w-full max-w-[1200px] px-4 md:px-6; }
-  .tf-eyebrow { @apply text-xs font-semibold uppercase tracking-[0.14em]; color: hsl(var(--eyebrow)); }
+  .tf-eyebrow { @apply text-sm font-medium; color: hsl(var(--muted-foreground)); }
   .tf-card { @apply rounded-[14px] border border-border bg-card p-4 md:p-5; }
   .tf-card-title { font-size: 16px; line-height: 22px; @apply font-semibold; }
   .tf-small { font-size: 14px; line-height: 20px; }
@@ -173,6 +173,10 @@
 @layer utilities {
   .animate-fade-in { animation: fadeIn 0.5s ease-out; }
   .animate-slide-up { animation: slideUp 0.5s ease-out; }
+  .tf-stagger > * { animation: slideUp 0.55s cubic-bezier(0.22,1,0.36,1) both; }
+  .tf-stagger > *:nth-child(2) { animation-delay: 70ms; }
+  .tf-stagger > *:nth-child(3) { animation-delay: 140ms; }
+  .tf-stagger > *:nth-child(4) { animation-delay: 210ms; }
   .card-hover { transition: border-color 0.2s ease; }
   .card-hover:hover { border-color: hsl(var(--secondary) / 0.5); }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }

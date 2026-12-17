@@ -73,7 +73,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
     <div className="flex min-h-screen w-full flex-col bg-background text-foreground">
       <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">Skip to content</a>
-      <header className="sticky top-0 z-50 w-full border-b border-border/50 bg-background/70 shadow-[0_8px_32px_-16px_rgba(0,0,0,0.25)] backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-background/55">
+      <header className="sticky top-0 z-50 w-full bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/80">
         <div className="tf-container flex h-16 flex-nowrap items-center gap-2 md:gap-3">
           <NavLink to="/" className="flex shrink-0 items-center gap-2 whitespace-nowrap" aria-label={t("nav.home")}>
             <LogoMark className="h-9 w-9" />

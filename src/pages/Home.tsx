@@ -96,11 +96,10 @@ const suggestionsFor = (file: File): Suggestion[] => {
   ];
 };
 
-const SectionHead = ({ label, title, sub }: { label: string; title: string; sub?: string }) => (
-  <div className="mb-6">
-    <p className="tf-eyebrow">{label}</p>
-    <h2 className="mt-1.5">{title}</h2>
-    {sub && <p className="mt-2 max-w-2xl text-muted-foreground">{sub}</p>}
+const SectionHead = ({ title, sub }: { label?: string; title: string; sub?: string }) => (
+  <div className="mb-8">
+    <h2>{title}</h2>
+    {sub && <p className="mt-3 max-w-2xl text-muted-foreground">{sub}</p>}
   </div>
 );
 
@@ -183,14 +182,13 @@ const Home = () => {
 
       <div className="animate-slide-up">
         {/* 1. Hero split 7/5 */}
-        <section className="grid items-center gap-8 py-12 md:py-14 lg:grid-cols-12 lg:gap-6" style={{ minHeight: undefined }}>
-          <div className="lg:col-span-7">
-            <p className="tf-eyebrow">{t("home.heroEyebrow")}</p>
-            <h1 className="mt-3 max-w-xl">{t("home.heroH1")}</h1>
-            <p className="mt-4 max-w-xl text-lg text-muted-foreground">{t("home.heroSub", { count: passportSpecs.length })}</p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <NavLink to="/passport-photo" className="tf-btn-primary">{t("home.ctaPassport")}</NavLink>
-              <button type="button" onClick={() => openAllTools()} className="tf-btn-outline">
+        <section className="grid items-center gap-10 py-16 md:py-20 lg:grid-cols-12 lg:gap-8">
+          <div className="tf-stagger lg:col-span-7">
+            <h1 className="max-w-xl">{t("home.heroH1")}</h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">{t("home.heroSub", { count: passportSpecs.length })}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <NavLink to="/passport-photo" className="tf-btn-primary h-14 w-full px-8 text-base sm:w-auto">{t("home.ctaPassport")}</NavLink>
+              <button type="button" onClick={() => openAllTools()} className="tf-btn-outline h-12 border-transparent bg-transparent px-4 text-muted-foreground hover:text-foreground">
                 {t("home.ctaBrowse")} <ArrowRight className="h-4 w-4" />
               </button>
               {showInstall && (
@@ -199,7 +197,7 @@ const Home = () => {
                 </button>
               )}
             </div>
-            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-muted-foreground">
+            <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-muted-foreground">
               {[t("home.trust1"), t("home.trust2"), t("home.trust3")].map((t) => (
                 <li key={t} className="inline-flex items-center gap-1.5">
                   <Check className="h-4 w-4 text-secondary" /> {t}
@@ -262,7 +260,7 @@ const Home = () => {
         </section>
 
         {/* 2. Passport strip */}
-        <section aria-label="Passport and visa photos" className="border-y border-border bg-card py-6">
+        <section aria-label="Passport and visa photos" className="rounded-[16px] bg-card px-5 py-6 md:px-6">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
             <p className="tf-card-title">{t("strip.title")}</p>
             <div className="flex flex-wrap items-center gap-2">
@@ -283,7 +281,7 @@ const Home = () => {
         </section>
 
         {/* Demo: 30-second walkthrough */}
-        <section aria-label="How ToolsFlow passport photos work" className="py-12 md:py-16">
+        <section aria-label="How ToolsFlow passport photos work" className="py-14 md:py-20">
           <SectionHead label="Demo" title="Passport photo in under a minute" sub="No sign-up, no upload, no watermark — everything runs in your browser." />
           <div className="grid items-center gap-6 lg:grid-cols-2">
             <ol className="space-y-4 text-base">
@@ -307,7 +305,7 @@ const Home = () => {
 
         {/* Your tools: favorites + recent, with an example when empty */}
         {yourTools.length === 0 && (
-          <section aria-label={t("settings.yourTools")} className="pt-12 md:pt-16">
+          <section aria-label={t("settings.yourTools")} className="pt-14 md:pt-20">
             <SectionHead label={t("settings.recent")} title={t("settings.yourTools")} />
             <p className="tf-small text-muted-foreground">{t("settings.empty")}{" "}
               <NavLink to="/passport-photo" className="font-semibold text-secondary hover:underline">Passport Photos</NavLink>{" · "}
@@ -316,7 +314,7 @@ const Home = () => {
           </section>
         )}
         {yourTools.length > 0 && (
-          <section aria-label={t("settings.yourTools")} className="pt-12 md:pt-16">
+          <section aria-label={t("settings.yourTools")} className="pt-14 md:pt-20">
             <SectionHead label={t("settings.recent")} title={t("settings.yourTools")} />
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {yourTools.map((tool) => (
@@ -329,7 +327,7 @@ const Home = () => {
         )}
 
         {/* 3. Popular tools 8 tiles 4x2 */}
-        <section aria-label="Popular tools" className="py-12 md:py-16">
+        <section aria-label="Popular tools" className="py-14 md:py-20">
           <SectionHead label={t("popular.label")} title={t("popular.title")} />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {popularTools.map((tool) => (
@@ -341,7 +339,7 @@ const Home = () => {
         </section>
 
         {/* 4. Browse by category */}
-        <section aria-label="Browse by category" className="py-12 md:py-16">
+        <section aria-label="Browse by category" className="py-14 md:py-20">
           <SectionHead label={t("categories.label")} title={t("categories.title")}
             sub={t("categories.sub")} />
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -360,7 +358,7 @@ const Home = () => {
                   className="mt-2 inline-flex h-11 items-center text-sm font-bold text-secondary md:hidden">
                   {openCat === cat.id ? "Hide" : "Show"} {cat.id === "photos" ? "countries" : "tools"}
                 </button>
-                <div className={`mt-3 divide-y divide-border border-t border-border ${openCat === cat.id ? "" : "hidden"} md:block`}>
+                <div className={`mt-2 space-y-1 ${openCat === cat.id ? "" : "hidden"} md:block`}>
                   {cat.id === "photos"
                     ? stripCountries.slice(0, 4).map((s) => (
                         <NavLink key={s.slug} to={`/passport-photo/${s.slug}`}
@@ -457,10 +455,9 @@ const Home = () => {
         </section>
 
         {/* 5. Privacy light panel */}
-        <section id="privacy" aria-label="Privacy" className="scroll-mt-24 py-12 md:py-16">
+        <section id="privacy" aria-label="Privacy" className="scroll-mt-24 py-14 md:py-20">
           <div className="rounded-[14px] border border-border bg-surface2 p-6 text-foreground md:p-8">
-            <p className="tf-eyebrow">{t("privacy.label")}</p>
-            <h2 className="mt-1.5">{t("privacy.title")}</h2>
+            <h2>{t("privacy.title")}</h2>
             <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {([1, 2, 3, 4] as const).map((n) => {
                 const p = { t: t(`privacy.p${n}t` as TranslationKey), d: t(`privacy.p${n}d` as TranslationKey) };
@@ -478,8 +475,8 @@ const Home = () => {
         </section>
 
         {/* 6. Support / coffee */}
-        <section aria-label="Support ToolsFlow" className="py-12 md:py-16">
-          <div className="tf-card relative overflow-hidden flex flex-col gap-5 p-6 md:flex-row md:items-center md:p-10" style={{background:"linear-gradient(120deg, hsl(var(--highlight) / 0.14), hsl(var(--card)) 55%)"}}>
+        <section aria-label="Support ToolsFlow" className="py-14 md:py-20">
+          <div className="tf-card relative overflow-hidden flex flex-col gap-5 p-6 md:flex-row md:items-center md:p-10">
             <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[16px]"
               style={{ background: "hsl(var(--highlight) / 0.22)", color: "hsl(var(--highlight))" }}>
               <TfCoffeeIcon className="h-7 w-7" />
@@ -495,7 +492,7 @@ const Home = () => {
         </section>
 
         {/* 7. Guides & comparisons */}
-        <section aria-label="Guides and comparisons" className="py-12 md:py-16">
+        <section aria-label="Guides and comparisons" className="py-14 md:py-20">
           <SectionHead label={t("guides.label")} title={t("guides.title")} />
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {guides.map((g) => (
@@ -514,7 +511,7 @@ const Home = () => {
             ))}
           </div>
           <div className="mt-8 rounded-[14px] border border-border bg-surface2/60 p-4">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t("guides.quickTasks")}</h3>
+            <h3 className="text-sm font-medium text-muted-foreground">{t("guides.quickTasks")}</h3>
             <div className="mt-3 flex flex-wrap gap-1.5" aria-label={t("guides.quickTasks")}>
               {seoLinks.map((link) => (
                 <NavLink key={link.path} to={link.path}
@@ -531,11 +528,11 @@ const Home = () => {
         </section>
 
         {/* 8. FAQ */}
-        <section aria-label="Frequently asked questions" className="py-12 md:py-16">
+        <section aria-label="Frequently asked questions" className="py-14 md:py-20">
           <SectionHead label={t("faq.label")} title={t("faq.title")} />
-          <div className="divide-y divide-border rounded-[14px] border border-border bg-card">
+          <div className="grid gap-3">
             {faqKeys.map((n) => (
-              <details key={n} className="group p-5">
+              <details key={n} className="group rounded-[14px] border border-border bg-card p-5">
                 <summary className="tf-card-title cursor-pointer list-none marker:hidden [&::-webkit-details-marker]:hidden">
                   {t(`faq.q${n}` as TranslationKey)}
                 </summary>
